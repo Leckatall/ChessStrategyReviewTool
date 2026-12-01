@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
-project(ChessStrategyReviewTool VERSION 1.0.0)
+project(ChessStrategyReviewTool VERSION 0.0.1)
 
+set(CSRT_VERSION_SUFFIX "-alpha")
+set(CSRT_VERSION "${PROJECT_VERSION}${CSRT_VERSION_SUFFIX}")
 # C++ Standard Configuration
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
