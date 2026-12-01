@@ -23,7 +23,6 @@ namespace Infrastructure::Features::Explorer {
         const std::string LICHESS_URL = "https://explorer.lichess.org/lichess";
         // Get the API key from the .env file in the application directory
 
-
         enum class ConfigOption {
             Variant,
             Modes,

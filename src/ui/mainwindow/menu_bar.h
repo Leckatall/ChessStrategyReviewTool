@@ -2,12 +2,12 @@
 // Created by Lecka on 24/09/2025.
 //
 
-#ifndef CHESSREPO_MENU_BAR_H
-#define CHESSREPO_MENU_BAR_H
+#ifndef CHESSREPO_MAINWINDOW_MENU_BAR_H
+#define CHESSREPO_MAINWINDOW_MENU_BAR_H
 #include <QMenuBar>
 #include <qtmetamacros.h>
 
-namespace View::Features::MainWindow {
+namespace View {
     class WindowMenuBar: public QMenuBar {
         Q_OBJECT
     public:
@@ -21,4 +21,4 @@ namespace View::Features::MainWindow {
     };
 }
 
-#endif //CHESSREPO_MENU_BAR_H
+#endif //CHESSREPO_MAINWINDOW_MENU_BAR_H

@@ -18,7 +18,6 @@ set(OTHER_COMPONENTS
         components/repertoire/move_card.h
         components/repertoire/moves_deck.cpp
         components/repertoire/moves_deck.h
-        components/mainwindow/menu_bar.h
 )
 set(COMMON_COMPONENTS
         components/common/stats_painter.cpp
@@ -38,10 +37,15 @@ set(WIDGETS
         compound_widgets/repertoire_manager_widget.h
         compound_widgets/repertoire_selection_widget.cpp
         compound_widgets/repertoire_selection_widget.h)
+set(MAIN_WINDOW
+        mainwindow/main_window.cpp
+        mainwindow/main_window.h
+        mainwindow/menu_bar.h)
 
 add_library(csrt_ui STATIC
         ${COMPONENTS}
-        ${WIDGETS})
+        ${WIDGETS}
+        ${MAIN_WINDOW})
 
 target_link_libraries(csrt_ui PUBLIC
         Qt6::Core

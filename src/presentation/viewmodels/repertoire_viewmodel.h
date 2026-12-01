@@ -5,6 +5,7 @@
 #ifndef CHESSREPO_REPERTOIRE_VIEWMODEL_H
 #define CHESSREPO_REPERTOIRE_VIEWMODEL_H
 #include <QObject>
+#include <QString>
 
 #include "repertoire/repertoire.h"
 #include "types/collections.h"
@@ -21,6 +22,10 @@ namespace Presentation::Features::Repertoire {
         explicit RepertoireViewModel(Domain::Types::Repertoire::RepertoireData& repertoire, QObject *parent = nullptr);
 
         [[nodiscard]] Domain::Types::Repertoire::RepertoireData getRepertoire() const { return m_repertoire; }
+
+        [[nodiscard]] QString repertoireName() const {
+            return QString::fromStdString(m_repertoire.header.name);
+        }
 
     public slots:
         bool addNextMove(const Domain::Types::MoveData &move);
