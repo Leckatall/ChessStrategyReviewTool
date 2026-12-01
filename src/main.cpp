@@ -5,7 +5,6 @@
 #include <QApplication>
 
 #include "app/app.h"
-#include "app/application.h"
 #include "types/collections.h"
 
 
@@ -20,14 +19,10 @@ void declare_metatypes() {
 
 int main(int argc, char *argv[]) {
     declare_metatypes();
-    QApplication app(argc, argv);  // Initialize Qt application
+    QApplication app(argc, argv);
 
-    // MainWindow window;             // Create MainWindow object
-    // window.show(); // Display window
-    // application::Application mainApp;
-    // mainApp.start();
-    Application::App v2;
-    v2.start();
+    Application::App mainApp;
+    mainApp.start();
 
-    return app.exec();             // Run the application event loop
+    return app.exec();
 }

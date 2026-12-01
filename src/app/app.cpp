@@ -21,7 +21,7 @@ namespace Application {
                  m_repertoireManagerWidget(new View::Features::Repertoire::RepertoireManagerWidget(
                      &m_repertoireVM, m_container)),
                  m_boardTable(new View::Features::Board::ChessboardTable(&m_boardVM, m_container)) {
-        m_window->setWindowTitle("ChessRepo");
+        m_window->setWindowTitle("Chess Strategy Review Tool");
         m_window->setGeometry(0, 0, 1200, 800);
         m_window->setCentralWidget(m_container);
         m_window->setMenuBar(new View::Features::MainWindow::WindowMenuBar());

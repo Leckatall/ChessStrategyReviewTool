@@ -7,23 +7,14 @@ function(create_test test_name test_source)
             Qt6::Test
             Qt6::Core
             Qt6::Widgets
-            chess_domain
-            chess_infrastructure
-            chess_presentation
-            chess_ui
-            chess_controllers
+            csrt_domain
+            csrt_infrastructure
+            csrt_presentation
+            csrt_ui
     )
     add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 
-
-# Domain Tests
-#create_test(test_domain
-#    domain/test_board.cpp
-#    domain/test_position_key.cpp
-#    domain/test_repertoire.cpp
-#)
-#
 # Infrastructure Tests
 create_test(test_persistence
         unit/test_repertoire_persistence.cpp
@@ -32,10 +23,6 @@ create_test(test_persistence
 create_test(test_moves_deck_widget
         unit/ui/test_moves_deck_widget.cpp
         unit/ui/test_moves_deck_widget.h
-)
-create_test(test_board_widget
-        unit/ui/test_board_widget.cpp
-        unit/ui/test_board_widget.h
 )
 create_test(test_repertoire_viewmodel
         unit/presentation/test_repertoire_viewmodel.cpp
@@ -53,9 +40,3 @@ create_test(test_square_primitive
 create_test(test_repertoire_selection_viewmodel
         unit/presentation/test_repertoire_selection_viewmodel.cpp
         unit/presentation/test_repertoire_selection_viewmodel.h)
-#
-## Integration Tests
-#create_test(test_integration
-#    integration/test_board_viewmodel.cpp
-#    integration/test_explorer_integration.cpp
-#)

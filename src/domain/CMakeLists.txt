@@ -1,4 +1,4 @@
-add_library(chess_domain STATIC
+add_library(csrt_domain STATIC
     # Types
     types/stats.cpp
     types/stats.h
@@ -34,12 +34,13 @@ add_library(chess_domain STATIC
         chess/piece.h
 )
 
-target_link_libraries(chess_domain PUBLIC
+target_link_libraries(csrt_domain PUBLIC
     Qt6::Core
+    chess_library
 )
 
 # Export include directories for other targets
-target_include_directories(chess_domain PUBLIC
+target_include_directories(csrt_domain PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 

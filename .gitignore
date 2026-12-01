@@ -1,3 +1,13 @@
 /build/
-/libs/
+build-*/
+cmake-*/
+Testing/
 .env
+
+# IDE and agent tool directories
+.*/
+!.github/
+
+# AI files
+CLAUDE.md
+AGENTS.md

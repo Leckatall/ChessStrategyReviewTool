@@ -12,8 +12,6 @@
 #include "infrastructure/persistence/repertoire_persistence.h"
 #include "models/explorer_tblmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
-#include "ui/components/chessboard/board_view.h"
-#include "viewmodels/board_viewmodel.h"
 
 namespace Application {
     class App: public QObject {

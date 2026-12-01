@@ -1,6 +1,6 @@
 
 # Infrastructure Layer Library
-add_library(chess_infrastructure STATIC
+add_library(csrt_infrastructure STATIC
         # Explorer
         explorer/lichess_explorer_service.cpp
         explorer/lichess_explorer_service.h
@@ -20,12 +20,12 @@ add_library(chess_infrastructure STATIC
         persistence/qt_serialization.h
 )
 
-target_link_libraries(chess_infrastructure PUBLIC
+target_link_libraries(csrt_infrastructure PUBLIC
         Qt6::Core
         Qt6::Network
-        chess_domain  # Infrastructure depends on domain
+        csrt_domain  # Infrastructure depends on domain
 )
 
-target_include_directories(chess_infrastructure PUBLIC
+target_include_directories(csrt_infrastructure PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
 )

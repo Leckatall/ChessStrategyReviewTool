@@ -8,7 +8,8 @@
 #include "chess.hpp"
 #include <utility>
 
-#include "board_wrapper.h"
+#include <QAbstractTableModel>
+
 #include "chess/board.h"
 #include "domain/types/uci_move.h"
 #include "models/datatypes.h"
