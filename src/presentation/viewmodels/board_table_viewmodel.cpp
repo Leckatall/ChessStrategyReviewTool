@@ -4,8 +4,8 @@
 
 #include "board_table_viewmodel.h"
 
-namespace Presentation::Features::Board {
-    BoardTableViewModel::BoardTableViewModel(Domain::Features::Chess::Board &board, QObject *parent)
+namespace csrt::presentation {
+    BoardTableViewModel::BoardTableViewModel(domain::Board &board, QObject *parent)
         : QObject(parent),
           m_board(board),
           m_boardTblModel(m_board, this),
@@ -14,7 +14,7 @@ namespace Presentation::Features::Board {
         initConnections();
     }
 
-    void BoardTableViewModel::makeUciMove(const Domain::Types::UCIMove &uci) {
+    void BoardTableViewModel::makeUciMove(const domain::UCIMove &uci) {
         if (m_board.playMove(uci)) {
             m_boardTblModel.clear_selection();
             emit boardChanged(m_board.fen());
@@ -46,7 +46,7 @@ namespace Presentation::Features::Board {
 
     void BoardTableViewModel::initConnections() {
         // TODO: See what slots need patching
-        // connect(&m_boardTblModel, &chessboard::TblModel::boardUpdated,
+        // connect(&m_boardTblModel, &BoardTblModel::boardUpdated,
         //         this, &BoardTableViewModel::updateMoveHistory);
     }
 }

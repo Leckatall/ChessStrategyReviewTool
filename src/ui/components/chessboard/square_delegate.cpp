@@ -9,7 +9,7 @@
 #include "../../../presentation/models/chessboard/board_tblmodel.h"
 
 
-namespace chessboard {
+namespace csrt::ui {
     void SquareDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const {
         const QRect rect = option.rect;
         const auto data = index.data().value<SquareData>();
@@ -39,7 +39,7 @@ namespace chessboard {
             piece -= 6;
         }
 
-        const QString unicode_piece = data.piece == Domain::Types::Chess::PieceType::None ? "" : UNICODE_PIECE[piece];
+        const QString unicode_piece = data.piece == domain::PieceType::None ? "" : UNICODE_PIECE[piece];
 
         painter->setFont(QFont(piece_font, 24));
         painter->drawText(rect, Qt::AlignCenter, unicode_piece);

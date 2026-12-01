@@ -9,7 +9,7 @@
 
 #include "domain/types/position/position_graph.h"
 
-namespace Domain::Types::Repertoire {
+namespace csrt::domain {
     struct Header {
         std::string name;
         bool forWhite{true};
@@ -55,8 +55,8 @@ namespace Domain::Types::Repertoire {
     };
 }
 
-Q_DECLARE_METATYPE(Domain::Types::Repertoire::RepertoireData)
+Q_DECLARE_METATYPE(csrt::domain::RepertoireData)
 
-Q_DECLARE_METATYPE(Domain::Types::Repertoire::Header)
+Q_DECLARE_METATYPE(csrt::domain::Header)
 
 #endif //CHESSREPO_REPERTOIRE_H

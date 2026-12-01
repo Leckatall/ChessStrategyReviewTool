@@ -7,7 +7,7 @@
 
 #include <QtTest/QtTest>
 
-namespace Test {
+namespace csrt::test {
     class TestSqaurePrimitive: public QObject {
         Q_OBJECT
     private slots:

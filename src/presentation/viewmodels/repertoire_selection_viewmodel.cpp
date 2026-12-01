@@ -5,9 +5,9 @@
 #include "repertoire_selection_viewmodel.h"
 #include <QDebug>
 
-namespace Presentation::Features::Persistence {
+namespace csrt::presentation {
     RepertoireSelectionViewmodel::RepertoireSelectionViewmodel(
-        Infrastructure::Features::Repertoire::RepertoireService &persistence, QObject *parent)
+        data::RepertoireService &persistence, QObject *parent)
         : QObject(parent),
           m_service(persistence) {
         initConnections();
@@ -20,7 +20,7 @@ namespace Presentation::Features::Persistence {
         return m_service.getRepertoireList();
     }
 
-    Domain::Types::Repertoire::RepertoireData RepertoireSelectionViewmodel::getRepertoireData() {
+    domain::RepertoireData RepertoireSelectionViewmodel::getRepertoireData() {
         auto* rep = m_service.getRepertoire();
         if (rep == nullptr) {
             qDebug() << "No repertoire loaded";
@@ -39,12 +39,12 @@ namespace Presentation::Features::Persistence {
         m_service.saveLoadedRepertoire();
     }
 
-    void RepertoireSelectionViewmodel::editRepertoireHeader(const Domain::Types::Repertoire::Header &new_header) const {
+    void RepertoireSelectionViewmodel::editRepertoireHeader(const domain::Header &new_header) const {
         m_service.editHeader(new_header);
     }
 
 
-    void RepertoireSelectionViewmodel::createNewRepertoire(const Domain::Types::Repertoire::Header &new_header) const {
+    void RepertoireSelectionViewmodel::createNewRepertoire(const domain::Header &new_header) const {
         m_service.createRepertoire(new_header);
     }
 }

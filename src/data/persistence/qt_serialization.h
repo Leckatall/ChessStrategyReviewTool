@@ -10,22 +10,29 @@
 
 #define DECLARE_QT_SERIALIZABLE(Type) \
 template<> \
+inline constexpr bool is_qt_serializable_v<Type> = true; \
+template<> \
 QDataStream& Serializer<Type>::serialize(QDataStream& stream, const Type& value); \
 template<> \
 QDataStream& Serializer<Type>::deserialize(QDataStream& stream, Type& obj);
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct MoveEdge;
     struct PositionStats;
     struct PositionNode;
-
-    namespace Repertoire {
-        struct Header;
-        struct RepertoireData;
-    }
+    struct Header;
+    struct RepertoireData;
 }
 
-namespace Infrastructure::Features::Persistence {
+namespace csrt::data {
+    // Restricts the stream operators below to types with a Serializer specialisation.
+    // Without it, argument-dependent lookup offers them for every type in csrt::data.
+    template<typename T>
+    inline constexpr bool is_qt_serializable_v = false;
+
+    template<typename T>
+    inline constexpr bool is_qt_serializable_v<QList<T>> = is_qt_serializable_v<T>;
+
     template<typename T>
     class Serializer {
     public:
@@ -34,25 +41,27 @@ namespace Infrastructure::Features::Persistence {
         static QDataStream &deserialize(QDataStream &stream, T &obj);
     };
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::Repertoire::Header)
+    DECLARE_QT_SERIALIZABLE(domain::Header)
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::PositionStats)
+    DECLARE_QT_SERIALIZABLE(domain::PositionStats)
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::MoveEdge)
+    DECLARE_QT_SERIALIZABLE(domain::MoveEdge)
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::PositionNode)
+    DECLARE_QT_SERIALIZABLE(domain::PositionNode)
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::PositionGraph)
+    DECLARE_QT_SERIALIZABLE(domain::PositionGraph)
 
-    DECLARE_QT_SERIALIZABLE(Domain::Types::Repertoire::RepertoireData)
+    DECLARE_QT_SERIALIZABLE(domain::RepertoireData)
 
 
     template<typename T>
+        requires is_qt_serializable_v<T>
     QDataStream &operator<<(QDataStream &stream, const T &obj) {
         return Serializer<T>::serialize(stream, obj);
     }
 
     template<typename T>
+        requires is_qt_serializable_v<T>
     QDataStream &operator>>(QDataStream &stream, T &obj) {
         return Serializer<T>::deserialize(stream, obj);
     }

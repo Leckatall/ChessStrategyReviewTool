@@ -12,7 +12,7 @@
 
 #include "QJson_parser.h"
 
-namespace Infrastructure::Features::Repertoire {
+namespace csrt::data {
     RepertoirePersistence::RepertoirePersistence(const std::string &repo_dir, QObject* parent): QObject(parent), m_directory(repo_dir) {
         updateRepertoireList();
 
@@ -22,7 +22,7 @@ namespace Infrastructure::Features::Repertoire {
                 this, &RepertoirePersistence::onDirectoryChanged);
     }
 
-    bool RepertoirePersistence::save_repertoire(const Domain::Types::Repertoire::RepertoireData &repertoire, const bool overwrite) {
+    bool RepertoirePersistence::save_repertoire(const domain::RepertoireData &repertoire, const bool overwrite) {
         QFile file(m_directory.data() + QString::fromStdString(repertoire.header.name) + ".rep");
         if (overwrite && file.exists()) {
             qDebug() << "Repertoire already exists";
@@ -47,7 +47,7 @@ namespace Infrastructure::Features::Repertoire {
 
     }
 
-    Domain::Types::Repertoire::RepertoireData RepertoirePersistence::get_repertoire(const std::string &name) {
+    domain::RepertoireData RepertoirePersistence::get_repertoire(const std::string &name) {
         QFile file(m_directory.data() + QString::fromStdString(name) + REPERTOIRE_FILE_EXTENSION.data());
         if (m_cached_repertoires.contains(name)) {
             return m_cached_repertoires[name];
@@ -58,7 +58,7 @@ namespace Infrastructure::Features::Repertoire {
             return {};
         }
         QDataStream stream(&file);
-        Domain::Types::Repertoire::RepertoireData repertoire;
+        domain::RepertoireData repertoire;
         stream >> repertoire;
         return repertoire;
 

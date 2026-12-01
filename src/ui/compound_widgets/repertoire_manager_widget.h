@@ -10,11 +10,11 @@
 #include "components/repertoire/moves_deck.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     class RepertoireManagerWidget: public QWidget {
         Q_OBJECT
     public:
-        explicit RepertoireManagerWidget(Presentation::Features::Repertoire::RepertoireViewModel* view_model, QWidget *parent = nullptr);
+        explicit RepertoireManagerWidget(presentation::RepertoireViewModel* view_model, QWidget *parent = nullptr);
 
         signals:
         void addLineRequested();
@@ -23,7 +23,7 @@ namespace View::Features::Repertoire {
         void initLayout();
         void initConnections();
 
-        Presentation::Features::Repertoire::RepertoireViewModel* m_viewModel;
+        presentation::RepertoireViewModel* m_viewModel;
         MovesDeck* m_deck;
         QPushButton* m_add_line_btn;
     };

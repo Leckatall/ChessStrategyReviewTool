@@ -9,11 +9,11 @@
 
 #include "models/datatypes.h"
 
-namespace explorer{
-    class TblView : public QTableView {
+namespace csrt::ui{
+    class ExplorerTblView : public QTableView {
         Q_OBJECT
     public:
-        explicit TblView(QWidget *parent = nullptr);
+        explicit ExplorerTblView(QWidget *parent = nullptr);
 
         void initUI();
         //

@@ -4,8 +4,8 @@
 
 #include "board_proxytblmodel.h"
 
-namespace chessboard {
-    QModelIndex ProxyTblModel::mapFromSource(const QModelIndex &sourceIndex) const {
+namespace csrt::presentation {
+    QModelIndex BoardProxyTblModel::mapFromSource(const QModelIndex &sourceIndex) const {
         if (!sourceIndex.isValid())
             return {};
 
@@ -16,13 +16,13 @@ namespace chessboard {
         return createIndex(row, sourceIndex.column(), sourceIndex.internalPointer());
     }
 
-    Domain::Types::Chess::Square ProxyTblModel::sourceIndexToSquare(const QModelIndex &sourceIndex) const {
+    domain::Square BoardProxyTblModel::sourceIndexToSquare(const QModelIndex &sourceIndex) const {
         if (!sourceIndex.isValid()) return {};
 
         return {sourceIndex.column(), m_white_on_bottom ? sourceIndex.row() : 7 - sourceIndex.row()};
     }
 
-    QModelIndex ProxyTblModel::mapToSource(const QModelIndex &proxyIndex) const {
+    QModelIndex BoardProxyTblModel::mapToSource(const QModelIndex &proxyIndex) const {
         if (!proxyIndex.isValid())
             return {};
         int row = proxyIndex.row();
@@ -33,7 +33,7 @@ namespace chessboard {
     }
 
 
-    QModelIndex ProxyTblModel::squareToIndex(const Domain::Types::Chess::Square square) const {
+    QModelIndex BoardProxyTblModel::squareToIndex(const domain::Square square) const {
         if (!sourceModel()) return {};
 
         return index(m_white_on_bottom ? 7 - square.rank() : square.rank(), square.file());

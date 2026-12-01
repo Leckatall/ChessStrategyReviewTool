@@ -9,14 +9,14 @@
 #include "viewmodels/board_table_viewmodel.h"
 
 
-namespace View::Features::Board {
-    ChessboardTable::ChessboardTable(Presentation::Features::Board::BoardTableViewModel *view_model, QWidget *parent)
+namespace csrt::ui {
+    ChessboardTable::ChessboardTable(presentation::BoardTableViewModel *view_model, QWidget *parent)
         : QWidget(parent),
           m_view_model(view_model),
           m_flip_btn(new QPushButton("Flip", this)),
           m_undo_btn(new QPushButton("Undo", this)),
           m_move_history_lbl(new QLabel("MoveHistoryLabel", this)),
-          m_tblView(new chessboard::TblView(this)) {
+          m_tblView(new BoardTblView(this)) {
         m_tblView->setModel(m_view_model->boardProxyModel());
         initLayout();
         initConnections();
@@ -50,10 +50,10 @@ namespace View::Features::Board {
 
     void ChessboardTable::initConnections() {
         connect(m_flip_btn, &QPushButton::clicked,
-                m_view_model, &Presentation::Features::Board::BoardTableViewModel::flipBoard);
+                m_view_model, &presentation::BoardTableViewModel::flipBoard);
         connect(m_undo_btn, &QPushButton::clicked,
-                m_view_model, &Presentation::Features::Board::BoardTableViewModel::undoMove);
-        connect(m_tblView, &chessboard::TblView::squareClicked,
-                m_view_model, &Presentation::Features::Board::BoardTableViewModel::handleSquareClicked);
+                m_view_model, &presentation::BoardTableViewModel::undoMove);
+        connect(m_tblView, &BoardTblView::squareClicked,
+                m_view_model, &presentation::BoardTableViewModel::handleSquareClicked);
     }
 }

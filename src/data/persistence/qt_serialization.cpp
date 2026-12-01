@@ -41,9 +41,9 @@ QDataStream &operator>>(QDataStream &stream, ContainerType<ValueType> &container
 }
 
 
-using namespace Domain::Types;
+using namespace csrt::domain;
 
-namespace Infrastructure::Features::Persistence {
+namespace csrt::data {
     template<typename T>
     QDataStream &Serializer<T>::
     serialize(QDataStream &stream, const T &value) {
@@ -57,7 +57,7 @@ namespace Infrastructure::Features::Persistence {
         return stream;
     }
 
-    IMPLEMENT_QT_SERIALIZATION(Repertoire::Header, header) {
+    IMPLEMENT_QT_SERIALIZATION(domain::Header, header) {
         stream << QString::fromStdString(header.name)
                 << static_cast<qint8>(header.forWhite)
                 << QString::fromStdString(header.description)
@@ -67,7 +67,7 @@ namespace Infrastructure::Features::Persistence {
         return stream;
     }
 
-    IMPLEMENT_QT_DESERIALIZATION(Repertoire::Header, header) {
+    IMPLEMENT_QT_DESERIALIZATION(domain::Header, header) {
         QString name, description, author;
         QDateTime createdAt;
         qint8 forWhite;
@@ -159,13 +159,13 @@ namespace Infrastructure::Features::Persistence {
         return stream;
     }
 
-    IMPLEMENT_QT_SERIALIZATION(Repertoire::RepertoireData, repertoire_data) {
+    IMPLEMENT_QT_SERIALIZATION(domain::RepertoireData, repertoire_data) {
         stream << repertoire_data.header
                 << repertoire_data.data;
         return stream;
     }
 
-    IMPLEMENT_QT_DESERIALIZATION(Repertoire::RepertoireData, repertoire_data) {
+    IMPLEMENT_QT_DESERIALIZATION(domain::RepertoireData, repertoire_data) {
         stream >> repertoire_data.header >> repertoire_data.data;
         return stream;
     }

@@ -4,9 +4,9 @@
 
 #include "repertoire_manager_widget.h"
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     RepertoireManagerWidget::RepertoireManagerWidget(
-        Presentation::Features::Repertoire::RepertoireViewModel *view_model, QWidget *parent)
+        presentation::RepertoireViewModel *view_model, QWidget *parent)
         : QWidget(parent),
           m_viewModel(view_model),
           m_deck(new MovesDeck(this)),
@@ -24,10 +24,10 @@ namespace View::Features::Repertoire {
     }
 
     void RepertoireManagerWidget::initConnections() {
-        connect(m_viewModel, &Presentation::Features::Repertoire::RepertoireViewModel::moveListChanged,
+        connect(m_viewModel, &presentation::RepertoireViewModel::moveListChanged,
                 m_deck, &MovesDeck::setMoves);
         connect(m_deck, &MovesDeck::moveClicked,
-                m_viewModel, &Presentation::Features::Repertoire::RepertoireViewModel::addNextMove);
+                m_viewModel, &presentation::RepertoireViewModel::addNextMove);
         connect(m_add_line_btn, &QPushButton::clicked, this, [this]{emit addLineRequested();});
     }
 }

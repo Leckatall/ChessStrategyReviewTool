@@ -14,14 +14,14 @@
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
-namespace View {
+namespace csrt::ui {
     class MainWindow : public QMainWindow {
         Q_OBJECT
 
     public:
-        MainWindow(Presentation::Features::Board::BoardTableViewModel *boardVM,
-                   Presentation::Features::Explorer::ExplorerViewModel *explorerVM,
-                   Presentation::Features::Repertoire::RepertoireViewModel *repertoireVM,
+        MainWindow(presentation::BoardTableViewModel *boardVM,
+                   presentation::ExplorerViewModel *explorerVM,
+                   presentation::RepertoireViewModel *repertoireVM,
                    QWidget *parent = nullptr);
 
     private slots:
@@ -31,11 +31,11 @@ namespace View {
         void initLayout();
         void initConnections();
 
-        Presentation::Features::Repertoire::RepertoireViewModel *m_repertoireVM;
+        presentation::RepertoireViewModel *m_repertoireVM;
         QFrame *m_container;
-        Features::Board::ChessboardTable *m_boardTable;
-        Features::Explorer::ExplorerTable *m_explorerView;
-        Features::Repertoire::RepertoireManagerWidget *m_repertoireManagerWidget;
+        ChessboardTable *m_boardTable;
+        ExplorerTable *m_explorerView;
+        RepertoireManagerWidget *m_repertoireManagerWidget;
     };
 }
 

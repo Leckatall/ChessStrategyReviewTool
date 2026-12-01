@@ -13,15 +13,15 @@
 #include "ui/components/common/stats_painter.h"
 
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     class MoveCard : public QFrame {
         Q_OBJECT
 
     public:
-        explicit MoveCard(Domain::Types::MoveData move_data, QWidget *parent = nullptr);
+        explicit MoveCard(domain::MoveData move_data, QWidget *parent = nullptr);
 
         signals:
-            void clicked(Domain::Types::MoveData move_data);
+            void clicked(domain::MoveData move_data);
 
     private:
         // void initLayout();
@@ -29,7 +29,7 @@ namespace View::Features::Repertoire {
             if (event->button() == Qt::LeftButton)
                 emit clicked(m_move_data);
         }
-        Domain::Types::MoveData m_move_data;
+        domain::MoveData m_move_data;
         bool m_recommended;
 
         QLabel* m_move_lbl;

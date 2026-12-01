@@ -11,12 +11,12 @@ class TestRepertoireSelectionWidget : public QObject {
     Q_OBJECT
 
 private:
-    Domain::Types::Repertoire::RepertoireData testRepertoireData;
+    csrt::domain::RepertoireData testRepertoireData;
     QTemporaryDir *temp_dir;
-    Infrastructure::Features::Repertoire::RepertoirePersistence* m_repertoirePersistence;
-    Infrastructure::Features::Repertoire::RepertoireService *m_repertoireService;
-    Presentation::Features::Persistence::RepertoireSelectionViewmodel* m_viewmodel;
-    View::Features::Persistence::RepertoireSelectionWidget *m_widget;
+    csrt::data::RepertoirePersistence* m_repertoirePersistence;
+    csrt::data::RepertoireService *m_repertoireService;
+    csrt::presentation::RepertoireSelectionViewmodel* m_viewmodel;
+    csrt::ui::RepertoireSelectionWidget *m_widget;
 
 private slots:
     void initTestCase();

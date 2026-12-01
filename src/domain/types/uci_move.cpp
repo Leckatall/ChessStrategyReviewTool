@@ -6,7 +6,7 @@
 
 #include <regex>
 
-namespace Domain::Types {
+namespace csrt::domain {
     bool UCIMove::isValid(const std::string &move) {
         static const std::regex uci_regex(
             R"(^[a-h][1-8][a-h][1-8][qrbn]?$)"
@@ -21,6 +21,6 @@ namespace Domain::Types {
     char UCIMove::promotion() const { return this->length() > 4 ? (*this)[4] : '\0'; }
 }
 
-std::size_t std::hash<Domain::Types::UCIMove>::operator()(const Domain::Types::UCIMove &uci) const noexcept {
+std::size_t std::hash<csrt::domain::UCIMove>::operator()(const csrt::domain::UCIMove &uci) const noexcept {
     return hash<std::string>{}(uci);
 }

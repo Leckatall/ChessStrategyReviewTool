@@ -7,7 +7,7 @@
 #include "uci_move.h"
 #include "position/position_stats.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct MoveData {
         UCIMove uci;
         PositionStats stats;

@@ -10,7 +10,7 @@
 #include "persistence/repertoire_persistence.h"
 #include "repertoire/repertoire.h"
 
-namespace Test {
+namespace csrt::test {
     class TestRepertoirePersistence: public QObject {
         Q_OBJECT
         private slots:
@@ -28,7 +28,7 @@ namespace Test {
         void testRoundTripPreservation();
 
     private:
-        Infrastructure::Features::Repertoire::RepertoirePersistence* persistence;
+        data::RepertoirePersistence* persistence;
         QTemporaryDir *temp_dir;
 
     };

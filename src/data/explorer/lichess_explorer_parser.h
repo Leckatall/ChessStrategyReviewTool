@@ -9,20 +9,20 @@
 
 #include "domain/types/position/position_stats.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     class FEN;
     class UCIMove;
     class PositionGraph;
 }
 
-namespace Infrastructure::Features::Explorer {
+namespace csrt::data {
     class LichessExplorerParser {
     public:
-        static Domain::Types::PositionGraph handle_reponse(const Domain::Types::FEN &fen, const QByteArray &response);
+        static domain::PositionGraph handle_reponse(const domain::FEN &fen, const QByteArray &response);
     private:
-        static Domain::Types::PositionStats parseStats(const QJsonObject &pos);
+        static domain::PositionStats parseStats(const QJsonObject &pos);
 
-        static void addMoveEdge(Domain::Types::PositionGraph &graph, const Domain::Types::FEN &start_fen,
+        static void addMoveEdge(domain::PositionGraph &graph, const domain::FEN &start_fen,
                                 const QJsonObject &moveInfo);
     };
 }

@@ -9,19 +9,19 @@
 
 
 void declare_metatypes() {
-    qRegisterMetaType<Domain::Types::FEN>("FEN");
-    qRegisterMetaType<Domain::Types::UCIMove>("UCIMove");
-    qRegisterMetaType<Domain::Types::PositionStats>("Domain::Types::PositionStats");
-    qRegisterMetaType<Domain::Types::PositionKey>("Domain::Types::PositionKey");
-    qRegisterMetaType<Domain::Types::PositionGraph>("Domain::Types::PositionGraph");
-    qRegisterMetaType<Domain::Types::MoveData>("Domain::Types::MoveData");
+    qRegisterMetaType<csrt::domain::FEN>("FEN");
+    qRegisterMetaType<csrt::domain::UCIMove>("UCIMove");
+    qRegisterMetaType<csrt::domain::PositionStats>("csrt::domain::PositionStats");
+    qRegisterMetaType<csrt::domain::PositionKey>("csrt::domain::PositionKey");
+    qRegisterMetaType<csrt::domain::PositionGraph>("csrt::domain::PositionGraph");
+    qRegisterMetaType<csrt::domain::MoveData>("csrt::domain::MoveData");
 }
 
 int main(int argc, char *argv[]) {
     declare_metatypes();
     QApplication app(argc, argv);
 
-    Application::App mainApp;
+    csrt::application::App mainApp;
     mainApp.start();
 
     return app.exec();

@@ -6,7 +6,7 @@
 #define CHESSREPO_POSITION_KEY_H
 #include "../fen.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     enum class PositionIdentityPolicy { RulesAccurate, Aggregated };
 
     class PositionKey {
@@ -26,11 +26,11 @@ namespace Domain::Types {
         PositionIdentityPolicy m_policy{};
     };
 }
-Q_DECLARE_METATYPE(Domain::Types::PositionKey);
+Q_DECLARE_METATYPE(csrt::domain::PositionKey);
 
 namespace std {
-    template<> struct hash<Domain::Types::PositionKey> {
-        size_t operator()(const Domain::Types::PositionKey& k) const noexcept;
+    template<> struct hash<csrt::domain::PositionKey> {
+        size_t operator()(const csrt::domain::PositionKey& k) const noexcept;
     };
 }
 

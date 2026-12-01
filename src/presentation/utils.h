@@ -9,7 +9,7 @@
 #include "../domain/types/uci_move.h"
 #include <chess.hpp>
 
-namespace Presentation::Utils {
+namespace csrt::presentation {
     inline QString formatPercentage(double value, int precision = 2) {
         return QString::number(value * 100, 'f', precision) + "%";
     }
@@ -23,7 +23,7 @@ namespace Presentation::Utils {
     inline QString toPercentage(const double numerator, const double denominator) {
         return formatPercentage(numerator / denominator);
     }
-    inline QString uciToSan(const Domain::Types::FEN &fen, const Domain::Types::UCIMove &move) {
+    inline QString uciToSan(const domain::FEN &fen, const domain::UCIMove &move) {
         const chess::Board board(fen);
         return QString::fromStdString(chess::uci::moveToSan(board, chess::uci::uciToMove(board, move)));
     }

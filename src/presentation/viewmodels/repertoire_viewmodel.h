@@ -10,46 +10,46 @@
 #include "repertoire/repertoire.h"
 #include "types/collections.h"
 
-namespace Infrastructure::Features::Repertoire {
+namespace csrt::data {
     class RepertoirePersistence;
 }
 
-namespace Presentation::Features::Repertoire {
+namespace csrt::presentation {
     class RepertoireViewModel : public QObject {
         Q_OBJECT
 
     public:
-        explicit RepertoireViewModel(Domain::Types::Repertoire::RepertoireData& repertoire, QObject *parent = nullptr);
+        explicit RepertoireViewModel(domain::RepertoireData& repertoire, QObject *parent = nullptr);
 
-        [[nodiscard]] Domain::Types::Repertoire::RepertoireData getRepertoire() const { return m_repertoire; }
+        [[nodiscard]] domain::RepertoireData getRepertoire() const { return m_repertoire; }
 
         [[nodiscard]] QString repertoireName() const {
             return QString::fromStdString(m_repertoire.header.name);
         }
 
     public slots:
-        bool addNextMove(const Domain::Types::MoveData &move);
+        bool addNextMove(const domain::MoveData &move);
 
-        bool removeMove(const Domain::Types::MoveData &move);
+        bool removeMove(const domain::MoveData &move);
 
-        void onPositionChanged(const Domain::Types::FEN &fen);
+        void onPositionChanged(const domain::FEN &fen);
 
-        void setRepertoire(const Domain::Types::Repertoire::RepertoireData &repertoire);
+        void setRepertoire(const domain::RepertoireData &repertoire);
 
-        void setFen(const Domain::Types::FEN &fen) { onPositionChanged(fen); }
+        void setFen(const domain::FEN &fen) { onPositionChanged(fen); }
 
     signals:
-        void moveListChanged(QList<Domain::Types::MoveData> moves);
+        void moveListChanged(QList<domain::MoveData> moves);
 
         void repertoireChanged();
 
-        void saveRepertoire(Domain::Types::Repertoire::RepertoireData repertoire);
+        void saveRepertoire(domain::RepertoireData repertoire);
 
-        void moveClicked(Domain::Types::UCIMove move);
+        void moveClicked(domain::UCIMove move);
 
     private:
-        Domain::Types::Repertoire::RepertoireData& m_repertoire;
-        Domain::Types::FEN m_currentFEN{Domain::Types::FEN::startingPosition()};
+        domain::RepertoireData& m_repertoire;
+        domain::FEN m_currentFEN{domain::FEN::startingPosition()};
     };
 }
 

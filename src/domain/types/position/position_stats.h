@@ -6,7 +6,7 @@
 #define CHESSREPO_POSITION_STATS_H
 #include <cstdint>
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct PositionStats {
         std::int64_t games = 0;
         std::int64_t white_wins = 0;
@@ -30,6 +30,6 @@ namespace Domain::Types {
     };
 }
 
-Q_DECLARE_METATYPE(Domain::Types::PositionStats)
+Q_DECLARE_METATYPE(csrt::domain::PositionStats)
 
 #endif //CHESSREPO_POSITION_STATS_H

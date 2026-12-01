@@ -6,7 +6,7 @@
 
 #include <unordered_set>
 
-namespace Domain::Features::Chess {
+namespace csrt::domain {
     bool Board::playMove(const chess::Move &move) {
         const auto prev_state = getFen();
         makeMove(move);
@@ -17,22 +17,22 @@ namespace Domain::Features::Chess {
         return false;
     }
 
-    std::unordered_set<Types::Chess::Square> Board::get_legal_targets_from(const Types::Chess::Square &square) const {
+    std::unordered_set<Square> Board::get_legal_targets_from(const Square &square) const {
         if (!is_enabled_square(square)) return {};
         return m_legal_moves.at(square);
     }
 
-    bool Board::is_enabled_square(const Types::Chess::Square &square) const {
+    bool Board::is_enabled_square(const Square &square) const {
         return m_legal_moves.contains(square);
     }
 
-    std::vector<Types::Chess::PieceData> Board::getAllPieces() {
-        std::vector<Types::Chess::PieceData> pieces = {};
+    std::vector<PieceData> Board::getAllPieces() {
+        std::vector<PieceData> pieces = {};
         for (int i = 0; i < 64; i++) {
             const auto square = chess::Square(i);
             const auto piece = at(square);
             if (piece != chess::Piece::NONE) {
-                pieces.push_back({Types::Chess::PieceTypeFactory(std::string(piece)), {square}});
+                pieces.push_back({PieceTypeFactory(std::string(piece)), {square}});
             }
         }
         return pieces;

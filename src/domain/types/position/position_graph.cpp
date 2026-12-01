@@ -10,7 +10,7 @@
 
 #include "utils/chess.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     PositionGraph::PositionGraph(const PositionNode &root)
     : m_rootKey(root.key) {
         addNode(root);
@@ -81,7 +81,7 @@ namespace Domain::Types {
         std::string comment) {
         auto* fromNode = getNode(from);
         if (!fromNode) return false;
-        const auto toFEN = Utils::Chess::resultOfMove(from.fen(), move);
+        const auto toFEN = utils::resultOfMove(from.fen(), move);
         const PositionKey toKey(toFEN, from.policy());
         ensureNode(toKey, toStats);
         return fromNode->addEdge({move, toKey, std::move(comment)});

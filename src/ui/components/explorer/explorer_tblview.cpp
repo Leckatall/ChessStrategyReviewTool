@@ -9,12 +9,12 @@
 
 #include "winrate_delegate.h"
 
-namespace explorer {
-    TblView::TblView(QWidget *parent) : QTableView(parent) {
+namespace csrt::ui {
+    ExplorerTblView::ExplorerTblView(QWidget *parent) : QTableView(parent) {
 
     }
 
-    void TblView::initUI() {
+    void ExplorerTblView::initUI() {
         this->setShowGrid(false);
         setFrameStyle(Box);
         setLineWidth(1);

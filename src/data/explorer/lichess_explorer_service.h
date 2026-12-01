@@ -14,7 +14,7 @@
 #include "models/datatypes.h"
 #include "types/position/position_graph.h"
 
-namespace Infrastructure::Features::Explorer {
+namespace csrt::data {
 class LichessExplorerService : public QObject {
     Q_OBJECT
 
@@ -24,15 +24,15 @@ public:
 
     explicit LichessExplorerService(const LichessRequestBuilder::Configs &config, QObject *parent = nullptr);
 
-    void fetch_opening_data(const Domain::Types::FEN &fen);
+    void fetch_opening_data(const domain::FEN &fen);
 
 signals:
-    void gotOpeningGraph(const Domain::Types::PositionGraph &position_graph);
+    void gotOpeningGraph(const domain::PositionGraph &position_graph);
 
     void errorOccurred(QString errorMsg);
 
 private slots:
-    void handleOpeningReply(const Domain::Types::FEN &fen, QNetworkReply *reply);
+    void handleOpeningReply(const domain::FEN &fen, QNetworkReply *reply);
 
     static void handleNetworkError(const QString &errorMessage);
 
@@ -47,7 +47,7 @@ private:
     LichessRequestBuilder m_request_builer;
     LichessExplorerParser m_parser;
 
-    Domain::Types::PositionGraph m_cache{};
+    domain::PositionGraph m_cache{};
 
 };
 }

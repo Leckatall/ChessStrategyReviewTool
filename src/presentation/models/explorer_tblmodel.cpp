@@ -7,7 +7,7 @@
 #include "presentation/utils.h"
 #include "presentation/viewmodels/explorer_viewmodel.h"
 
-namespace Presentation::Features::Explorer {
+namespace csrt::presentation {
     const QMap<TableModel::Column, QString> TableModel::COLUMN_NAMES = {
     {MoveName, "Move"},
     {Popularity, "Popularity"},
@@ -17,7 +17,7 @@ namespace Presentation::Features::Explorer {
 
 TableModel::TableModel(QObject *parent, const Qt::Orientation &orientation)
     : QAbstractTableModel(parent),
-      m_orientation(orientation), m_root_FEN(Domain::Types::FEN::startingPosition()) {
+      m_orientation(orientation), m_root_FEN(domain::FEN::startingPosition()) {
 }
 
 QVariant TableModel::headerData(int section, const Qt::Orientation orientation, const int role) const {
@@ -54,9 +54,9 @@ QVariant TableModel::data(const QModelIndex &index, int role) const {
     if (role == Qt::DisplayRole || role == Qt::EditRole) {
         switch (static_cast<Column>(index.column())) {
             case MoveName:
-                return Utils::uciToSan(m_root_FEN, uci_move);
+                return uciToSan(m_root_FEN, uci_move);
             case Popularity:
-                return Utils::toPercentage(stats.games, m_root_stats.games);
+                return toPercentage(stats.games, m_root_stats.games);
             case Winrates:
                 return {};
             case Evaluation:
@@ -75,7 +75,7 @@ QVariant TableModel::data(const QModelIndex &index, int role) const {
 
 }
 
-void TableModel::setGraph(const Domain::Types::PositionGraph &graph) {
+void TableModel::setGraph(const domain::PositionGraph &graph) {
     beginResetModel();
     const auto root_node = graph.getNode(graph.getRootKey());
     m_root_FEN = root_node->getFen();
@@ -95,7 +95,7 @@ void TableModel::handleClick(const QModelIndex &index) {
     if (!index.isValid() || index.row() >= m_moves.size())
         return;
     qDebug() << "Clicked on move: " << m_moves[index.row()].uci_move;
-    emit moveClicked(Domain::Types::UCIMove(m_moves[index.row()].uci_move));
+    emit moveClicked(domain::UCIMove(m_moves[index.row()].uci_move));
 }
 }
 

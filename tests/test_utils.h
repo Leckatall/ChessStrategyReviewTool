@@ -7,11 +7,11 @@
 #include "repertoire/repertoire.h"
 #include "types/collections.h"
 
-namespace Test::Utils {
-    Domain::Types::MoveData createTestMoveData();
-    Domain::Types::Repertoire::RepertoireData createHeaderOnlyRepertoire();
+namespace csrt::test {
+    domain::MoveData createTestMoveData();
+    domain::RepertoireData createHeaderOnlyRepertoire();
 
-    Domain::Types::Repertoire::RepertoireData createTestRepertoire();
+    domain::RepertoireData createTestRepertoire();
 }
 
 

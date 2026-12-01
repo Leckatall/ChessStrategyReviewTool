@@ -7,11 +7,11 @@
 #include <iostream>
 
 #include "../test_utils.h"
-namespace Test {
+namespace csrt::test {
     void TestRepertoirePersistence::initTestCase() {
     temp_dir = new QTemporaryDir();
     QVERIFY(temp_dir->isValid());
-    persistence = new Infrastructure::Features::Repertoire::RepertoirePersistence(temp_dir->path().toStdString() + "/");
+    persistence = new data::RepertoirePersistence(temp_dir->path().toStdString() + "/");
 }
 
 void TestRepertoirePersistence::cleanupTestCase() {
@@ -28,12 +28,12 @@ void TestRepertoirePersistence::cleanup() {
 
 void TestRepertoirePersistence::testSaveAndLoad() {
     // Arrange
-    auto originalRepertoire = Test::Utils::createTestRepertoire();
+    auto originalRepertoire = createTestRepertoire();
 
     // Act
     QVERIFY_THROWS_NO_EXCEPTION(persistence->save_repertoire(originalRepertoire));
 
-    auto new_persistence = new Infrastructure::Features::Repertoire::RepertoirePersistence(temp_dir->path().toStdString() + "/");
+    auto new_persistence = new data::RepertoirePersistence(temp_dir->path().toStdString() + "/");
     auto loadedRepertoire = new_persistence->get_repertoire(originalRepertoire.header.name);
 
     // Assert
@@ -42,7 +42,7 @@ void TestRepertoirePersistence::testSaveAndLoad() {
 
 void TestRepertoirePersistence::testCaching() {
     // Test that repeated loads use cache
-    auto repertoire = Utils::createTestRepertoire();
+    auto repertoire = createTestRepertoire();
 
     persistence->save_repertoire(repertoire);
 
@@ -66,12 +66,12 @@ void TestRepertoirePersistence::testCaching() {
 void TestRepertoirePersistence::testFileNotFound() {
     QString nonExistentFile = "does_not_exist";
 
-    QVERIFY(persistence->get_repertoire(nonExistentFile.toStdString()) == Domain::Types::Repertoire::RepertoireData{});
+    QVERIFY(persistence->get_repertoire(nonExistentFile.toStdString()) == domain::RepertoireData{});
 }
 
 void TestRepertoirePersistence::testRoundTripPreservation() {
     // Create complex test data
-    auto original = Test::Utils::createTestRepertoire();
+    auto original = createTestRepertoire();
     // Add complex nested data, optional fields, edge cases...
 
     // Save and load
@@ -83,5 +83,5 @@ void TestRepertoirePersistence::testRoundTripPreservation() {
 }
 
 }
-QTEST_GUILESS_MAIN(Test::TestRepertoirePersistence)
+QTEST_GUILESS_MAIN(csrt::test::TestRepertoirePersistence)
 //#include "test_repertoire_persistence.moc"

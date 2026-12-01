@@ -9,11 +9,11 @@
 #include <QString>
 #include <qtypes.h>
 
-#include "infrastructure/explorer/lichess_explorer_service.h"
-#include "infrastructure/persistence/repertoire_persistence.h"
+#include "data/explorer/lichess_explorer_service.h"
+#include "data/persistence/repertoire_persistence.h"
 #include "presentation/models/explorer_tblmodel.h"
 
-namespace Presentation::Features::Explorer {
+namespace csrt::presentation {
     class ExplorerViewModel : public QObject {
         Q_OBJECT
 
@@ -24,8 +24,8 @@ namespace Presentation::Features::Explorer {
         //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
 
     public:
-        explicit ExplorerViewModel(Infrastructure::Features::Explorer::LichessExplorerService &service,
-                                   Infrastructure::Features::Repertoire::RepertoirePersistence &persistence,
+        explicit ExplorerViewModel(data::LichessExplorerService &service,
+                                   data::RepertoirePersistence &persistence,
                                    QObject *parent = nullptr);
 
         TableModel *tableModel() { return &m_tableModel; }
@@ -34,9 +34,9 @@ namespace Presentation::Features::Explorer {
         [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
         [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
 
-        [[nodiscard]] const Domain::Types::FEN &fen() const { return m_fen; }
+        [[nodiscard]] const domain::FEN &fen() const { return m_fen; }
 
-        void setFen(const Domain::Types::FEN &fen);
+        void setFen(const domain::FEN &fen);
 
     public slots:
         // Commands the view can trigger
@@ -47,7 +47,7 @@ namespace Presentation::Features::Explorer {
         void indexClicked(const QModelIndex &index);
 
     signals:
-        void moveClicked(Domain::Types::UCIMove uci);
+        void moveClicked(domain::UCIMove uci);
 
         // Property change signals
         void loadingChanged();
@@ -56,11 +56,11 @@ namespace Presentation::Features::Explorer {
 
         void positionSummaryChanged();
 
-        void fenChanged(Domain::Types::FEN fen);
+        void fenChanged(domain::FEN fen);
 
     private slots:
         // Connected to the service
-        void onGotPositionData(const Domain::Types::PositionGraph &position);
+        void onGotPositionData(const domain::PositionGraph &position);
 
         void onNetworkError(const QString &message);
 
@@ -71,13 +71,13 @@ namespace Presentation::Features::Explorer {
 
         void setErrorMessage(const QString &m);
 
-        void updatePositionSummary(const Domain::Types::PositionStats &position);
+        void updatePositionSummary(const domain::PositionStats &position);
 
-        Infrastructure::Features::Explorer::LichessExplorerService &m_service;
-        Infrastructure::Features::Repertoire::RepertoirePersistence &m_persistence;
+        data::LichessExplorerService &m_service;
+        data::RepertoirePersistence &m_persistence;
         TableModel m_tableModel;
 
-        Domain::Types::FEN m_fen;
+        domain::FEN m_fen;
         bool m_loading{false};
         QString m_errorMessage;
         QString m_positionSummary = "Position summary will appear here.";

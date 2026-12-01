@@ -4,7 +4,7 @@
 
 #include "position_key.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     bool PositionKey::operator==(const PositionKey &other) const noexcept {
         if (m_policy != other.m_policy) return false;
         if (m_policy == PositionIdentityPolicy::RulesAccurate)
@@ -13,16 +13,16 @@ namespace Domain::Types {
     }
 }
 
-std::size_t std::hash<Domain::Types::PositionKey>::operator()(const Domain::Types::PositionKey &k) const noexcept {
+std::size_t std::hash<csrt::domain::PositionKey>::operator()(const csrt::domain::PositionKey &k) const noexcept {
     const size_t policyHash = hash<int>{}(static_cast<int>(k.policy()));
     size_t fenHash;
 
     switch (k.policy()) {
-        case Domain::Types::PositionIdentityPolicy::RulesAccurate:
+        case csrt::domain::PositionIdentityPolicy::RulesAccurate:
             fenHash = hash<string>{}(k.fen());
             break;
 
-        case Domain::Types::PositionIdentityPolicy::Aggregated:
+        case csrt::domain::PositionIdentityPolicy::Aggregated:
             fenHash = hash<string>{}(k.fen().aggregatedKey());
             break;
     }

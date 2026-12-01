@@ -12,11 +12,11 @@
 #include "chess.hpp"
 
 // DEPRECATED
-namespace Models {
+namespace csrt::models {
     // Move to presentation
 
 
-    // DEPRECATED: use Domain::Types::UCIMove
+    // DEPRECATED: use domain::UCIMove
     class UCIMove : public QString {
     public:
         explicit UCIMove(const QString &move = QString()) : QString(move) {
@@ -36,7 +36,7 @@ namespace Models {
         [[nodiscard]] QString promotion() const { return right(1); }
     };
 
-    // DEPRECATED: use Domain::Types::FEN
+    // DEPRECATED: use domain::FEN
     class FEN : public QString {
     public:
         explicit FEN(const QString &fen = QString()) : QString(fen) {
@@ -186,7 +186,7 @@ namespace Models {
 
         explicit operator bool() const { return !(eco.isEmpty() and name.isEmpty()); }
     };
-    // DEPRECATED: use Domain::Types::PositionStats
+    // DEPRECATED: use domain::PositionStats
     struct PositionData {
         std::int64_t games{};
         std::int64_t white_wins{};
@@ -232,7 +232,7 @@ namespace Models {
         //             .arg(formatPercentage(black_wr()));
         // }
     };
-    // DEPRECATED: Just use Domain::Types::UCIMove and generate san in presenter
+    // DEPRECATED: Just use domain::UCIMove and generate san in presenter
     struct Move {
         UCIMove uci;
         QString san;
@@ -243,7 +243,7 @@ namespace Models {
               san(san_str) {
         }
     };
-    // DEPRECATED: Use Domain::Types::PositionStats of resulting position
+    // DEPRECATED: Use domain::PositionStats of resulting position
     struct MoveData {
         Move move;
         PositionData position_data;
@@ -255,12 +255,12 @@ namespace Models {
     };
 }
 
-Q_DECLARE_METATYPE(Models::UCIMove);
+Q_DECLARE_METATYPE(csrt::models::UCIMove);
 
-Q_DECLARE_METATYPE(Models::Move);
+Q_DECLARE_METATYPE(csrt::models::Move);
 
-Q_DECLARE_METATYPE(Models::MoveData);
+Q_DECLARE_METATYPE(csrt::models::MoveData);
 
-Q_DECLARE_METATYPE(Models::PositionData);
+Q_DECLARE_METATYPE(csrt::models::PositionData);
 
 #endif //DATATYPES_H

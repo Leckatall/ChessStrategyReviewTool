@@ -12,12 +12,12 @@
 #include "types/uci_move.h"
 #include "viewmodels/explorer_viewmodel.h"
 
-namespace View::Features::Explorer {
+namespace csrt::ui {
     class ExplorerTable : public QWidget {
         Q_OBJECT
 
     public:
-        explicit ExplorerTable(Presentation::Features::Explorer::ExplorerViewModel* view_model,
+        explicit ExplorerTable(presentation::ExplorerViewModel* view_model,
                                QWidget *parent = nullptr);
 
     signals:
@@ -29,8 +29,8 @@ namespace View::Features::Explorer {
     private:
         void initLayout();
         void initConnections();
-        Presentation::Features::Explorer::ExplorerViewModel* m_viewModel;
-        explorer::TblView *m_tblView;
+        presentation::ExplorerViewModel* m_viewModel;
+        ExplorerTblView *m_tblView;
         QLabel *m_current_pos_label;
     };
 }

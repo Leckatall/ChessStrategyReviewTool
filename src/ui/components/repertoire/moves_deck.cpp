@@ -7,7 +7,7 @@
 #include "types/collections.h"
 #include "types/uci_move.h"
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     MovesDeck::MovesDeck(QWidget *parent)
         : QFrame(parent),
           m_scrollArea(new QScrollArea(this)),
@@ -26,7 +26,7 @@ namespace View::Features::Repertoire {
         setLayout(layout);
     }
 
-    void MovesDeck::setMoves(QList<Domain::Types::MoveData> moves) {
+    void MovesDeck::setMoves(QList<domain::MoveData> moves) {
         while (QLayoutItem *item = m_scroll_layout->takeAt(0)) {
             delete item->widget();
             delete item;
@@ -39,7 +39,7 @@ namespace View::Features::Repertoire {
             card->setFixedHeight(50);
             m_scroll_layout->addWidget(card);
             connect(card, &MoveCard::clicked,
-                    this, [this](const Domain::Types::MoveData &move_data) { emit moveClicked(move_data); });
+                    this, [this](const domain::MoveData &move_data) { emit moveClicked(move_data); });
         }
     }
 }

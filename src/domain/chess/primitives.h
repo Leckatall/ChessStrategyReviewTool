@@ -8,7 +8,7 @@
 
 #include "chess.hpp"
 
-namespace Domain::Types::Chess {
+namespace csrt::domain {
     struct Square {
         int m_id = 64; // NULL SQUARE
 
@@ -53,19 +53,19 @@ namespace Domain::Types::Chess {
     };
 }
 namespace std {
-    template<> struct hash<Domain::Types::Chess::Square> {
-        size_t operator()(const Domain::Types::Chess::Square &k) const noexcept {
+    template<> struct hash<csrt::domain::Square> {
+        size_t operator()(const csrt::domain::Square &k) const noexcept {
             return hash<int>{}(k.file()) ^ hash<int>{}(k.rank());
         }
     };
-    template<> struct hash<Domain::Types::Chess::Move> {
-        size_t operator()(const Domain::Types::Chess::Move &k) const noexcept {
-            return hash<Domain::Types::Chess::Square>{}(k.from) ^ hash<Domain::Types::Chess::Square>{}(k.to);
+    template<> struct hash<csrt::domain::Move> {
+        size_t operator()(const csrt::domain::Move &k) const noexcept {
+            return hash<csrt::domain::Square>{}(k.from) ^ hash<csrt::domain::Square>{}(k.to);
         }
     };
 
 }
-Q_DECLARE_METATYPE(Domain::Types::Chess::Square)
-Q_DECLARE_METATYPE(Domain::Types::Chess::Move)
+Q_DECLARE_METATYPE(csrt::domain::Square)
+Q_DECLARE_METATYPE(csrt::domain::Move)
 
 #endif //CHESSREPO_PRIMITIVES_H

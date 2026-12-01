@@ -9,7 +9,7 @@
 
 #include "viewmodels/repertoire_viewmodel.h"
 
-namespace Test {
+namespace csrt::test {
     class TestRepertoireViewmodel : public QObject {
         Q_OBJECT
     private slots:
@@ -28,7 +28,7 @@ namespace Test {
 
     private:
 
-        Presentation::Features::Repertoire::RepertoireViewModel* m_rep_viewmodel;
+        presentation::RepertoireViewModel* m_rep_viewmodel;
     };
 }
 

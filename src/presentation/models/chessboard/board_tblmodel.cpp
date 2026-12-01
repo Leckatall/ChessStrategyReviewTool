@@ -9,8 +9,8 @@
 
 #include "domain/types/uci_move.h"
 
-namespace chessboard {
-    QVariant TblModel::headerData(const int section, const Qt::Orientation orientation, const int role) const {
+namespace csrt::presentation {
+    QVariant BoardTblModel::headerData(const int section, const Qt::Orientation orientation, const int role) const {
         if (role == Qt::DisplayRole) {
             if (orientation == Qt::Horizontal) {
                 // Return column labels A-H
@@ -24,12 +24,12 @@ namespace chessboard {
         return {};
     }
 
-    bool TblModel::setData(const QModelIndex &index, const QVariant &value, const int role) {
+    bool BoardTblModel::setData(const QModelIndex &index, const QVariant &value, const int role) {
         emit dataChanged(index, index);
         return QAbstractTableModel::setData(index, value, role);
     }
 
-    QVariant TblModel::data(const QModelIndex &index, int role) const {
+    QVariant BoardTblModel::data(const QModelIndex &index, int role) const {
         if (!index.isValid()) {
             return {};
         }
@@ -46,7 +46,7 @@ namespace chessboard {
         return {};
     }
 
-    Qt::ItemFlags TblModel::flags(const QModelIndex &index) const {
+    Qt::ItemFlags BoardTblModel::flags(const QModelIndex &index) const {
         Qt::ItemFlags flags = Qt::ItemIsEnabled;
         if (m_board.is_enabled_square(index_to_square(index))) {
             flags = flags | Qt::ItemIsSelectable | Qt::ItemIsDragEnabled;
@@ -56,22 +56,22 @@ namespace chessboard {
         return flags;
     }
 
-    void TblModel::set_state(const Domain::Features::Chess::Board &board) {
+    void BoardTblModel::set_state(const domain::Board &board) {
         m_board = board;
         emit_update();
     }
 
-    void TblModel::emit_update() {
+    void BoardTblModel::emit_update() {
         emit dataChanged(createIndex(0, 0), createIndex(7, 7));
     }
 
-    void TblModel::try_select(const QModelIndex &index) {
+    void BoardTblModel::try_select(const QModelIndex &index) {
         if (m_board.is_enabled_square(index_to_square(index))) {
             select(index);
         }
     }
 
-    void TblModel::select(const QModelIndex &index) {
+    void BoardTblModel::select(const QModelIndex &index) {
         // Select clicked square
         m_selected_square = index;
         auto square = data(index).value<SquareData>();
@@ -85,21 +85,21 @@ namespace chessboard {
         }
     }
 
-    void TblModel::target(const QModelIndex &index) {
+    void BoardTblModel::target(const QModelIndex &index) {
         m_target_squares << index;
         auto square = data(index).value<SquareData>();
         square.isHighlighted = true;
         setData(index, QVariant::fromValue(square));
     }
 
-    void TblModel::deselect(const QModelIndex &index) {
+    void BoardTblModel::deselect(const QModelIndex &index) {
         auto square = data(index).value<SquareData>();
         square.isSelected = false;
         square.isHighlighted = false;
         setData(index, QVariant::fromValue(square));
     }
 
-    void TblModel::clear_selection() {
+    void BoardTblModel::clear_selection() {
         deselect(m_selected_square);
         m_selected_square = {};
         for (auto targ: m_target_squares) {

@@ -14,15 +14,15 @@
 
 #include "repertoire/repertoire.h"
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     class RepertoireHeaderModal: public QDialog {
         Q_OBJECT
             // TODO: Don't allow creation of repos with names that already exist
         public:
         explicit RepertoireHeaderModal(QWidget* parent = nullptr);
-        explicit RepertoireHeaderModal(const Domain::Types::Repertoire::Header &rep_header, QWidget* parent = nullptr);
+        explicit RepertoireHeaderModal(const domain::Header &rep_header, QWidget* parent = nullptr);
 
-        [[nodiscard]] Domain::Types::Repertoire::Header getHeader() const;
+        [[nodiscard]] domain::Header getHeader() const;
 
     private slots:
         void validateForm() const;
@@ -30,7 +30,7 @@ namespace View::Features::Repertoire {
     private:
         void initUI();
 
-        std::optional<Domain::Types::Repertoire::Header> m_rep_header;
+        std::optional<domain::Header> m_rep_header;
         QFormLayout m_layout;
         QLineEdit m_name_edit;
         QTextEdit m_desc_edit;

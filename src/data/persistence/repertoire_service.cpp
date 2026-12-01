@@ -6,7 +6,7 @@
 #include <QDebug>
 
 
-namespace Infrastructure::Features::Repertoire {
+namespace csrt::data {
     void RepertoireService::initConnections() {
         connect(&m_persistence, &RepertoirePersistence::repertoireListChanged,
                 this, &RepertoireService::onRepertoireListChanged);
@@ -21,7 +21,7 @@ namespace Infrastructure::Features::Repertoire {
         emit repertoireLoaded();
     }
 
-    void RepertoireService::editHeader(Domain::Types::Repertoire::Header new_header) {
+    void RepertoireService::editHeader(domain::Header new_header) {
         if (m_current_repertoire.header.name != new_header.name) {
             qDebug() << "Cannot change header name";
             return;
@@ -30,11 +30,11 @@ namespace Infrastructure::Features::Repertoire {
         saveLoadedRepertoire();
     }
 
-    void RepertoireService::createRepertoire(Domain::Types::Repertoire::Header new_rep_header) const {
+    void RepertoireService::createRepertoire(domain::Header new_rep_header) const {
         m_persistence.save_repertoire({
                                           new_rep_header,
-                                          Domain::Types::PositionGraph(
-                                              Domain::Types::PositionKey(Domain::Types::FEN::startingPosition()),
+                                          domain::PositionGraph(
+                                              domain::PositionKey(domain::FEN::startingPosition()),
                                               {})
                                       },
                                       false);

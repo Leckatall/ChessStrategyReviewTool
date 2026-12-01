@@ -7,7 +7,7 @@
 #include <QMenuBar>
 #include <qtmetamacros.h>
 
-namespace View {
+namespace csrt::ui {
     class WindowMenuBar: public QMenuBar {
         Q_OBJECT
     public:

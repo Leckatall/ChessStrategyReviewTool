@@ -9,11 +9,11 @@
 
 #include "move_card.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct MoveData;
 }
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     class MovesDeck : public QFrame {
         Q_OBJECT
 
@@ -23,10 +23,10 @@ namespace View::Features::Repertoire {
         MoveCard *getMoveCard() {return m_move_cards.first();}
 
     public slots:
-        void setMoves(QList<Domain::Types::MoveData> moves);
+        void setMoves(QList<domain::MoveData> moves);
 
     signals:
-        void moveClicked(Domain::Types::MoveData move);
+        void moveClicked(domain::MoveData move);
 
     private:
         QScrollArea *m_scrollArea;

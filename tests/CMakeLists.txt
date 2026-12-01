@@ -8,7 +8,7 @@ function(create_test test_name test_source)
             Qt6::Core
             Qt6::Widgets
             csrt_domain
-            csrt_infrastructure
+            csrt_data
             csrt_presentation
             csrt_ui
     )

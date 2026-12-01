@@ -11,7 +11,7 @@
 #include <QFontDatabase>
 #include <QDebug>
 
-namespace chessboard {
+namespace csrt::ui {
     inline QHash<QString, QString> STR_TO_UNICODE_PIECE = {
         // White Pieces Lookup
         {"P", "♙"},

@@ -4,21 +4,21 @@
 
 #include "explorer_viewmodel.h"
 
-using namespace Infrastructure::Features::Explorer;
+using namespace csrt::data;
 
-namespace Presentation::Features::Explorer {
+namespace csrt::presentation {
     ExplorerViewModel::ExplorerViewModel(LichessExplorerService &service,
-                                         Infrastructure::Features::Repertoire::RepertoirePersistence &persistence,
+                                         data::RepertoirePersistence &persistence,
                                          QObject *parent)
         : QObject(parent),
           m_service(service),
           m_persistence(persistence),
           m_tableModel(this),
-    m_fen(Domain::Types::FEN::startingPosition()) {
+    m_fen(domain::FEN::startingPosition()) {
         initConnections();
 
         // Relay clicks from the table model upwards as UCIMove
-        // connect(&m_tableModel, &TableModel::moveClicked, this, [this](const Domain::Types::UCIMove &uci) {
+        // connect(&m_tableModel, &TableModel::moveClicked, this, [this](const domain::UCIMove &uci) {
         //     emit moveClicked(uci);
         // });
     }
@@ -28,7 +28,7 @@ namespace Presentation::Features::Explorer {
         // Connect to service outputs
 
         connect(&m_tableModel, &TableModel::moveClicked,
-                this, [this](const Domain::Types::UCIMove &uci) {
+                this, [this](const domain::UCIMove &uci) {
                     qDebug() << "emitting move clicked";
                     emit moveClicked(uci);
                 });
@@ -40,7 +40,7 @@ namespace Presentation::Features::Explorer {
                 this, &ExplorerViewModel::onNetworkError);
     }
 
-    void ExplorerViewModel::setFen(const Domain::Types::FEN &fen) {
+    void ExplorerViewModel::setFen(const domain::FEN &fen) {
         qDebug() << "setFen called with fen: " << QString::fromStdString(fen);
         if (m_fen == fen) {
             qDebug() << "Cancelled emit bc fen unchanged";
@@ -69,7 +69,7 @@ namespace Presentation::Features::Explorer {
         m_tableModel.handleClick(index);
     }
 
-    void ExplorerViewModel::onGotPositionData(const Domain::Types::PositionGraph &position) {
+    void ExplorerViewModel::onGotPositionData(const domain::PositionGraph &position) {
         m_tableModel.setGraph(position);
     }
 
@@ -90,7 +90,7 @@ namespace Presentation::Features::Explorer {
         emit errorMessageChanged();
     }
 
-    void ExplorerViewModel::updatePositionSummary(const Domain::Types::PositionStats &position) {
+    void ExplorerViewModel::updatePositionSummary(const domain::PositionStats &position) {
         QString text = QString("Games: %1\nWhite Wins: %2\nDraws: %3\nBlack Wins: %4")
                 .arg(position.games)
                 .arg(position.white_wins)

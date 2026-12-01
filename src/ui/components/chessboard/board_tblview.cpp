@@ -10,8 +10,8 @@
 
 #include "square_delegate.h"
 
-namespace chessboard {
-    TblView::TblView(QWidget *parent) : QTableView(parent) {
+namespace csrt::ui {
+    BoardTblView::BoardTblView(QWidget *parent) : QTableView(parent) {
         // Meta-cell styling
         this->setShowGrid(true);
         setFrameStyle(Box);
@@ -40,7 +40,7 @@ namespace chessboard {
     }
 
 
-    void TblView::mousePressEvent(QMouseEvent *event) {
+    void BoardTblView::mousePressEvent(QMouseEvent *event) {
         QModelIndex index = indexAt(event->pos());
         if (index.isValid()) {
             emit squareClicked(index);
@@ -53,7 +53,7 @@ namespace chessboard {
     //     QTableView::paintEvent(event);
     // }
 
-    void TblView::resizeEvent(QResizeEvent *event) {
+    void BoardTblView::resizeEvent(QResizeEvent *event) {
         QTableView::resizeEvent(event);
 
         // height, width = min(height, width)

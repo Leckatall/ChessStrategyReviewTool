@@ -13,11 +13,11 @@
 
 #include "viewmodels/repertoire_selection_viewmodel.h"
 
-namespace View::Features::Persistence {
+namespace csrt::ui {
     class RepertoireSelectionWidget: public QFrame {
         Q_OBJECT
     public:
-        explicit RepertoireSelectionWidget(Presentation::Features::Persistence::RepertoireSelectionViewmodel* viewmodel, QWidget *parent = nullptr);
+        explicit RepertoireSelectionWidget(presentation::RepertoireSelectionViewmodel* viewmodel, QWidget *parent = nullptr);
 
     private slots:
         void saveCurrentRepertoire() const;
@@ -27,7 +27,7 @@ namespace View::Features::Persistence {
         void initConnections();
         void editRepertoireHeader();
         void createNewRepertoire();
-        Presentation::Features::Persistence::RepertoireSelectionViewmodel* m_viewmodel;
+        presentation::RepertoireSelectionViewmodel* m_viewmodel;
         QComboBox* m_selectedRepertoireComboBox;
         QPushButton* m_loadRepBtn;
         QPushButton* m_deleteRepBtn;

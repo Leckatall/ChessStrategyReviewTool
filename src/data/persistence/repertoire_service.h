@@ -10,7 +10,7 @@
 
 #include "repertoire_persistence.h"
 
-namespace Infrastructure::Features::Repertoire {
+namespace csrt::data {
     class RepertoireService : public QObject {
         Q_OBJECT
 
@@ -23,16 +23,16 @@ namespace Infrastructure::Features::Repertoire {
 
         [[nodiscard]] QStringList getRepertoireList() { return m_repertoire_title_list; }
 
-        Domain::Types::Repertoire::RepertoireData *getRepertoire() { return &m_current_repertoire; }
+        domain::RepertoireData *getRepertoire() { return &m_current_repertoire; }
 
     public slots:
         void saveLoadedRepertoire() const;
 
         void loadRepertoire(const QString &name);
 
-        void editHeader(Domain::Types::Repertoire::Header new_header);
+        void editHeader(domain::Header new_header);
 
-        void createRepertoire(Domain::Types::Repertoire::Header new_rep_header) const;
+        void createRepertoire(domain::Header new_rep_header) const;
 
 
         void onRepertoireListChanged();
@@ -46,7 +46,7 @@ namespace Infrastructure::Features::Repertoire {
         void initConnections();
 
         RepertoirePersistence &m_persistence;
-        Domain::Types::Repertoire::RepertoireData m_current_repertoire;
+        domain::RepertoireData m_current_repertoire;
 
         QStringList m_repertoire_title_list;
     };

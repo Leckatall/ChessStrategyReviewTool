@@ -9,7 +9,7 @@
 #include <string>
 
 
-namespace Domain::Types {
+namespace csrt::domain {
     class UCIMove : public std::string {
     public:
         UCIMove() = default;
@@ -28,11 +28,11 @@ namespace Domain::Types {
         [[nodiscard]] char promotion() const;
     };
 }
-Q_DECLARE_METATYPE(Domain::Types::UCIMove)
+Q_DECLARE_METATYPE(csrt::domain::UCIMove)
 
 namespace std {
-    template<> struct hash<Domain::Types::UCIMove> {
-        size_t operator()(const Domain::Types::UCIMove& uci) const noexcept;
+    template<> struct hash<csrt::domain::UCIMove> {
+        size_t operator()(const csrt::domain::UCIMove& uci) const noexcept;
     };
 }
 

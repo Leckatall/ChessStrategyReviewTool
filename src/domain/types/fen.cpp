@@ -7,7 +7,7 @@
 #include <stdexcept>
 
 
-namespace Domain::Types {
+namespace csrt::domain {
     FEN::FEN(const std::string &fen): std::string(fen) {
         if (!isValid(fen)) {
             throw std::invalid_argument("Invalid FEN string");

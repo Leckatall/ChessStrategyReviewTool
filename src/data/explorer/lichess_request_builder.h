@@ -12,13 +12,13 @@
 #include "domain/types/fen.h"
 #include "utils/env_loader.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     class FEN;
 }
 
 class QUrl;
 
-namespace Infrastructure::Features::Explorer {
+namespace csrt::data {
     struct LichessRequestBuilder {
         const std::string LICHESS_URL = "https://explorer.lichess.org/lichess";
         // Get the API key from the .env file in the application directory
@@ -79,9 +79,9 @@ namespace Infrastructure::Features::Explorer {
         }
 
         Configs config{};
-        // Domain::Types::FEN fen = Domain::Types::FEN::startingPosition();
+        // domain::FEN fen = domain::FEN::startingPosition();
 
-        [[nodiscard]] QUrl buildApiUrl(const Domain::Types::FEN &fen) const;
+        [[nodiscard]] QUrl buildApiUrl(const domain::FEN &fen) const;
     };
 }
 

@@ -8,12 +8,12 @@
 
 #include "../../../presentation/models/chessboard/board_tblmodel.h"
 
-namespace chessboard {
-    class TblView : public QTableView {
+namespace csrt::ui {
+    class BoardTblView : public QTableView {
         Q_OBJECT
 
     public:
-        explicit TblView(QWidget *parent = nullptr);
+        explicit BoardTblView(QWidget *parent = nullptr);
 
         signals:
             void geometryChanged();

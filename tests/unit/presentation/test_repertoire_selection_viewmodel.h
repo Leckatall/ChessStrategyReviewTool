@@ -12,7 +12,7 @@
 #include "viewmodels/repertoire_selection_viewmodel.h"
 #include "../../test_utils.h"
 
-namespace Test {
+namespace csrt::test {
     class TestRepertoireSelectionViewmodel : public QObject {
         Q_OBJECT
 
@@ -33,11 +33,11 @@ namespace Test {
         void testEditRepertoire();
 
     private:
-        Domain::Types::Repertoire::RepertoireData testRepertoireData;
+        domain::RepertoireData testRepertoireData;
         QTemporaryDir *temp_dir;
-        Infrastructure::Features::Repertoire::RepertoirePersistence* m_repertoirePersistence;
-        Infrastructure::Features::Repertoire::RepertoireService *m_repertoireService;
-        Presentation::Features::Persistence::RepertoireSelectionViewmodel* m_viewmodel;
+        data::RepertoirePersistence* m_repertoirePersistence;
+        data::RepertoireService *m_repertoireService;
+        presentation::RepertoireSelectionViewmodel* m_viewmodel;
     };
 }
 

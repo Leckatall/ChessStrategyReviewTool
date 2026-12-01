@@ -5,7 +5,7 @@
 #ifndef CHESSREPO_STATS_H
 #define CHESSREPO_STATS_H
 
-namespace Domain::Stats {
+namespace csrt::domain {
 
 }
 

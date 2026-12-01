@@ -7,9 +7,9 @@
 #include <QJsonArray>
 
 #include "repertoire/repertoire.h"
-using namespace Domain::Types;
-namespace Infrasturcture::Persistence {
-    QJsonObject QJsonParser::toJson(const Repertoire::Header &header) {
+using namespace csrt::domain;
+namespace csrt::data {
+    QJsonObject QJsonParser::toJson(const domain::Header &header) {
         QJsonObject root;
         root["name"] = QString::fromStdString(header.name);
         root["forWhite"] = header.forWhite;
@@ -55,7 +55,7 @@ namespace Infrasturcture::Persistence {
         return root;
     }
 
-    QJsonObject QJsonParser::toJson(const Repertoire::RepertoireData &repertoire) {
+    QJsonObject QJsonParser::toJson(const domain::RepertoireData &repertoire) {
         QJsonObject repJson;
         repJson["header"] = toJson(repertoire.header);
         repJson["repertoireData"] = toJson(repertoire.data);

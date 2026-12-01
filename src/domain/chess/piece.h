@@ -6,7 +6,7 @@
 #define CHESSREPO_PIECE_H
 #include "primitives.h"
 
-namespace Domain::Types::Chess {
+namespace csrt::domain {
     enum class PieceType {
         WhitePawn,
         WhiteKnight,

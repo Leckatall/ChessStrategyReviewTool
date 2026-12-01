@@ -6,12 +6,12 @@
 
 #include <QMainWindow>
 
-namespace Test {
+namespace csrt::test {
     void TestMovesDeckWidget::initTestCase() {
         qDebug() << "Starting TestMovesDeckWidget...";
     m_window = new QMainWindow();
     m_window->setGeometry(300, 300, 300, 500);
-    m_move_deck = new View::Features::Repertoire::MovesDeck(m_window);
+    m_move_deck = new ui::MovesDeck(m_window);
     m_move_deck->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     m_window->setCentralWidget(m_move_deck);
     m_window->show();
@@ -61,23 +61,23 @@ void TestMovesDeckWidget::testClearingCards() {
 }
 
 void TestMovesDeckWidget::testEmittingMove() {
-    QList<Domain::Types::MoveData> cards;
-    Domain::Types::UCIMove card1_move{"a2a4"};
+    QList<domain::MoveData> cards;
+    domain::UCIMove card1_move{"a2a4"};
     cards.append(createTestMoveData(card1_move));
     cards.append(createTestMoveData({"b2b4"}));
     cards.append(createTestMoveData({"c2c4"}));
     m_move_deck->setMoves(cards);
-    QSignalSpy spy(m_move_deck, SIGNAL(moveClicked(Domain::Types::UCIMove)));
+    QSignalSpy spy(m_move_deck, &ui::MovesDeck::moveClicked);
     QTest::mouseClick(m_move_deck->getMoveCard(), Qt::LeftButton);
     QCOMPARE(spy.count(), 1);
-    QVERIFY(spy.takeFirst().at(0).value<Domain::Types::UCIMove>() == card1_move);
+    QVERIFY(spy.takeFirst().at(0).value<domain::UCIMove>() == card1_move);
 }
 
-Domain::Types::MoveData TestMovesDeckWidget::createTestMoveData(const Domain::Types::UCIMove &move,
-                                                                const Domain::Types::PositionStats &stats) {
-    return Domain::Types::MoveData(move, stats);
+domain::MoveData TestMovesDeckWidget::createTestMoveData(const domain::UCIMove &move,
+                                                                const domain::PositionStats &stats) {
+    return domain::MoveData(move, stats);
 }
 
 }
-QTEST_MAIN(Test::TestMovesDeckWidget)
+QTEST_MAIN(csrt::test::TestMovesDeckWidget)
 #include "test_moves_deck_widget.moc"

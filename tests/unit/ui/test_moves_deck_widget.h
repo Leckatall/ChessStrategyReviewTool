@@ -12,7 +12,7 @@
 #include "types/position/position_stats.h"
 #include "types/collections.h"
 
-namespace Test {
+namespace csrt::test {
     class TestMovesDeckWidget : public QObject {
         Q_OBJECT
 
@@ -35,12 +35,12 @@ namespace Test {
         void testEmittingMove();
 
     private:
-        Domain::Types::MoveData createTestMoveData(const Domain::Types::UCIMove &move,
-                                                   const Domain::Types::PositionStats &stats = {3, 1, 1, 1});
+        domain::MoveData createTestMoveData(const domain::UCIMove &move,
+                                                   const domain::PositionStats &stats = {3, 1, 1, 1});
 
         QMainWindow *m_window;
-        View::Features::Repertoire::MovesDeck *m_move_deck;
-        QList<Domain::Types::MoveData> m_cards;
+        ui::MovesDeck *m_move_deck;
+        QList<domain::MoveData> m_cards;
     };
 }
 

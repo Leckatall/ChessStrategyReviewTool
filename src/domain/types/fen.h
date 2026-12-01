@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace Domain::Types {
+namespace csrt::domain {
     class FEN : public std::string {
     public:
         FEN(const std::string &fen);
@@ -34,6 +34,6 @@ namespace Domain::Types {
         [[nodiscard]] std::vector<std::string> components() const;
     };
 }
-Q_DECLARE_METATYPE(Domain::Types::FEN);
+Q_DECLARE_METATYPE(csrt::domain::FEN);
 
 #endif //CHESSREPO_FEN_H

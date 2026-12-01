@@ -15,7 +15,7 @@
 #include "position_stats.h"
 #include "domain/types/uci_move.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct MoveEdge {
         UCIMove uci{};
         PositionKey target{};
@@ -122,9 +122,9 @@ namespace Domain::Types {
         PositionKey m_rootKey{};
     };
 }
-Q_DECLARE_METATYPE(Domain::Types::MoveEdge)
-Q_DECLARE_METATYPE(Domain::Types::PositionNode)
-Q_DECLARE_METATYPE(Domain::Types::PositionGraph)
+Q_DECLARE_METATYPE(csrt::domain::MoveEdge)
+Q_DECLARE_METATYPE(csrt::domain::PositionNode)
+Q_DECLARE_METATYPE(csrt::domain::PositionGraph)
 
 
 #endif //CHESSREPO_POSITION_GRAPH_H

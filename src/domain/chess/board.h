@@ -13,7 +13,7 @@
 #include "domain/types/fen.h"
 #include "domain/types/uci_move.h"
 
-namespace Domain::Features::Chess {
+namespace csrt::domain {
     class Board : chess::Board {
 
     public:
@@ -23,20 +23,20 @@ namespace Domain::Features::Chess {
         // }
 
         bool playMove(const chess::Move &move);
-        bool playMove(const Types::UCIMove &move) { return playMove(chess::uci::uciToMove(*this, move));}
-        bool playMove(const Types::Chess::Move &move) {return playMove(move.toChessLib());}
-        bool playMove(const Types::Chess::Square &from, const Types::Chess::Square &to) { return playMove({from, to});}
+        bool playMove(const UCIMove &move) { return playMove(chess::uci::uciToMove(*this, move));}
+        bool playMove(const Move &move) {return playMove(move.toChessLib());}
+        bool playMove(const Square &from, const Square &to) { return playMove({from, to});}
 
-        Types::FEN fen() const { return getFen(); }
-        void set_fen(const Types::FEN &fen) { setFen(fen);}
+        FEN fen() const { return getFen(); }
+        void set_fen(const FEN &fen) { setFen(fen);}
 
-        [[nodiscard]] std::unordered_set<Types::Chess::Square>
-        get_legal_targets_from(const Types::Chess::Square &square) const;
-        Types::Chess::PieceType piece_at(const Types::Chess::Square &square) const {
-            return Types::Chess::PieceTypeFactory(std::string(at(square.toChessLib())));
+        [[nodiscard]] std::unordered_set<Square>
+        get_legal_targets_from(const Square &square) const;
+        PieceType piece_at(const Square &square) const {
+            return PieceTypeFactory(std::string(at(square.toChessLib())));
         }
-        [[nodiscard]] bool is_enabled_square(const Types::Chess::Square &square) const;
-        std::vector<Types::Chess::PieceData> getAllPieces();
+        [[nodiscard]] bool is_enabled_square(const Square &square) const;
+        std::vector<PieceData> getAllPieces();
 
         // New Functionality
         std::stack<chess::Move> get_history() { return m_move_stack; }
@@ -49,8 +49,8 @@ namespace Domain::Features::Chess {
         void update_legal_moves();
 
         std::stack<chess::Move> m_move_stack{};
-        //std::unordered_map<Types::FEN, std::vector<Types::Chess::PieceData>> m_position_cache{};
-        std::unordered_map<Types::Chess::Square, std::unordered_set<Types::Chess::Square>> m_legal_moves{};
+        //std::unordered_map<FEN, std::vector<PieceData>> m_position_cache{};
+        std::unordered_map<Square, std::unordered_set<Square>> m_legal_moves{};
     };
 }
 

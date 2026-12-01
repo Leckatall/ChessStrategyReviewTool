@@ -8,20 +8,20 @@
 #include <optional>
 #include <string>
 
-namespace Domain::Types {
+namespace csrt::domain {
     class UCIMove;
     struct PositionStats;
     class FEN;
 }
 
-namespace Domain::Explorer {
+namespace csrt::domain {
     struct IExplorerService {
         virtual ~IExplorerService() = default;
 
-        virtual void fetchOpeningData(const Types::FEN& fen,
-                                      std::optional<Types::UCIMove> play,
-                                      std::function<void(const Types::PositionStats&,
-                                                         const std::vector<Types::PositionStats>&)> onSuccess,
+        virtual void fetchOpeningData(const FEN& fen,
+                                      std::optional<UCIMove> play,
+                                      std::function<void(const PositionStats&,
+                                                         const std::vector<PositionStats>&)> onSuccess,
                                       std::function<void(std::string)> onError) = 0;
 
     };

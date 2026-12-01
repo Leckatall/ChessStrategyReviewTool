@@ -9,9 +9,9 @@
 
 #include "components/createrepomodal.h"
 
-namespace View::Features::Persistence {
+namespace csrt::ui {
     RepertoireSelectionWidget::RepertoireSelectionWidget(
-    Presentation::Features::Persistence::RepertoireSelectionViewmodel *viewmodel, QWidget *parent)
+    presentation::RepertoireSelectionViewmodel *viewmodel, QWidget *parent)
     : QFrame(parent),
       m_viewmodel(viewmodel) {
         m_selectedRepertoireComboBox = new QComboBox(this);
@@ -44,21 +44,21 @@ namespace View::Features::Persistence {
 
     void RepertoireSelectionWidget::initConnections() {
         connect(m_selectedRepertoireComboBox, &QComboBox::currentTextChanged,
-            m_viewmodel, &Presentation::Features::Persistence::RepertoireSelectionViewmodel::selectRepertoire);
+            m_viewmodel, &presentation::RepertoireSelectionViewmodel::selectRepertoire);
         connect(m_saveRepBtn, &QPushButton::clicked,
             this, &RepertoireSelectionWidget::saveCurrentRepertoire);
     }
 
     void RepertoireSelectionWidget::editRepertoireHeader() {
         auto rep_data = m_viewmodel->getRepertoireData();
-        Repertoire::RepertoireHeaderModal modal(rep_data.header, this);
+        RepertoireHeaderModal modal(rep_data.header, this);
         if (modal.exec() == QDialog::Accepted) {
             m_viewmodel->editRepertoireHeader(modal.getHeader());
         }
     }
 
     void RepertoireSelectionWidget::createNewRepertoire() {
-        Repertoire::RepertoireHeaderModal modal(this);
+        RepertoireHeaderModal modal(this);
         if (modal.exec() == QDialog::Accepted) {
             m_viewmodel->createNewRepertoire(modal.getHeader());
         }

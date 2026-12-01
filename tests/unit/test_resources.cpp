@@ -4,7 +4,7 @@
 
 #include "test_resources.h"
 
-namespace Test {
+namespace csrt::test {
     void TestResources::listResources() {
         const QString& path = ":/";
         QDirIterator it(path, QDirIterator::Subdirectories);
@@ -18,4 +18,4 @@ namespace Test {
     }
 }
 
-QTEST_GUILESS_MAIN(Test::TestResources)
+QTEST_GUILESS_MAIN(csrt::test::TestResources)

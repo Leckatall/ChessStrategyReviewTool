@@ -8,14 +8,14 @@
 #include <utility>
 
 #include "domain/types/position/position_graph.h"
-#include "infrastructure/explorer/lichess_request_builder.h"
+#include "data/explorer/lichess_request_builder.h"
 
-namespace Domain::Types {
+namespace csrt::domain {
     class UCIMove;
     struct PositionStats;
 }
 
-namespace Presentation::Features::Explorer {
+namespace csrt::presentation {
     class TableModel : public QAbstractTableModel {
         Q_OBJECT
 
@@ -41,23 +41,23 @@ namespace Presentation::Features::Explorer {
 
         [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
-        void setGraph(const Domain::Types::PositionGraph& graph);
+        void setGraph(const domain::PositionGraph& graph);
 
     public slots:
             void handleClick(const QModelIndex &index);
 
         signals:
-            void moveClicked(const Domain::Types::UCIMove &move);
+            void moveClicked(const domain::UCIMove &move);
 
     private:
         Qt::Orientation m_orientation;
         static const QMap<Column, QString> COLUMN_NAMES;
         struct RowEntry {
-            Domain::Types::UCIMove uci_move;
-            Domain::Types::PositionStats stats;
+            domain::UCIMove uci_move;
+            domain::PositionStats stats;
         };
-        Domain::Types::PositionStats m_root_stats;
-        Domain::Types::FEN m_root_FEN;
+        domain::PositionStats m_root_stats;
+        domain::FEN m_root_FEN;
         QList<RowEntry> m_moves;
     };
 }

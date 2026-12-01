@@ -15,12 +15,12 @@
 #include "models/datatypes.h"
 
 struct SquareData {
-    Domain::Types::Chess::PieceType piece;
+    csrt::domain::PieceType piece;
     bool isLight;
     bool isSelected = false;
     bool isHighlighted = false;
 
-    explicit SquareData(const Domain::Types::Chess::PieceType p = {}, const bool l = false, const bool s = false, const bool h = false)
+    explicit SquareData(const csrt::domain::PieceType p = {}, const bool l = false, const bool s = false, const bool h = false)
         : piece(p),
           isLight(l),
           isSelected(s),
@@ -30,13 +30,13 @@ struct SquareData {
 
 Q_DECLARE_METATYPE(SquareData);
 
-namespace chessboard {
+namespace csrt::presentation {
     // MAYBE: Could also implment a SquareModel so the flow would be BoardModel->get(index)->action();
-    class TblModel : public QAbstractTableModel {
+    class BoardTblModel : public QAbstractTableModel {
         Q_OBJECT
 
     public:
-        explicit TblModel(const Domain::Features::Chess::Board &board, QObject *parent = nullptr)
+        explicit BoardTblModel(const domain::Board &board, QObject *parent = nullptr)
             : QAbstractTableModel(parent),
               m_board(board) {
         }
@@ -76,7 +76,7 @@ namespace chessboard {
 
     public slots:
 
-        void set_state(const Domain::Features::Chess::Board &board);
+        void set_state(const domain::Board &board);
 
         void emit_update();
 
@@ -88,7 +88,7 @@ namespace chessboard {
         void deselect(const QModelIndex &index);
 
 
-        Domain::Features::Chess::Board m_board;
+        domain::Board m_board;
 
         QModelIndex m_selected_square = {};
         QSet<QModelIndex> m_target_squares;

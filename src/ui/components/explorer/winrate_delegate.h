@@ -6,7 +6,7 @@
 #define WINRATEDELEGATE_H
 #include <QStyledItemDelegate>
 
-namespace Domain::Types {
+namespace csrt::domain {
     struct PositionStats;
 }
 
@@ -32,7 +32,7 @@ private:
         int black;
     };
 
-    [[nodiscard]] static BarWidths calculate_widths(int totalWidth, const Domain::Types::PositionStats& data);
+    [[nodiscard]] static BarWidths calculate_widths(int totalWidth, const csrt::domain::PositionStats& data);
 
     static std::tuple<QRect, QRect, QRect> createRects(const QRect& baseRect, const BarWidths& widths);
 

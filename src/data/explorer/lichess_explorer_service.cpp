@@ -11,7 +11,7 @@
 
 #include "domain/types/position/position_graph.h"
 
-namespace Infrastructure::Features::Explorer {
+namespace csrt::data {
     LichessExplorerService::LichessExplorerService(QObject *parent)
         : QObject(parent),
           m_net_client(this) {
@@ -26,7 +26,7 @@ namespace Infrastructure::Features::Explorer {
         initConnections();
     }
 
-    void LichessExplorerService::fetch_opening_data(const Domain::Types::FEN &fen) {
+    void LichessExplorerService::fetch_opening_data(const domain::FEN &fen) {
         if (m_cache.hasNode(fen)) {
             emit gotOpeningGraph(m_cache.getSubGraph(fen));
             return;
@@ -43,7 +43,7 @@ namespace Infrastructure::Features::Explorer {
                 });
     }
 
-    void LichessExplorerService::handleOpeningReply(const Domain::Types::FEN &fen, QNetworkReply *reply) {
+    void LichessExplorerService::handleOpeningReply(const domain::FEN &fen, QNetworkReply *reply) {
         if (reply->error() == QNetworkReply::NoError) {
             const auto opening_graph = LichessExplorerParser::handle_reponse(fen, reply->readAll());
             m_cache << opening_graph;

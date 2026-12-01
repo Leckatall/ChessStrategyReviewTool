@@ -9,17 +9,17 @@
 
 #include "menu_bar.h"
 
-namespace View {
-    MainWindow::MainWindow(Presentation::Features::Board::BoardTableViewModel *boardVM,
-                           Presentation::Features::Explorer::ExplorerViewModel *explorerVM,
-                           Presentation::Features::Repertoire::RepertoireViewModel *repertoireVM,
+namespace csrt::ui {
+    MainWindow::MainWindow(presentation::BoardTableViewModel *boardVM,
+                           presentation::ExplorerViewModel *explorerVM,
+                           presentation::RepertoireViewModel *repertoireVM,
                            QWidget *parent)
         : QMainWindow(parent),
           m_repertoireVM(repertoireVM),
           m_container(new QFrame(this)),
-          m_boardTable(new Features::Board::ChessboardTable(boardVM, m_container)),
-          m_explorerView(new Features::Explorer::ExplorerTable(explorerVM, m_container)),
-          m_repertoireManagerWidget(new Features::Repertoire::RepertoireManagerWidget(repertoireVM, m_container)) {
+          m_boardTable(new ChessboardTable(boardVM, m_container)),
+          m_explorerView(new ExplorerTable(explorerVM, m_container)),
+          m_repertoireManagerWidget(new RepertoireManagerWidget(repertoireVM, m_container)) {
         setWindowTitle(tr("Chess Strategy Review Tool"));
         setGeometry(0, 0, 1200, 800);
         setCentralWidget(m_container);
@@ -42,7 +42,7 @@ namespace View {
     }
 
     void MainWindow::initConnections() {
-        connect(m_repertoireVM, &Presentation::Features::Repertoire::RepertoireViewModel::repertoireChanged,
+        connect(m_repertoireVM, &presentation::RepertoireViewModel::repertoireChanged,
                 this, &MainWindow::updateStatusBar);
     }
 

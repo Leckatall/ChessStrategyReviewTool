@@ -14,8 +14,7 @@
 
 class QFile;
 
-using namespace Infrastructure::Features::Persistence;
-namespace Infrastructure::Features::Repertoire {
+namespace csrt::data {
     class RepertoirePersistence : public QObject {
         Q_OBJECT
 
@@ -29,9 +28,9 @@ namespace Infrastructure::Features::Repertoire {
 
         [[nodiscard]] std::vector<std::string> get_repertoire_list() const { return m_repertoire_list; }
 
-        bool save_repertoire(const Domain::Types::Repertoire::RepertoireData &repertoire, bool overwrite = false);
+        bool save_repertoire(const domain::RepertoireData &repertoire, bool overwrite = false);
 
-        Domain::Types::Repertoire::RepertoireData get_repertoire(const std::string &name);
+        domain::RepertoireData get_repertoire(const std::string &name);
 
         void setRepertoireDir(const std::string &dir) { m_directory = dir; updateRepertoireList(); }
 
@@ -47,7 +46,7 @@ namespace Infrastructure::Features::Repertoire {
 
         QFileSystemWatcher m_watcher;
 
-        std::unordered_map<std::string, Domain::Types::Repertoire::RepertoireData> m_cached_repertoires;
+        std::unordered_map<std::string, domain::RepertoireData> m_cached_repertoires;
         std::vector<std::string> m_repertoire_list;
     };
 }

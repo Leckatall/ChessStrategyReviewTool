@@ -14,7 +14,7 @@
 
 class StatsPainter {
 public:
-    static void paint(QPainter *painter, QRect rect, const Domain::Types::PositionStats &stats);
+    static void paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats);
 
 private:
     static constexpr int PADDING = 5;
@@ -28,7 +28,7 @@ private:
         int black;
     };
 
-    [[nodiscard]] static BarWidths calculate_widths(int totalWidth, const Domain::Types::PositionStats& data);
+    [[nodiscard]] static BarWidths calculate_widths(int totalWidth, const csrt::domain::PositionStats& data);
 
     static std::tuple<QRect, QRect, QRect> createRects(const QRect& baseRect, const BarWidths& widths);
 
@@ -41,7 +41,7 @@ class StatsWidget : public QWidget {
     Q_OBJECT
 
 public:
-    explicit StatsWidget(Domain::Types::PositionStats stats, QWidget *parent = nullptr)
+    explicit StatsWidget(csrt::domain::PositionStats stats, QWidget *parent = nullptr)
         : QWidget(parent),
           m_stats(std::move(stats)) {
     }
@@ -53,7 +53,7 @@ protected:
     }
 
 private:
-    Domain::Types::PositionStats m_stats;
+    csrt::domain::PositionStats m_stats;
 };
 
 

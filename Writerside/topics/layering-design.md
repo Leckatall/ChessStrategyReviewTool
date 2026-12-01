@@ -181,11 +181,10 @@ The current code differs from this design in the following ways.
 
 Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
-- `src/infrastructure/` stands where the data layer belongs, and will be renamed `src/data/`.
 - `src/app/` currently holds the composition root (`App`). That moves to `src/main/`, and `src/app/` becomes the application layer.
-- Presentation links infrastructure, so UI can see it too.
+- Presentation links data, so UI can see it too.
 - View models depend on the concrete Lichess and persistence classes. The existing explorer interface is unused.
-- `RepertoireService`, a use case, lives in infrastructure.
+- `RepertoireService`, a use case, lives in data.
 - Chess helpers in `src/utils/` are used by the domain but live outside it.
 
 Differences that will become nonconforming debt once the matching ADR is accepted:

@@ -6,8 +6,8 @@
 
 #include <qboxlayout.h>
 
-namespace View::Features::Repertoire {
-    MoveCard::MoveCard(Domain::Types::MoveData move_data, QWidget *parent)
+namespace csrt::ui {
+    MoveCard::MoveCard(domain::MoveData move_data, QWidget *parent)
         : QFrame(parent),
           m_move_data(move_data),
           m_move_lbl(new QLabel(QString::fromStdString(move_data.uci), this)),

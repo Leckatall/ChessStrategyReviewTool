@@ -8,7 +8,7 @@
 #include <QSvgRenderer>
 #include <QtTest/QtTest>
 
-namespace Test {
+namespace csrt::test {
     class TestResources: public QObject {
         Q_OBJECT
     private slots:

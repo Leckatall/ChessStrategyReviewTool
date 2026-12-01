@@ -6,35 +6,35 @@
 
 #include "utils/chess.h"
 
-namespace Presentation::Features::Repertoire {
-    RepertoireViewModel::RepertoireViewModel(Domain::Types::Repertoire::RepertoireData &repertoire, QObject *parent)
+namespace csrt::presentation {
+    RepertoireViewModel::RepertoireViewModel(domain::RepertoireData &repertoire, QObject *parent)
         : QObject(parent),
           m_repertoire(repertoire) {
-        onPositionChanged(Domain::Types::FEN::startingPosition());
+        onPositionChanged(domain::FEN::startingPosition());
     }
 
     void RepertoireViewModel::setRepertoire(
-        const Domain::Types::Repertoire::RepertoireData &repertoire) {
+        const domain::RepertoireData &repertoire) {
         m_repertoire = repertoire;
-        onPositionChanged(Domain::Types::FEN::startingPosition());
+        onPositionChanged(domain::FEN::startingPosition());
         emit repertoireChanged();
     }
 
-    bool RepertoireViewModel::addNextMove(const Domain::Types::MoveData &move) {
+    bool RepertoireViewModel::addNextMove(const domain::MoveData &move) {
         if (m_repertoire.data.addMoveFromNode(m_currentFEN, move.uci, move.stats)) {
-            onPositionChanged(Utils::Chess::resultOfMove(m_currentFEN, move.uci));
+            onPositionChanged(utils::resultOfMove(m_currentFEN, move.uci));
             emit moveClicked(move.uci);
             return true;
         }
         return false;
     }
 
-    bool RepertoireViewModel::removeMove(const Domain::Types::MoveData &move) {
+    bool RepertoireViewModel::removeMove(const domain::MoveData &move) {
         const auto current_node = m_repertoire.data.getNode(m_currentFEN);
         const int starting_edge_count = current_node->edgeCount();
         if (current_node->findMove(move.uci)) {
             std::erase_if(current_node->edges,
-                          [&](const Domain::Types::MoveEdge &e) { return e.uci == move.uci; });
+                          [&](const domain::MoveEdge &e) { return e.uci == move.uci; });
         }
         const int post_edge_count = current_node->edgeCount();
         if (starting_edge_count == post_edge_count) return false;
@@ -47,14 +47,14 @@ namespace Presentation::Features::Repertoire {
         return false;
     }
 
-    void RepertoireViewModel::onPositionChanged(const Domain::Types::FEN &fen) {
+    void RepertoireViewModel::onPositionChanged(const domain::FEN &fen) {
         m_currentFEN = fen;
-        QList<Domain::Types::MoveData> move_data_list{};
-        const Domain::Types::PositionNode *node = m_repertoire.data.getNode({fen});
+        QList<domain::MoveData> move_data_list{};
+        const domain::PositionNode *node = m_repertoire.data.getNode({fen});
         if (!node) return;
         move_data_list.reserve(node->edgeCount());
         for (const auto &move_edge: node->edges) {
-            Domain::Types::MoveData move_data{};
+            domain::MoveData move_data{};
             move_data.uci = move_edge.uci;
             move_data.stats = m_repertoire.data.getNode(move_edge.target)->stats;
             move_data_list.append(move_data);

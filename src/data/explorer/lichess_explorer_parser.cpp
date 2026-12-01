@@ -13,8 +13,8 @@
 #include "domain/types/position/position_stats.h"
 #include "utils/chess.h"
 
-using namespace Infrastructure::Features::Explorer;
-using namespace Domain::Types;
+using namespace csrt::data;
+using namespace csrt::domain;
 
 
 PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
@@ -24,7 +24,7 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
     const std::int64_t games = white_wins + draws + black_wins;
 
     // TODO: Re-implement opening names and eco codes
-    // Models::Opening opener;
+    // csrt::models::Opening opener;
     // if (auto openingVal = json.value("opening"); !openingVal.isNull()) {
     //     auto opening = openingVal.toObject();
     //     opener.name = opening.value("name").toString();
@@ -36,7 +36,7 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
 
 void LichessExplorerParser::addMoveEdge(PositionGraph &graph, const FEN &start_fen, const QJsonObject &moveInfo) {
     const UCIMove uci(moveInfo.value("uci").toString().toStdString());
-    const FEN result_fen = Utils::Chess::resultOfMove(start_fen, uci);
+    const FEN result_fen = csrt::utils::resultOfMove(start_fen, uci);
     graph.addEdge(graph.getRootKey(), {PositionKey(result_fen), parseStats(moveInfo)}, uci, "");
 }
 

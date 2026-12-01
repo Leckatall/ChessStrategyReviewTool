@@ -9,18 +9,18 @@
 #include "persistence/repertoire_persistence.h"
 #include "persistence/repertoire_service.h"
 
-namespace Presentation::Features::Persistence {
+namespace csrt::presentation {
     class RepertoireSelectionViewmodel : public QObject {
         Q_OBJECT
 
     public:
-        explicit RepertoireSelectionViewmodel(Infrastructure::Features::Repertoire::RepertoireService &persistence,
+        explicit RepertoireSelectionViewmodel(data::RepertoireService &persistence,
                                               QObject *parent = nullptr);
 
     public slots:
         [[nodiscard]] QStringList getRepertoireList() const;
 
-        [[nodiscard]] Domain::Types::Repertoire::RepertoireData getRepertoireData();
+        [[nodiscard]] domain::RepertoireData getRepertoireData();
 
         void selectRepertoire(const QString &rep_name) const {
             m_service.saveLoadedRepertoire();
@@ -34,13 +34,13 @@ namespace Presentation::Features::Persistence {
         [[nodiscard]] bool deleteRepertoire(const QString &rep_name) const;
 
         void saveRepertoire() const;
-        void editRepertoireHeader(const Domain::Types::Repertoire::Header &new_header) const;
-        void createNewRepertoire(const Domain::Types::Repertoire::Header &new_header) const;
+        void editRepertoireHeader(const domain::Header &new_header) const;
+        void createNewRepertoire(const domain::Header &new_header) const;
 
     private:
         void initConnections();
 
-        Infrastructure::Features::Repertoire::RepertoireService &m_service;
+        data::RepertoireService &m_service;
     };
 }
 

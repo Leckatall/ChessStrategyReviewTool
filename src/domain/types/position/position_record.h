@@ -8,7 +8,7 @@
 #include "position_stats.h"
 
 // Might not be needed
-namespace Domain::Types {
+namespace csrt::domain {
     enum class StatsSource { LocalRepertoire, OnlineExplorer, EngineEval };
 
     struct PositionRecord {

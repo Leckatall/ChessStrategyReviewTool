@@ -5,14 +5,14 @@
 #include "test_repertoire_selection_viewmodel.h"
 
 
-namespace Test {
+namespace csrt::test {
     void TestRepertoireSelectionViewmodel::initTestCase() {
-        testRepertoireData = Utils::createTestRepertoire();
+        testRepertoireData = createTestRepertoire();
         temp_dir = new QTemporaryDir();
         QVERIFY(temp_dir->isValid());
-        m_repertoirePersistence = new Infrastructure::Features::Repertoire::RepertoirePersistence(temp_dir->path().toStdString() + "/");
-        m_repertoireService = new Infrastructure::Features::Repertoire::RepertoireService(*m_repertoirePersistence, this);
-        m_viewmodel = new Presentation::Features::Persistence::RepertoireSelectionViewmodel(*m_repertoireService, this);
+        m_repertoirePersistence = new data::RepertoirePersistence(temp_dir->path().toStdString() + "/");
+        m_repertoireService = new data::RepertoireService(*m_repertoirePersistence, this);
+        m_viewmodel = new presentation::RepertoireSelectionViewmodel(*m_repertoireService, this);
         m_repertoirePersistence->save_repertoire(testRepertoireData, false);
     }
 
@@ -36,7 +36,7 @@ namespace Test {
     }
 
     void TestRepertoireSelectionViewmodel::testNewRepertoireCreation() {
-        m_viewmodel->createNewRepertoire(Domain::Types::Repertoire::Header{"New Rep",
+        m_viewmodel->createNewRepertoire(domain::Header{"New Rep",
             "A new repertoire",
             "Tester",
             true,
@@ -50,7 +50,7 @@ namespace Test {
         m_viewmodel->selectRepertoire("New Rep");
         auto rep_data = m_viewmodel->getRepertoireData();
         QCOMPARE(rep_data.header.name, "New Rep");
-        Domain::Types::Repertoire::Header new_header = rep_data.header;
+        domain::Header new_header = rep_data.header;
         new_header.author = "Edited Author";
         m_viewmodel->editRepertoireHeader(new_header);
         rep_data = m_viewmodel->getRepertoireData();
@@ -58,5 +58,5 @@ namespace Test {
     }
 }
 
-QTEST_MAIN(Test::TestRepertoireSelectionViewmodel)
+QTEST_MAIN(csrt::test::TestRepertoireSelectionViewmodel)
 #include "test_repertoire_selection_viewmodel.moc"

@@ -7,7 +7,7 @@
 #include <qdatetime.h>
 #include <QPushButton>
 
-namespace View::Features::Repertoire {
+namespace csrt::ui {
     RepertoireHeaderModal::RepertoireHeaderModal(QWidget *parent)
         : QDialog(parent),
           m_layout(this),
@@ -20,7 +20,7 @@ namespace View::Features::Repertoire {
         initUI();
     }
 
-    RepertoireHeaderModal::RepertoireHeaderModal(const Domain::Types::Repertoire::Header &rep_header, QWidget *parent)
+    RepertoireHeaderModal::RepertoireHeaderModal(const domain::Header &rep_header, QWidget *parent)
         : RepertoireHeaderModal(parent) {
         m_rep_header = rep_header;
         m_name_edit.setText(QString::fromStdString(m_rep_header->name));
@@ -56,8 +56,8 @@ namespace View::Features::Repertoire {
         connect(&m_button_box, &QDialogButtonBox::rejected, this, &QDialog::reject);
     }
 
-    Domain::Types::Repertoire::Header RepertoireHeaderModal::getHeader() const {
-        return Domain::Types::Repertoire::Header{
+    domain::Header RepertoireHeaderModal::getHeader() const {
+        return domain::Header{
             m_name_edit.text().toStdString(),
             m_desc_edit.toPlainText().toStdString(),
             m_auth_edit.text().toStdString(),

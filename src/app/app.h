@@ -6,14 +6,14 @@
 #define CHESSREPO_APP_H
 #include <QObject>
 
-#include "infrastructure/persistence/repertoire_persistence.h"
+#include "data/persistence/repertoire_persistence.h"
 #include "mainwindow/main_window.h"
 #include "models/explorer_tblmodel.h"
 #include "viewmodels/board_table_viewmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
-namespace Application {
+namespace csrt::application {
     class App: public QObject {
         Q_OBJECT
     public:
@@ -23,17 +23,17 @@ namespace Application {
     private:
         void initConnections();
 
-        Infrastructure::Features::Explorer::LichessExplorerService m_lichessApi;
-        Infrastructure::Features::Repertoire::RepertoirePersistence m_repertoirePersistence;
-        Domain::Types::Repertoire::RepertoireData m_repertoire;
+        data::LichessExplorerService m_lichessApi;
+        data::RepertoirePersistence m_repertoirePersistence;
+        domain::RepertoireData m_repertoire;
 
-        Presentation::Features::Explorer::ExplorerViewModel m_explorerVM;
-        Presentation::Features::Repertoire::RepertoireViewModel m_repertoireVM;
-        Domain::Features::Chess::Board m_board;
-        Presentation::Features::Board::BoardTableViewModel m_boardVM;
+        presentation::ExplorerViewModel m_explorerVM;
+        presentation::RepertoireViewModel m_repertoireVM;
+        domain::Board m_board;
+        presentation::BoardTableViewModel m_boardVM;
 
         // Declared last so it is destroyed before the view models it refers to.
-        View::MainWindow m_mainWindow;
+        ui::MainWindow m_mainWindow;
     };
 }
 
