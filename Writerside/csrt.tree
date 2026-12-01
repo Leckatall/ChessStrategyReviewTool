@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="csrt"
+                  name="ChessStrategyReviewTool"
+                  start-page="layering-design.md">
+
+    <toc-element topic="layering-design.md"/>
+    <toc-element toc-title="Architecture decisions">
+        <toc-element topic="0001-organise-csrt-into-layers-whose-dependencies-point-inward.md"/>
+    </toc-element>
+</instance-profile>
