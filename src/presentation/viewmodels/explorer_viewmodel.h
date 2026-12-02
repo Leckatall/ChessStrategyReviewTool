@@ -12,6 +12,7 @@
 #include "data/explorer/lichess_explorer_service.h"
 #include "data/persistence/repertoire_persistence.h"
 #include "presentation/models/explorer_tblmodel.h"
+#include "session/session.h"
 
 namespace csrt::presentation {
     class ExplorerViewModel : public QObject {
@@ -26,6 +27,7 @@ namespace csrt::presentation {
     public:
         explicit ExplorerViewModel(data::LichessExplorerService &service,
                                    data::RepertoirePersistence &persistence,
+                                   application::Session &session,
                                    QObject *parent = nullptr);
 
         TableModel *tableModel() { return &m_tableModel; }
@@ -34,9 +36,7 @@ namespace csrt::presentation {
         [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
         [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
 
-        [[nodiscard]] const domain::FEN &fen() const { return m_fen; }
-
-        void setFen(const domain::FEN &fen);
+        [[nodiscard]] domain::FEN fen() const { return m_session.board().fen(); }
 
     public slots:
         // Commands the view can trigger
@@ -47,8 +47,6 @@ namespace csrt::presentation {
         void indexClicked(const QModelIndex &index);
 
     signals:
-        void moveClicked(domain::UCIMove uci);
-
         // Property change signals
         void loadingChanged();
 
@@ -59,6 +57,9 @@ namespace csrt::presentation {
         void fenChanged(domain::FEN fen);
 
     private slots:
+        // Connected to the session
+        void onPositionChanged();
+
         // Connected to the service
         void onGotPositionData(const domain::PositionGraph &position);
 
@@ -75,9 +76,12 @@ namespace csrt::presentation {
 
         data::LichessExplorerService &m_service;
         data::RepertoirePersistence &m_persistence;
+        application::Session &m_session;
         TableModel m_tableModel;
 
-        domain::FEN m_fen;
+        // Not the current position (that is the session's): the last position a fetch was requested for,
+        // so the same position is not fetched twice.
+        domain::FEN m_lastRequestedFen;
         bool m_loading{false};
         QString m_errorMessage;
         QString m_positionSummary = "Position summary will appear here.";

@@ -4,33 +4,37 @@
 
 #include "repertoire_viewmodel.h"
 
-#include "utils/chess.h"
+#include <iostream>
 
 namespace csrt::presentation {
-    RepertoireViewModel::RepertoireViewModel(domain::RepertoireData &repertoire, QObject *parent)
+    RepertoireViewModel::RepertoireViewModel(domain::RepertoireData &repertoire, application::Session &session,
+                                             QObject *parent)
         : QObject(parent),
-          m_repertoire(repertoire) {
-        onPositionChanged(domain::FEN::startingPosition());
+          m_repertoire(repertoire),
+          m_session(session) {
+        connect(&m_session, &application::Session::positionChanged,
+                this, &RepertoireViewModel::refreshMoveList);
+        refreshMoveList();
     }
 
     void RepertoireViewModel::setRepertoire(
         const domain::RepertoireData &repertoire) {
         m_repertoire = repertoire;
-        onPositionChanged(domain::FEN::startingPosition());
+        refreshMoveList();
         emit repertoireChanged();
     }
 
     bool RepertoireViewModel::addNextMove(const domain::MoveData &move) {
-        if (m_repertoire.data.addMoveFromNode(m_currentFEN, move.uci, move.stats)) {
-            onPositionChanged(utils::resultOfMove(m_currentFEN, move.uci));
-            emit moveClicked(move.uci);
+        if (m_repertoire.data.addMoveFromNode(m_session.board().fen(), move.uci, move.stats)) {
+            // The session announces the new position, which refreshes the move list.
+            m_session.playMove(move.uci);
             return true;
         }
         return false;
     }
 
     bool RepertoireViewModel::removeMove(const domain::MoveData &move) {
-        const auto current_node = m_repertoire.data.getNode(m_currentFEN);
+        const auto current_node = m_repertoire.data.getNode(m_session.board().fen());
         const int starting_edge_count = current_node->edgeCount();
         if (current_node->findMove(move.uci)) {
             std::erase_if(current_node->edges,
@@ -39,7 +43,7 @@ namespace csrt::presentation {
         const int post_edge_count = current_node->edgeCount();
         if (starting_edge_count == post_edge_count) return false;
         if (starting_edge_count - 1 == post_edge_count) {
-            onPositionChanged(m_currentFEN);
+            refreshMoveList();
             return true;
         }
         std::cout << "RepertoireViewModel::removeMove was supposed to remove 1 move - " << starting_edge_count -
@@ -47,8 +51,8 @@ namespace csrt::presentation {
         return false;
     }
 
-    void RepertoireViewModel::onPositionChanged(const domain::FEN &fen) {
-        m_currentFEN = fen;
+    void RepertoireViewModel::refreshMoveList() {
+        const domain::FEN fen = m_session.board().fen();
         QList<domain::MoveData> move_data_list{};
         const domain::PositionNode *node = m_repertoire.data.getNode({fen});
         if (!node) return;

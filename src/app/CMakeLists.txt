@@ -1,0 +1,14 @@
+# App Layer Library
+add_library(csrt_app STATIC
+    session/session.cpp
+    session/session.h
+)
+
+target_link_libraries(csrt_app PUBLIC
+    Qt6::Core
+    csrt_domain
+)
+
+target_include_directories(csrt_app PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)

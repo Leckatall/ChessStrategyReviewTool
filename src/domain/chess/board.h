@@ -41,7 +41,12 @@ namespace csrt::domain {
         // New Functionality
         std::stack<chess::Move> get_history() { return m_move_stack; }
 
-        bool undo_last_move() {if (m_move_stack.empty()) { return false; } return undo_move(m_move_stack.top());}
+        bool undo_last_move() {
+            if (m_move_stack.empty()) { return false; }
+            if (!undo_move(m_move_stack.top())) { return false; }
+            m_move_stack.pop();
+            return true;
+        }
 
     private:
         // Move history must be stored in chess lib format as the same Move object can only undo itself

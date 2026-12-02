@@ -183,7 +183,7 @@ The current code differs from this design in the following ways.
 
 Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
-- `src/app/` currently holds the composition root (`App`). That moves to `src/main/`, and `src/app/` becomes the application layer.
+- `src/app/` currently holds the composition root (`App`) next to the application layer's `csrt_app` target. `App` moves to `src/main/`, and `src/app/` becomes the application layer only.
 - Presentation links data, so UI can see it too.
 - View models depend on the concrete Lichess and persistence classes. The existing explorer interface is unused.
 - `RepertoireService`, a use case, lives in data.
@@ -191,14 +191,13 @@ Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-depende
 
 Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md):
 
-- The current position is held in several places with no single owner: a `Board` that `BoardTableViewModel` changes through a reference, and FEN copies in `RepertoireViewModel` and `ExplorerViewModel`.
 - `RepertoireViewModel` changes the open repertoire through a reference into `RepertoireService`, rather than through its owner.
 
 Differences that will become nonconforming debt once the matching ADR is accepted:
 
 - A global include path lets every target include every header.
 - Domain headers include Qt only for `Q_DECLARE_METATYPE`.
-- Shared board and repertoire state is not owned by one app-layer session.
+- The open repertoire is not owned by the app-layer session, which so far owns only the current position.
 
 ## Related decisions {id="related-decisions"}
 

@@ -9,6 +9,7 @@
 #include "data/persistence/repertoire_persistence.h"
 #include "mainwindow/main_window.h"
 #include "models/explorer_tblmodel.h"
+#include "session/session.h"
 #include "viewmodels/board_table_viewmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
@@ -21,15 +22,15 @@ namespace csrt::application {
         void start();
 
     private:
-        void initConnections();
-
         data::LichessExplorerService m_lichessApi;
         data::RepertoirePersistence m_repertoirePersistence;
         domain::RepertoireData m_repertoire;
 
+        // Declared before the view models so it outlives every view model that refers to it.
+        Session m_session;
+
         presentation::ExplorerViewModel m_explorerVM;
         presentation::RepertoireViewModel m_repertoireVM;
-        domain::Board m_board;
         presentation::BoardTableViewModel m_boardVM;
 
         // Declared last so it is destroyed before the view models it refers to.

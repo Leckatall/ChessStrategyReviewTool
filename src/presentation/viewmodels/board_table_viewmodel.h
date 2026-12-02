@@ -6,7 +6,7 @@
 #define CHESSREPO_BOARD_TABLE_VIEWMODEL_H
 #include <QObject>
 
-#include "chess/board.h"
+#include "session/session.h"
 #include "models/chessboard/board_proxytblmodel.h"
 #include "models/chessboard/board_tblmodel.h"
 
@@ -16,7 +16,7 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
-        explicit BoardTableViewModel(domain::Board &board, QObject *parent = nullptr);
+        explicit BoardTableViewModel(application::Session &session, QObject *parent = nullptr);
 
         BoardProxyTblModel *boardProxyModel() { return &m_boardProxyModel; }
 
@@ -29,13 +29,13 @@ namespace csrt::presentation {
 
         void undoMove();
 
-        signals:
-            void boardChanged(const domain::FEN &fen);
+    private slots:
+        void onPositionChanged();
 
     private:
         void initConnections();
 
-        domain::Board &m_board;
+        application::Session &m_session;
         //TODO: WHY IS ALL THE BOARD LOGIC IN THIS STUPID TABLE MODEL
         BoardTblModel m_boardTblModel;
         BoardProxyTblModel m_boardProxyModel;

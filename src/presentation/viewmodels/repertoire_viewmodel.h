@@ -8,6 +8,7 @@
 #include <QString>
 
 #include "repertoire/repertoire.h"
+#include "session/session.h"
 #include "types/collections.h"
 
 namespace csrt::data {
@@ -19,7 +20,8 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
-        explicit RepertoireViewModel(domain::RepertoireData& repertoire, QObject *parent = nullptr);
+        explicit RepertoireViewModel(domain::RepertoireData& repertoire, application::Session &session,
+                                     QObject *parent = nullptr);
 
         [[nodiscard]] domain::RepertoireData getRepertoire() const { return m_repertoire; }
 
@@ -32,11 +34,7 @@ namespace csrt::presentation {
 
         bool removeMove(const domain::MoveData &move);
 
-        void onPositionChanged(const domain::FEN &fen);
-
         void setRepertoire(const domain::RepertoireData &repertoire);
-
-        void setFen(const domain::FEN &fen) { onPositionChanged(fen); }
 
     signals:
         void moveListChanged(QList<domain::MoveData> moves);
@@ -45,11 +43,13 @@ namespace csrt::presentation {
 
         void saveRepertoire(domain::RepertoireData repertoire);
 
-        void moveClicked(domain::UCIMove move);
+    private slots:
+        // Connected to the session; lists the repertoire's moves from the session's current position.
+        void refreshMoveList();
 
     private:
         domain::RepertoireData& m_repertoire;
-        domain::FEN m_currentFEN{domain::FEN::startingPosition()};
+        application::Session &m_session;
     };
 }
 

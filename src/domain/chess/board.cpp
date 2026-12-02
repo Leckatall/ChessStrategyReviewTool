@@ -11,6 +11,7 @@ namespace csrt::domain {
         const auto prev_state = getFen();
         makeMove(move);
         if (getFen() != prev_state) {
+            m_move_stack.push(move);
             update_legal_moves();
             return true;
         }

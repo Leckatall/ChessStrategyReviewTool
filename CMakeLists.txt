@@ -39,6 +39,7 @@ include_directories(${PROJECT_SOURCE_DIR}/src)
 
 # Add subdirectories for modular libraries
 add_subdirectory(src/domain)
+add_subdirectory(src/app)
 add_subdirectory(src/data)
 add_subdirectory(src/presentation)
 add_subdirectory(src/ui)
@@ -61,6 +62,7 @@ target_link_libraries(csrt PRIVATE
     Qt6::Network
     Qt6::Svg
     csrt_domain
+    csrt_app
     csrt_data
     csrt_presentation
     csrt_ui

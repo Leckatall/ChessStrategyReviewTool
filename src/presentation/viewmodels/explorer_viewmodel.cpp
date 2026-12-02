@@ -9,18 +9,15 @@ using namespace csrt::data;
 namespace csrt::presentation {
     ExplorerViewModel::ExplorerViewModel(LichessExplorerService &service,
                                          data::RepertoirePersistence &persistence,
+                                         application::Session &session,
                                          QObject *parent)
         : QObject(parent),
           m_service(service),
           m_persistence(persistence),
+          m_session(session),
           m_tableModel(this),
-    m_fen(domain::FEN::startingPosition()) {
+          m_lastRequestedFen(domain::FEN::startingPosition()) {
         initConnections();
-
-        // Relay clicks from the table model upwards as UCIMove
-        // connect(&m_tableModel, &TableModel::moveClicked, this, [this](const domain::UCIMove &uci) {
-        //     emit moveClicked(uci);
-        // });
     }
 
     void ExplorerViewModel::initConnections() {
@@ -29,9 +26,10 @@ namespace csrt::presentation {
 
         connect(&m_tableModel, &TableModel::moveClicked,
                 this, [this](const domain::UCIMove &uci) {
-                    qDebug() << "emitting move clicked";
-                    emit moveClicked(uci);
+                    m_session.playMove(uci);
                 });
+        connect(&m_session, &application::Session::positionChanged,
+                this, &ExplorerViewModel::onPositionChanged);
 
         connect(this, &ExplorerViewModel::fenChanged, &m_service, &LichessExplorerService::fetch_opening_data);
         connect(&m_service, &LichessExplorerService::gotOpeningGraph,
@@ -40,25 +38,25 @@ namespace csrt::presentation {
                 this, &ExplorerViewModel::onNetworkError);
     }
 
-    void ExplorerViewModel::setFen(const domain::FEN &fen) {
-        qDebug() << "setFen called with fen: " << QString::fromStdString(fen);
-        if (m_fen == fen) {
-            qDebug() << "Cancelled emit bc fen unchanged";
+    void ExplorerViewModel::onPositionChanged() {
+        const domain::FEN current = fen();
+        if (m_lastRequestedFen == current) {
             return;
         }
-        m_fen = fen;
-        emit fenChanged(m_fen);
+        m_lastRequestedFen = current;
+        emit fenChanged(current);
     }
 
     void ExplorerViewModel::exploreCurrentFen() {
-        if (!m_fen.data()) {
+        const domain::FEN current = fen();
+        if (!current.data()) {
             setErrorMessage(QStringLiteral("FEN is empty"));
             return;
         }
         setErrorMessage({});
         setLoading(true);
 
-        m_service.fetch_opening_data(m_fen);
+        m_service.fetch_opening_data(current);
     }
 
     void ExplorerViewModel::refresh() {

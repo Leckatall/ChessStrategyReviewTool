@@ -5,20 +5,17 @@
 #include "board_table_viewmodel.h"
 
 namespace csrt::presentation {
-    BoardTableViewModel::BoardTableViewModel(domain::Board &board, QObject *parent)
+    BoardTableViewModel::BoardTableViewModel(application::Session &session, QObject *parent)
         : QObject(parent),
-          m_board(board),
-          m_boardTblModel(m_board, this),
+          m_session(session),
+          m_boardTblModel(m_session.board(), this),
           m_boardProxyModel(this) {
         m_boardProxyModel.setSourceModel(&m_boardTblModel);
         initConnections();
     }
 
     void BoardTableViewModel::makeUciMove(const domain::UCIMove &uci) {
-        if (m_board.playMove(uci)) {
-            m_boardTblModel.clear_selection();
-            emit boardChanged(m_board.fen());
-        }
+        m_session.playMove(uci);
     }
 
     void BoardTableViewModel::handleSquareClicked(const QModelIndex &proxy_index) {
@@ -40,13 +37,17 @@ namespace csrt::presentation {
     }
 
     void BoardTableViewModel::undoMove() {
-        m_board.undo_last_move();
-        emit boardChanged(m_board.fen());
+        m_session.undoMove();
+    }
+
+    // The table model keeps a copy of the board for display; replace it whenever the session's board changes.
+    void BoardTableViewModel::onPositionChanged() {
+        m_boardTblModel.clear_selection();
+        m_boardTblModel.set_state(m_session.board());
     }
 
     void BoardTableViewModel::initConnections() {
-        // TODO: See what slots need patching
-        // connect(&m_boardTblModel, &BoardTblModel::boardUpdated,
-        //         this, &BoardTableViewModel::updateMoveHistory);
+        connect(&m_session, &application::Session::positionChanged,
+                this, &BoardTableViewModel::onPositionChanged);
     }
 }

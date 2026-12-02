@@ -26,6 +26,7 @@ target_link_libraries(csrt_presentation PUBLIC
     Qt6::Core
     Qt6::Widgets
     csrt_domain
+    csrt_app
     csrt_data
 )
 
