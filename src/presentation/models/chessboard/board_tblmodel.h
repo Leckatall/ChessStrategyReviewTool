@@ -11,7 +11,7 @@
 #include <QAbstractTableModel>
 
 #include "chess/board.h"
-#include "domain/types/uci_move.h"
+#include "types/uci_move.h"
 #include "models/datatypes.h"
 
 struct SquareData {

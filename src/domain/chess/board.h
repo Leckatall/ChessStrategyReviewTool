@@ -10,8 +10,8 @@
 #include "chess.hpp"
 #include "piece.h"
 #include "primitives.h"
-#include "domain/types/fen.h"
-#include "domain/types/uci_move.h"
+#include "types/fen.h"
+#include "types/uci_move.h"
 
 namespace csrt::domain {
     class Board : chess::Board {

@@ -7,7 +7,7 @@
 
 #include <QJsonObject>
 
-#include "domain/types/position/position_stats.h"
+#include "types/position/position_stats.h"
 
 namespace csrt::domain {
     class FEN;

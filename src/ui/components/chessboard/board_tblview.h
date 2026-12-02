@@ -6,7 +6,7 @@
 #define BOARDTBLVIEW_H
 #include <QTableView>
 
-#include "../../../presentation/models/chessboard/board_tblmodel.h"
+#include "models/chessboard/board_tblmodel.h"
 
 namespace csrt::ui {
     class BoardTblView : public QTableView {

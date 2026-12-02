@@ -4,8 +4,8 @@
 
 #include "explorer_tblmodel.h"
 #include "QMetaEnum"
-#include "presentation/utils.h"
-#include "presentation/viewmodels/explorer_viewmodel.h"
+#include "utils.h"
+#include "viewmodels/explorer_viewmodel.h"
 
 namespace csrt::presentation {
     const QMap<TableModel::Column, QString> TableModel::COLUMN_NAMES = {

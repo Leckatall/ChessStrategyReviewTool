@@ -188,7 +188,6 @@ Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-depende
 - Presentation links data, so UI can see it too.
 - View models depend on the concrete Lichess and persistence classes. The existing explorer interface is unused.
 - `RepertoireService`, a use case, lives in data.
-- Chess helpers in `src/utils/` are used by the domain but live outside it.
 
 Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md):
 
@@ -196,7 +195,6 @@ Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-
 
 Differences that will become nonconforming debt once the matching ADR is accepted:
 
-- A global include path lets every target include every header.
 - Domain headers include Qt only for `Q_DECLARE_METATYPE`.
 - The open repertoire is not owned by the app-layer session, which so far owns only the current position.
 

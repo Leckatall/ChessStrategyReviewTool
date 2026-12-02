@@ -10,7 +10,7 @@
 
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
-#include "domain/types/fen.h"
+#include "types/fen.h"
 #include "models/datatypes.h"
 #include "types/position/position_graph.h"
 

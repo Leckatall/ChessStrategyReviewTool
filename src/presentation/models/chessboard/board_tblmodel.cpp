@@ -7,7 +7,7 @@
 #include <QColor>
 #include <QDebug>
 
-#include "domain/types/uci_move.h"
+#include "types/uci_move.h"
 
 namespace csrt::presentation {
     QVariant BoardTblModel::headerData(const int section, const Qt::Orientation orientation, const int role) const {

@@ -5,8 +5,8 @@
 #ifndef CHESSREPO_UITLS_H
 #define CHESSREPO_UITLS_H
 #include <QString>
-#include "../domain/types/fen.h"
-#include "../domain/types/uci_move.h"
+#include "types/fen.h"
+#include "types/uci_move.h"
 #include <chess.hpp>
 
 namespace csrt::presentation {

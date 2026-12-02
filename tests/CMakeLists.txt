@@ -1,42 +1,33 @@
-find_package(Qt6 REQUIRED COMPONENTS Test)
-
-# Function to create test executables
-function(create_test test_name test_source)
-    add_executable(${test_name} ${test_source} test_utils.cpp test_utils.h)
-    target_link_libraries(${test_name}
-            Qt6::Test
-            Qt6::Core
-            Qt6::Widgets
-            csrt_domain
-            csrt_data
-            csrt_presentation
-            csrt_ui
-    )
+# Creates a Qt Test executable that links only LIBS: the layer under test, plus any of that layer's dependencies whose types the test names.
+function(create_test test_name)
+    cmake_parse_arguments(PARSE_ARGV 1 TEST "" "" "SOURCES;LIBS")
+    add_executable(${test_name} ${TEST_SOURCES} test_utils.cpp test_utils.h)
+    target_link_libraries(${test_name} PRIVATE Qt6::Test ${TEST_LIBS})
     add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 
-# Infrastructure Tests
 create_test(test_persistence
-        unit/test_repertoire_persistence.cpp
-        unit/test_repertoire_persistence.h
+    SOURCES unit/test_repertoire_persistence.cpp unit/test_repertoire_persistence.h
+    LIBS csrt_data
 )
 create_test(test_moves_deck_widget
-        unit/ui/test_moves_deck_widget.cpp
-        unit/ui/test_moves_deck_widget.h
+    SOURCES unit/ui/test_moves_deck_widget.cpp unit/ui/test_moves_deck_widget.h
+    LIBS csrt_ui
 )
 create_test(test_repertoire_viewmodel
-        unit/presentation/test_repertoire_viewmodel.cpp
-        unit/presentation/test_repertoire_viewmodel.h
+    SOURCES unit/presentation/test_repertoire_viewmodel.cpp unit/presentation/test_repertoire_viewmodel.h
+    LIBS csrt_presentation
 )
-
 create_test(test_resources
-        unit/test_resources.cpp
-        unit/test_resources.h)
-
+    SOURCES unit/test_resources.cpp unit/test_resources.h
+    LIBS csrt_ui
+)
 create_test(test_square_primitive
-        unit/domain/test_square_primitive.cpp
-        unit/domain/test_square_primitive.h)
-
+    SOURCES unit/domain/test_square_primitive.cpp unit/domain/test_square_primitive.h
+    LIBS csrt_domain
+)
+# The test builds a RepertoirePersistence for the view model, so it names data types directly.
 create_test(test_repertoire_selection_viewmodel
-        unit/presentation/test_repertoire_selection_viewmodel.cpp
-        unit/presentation/test_repertoire_selection_viewmodel.h)
+    SOURCES unit/presentation/test_repertoire_selection_viewmodel.cpp unit/presentation/test_repertoire_selection_viewmodel.h
+    LIBS csrt_presentation csrt_data
+)

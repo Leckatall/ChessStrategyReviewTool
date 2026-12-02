@@ -66,13 +66,14 @@ qt_add_resources(csrt_ui "csrt_chess_pieces"
             ${PROJECT_SOURCE_DIR}/resources/chess/w_rook.svg
 )
 
-target_link_libraries(csrt_ui PUBLIC
-        Qt6::Core
-        Qt6::Widgets
-        Qt6::Gui
-        Qt6::Svg
-        csrt_domain
-        csrt_presentation
+target_link_libraries(csrt_ui
+        PUBLIC
+            Qt6::Widgets
+            csrt_presentation
+            # DEPRECATED: stats_painter.h and explorer_tblview.h still include models/datatypes.h.
+            csrt_legacy_models
+        PRIVATE
+            Qt6::Svg
 )
 
 target_include_directories(csrt_ui PUBLIC

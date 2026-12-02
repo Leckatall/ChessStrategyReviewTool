@@ -5,8 +5,8 @@
 #ifndef CHESSREPO_MAIN_COMPOSITION_ROOT_H
 #define CHESSREPO_MAIN_COMPOSITION_ROOT_H
 
-#include "data/explorer/lichess_explorer_service.h"
-#include "data/persistence/repertoire_persistence.h"
+#include "explorer/lichess_explorer_service.h"
+#include "persistence/repertoire_persistence.h"
 #include "mainwindow/main_window.h"
 #include "repertoire/repertoire.h"
 #include "session/session.h"

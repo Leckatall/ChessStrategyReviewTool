@@ -7,7 +7,7 @@
 #include <string>
 #include <chrono>
 
-#include "domain/types/position/position_graph.h"
+#include "types/position/position_graph.h"
 
 namespace csrt::domain {
     struct Header {

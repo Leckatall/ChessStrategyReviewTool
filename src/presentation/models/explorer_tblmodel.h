@@ -7,8 +7,8 @@
 #include <QAbstractTableModel>
 #include <utility>
 
-#include "domain/types/position/position_graph.h"
-#include "data/explorer/lichess_request_builder.h"
+#include "types/position/position_graph.h"
+#include "explorer/lichess_request_builder.h"
 
 namespace csrt::domain {
     class UCIMove;

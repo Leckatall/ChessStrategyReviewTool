@@ -8,9 +8,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-#include "domain/types/fen.h"
-#include "domain/types/position/position_graph.h"
-#include "domain/types/position/position_stats.h"
+#include "types/fen.h"
+#include "types/position/position_graph.h"
+#include "types/position/position_stats.h"
 #include "utils/chess.h"
 
 using namespace csrt::data;

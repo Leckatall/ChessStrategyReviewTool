@@ -9,7 +9,7 @@
 #include <QUrlQuery>
 #include <utility>
 
-#include "domain/types/position/position_graph.h"
+#include "types/position/position_graph.h"
 
 namespace csrt::data {
     LichessExplorerService::LichessExplorerService(QObject *parent)

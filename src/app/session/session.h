@@ -7,7 +7,7 @@
 #include <QObject>
 
 #include "chess/board.h"
-#include "domain/types/uci_move.h"
+#include "types/uci_move.h"
 
 namespace csrt::application {
     // Only the session changes the board, and it announces every change.

@@ -13,7 +13,7 @@
 
 #include "position_key.h"
 #include "position_stats.h"
-#include "domain/types/uci_move.h"
+#include "types/uci_move.h"
 
 namespace csrt::domain {
     struct MoveEdge {

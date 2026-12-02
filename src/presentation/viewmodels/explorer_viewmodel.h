@@ -9,9 +9,9 @@
 #include <QString>
 #include <qtypes.h>
 
-#include "data/explorer/lichess_explorer_service.h"
-#include "data/persistence/repertoire_persistence.h"
-#include "presentation/models/explorer_tblmodel.h"
+#include "explorer/lichess_explorer_service.h"
+#include "persistence/repertoire_persistence.h"
+#include "models/explorer_tblmodel.h"
 #include "session/session.h"
 
 namespace csrt::presentation {

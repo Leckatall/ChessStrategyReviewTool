@@ -22,12 +22,17 @@ add_library(csrt_presentation STATIC
     viewmodels/repertoire_selection_viewmodel.h
 )
 
-target_link_libraries(csrt_presentation PUBLIC
-    Qt6::Core
-    Qt6::Widgets
-    csrt_domain
-    csrt_app
-    csrt_data
+target_link_libraries(csrt_presentation
+    PUBLIC
+        Qt6::Core
+        csrt_app
+        # DEPRECATED: view models and explorer_tblmodel.h use concrete data-layer classes instead of app-layer ports (ADR-0001 debt).
+        # PUBLIC because those headers include data headers, which also lets UI see the data layer.
+        csrt_data
+        # DEPRECATED: board_tblmodel.h still includes models/datatypes.h.
+        csrt_legacy_models
+    PRIVATE
+        Qt6::Gui  # QColor in board_tblmodel.cpp
 )
 
 target_include_directories(csrt_presentation PUBLIC

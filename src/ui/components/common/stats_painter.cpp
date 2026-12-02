@@ -6,8 +6,8 @@
 
 #include <QPainterPath>
 
-#include "presentation/utils.h"
-#include "presentation/viewmodels/explorer_viewmodel.h"
+#include "utils.h"
+#include "viewmodels/explorer_viewmodel.h"
 
 void StatsPainter::paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats) {
     if (stats.games == 0) {

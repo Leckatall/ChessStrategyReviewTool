@@ -4,7 +4,7 @@
 
 #ifndef CHESSREPO_POSITION_KEY_H
 #define CHESSREPO_POSITION_KEY_H
-#include "../fen.h"
+#include "types/fen.h"
 
 namespace csrt::domain {
     enum class PositionIdentityPolicy { RulesAccurate, Aggregated };

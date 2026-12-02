@@ -52,3 +52,4 @@ This decision governs which layers exist and which way dependencies between them
 ## Amendments
 
 - 2026-12-02: The composition root has moved from `src/app/` to `src/main/`, so that item of nonconforming debt now conforms.
+- 2026-12-02: The chess helpers have moved from `src/utils/` into the domain, at `src/domain/utils/`, so that item of nonconforming debt now conforms.

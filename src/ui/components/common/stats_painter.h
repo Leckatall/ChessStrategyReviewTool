@@ -9,7 +9,7 @@
 #include <utility>
 
 #include "models/datatypes.h"
-#include "presentation/models/explorer_tblmodel.h"
+#include "models/explorer_tblmodel.h"
 
 
 class StatsPainter {

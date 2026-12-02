@@ -5,7 +5,7 @@
 #include "test_repertoire_viewmodel.h"
 
 #include "../../test_utils.h"
-#include "domain/types/collections.h"
+#include "types/collections.h"
 
 
 namespace csrt::test {

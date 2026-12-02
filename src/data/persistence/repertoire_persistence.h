@@ -9,8 +9,8 @@
 #include <QObject>
 
 #include "qt_serialization.h"
-#include "domain/repertoire/repertoire.h"
-#include "domain/types/position/position_graph.h"
+#include "repertoire/repertoire.h"
+#include "types/position/position_graph.h"
 
 class QFile;
 

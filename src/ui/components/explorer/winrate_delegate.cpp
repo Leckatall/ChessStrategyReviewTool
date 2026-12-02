@@ -8,8 +8,8 @@
 #include <QPainter>
 #include <QPainterPath>
 
-#include "domain/types/position/position_stats.h"
-#include "presentation/utils.h"
+#include "types/position/position_stats.h"
+#include "utils.h"
 
 void WinrateDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const {
     painter->save();

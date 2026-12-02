@@ -5,8 +5,8 @@
 #ifndef CHESSREPO_CHESS_H
 #define CHESSREPO_CHESS_H
 #include "chess.hpp"
-#include "domain/types/fen.h"
-#include "domain/types/uci_move.h"
+#include "types/fen.h"
+#include "types/uci_move.h"
 
 namespace csrt::utils {
     inline domain::FEN resultOfMove(const domain::FEN &fen, const domain::UCIMove &move) {

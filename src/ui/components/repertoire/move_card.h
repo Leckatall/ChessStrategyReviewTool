@@ -10,7 +10,7 @@
 #include <QMouseEvent>
 
 #include "types/collections.h"
-#include "ui/components/common/stats_painter.h"
+#include "components/common/stats_painter.h"
 
 
 namespace csrt::ui {

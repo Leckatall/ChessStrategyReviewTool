@@ -4,13 +4,9 @@ add_library(csrt_root STATIC
     composition_root.h
 )
 
+# Main depends on data and ui only (ADR-0001). PUBLIC because composition_root.h names types from every layer.
 target_link_libraries(csrt_root PUBLIC
-    Qt6::Core
-    Qt6::Widgets
-    csrt_domain
-    csrt_app
     csrt_data
-    csrt_presentation
     csrt_ui
 )
 
@@ -19,5 +15,8 @@ target_include_directories(csrt_root PUBLIC
 )
 
 add_executable(csrt main.cpp)
-target_link_libraries(csrt PRIVATE csrt_root)
+target_link_libraries(csrt PRIVATE
+    csrt_root
+    Qt6::Widgets  # main.cpp creates the QApplication
+)
 csrt_copy_env(csrt)

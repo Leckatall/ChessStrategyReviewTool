@@ -34,9 +34,6 @@ FetchContent_MakeAvailable(chess_library)
 add_library(chess_library INTERFACE)
 target_include_directories(chess_library SYSTEM INTERFACE ${chess_library_SOURCE_DIR}/include)
 
-# Include directories
-include_directories(${PROJECT_SOURCE_DIR}/src)
-
 # Copies .env next to an executable; LichessExplorerService reads its token from there.
 function(csrt_copy_env target)
     add_custom_command(
@@ -50,6 +47,7 @@ endfunction()
 
 # Add subdirectories for modular libraries
 add_subdirectory(src/domain)
+add_subdirectory(src/legacy)
 add_subdirectory(src/app)
 add_subdirectory(src/data)
 add_subdirectory(src/presentation)

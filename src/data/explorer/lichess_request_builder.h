@@ -9,7 +9,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "domain/types/fen.h"
+#include "types/fen.h"
 #include "utils/env_loader.h"
 
 namespace csrt::domain {

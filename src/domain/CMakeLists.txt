@@ -1,5 +1,7 @@
 add_library(csrt_domain STATIC
     # Types
+    types/collections.cpp
+    types/collections.h
     types/stats.cpp
     types/stats.h
     types/fen.cpp
@@ -18,6 +20,8 @@ add_library(csrt_domain STATIC
 
     # Chess
     chess/primitives.h
+    chess/piece.cpp
+    chess/piece.h
     chess/board.cpp
     chess/board.h
 
@@ -25,24 +29,20 @@ add_library(csrt_domain STATIC
     repertoire/repertoire.cpp
     repertoire/repertoire.h
 
-        # Explorer
+    # Explorer
     explorer/iexplorer_service.cpp
     explorer/iexplorer_service.h
-        types/collections.cpp
-        types/collections.h
-        chess/piece.cpp
-        chess/piece.h
+
+    # Utils
+    utils/chess.h
 )
 
+# Both PUBLIC: domain headers include chess.hpp and use Q_DECLARE_METATYPE.
 target_link_libraries(csrt_domain PUBLIC
     Qt6::Core
     chess_library
 )
 
-# Export include directories for other targets
 target_include_directories(csrt_domain PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
-
-
-
