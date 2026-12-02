@@ -4,7 +4,7 @@
 
 This topic describes how ChessStrategyReviewTool (CSRT) is divided into layers, which way dependencies point, where interfaces and state live, and how the layers work together at runtime. It is written for anyone deciding where a piece of code belongs.
 
-> **Status: partly decided.** This is the target design, and the code does not follow it yet (see [](#today-vs-design)). The layers and dependency rules are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md). The other decisions this design depends on have not yet been recorded as ADRs (see [](#related-decisions)), and one is still open: [](#qt-usage-per-layer).
+> **Status: partly decided.** This is the target design, and the code does not follow it yet (see [](#today-vs-design)). The layers and dependency rules are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md), and single ownership of shared state in [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md). The other decisions this design depends on have not yet been recorded as ADRs (see [](#related-decisions)), and one is still open: [](#qt-usage-per-layer).
 {style="note"}
 
 ## The layers {id="the-layers"}
@@ -85,6 +85,8 @@ If the app layer's interfaces are ever split into their own target (for example 
 ## Where state lives {id="where-state-lives"}
 
 Martin Fowler separates three kinds of state in a GUI application. Each has one owner in CSRT.
+
+That every entity and every piece of shared state has exactly one owner, which is its single source of truth, is decided in [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md). Other components may hold copies, but only the owner changes the state. Which layer each owner lives in, as set out in the table below, is not yet decided.
 
 | Kind of state | Meaning | Examples in CSRT | Owner |
 |---|---|---|---|
@@ -187,11 +189,16 @@ Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-depende
 - `RepertoireService`, a use case, lives in data.
 - Chess helpers in `src/utils/` are used by the domain but live outside it.
 
+Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md):
+
+- The current position is held in several places with no single owner: a `Board` that `BoardTableViewModel` changes through a reference, and FEN copies in `RepertoireViewModel` and `ExplorerViewModel`.
+- `RepertoireViewModel` changes the open repertoire through a reference into `RepertoireService`, rather than through its owner.
+
 Differences that will become nonconforming debt once the matching ADR is accepted:
 
 - A global include path lets every target include every header.
 - Domain headers include Qt only for `Q_DECLARE_METATYPE`.
-- Board and repertoire state are held in several places, rather than in one session.
+- Shared board and repertoire state is not owned by one app-layer session.
 
 ## Related decisions {id="related-decisions"}
 
@@ -205,6 +212,7 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 | The build enforces layer dependencies | [](#how-the-rules-are-enforced) | Planned |
 | Which Qt modules each layer may use | [](#qt-usage-per-layer) | Open |
 | How changes propagate across the app boundary | [](#qt-usage-per-layer) | Open |
+| One source of truth for every piece of shared state | [](#where-state-lives) | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | Session state lives in an app-layer session; screen state stays in presentation | [](#where-state-lives) | Planned |
 | Presentation reaches application behaviour only through use cases | [](#what-the-app-layer-contains) | Planned |
 

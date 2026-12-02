@@ -10,5 +10,6 @@
     <toc-element toc-title="Architecture decisions">
         <toc-element topic="0001-organise-csrt-into-layers-whose-dependencies-point-inward.md"/>
         <toc-element topic="0002-keep-the-composition-root-free-of-application-behaviour.md"/>
+        <toc-element topic="0003-one-source-of-truth-for-every-piece-of-shared-state.md"/>
     </toc-element>
 </instance-profile>
