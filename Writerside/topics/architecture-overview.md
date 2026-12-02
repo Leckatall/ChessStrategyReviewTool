@@ -1,0 +1,161 @@
+# Architecture overview
+
+<show-structure depth="2"/>
+
+This topic gives the broad shape of ChessStrategyReviewTool (CSRT): a hexagonal architecture, also known as ports and adapters. It is written for anyone who wants the big picture before reading the detail in [](layering-design.md).
+
+> **Status: future implementation.** This document outlines the intended architecture, not the code as it stands today. It will be updated once that architecture has been implemented.
+{style="note"}
+
+## Why a hexagonal architecture {id="why-hexagonal"}
+
+CSRT's core is chess and repertoire logic. Everything around it is a detail that may change: where move statistics come from, how repertoires are stored, which engine analyses a position, and how the whole thing is shown on screen. A hexagonal architecture keeps those details at the edge, so that:
+
+- **The core can be tested on its own,** with fakes in place of the network, the file system and the widgets.
+- **External sources can be swapped or added.** The Lichess opening explorer, the repertoire storage format and a future chess engine each sit behind an interface that the core owns.
+- **The user interface can change without touching the core.** Widgets, dialogs and layouts are adapters, like any other.
+
+## The hexagon {id="the-hexagon"}
+
+```mermaid
+flowchart LR
+    subgraph driving["Driving side"]
+        ui["UI<br/>widgets, main window"]
+        presentation["Presentation<br/>view models, item models"]
+        tests_in["Tests"]
+    end
+
+    subgraph core["Core"]
+        app["Application<br/>use cases, session, ports"]
+        domain["Domain<br/>chess and repertoire rules"]
+    end
+
+    subgraph driven["Driven side"]
+        lichess["Lichess explorer client"]
+        storage["Repertoire storage"]
+        settings["Settings"]
+        engine["Chess engine (planned)"]
+        fakes["Test fakes"]
+    end
+
+    ui --> presentation
+    presentation -- "driving ports" --> app
+    tests_in -- "driving ports" --> app
+    app --> domain
+    lichess -. "implements driven ports" .-> app
+    storage -.-> app
+    settings -.-> app
+    engine -.-> app
+    fakes -.-> app
+```
+
+A solid arrow is a call through an interface that the core declares. A dashed arrow means the adapter implements an interface that the core declares. Every arrow points into the core: the core never names anything outside it.
+
+- **Inside the hexagon** is the core: the domain and the application. It decides what CSRT does.
+- **Outside the hexagon** are the adapters. They connect the core to people, services and storage, and decide only *how* that connection works.
+- **On the left** are the driving adapters, which ask the core to do things.
+- **On the right** are the driven adapters, which the core asks for things.
+
+## The core {id="the-core"}
+
+The core has two parts.
+
+The domain
+: Chess concepts and rules: boards, moves, FEN, the position graph, repertoire data and move statistics. It is plain C++ and knows nothing about the application around it.
+
+The application
+: Everything CSRT does with those concepts. It holds the use cases (exploring a position, editing a repertoire, managing the repertoire library), the session that owns what the user is working on, and the ports through which the outside world reaches the core and the core reaches the outside world.
+
+The core does no I/O: no network, no files, no widgets. Whether it may use non-visual Qt, such as signals and the undo framework, is still open (see [](layering-design.md#qt-usage-per-layer)).
+
+## Ports {id="ports"}
+
+A port is an interface that the core declares, describing a conversation with the outside world in the core's own terms.
+
+### Driving ports {id="driving-ports"}
+
+Driving ports are how the outside world asks the core to act. Driving adapters call them, and the core implements them.
+
+| Port | Purpose |
+|---|---|
+| Use cases | One interface per user task, such as exploring the current position or editing the open repertoire. Each takes and returns plain request and result types. |
+| Session | Plays and undoes moves, and announces changes to what the user is working on, such as the current position and the open repertoire. |
+
+### Driven ports {id="driven-ports"}
+
+Driven ports are how the core asks the outside world for something. The core calls them, and driven adapters implement them.
+
+| Port | Purpose |
+|---|---|
+| Opening explorer | Move statistics for a position. |
+| Repertoire repository | Load, save and list repertoires. |
+| Settings | Read and write user preferences and credentials. |
+| Chess engine (planned) | Evaluate positions and find the best moves, for finding tricky lines and checking whether moves are sound. |
+
+## Adapters {id="adapters"}
+
+An adapter translates between a port and a particular technology.
+
+| Adapter | Side | Port | Technology |
+|---|---|---|---|
+| Presentation and UI | Driving | Use cases, session | Qt view models, item models and widgets |
+| Lichess explorer client | Driven | Opening explorer | HTTP requests to the Lichess opening explorer API |
+| Repertoire storage | Driven | Repertoire repository | JSON files on disk |
+| Settings store | Driven | Settings | Local configuration files |
+| Engine client (planned) | Driven | Chess engine | A UCI engine run as a separate process |
+| Test fakes | Driven | Any driven port | In-memory stand-ins |
+
+Adapters never talk to each other. The UI never calls the Lichess client, and the repertoire storage never updates a view. Any interaction between them goes through the core.
+
+## Configuration {id="configuration"}
+
+Something has to decide which adapter goes with which port. In CSRT that is the composition root in `src/main/`. It creates the driven adapters, passes them to the core, creates the driving adapters on top of the core and shows the main window. It contains no other behaviour.
+
+Tests do the same job on a smaller scale: each builds just the core objects it needs and plugs in fakes.
+
+The composition root is described in [](layering-design.md#the-composition-root).
+
+## How a request flows {id="how-a-request-flows"}
+
+When the user plays a move on the board:
+
+1. The UI reports the move, and its view model passes it to the session through a driving port.
+2. The session updates the current position and announces the change.
+3. The explorer view model, which listens to the session, asks the explore-position use case for the statistics of the new position.
+4. The use case calls the opening-explorer port. At runtime this is the Lichess client, but the use case knows only the port.
+5. The result comes back through the port. The use case publishes it, and the explorer view model updates the table.
+
+The core drives the whole workflow without naming a single adapter. The same flow, with the direction of each dependency, is worked through in [](layering-design.md#how-app-coordinates).
+
+## How the hexagon maps onto the code {id="mapping-onto-the-code"}
+
+CSRT implements the hexagon as layers, each a static library.
+
+| Hexagon role | Layer | Folder | CMake target |
+|---|---|---|---|
+| Core: domain | Domain | `src/domain/` | `csrt_domain` |
+| Core: application and ports | App | `src/app/` | `csrt_app` |
+| Driven adapters | Data | `src/data/` | `csrt_data` |
+| Driving adapters | Presentation | `src/presentation/` | `csrt_presentation` |
+| Driving adapters | UI | `src/ui/` | `csrt_ui` |
+| Configuration | Main | `src/main/` | `csrt_root`, linked by the `csrt` executable |
+
+[](layering-design.md) gives the detail: the exact dependency rules, where each interface is declared, which component owns each kind of state, and how the rules are enforced.
+
+## Rules the architecture relies on {id="rules"}
+
+| Rule | Decided in |
+|---|---|
+| Every dependency points into the core. The core never depends on an adapter. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| Driving and driven adapters never depend on each other. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| Ports are declared by the core, not by the adapters that implement them. | Planned (see [](layering-design.md#where-interfaces-live)) |
+| Driving adapters reach the core only through its driving ports. | Planned (see [](layering-design.md#related-decisions)) |
+| Every piece of shared state has one owner, and only that owner changes it. | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
+| The composition root only constructs and connects objects. | [ADR-0002](0002-keep-the-composition-root-free-of-application-behaviour.md) |
+| The composition root is a library, so other executables can reuse it. | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |
+
+## Further reading {id="further-reading"}
+
+- [](layering-design.md): the detailed design of the layers that implement the hexagon.
+- The architecture decisions, starting with [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
+- Alistair Cockburn, "Hexagonal Architecture" (alistair.cockburn.us): the original description of ports and adapters.
