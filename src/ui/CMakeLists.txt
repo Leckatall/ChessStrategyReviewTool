@@ -47,6 +47,25 @@ add_library(csrt_ui STATIC
         ${WIDGETS}
         ${MAIN_WINDOW})
 
+# Chess piece images, served at :/chess/<piece>.svg
+qt_add_resources(csrt_ui "csrt_chess_pieces"
+        PREFIX "/chess"
+        BASE "${PROJECT_SOURCE_DIR}/resources/chess"
+        FILES
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_bishop.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_king.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_knight.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_pawn.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_queen.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/b_rook.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_bishop.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_king.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_knight.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_pawn.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_queen.svg
+            ${PROJECT_SOURCE_DIR}/resources/chess/w_rook.svg
+)
+
 target_link_libraries(csrt_ui PUBLIC
         Qt6::Core
         Qt6::Widgets

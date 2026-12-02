@@ -2,7 +2,7 @@ find_package(Qt6 REQUIRED COMPONENTS Test)
 
 # Function to create test executables
 function(create_test test_name test_source)
-    add_executable(${test_name} ${test_source} test_utils.cpp test_utils.h ../resources.qrc)
+    add_executable(${test_name} ${test_source} test_utils.cpp test_utils.h)
     target_link_libraries(${test_name}
             Qt6::Test
             Qt6::Core

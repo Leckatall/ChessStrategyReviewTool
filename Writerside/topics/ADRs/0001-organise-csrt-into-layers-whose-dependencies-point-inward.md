@@ -48,3 +48,7 @@ This decision governs which layers exist and which way dependencies between them
 
 - Layering design: [its layer table](layering-design.md#the-layers) and [its dependency rules](layering-design.md#dependency-rules).
 - `docs/architecture/improvement-recommendations.md`, sections 1 and 2.
+
+## Amendments
+
+- 2026-12-02: The composition root has moved from `src/app/` to `src/main/`, so that item of nonconforming debt now conforms.

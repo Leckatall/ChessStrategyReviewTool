@@ -18,7 +18,7 @@ CSRT has five layers and one entry component.
 | Data | `src/data/` | `csrt_data` | Adapters that implement the app's ports: the Lichess explorer client, the repertoire repository on disk, settings. All network, file and format code lives here. |
 | Presentation | `src/presentation/` | `csrt_presentation` | Presenters or view models and the Qt item models. Turns application state into something a view can show, and turns user intent into application calls. |
 | UI | `src/ui/` | `csrt_ui` | Widgets, delegates, dialogs and the main window. Displays presentation state and emits user intent. |
-| Main | `src/main/` | the `csrt` executable | The composition root: process setup and construction of the object graph. Not a library. |
+| Main | `src/main/` | `csrt_root` (static library), linked by the `csrt` executable | The composition root: construction of the object graph, plus the process setup that every executable built on it shares. `main.cpp` is compiled only into the `csrt` executable. |
 
 "App" means the application layer only. It is not the executable and does not contain the composition root.
 
@@ -32,7 +32,7 @@ flowchart BT
     data[data] --> app
     presentation[presentation] --> app
     ui[ui] --> presentation
-    main["main (executable)"] --> ui
+    main[main] --> ui
     main --> data
 ```
 
@@ -42,7 +42,7 @@ An arrow means "depends on": the layer at the tail may include headers from, and
 2. **Data and presentation are siblings.** Neither may depend on the other. Presentation never sees the Lichess client or the repository, and data never sees a presenter.
 3. **UI depends only on presentation.** It reaches application behaviour through its presenters, never directly.
 4. **Only main depends on data.** Main constructs the data-layer adapters and hands them to the app layer through its ports.
-5. **Nothing depends on main.** It is compiled only into the executable.
+5. **No layer depends on main.** Main is built as the `csrt_root` library, which only executables link: `csrt`, and tools in this repository such as a screenshot tool.
 
 ## What the app layer contains {id="what-the-app-layer-contains"}
 
@@ -125,16 +125,16 @@ App drives the whole workflow, yet it includes only domain headers and its own i
 
 Main is the **composition root**: the one place where concrete objects are created and connected. Mark Seemann places it "as close as possible to the application's entry point". Robert Martin calls the same role the *Main component*, the lowest-level detail of the system.
 
-The composition root is a component, not a single function. `src/main/` may contain several files, but nothing else includes them. It stays small because it has **one job: constructing objects and handing each one the collaborators it needs**.
+The composition root is a component, not a single function. `src/main/` may contain several files. Nothing in a layer includes them, and only executables link the library. It stays small because it has **one job: constructing objects and handing each one the collaborators it needs**.
 
-- **`main.cpp`** does process-level setup only. It creates the Qt application object, sets the organisation and application name (needed before settings or standard paths are used), registers metatypes, creates the composition root, shows the main window and runs the event loop.
+- **`main.cpp`** does process-level setup only. It creates the Qt application object, sets the organisation and application name (needed before settings or standard paths are used), registers metatypes by calling `registerMetatypes()` from the root library, creates the composition root, shows the main window and runs the event loop.
 - **A composition-root class** owns the object graph as data members, declared from the outside of the system inwards:
   1. data-layer adapters;
   2. the session and use cases;
   3. presenters;
   4. the main window.
 
-  Its constructor only passes each object its dependencies.
+  Its constructor only passes each object its dependencies. It exposes the main window, so that an executable can show or capture it, and nothing else until a tool needs more.
 - **Per-feature groupings**, once the root grows: small structs or factory functions inside `src/main/`, one per feature.
 
 Object lifetime follows from C++ member ordering. Members are built in declaration order and destroyed in reverse, so if they are declared from outermost to innermost, every object outlives everything that refers to it. `QObject`s owned this way should not also be given a Qt parent, or they will be deleted twice.
@@ -149,6 +149,8 @@ What stays out of the root:
 | Commands such as New, Open, Save, Undo and Redo | `QAction`s in the main window, connected to presenters and the session's undo history |
 
 Tests don't reuse the production root. Each test builds the small object graph it needs, using fakes from `tests/support/`.
+
+Tools that need the whole application, such as a screenshot tool, link `csrt_root` and build a `CompositionRoot`.
 
 ## Qt usage per layer {id="qt-usage-per-layer"}
 
@@ -183,7 +185,6 @@ The current code differs from this design in the following ways.
 
 Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
-- `src/app/` currently holds the composition root (`App`) next to the application layer's `csrt_app` target. `App` moves to `src/main/`, and `src/app/` becomes the application layer only.
 - Presentation links data, so UI can see it too.
 - View models depend on the concrete Lichess and persistence classes. The existing explorer interface is unused.
 - `RepertoireService`, a use case, lives in data.
@@ -206,7 +207,7 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 | Decision | Covers | Record |
 |---|---|---|
 | Organise CSRT into layers whose dependencies point inward | [](#the-layers), [](#dependency-rules) | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
-| The composition root lives in `src/main` and only the executable compiles it | [](#the-composition-root) | Planned |
+| The composition root is built as a library that executables link | [](#the-composition-root) | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |
 | Interfaces are declared by the layer that uses them | [](#where-interfaces-live) | Planned |
 | The build enforces layer dependencies | [](#how-the-rules-are-enforced) | Planned |
 | Which Qt modules each layer may use | [](#qt-usage-per-layer) | Open |
