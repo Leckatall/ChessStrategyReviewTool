@@ -3,7 +3,12 @@ function(create_test test_name)
     cmake_parse_arguments(PARSE_ARGV 1 TEST "" "" "SOURCES;LIBS")
     add_executable(${test_name} ${TEST_SOURCES} test_utils.cpp test_utils.h)
     target_link_libraries(${test_name} PRIVATE Qt6::Test ${TEST_LIBS})
+    target_include_directories(${test_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME ${test_name} COMMAND ${test_name})
+    # Lets ctest run from any shell: Qt's DLLs are found and widget tests need no display.
+    set_tests_properties(${test_name} PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>;QT_QPA_PLATFORM=set:offscreen"
+    )
 endfunction()
 
 create_test(test_persistence
@@ -16,7 +21,7 @@ create_test(test_moves_deck_widget
 )
 create_test(test_repertoire_viewmodel
     SOURCES unit/presentation/test_repertoire_viewmodel.cpp unit/presentation/test_repertoire_viewmodel.h
-    LIBS csrt_presentation
+    LIBS csrt_presentation csrt_app
 )
 create_test(test_resources
     SOURCES unit/test_resources.cpp unit/test_resources.h

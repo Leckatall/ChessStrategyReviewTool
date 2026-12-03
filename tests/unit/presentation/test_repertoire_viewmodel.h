@@ -5,16 +5,17 @@
 #ifndef CHESSREPO_TEST_REPERTOIRE_VIEWMODEL_H
 #define CHESSREPO_TEST_REPERTOIRE_VIEWMODEL_H
 
+#include <memory>
 #include <QtTest/QtTest>
 
+#include "repertoire/repertoire.h"
+#include "session/session.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::test {
     class TestRepertoireViewmodel : public QObject {
         Q_OBJECT
     private slots:
-        void initTestCase();        // Runs once before all tests
-        void cleanupTestCase();     // Runs once after all tests
         void init();                // Runs before each test
         void cleanup();             // Runs after each test
 
@@ -27,8 +28,10 @@ namespace csrt::test {
         // TODO void testMoveClicked();
 
     private:
-
-        presentation::RepertoireViewModel* m_rep_viewmodel;
+        // Declared in this order so the view model is destroyed before the repertoire and session it references.
+        std::unique_ptr<domain::RepertoireData> m_repertoire;
+        std::unique_ptr<application::Session> m_session;
+        std::unique_ptr<presentation::RepertoireViewModel> m_rep_viewmodel;
     };
 }
 

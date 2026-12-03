@@ -28,7 +28,6 @@ void TestMovesDeckWidget::init() {
 
 void TestMovesDeckWidget::cleanup() {
     m_move_deck->show();
-    QTest::qWait(1000);
 }
 
 void TestMovesDeckWidget::testEmptyDeck() {
@@ -70,7 +69,7 @@ void TestMovesDeckWidget::testEmittingMove() {
     QSignalSpy spy(m_move_deck, &ui::MovesDeck::moveClicked);
     QTest::mouseClick(m_move_deck->getMoveCard(), Qt::LeftButton);
     QCOMPARE(spy.count(), 1);
-    QVERIFY(spy.takeFirst().at(0).value<domain::UCIMove>() == card1_move);
+    QVERIFY(spy.takeFirst().at(0).value<domain::MoveData>().uci == card1_move);
 }
 
 domain::MoveData TestMovesDeckWidget::createTestMoveData(const domain::UCIMove &move,

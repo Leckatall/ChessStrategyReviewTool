@@ -5,7 +5,6 @@
 #ifndef CHESSREPO_TEST_RESOURCES_H
 #define CHESSREPO_TEST_RESOURCES_H
 
-#include <QSvgRenderer>
 #include <QtTest/QtTest>
 
 namespace csrt::test {

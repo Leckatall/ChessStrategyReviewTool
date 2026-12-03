@@ -6,8 +6,7 @@
 
 #include <iostream>
 
-// DEPRECATED: include paths must not use "../".
-#include "../test_utils.h"
+#include "test_utils.h"
 namespace csrt::test {
     void TestRepertoirePersistence::initTestCase() {
     temp_dir = new QTemporaryDir();
@@ -42,26 +41,14 @@ void TestRepertoirePersistence::testSaveAndLoad() {
 }
 
 void TestRepertoirePersistence::testCaching() {
-    // Test that repeated loads use cache
+    // Saving caches the repertoire, so it still loads once its file is gone.
     auto repertoire = createTestRepertoire();
 
-    persistence->save_repertoire(repertoire);
+    QVERIFY(persistence->save_repertoire(repertoire));
+    QVERIFY(QFile::remove(temp_dir->filePath(QString::fromStdString(repertoire.header.name) + ".rep")));
 
-    // First load
-    auto start1 = std::chrono::high_resolution_clock::now();
-    auto loaded1 = persistence->get_repertoire(repertoire.header.name);
-    auto end1 = std::chrono::high_resolution_clock::now();
-
-    // Second load (should be cached)
-    auto start2 = std::chrono::high_resolution_clock::now();
-    auto loaded2 = persistence->get_repertoire(repertoire.header.name);
-    auto end2 = std::chrono::high_resolution_clock::now();
-
-    // Second load should be faster (assuming caching works)
-    auto duration1 = std::chrono::duration_cast<std::chrono::microseconds>(end1 - start1);
-    auto duration2 = std::chrono::duration_cast<std::chrono::microseconds>(end2 - start2);
-
-    QVERIFY(duration2 < duration1); // Cached version should be faster
+    // No event loop runs here, so the file watcher can't clear the cache before this load.
+    QCOMPARE(persistence->get_repertoire(repertoire.header.name), repertoire);
 }
 
 void TestRepertoirePersistence::testFileNotFound() {
