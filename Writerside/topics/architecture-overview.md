@@ -39,7 +39,7 @@ flowchart LR
     end
 
     ui --> presentation
-    presentation -- "driving ports" --> app
+    presentation -- "use-case ports" --> app
     tests_in -- "driving ports" --> app
     app --> domain
     lichess -. "implements driven ports" .-> app
@@ -74,12 +74,11 @@ A port is an interface that the core declares, describing a conversation with th
 
 ### Driving ports {id="driving-ports"}
 
-Driving ports are how the outside world asks the core to act. Driving adapters call them, and the core implements them.
+Presentation reaches the app layer exclusively through use-case ports. Each presenter receives interfaces that expose the commands, state reads and change notifications it needs. The session owns its state and announces changes within the app layer. [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md)
 
 | Port | Purpose |
 |---|---|
-| Use cases | One interface per user task, such as exploring the current position or editing the open repertoire. Each takes and returns plain request and result types. |
-| Session | Plays and undoes moves, and announces changes to what the user is working on, such as the current position and the open repertoire. |
+| Use cases | One interface per user task, such as exploring the current position or editing the open repertoire. Requests and results use plain types. |
 
 ### Driven ports {id="driven-ports"}
 
@@ -98,7 +97,7 @@ An adapter translates between a port and a particular technology.
 
 | Adapter | Side | Port | Technology |
 |---|---|---|---|
-| Presentation and UI | Driving | Use cases, session | Qt view models, item models and widgets |
+| Presentation and UI | Driving | Use cases | Qt view models, item models and widgets |
 | Lichess explorer client | Driven | Opening explorer | HTTP requests to the Lichess opening explorer API |
 | Repertoire storage | Driven | Repertoire repository | JSON files on disk |
 | Settings store | Driven | Settings | Local configuration files |
@@ -119,9 +118,9 @@ The composition root is described in [](layering-design.md#the-composition-root)
 
 When the user plays a move on the board:
 
-1. The UI reports the move, and its view model passes it to the session through a driving port.
-2. The session updates the current position and announces the change.
-3. The explorer view model, which listens to the session, asks the explore-position use case for the statistics of the new position.
+1. The UI reports the move, and the board view model calls the play-move use case.
+2. The use case asks the session to play the move. The session updates the current position and announces the change.
+3. The explorer view model receives the notification through the explore-position use case. It reads the current position and requests its statistics through that use case.
 4. The use case calls the opening-explorer port. At runtime this is the Lichess client, but the use case knows only the port.
 5. The result comes back through the port. The use case publishes it, and the explorer view model updates the table.
 
@@ -149,7 +148,7 @@ CSRT implements the hexagon as layers, each a static library.
 | Every dependency points into the core. The core never depends on an adapter. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
 | Driving and driven adapters never depend on each other. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
 | Ports are declared by the core, not by the adapters that implement them. | Planned (see [](layering-design.md#where-interfaces-live)) |
-| Driving adapters reach the core only through its driving ports. | Planned (see [](layering-design.md#related-decisions)) |
+| Presentation accesses the app layer only through use cases, including commands, state reads and change subscriptions. | [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) |
 | Every piece of shared state has one owner, and only that owner changes it. | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | The composition root only constructs and connects objects. | [ADR-0002](0002-keep-the-composition-root-free-of-application-behaviour.md) |
 | The composition root is a library, so other executables can reuse it. | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |

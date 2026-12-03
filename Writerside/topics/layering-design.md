@@ -4,7 +4,7 @@
 
 This topic describes how ChessStrategyReviewTool (CSRT) is divided into layers, which way dependencies point, where interfaces and state live, and how the layers work together at runtime. It is written for anyone deciding where a piece of code belongs.
 
-> **Status: partly decided.** This is the target design, and the code does not follow it yet (see [](#today-vs-design)). The layers and dependency rules are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md), and single ownership of shared state in [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md). The other decisions this design depends on have not yet been recorded as ADRs (see [](#related-decisions)), and one is still open: [](#qt-usage-per-layer).
+> **Status: partly decided.** This topic describes the target design. See [](#today-vs-design) for the work that remains and [](#related-decisions) for accepted decisions, planned decisions and open questions.
 {style="note"}
 
 ## The layers {id="the-layers"}
@@ -24,7 +24,7 @@ CSRT has five layers and one entry component.
 
 ## Dependency rules {id="dependency-rules"}
 
-These rules, and the layers above, are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
+The layers and dependency directions are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md). [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) defines how presentation accesses app.
 
 ```mermaid
 flowchart BT
@@ -43,6 +43,7 @@ An arrow means "depends on": the layer at the tail may include headers from, and
 3. **UI depends only on presentation.** It reaches application behaviour through its presenters, never directly.
 4. **Only main depends on data.** Main constructs the data-layer adapters and hands them to the app layer through its ports.
 5. **No layer depends on main.** Main is built as the `csrt_root` library, which only executables link: `csrt`, and tools in this repository such as a screenshot tool.
+6. **Presentation reaches app only through use cases.** This covers commands, reads of session state, and subscriptions to change notifications. Each presenter receives use-case interfaces that expose the app capabilities it needs.
 
 ## What the app layer contains {id="what-the-app-layer-contains"}
 
@@ -51,7 +52,7 @@ The app layer is the hub of the design, and the layer most often misunderstood, 
 It contains:
 
 - **Use cases.** Each coordinates domain objects to carry out one user task, such as exploring the current position, editing the open repertoire, or managing the repertoire library. Business rules stay in the domain; use cases only orchestrate.
-- **Driving ports.** These are the use-case and session interfaces that presentation calls.
+- **Driving ports.** These are the use-case interfaces that presentation uses to issue commands, read state and subscribe to changes.
 - **Driven ports.** These are the interfaces the application needs from outside, such as an opening explorer, a repertoire repository and settings. The app layer declares them and the data layer implements them.
 - **Boundary data.** Each use case owns its own request and result types. They are plain and free of framework types. Domain value types can cross boundaries directly, because every layer depends on the domain.
 - **The session** (see [](#where-state-lives)).
@@ -69,8 +70,7 @@ It does not contain:
 
 | Interface | Declared in | Implemented or used by |
 |---|---|---|
-| Use-case interfaces and their request and result types | App | Called by presentation |
-| Session interface | App | Observed by presentation |
+| Use-case interfaces and their request and result types | App | Used by presentation for commands, state reads and change subscriptions |
 | Opening explorer, repertoire repository, settings (driven ports) | App | Implemented by data |
 | View interfaces, if presenters use Passive View | Presentation | Implemented by widgets in UI |
 | Domain value types | Domain | Used by every layer |
@@ -98,7 +98,7 @@ The session belongs in the app layer:
 - It isn't domain. It holds domain values, but "which repertoire is open" and "has it been saved" are not chess rules.
 - It isn't presentation. The board, explorer and repertoire panels all share it. If one presenter owned it, the others would depend on that presenter.
 
-Qt item models adapt session state; they never keep their own copy of it. When the session changes, the models announce the change and the views repaint.
+Qt item models adapt session state without storing a separate copy. The session announces changes to the state it owns. Presentation receives those notifications through use cases, and the models announce the resulting changes so the views repaint.
 
 ## How app coordinates layers that depend on it {id="how-app-coordinates"}
 
@@ -106,15 +106,15 @@ Data and presentation both depend on app, yet app runs workflows that involve bo
 
 | Interaction | Direction of the call | Direction of the dependency | How |
 |---|---|---|---|
-| Presentation asks app to do something | presentation → app | presentation → app | Presentation calls a use-case or session interface. Both point the same way. |
+| Presentation issues a command or reads state | presentation → app | presentation → app | Presentation calls a use-case interface that exposes the operation. |
 | App needs something from outside | app → data | **data → app** | App calls a port it declared. A data-layer adapter implements it. App never names the adapter. |
-| App tells presentation that something changed | app → presentation | **presentation → app** | Presentation observes app, by subscribing to the session's notifications or by passing in an output interface that app declares. App doesn't know who is listening. |
+| App tells presentation that something changed | app → presentation | **presentation → app** | The state owner announces the change, and presentation subscribes through a use-case interface. The notification mechanism is open. |
 
 ### Example: the user plays a move on the board
 
-1. The board widget reports the user's move. The board presenter asks the session to play it (presentation → app).
-2. The session updates the current line and announces that the position changed (app → presentation, through observation).
-3. The explorer presenter, which subscribed to that notification, asks the explore-opening use case for the new position (presentation → app).
+1. The board widget reports the user's move. The board presenter calls the play-move use case, which asks the session to play it (presentation → app).
+2. The session updates the current line and announces that the position changed. The explorer presenter receives the notification through the explore-position use case (app → presentation, through observation).
+3. The explorer presenter reads the current position and requests its statistics through the explore-position use case (presentation → app).
 4. The use case calls the opening-explorer port (app → port). At runtime the port is the Lichess adapter in data, but the use case knows only the interface.
 5. The adapter makes the request and delivers the result back through the port. The use case checks that the request is still the current one and publishes the result (app → presentation, through observation).
 6. The explorer presenter updates its item model, and the table repaints.
@@ -144,9 +144,9 @@ What stays out of the root:
 | Concern | Belongs in |
 |---|---|
 | Layout, docks, menus, toolbars, status bar | The main window (UI) |
-| Reactions between features, such as "the board moved, so the explorer refreshes" | The session. Presenters subscribe to it themselves |
+| Reactions between features, such as "the board moved, so the explorer refreshes" | The session announces changes it owns. Presenters subscribe through their use cases and handle the updates. |
 | Reading settings, paths and tokens | Data-layer adapters behind the settings port |
-| Commands such as New, Open, Save, Undo and Redo | `QAction`s in the main window, connected to presenters and the session's undo history |
+| Commands such as New, Open, Save, Undo and Redo | `QAction`s in the main window invoke presenters, which call the corresponding use cases. |
 
 Tests don't reuse the production root. Each test builds the small object graph it needs, using fakes from `tests/support/`.
 
@@ -167,7 +167,7 @@ Tools that need the whole application, such as a screenshot tool, link `csrt_roo
 
 Option A is recommended. Qt's undo framework and signals fit the session naturally. The risk this design guards against is not Qt in the app layer; it is the app layer depending on outer layers.
 
-The same decision settles how changes cross the app boundary: callbacks or futures on ports, and notifications from the session.
+The choice of mechanism for delivering change notifications through use-case interfaces is also open.
 
 ## How the rules are enforced {id="how-the-rules-are-enforced"}
 
@@ -193,6 +193,10 @@ Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-
 
 - `RepertoireViewModel` changes the open repertoire through a reference into `RepertoireService`, rather than through its owner.
 
+Nonconforming debt under [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md):
+
+- `BoardTableViewModel` calls `Session::playMove` directly, and `ExplorerViewModel` subscribes directly to `Session::positionChanged`.
+
 Differences that will become nonconforming debt once the matching ADR is accepted:
 
 - Domain headers include Qt only for `Q_DECLARE_METATYPE`.
@@ -209,10 +213,10 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 | Interfaces are declared by the layer that uses them | [](#where-interfaces-live) | Planned |
 | The build enforces layer dependencies | [](#how-the-rules-are-enforced) | Planned |
 | Which Qt modules each layer may use | [](#qt-usage-per-layer) | Open |
-| How changes propagate across the app boundary | [](#qt-usage-per-layer) | Open |
+| Which mechanism delivers change notifications through use cases | [](#qt-usage-per-layer) | Open |
 | One source of truth for every piece of shared state | [](#where-state-lives) | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | Session state lives in an app-layer session; screen state stays in presentation | [](#where-state-lives) | Planned |
-| Presentation reaches application behaviour only through use cases | [](#what-the-app-layer-contains) | Planned |
+| Presentation issues commands, reads app state and subscribes to app changes only through use cases | [](#dependency-rules), [](#how-app-coordinates) | [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) |
 
 ## References {id="references"}
 
