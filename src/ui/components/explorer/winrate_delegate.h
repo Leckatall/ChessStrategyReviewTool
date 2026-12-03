@@ -11,6 +11,7 @@ namespace csrt::domain {
 }
 
 // TODO: Use stats painter
+// DEPRECATED: declared outside namespace csrt::ui.
 class WinrateDelegate : public QStyledItemDelegate {
 public:
     explicit WinrateDelegate(QObject *parent = nullptr): QStyledItemDelegate(parent) {

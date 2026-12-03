@@ -21,6 +21,7 @@ namespace csrt::data {
         emit repertoireLoaded();
     }
 
+    // DEPRECATED: changes the open repertoire without announcing it (ADR-0003).
     void RepertoireService::editHeader(domain::Header new_header) {
         if (m_current_repertoire.header.name != new_header.name) {
             qDebug() << "Cannot change header name";

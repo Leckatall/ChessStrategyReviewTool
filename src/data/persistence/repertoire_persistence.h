@@ -15,6 +15,7 @@
 class QFile;
 
 namespace csrt::data {
+    // DEPRECATED: implements no app-layer port, so presentation depends on this class (ADR-0001 debt).
     class RepertoirePersistence : public QObject {
         Q_OBJECT
 
@@ -24,6 +25,7 @@ namespace csrt::data {
 
         explicit RepertoirePersistence(QObject *parent = nullptr): RepertoirePersistence("../../../persistence/", parent) {}
 
+        // DEPRECATED: changes the repertoire list without announcing it (ADR-0003).
         void updateRepertoireList();
 
         [[nodiscard]] std::vector<std::string> get_repertoire_list() const { return m_repertoire_list; }
@@ -32,6 +34,7 @@ namespace csrt::data {
 
         domain::RepertoireData get_repertoire(const std::string &name);
 
+        // DEPRECATED: replaces the repertoire list without announcing it (ADR-0003).
         void setRepertoireDir(const std::string &dir) { m_directory = dir; updateRepertoireList(); }
 
     public slots:

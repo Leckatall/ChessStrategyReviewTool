@@ -22,6 +22,7 @@ namespace csrt::data {
                 this, &RepertoirePersistence::onDirectoryChanged);
     }
 
+    // DEPRECATED: changes a stored repertoire without announcing it (ADR-0003).
     bool RepertoirePersistence::save_repertoire(const domain::RepertoireData &repertoire, const bool overwrite) {
         QFile file(m_directory.data() + QString::fromStdString(repertoire.header.name) + ".rep");
         if (overwrite && file.exists()) {

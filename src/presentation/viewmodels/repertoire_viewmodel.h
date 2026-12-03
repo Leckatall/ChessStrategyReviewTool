@@ -11,6 +11,7 @@
 #include "session/session.h"
 #include "types/collections.h"
 
+// DEPRECATED: unused declaration of a data-layer class in presentation (ADR-0001).
 namespace csrt::data {
     class RepertoirePersistence;
 }
@@ -20,6 +21,8 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
+        // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         explicit RepertoireViewModel(domain::RepertoireData& repertoire, application::Session &session,
                                      QObject *parent = nullptr);
 
@@ -48,7 +51,9 @@ namespace csrt::presentation {
         void refreshMoveList();
 
     private:
+        // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
         domain::RepertoireData& m_repertoire;
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         application::Session &m_session;
     };
 }

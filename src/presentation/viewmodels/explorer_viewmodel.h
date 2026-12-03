@@ -9,7 +9,9 @@
 #include <QString>
 #include <qtypes.h>
 
+// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 #include "explorer/lichess_explorer_service.h"
+// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 #include "persistence/repertoire_persistence.h"
 #include "models/explorer_tblmodel.h"
 #include "session/session.h"
@@ -25,6 +27,8 @@ namespace csrt::presentation {
         //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
 
     public:
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         explicit ExplorerViewModel(data::LichessExplorerService &service,
                                    data::RepertoirePersistence &persistence,
                                    application::Session &session,
@@ -36,6 +40,7 @@ namespace csrt::presentation {
         [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
         [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
 
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         [[nodiscard]] domain::FEN fen() const { return m_session.board().fen(); }
 
     public slots:
@@ -74,8 +79,11 @@ namespace csrt::presentation {
 
         void updatePositionSummary(const domain::PositionStats &position);
 
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         data::LichessExplorerService &m_service;
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         data::RepertoirePersistence &m_persistence;
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         application::Session &m_session;
         TableModel m_tableModel;
 

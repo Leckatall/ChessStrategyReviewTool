@@ -8,6 +8,7 @@
 #include "types/fen.h"
 #include "types/uci_move.h"
 
+// DEPRECATED: declared outside namespace csrt::domain.
 namespace csrt::utils {
     inline domain::FEN resultOfMove(const domain::FEN &fen, const domain::UCIMove &move) {
         chess::Board board(fen);

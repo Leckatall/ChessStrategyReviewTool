@@ -5,6 +5,7 @@
 #ifndef CHESSREPO_COLLECTIONS_H
 #define CHESSREPO_COLLECTIONS_H
 #include "uci_move.h"
+// DEPRECATED: include by path from the layer folder: "types/position/position_stats.h".
 #include "position/position_stats.h"
 
 namespace csrt::domain {

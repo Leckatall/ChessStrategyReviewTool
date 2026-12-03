@@ -11,6 +11,7 @@
 #include "repertoire_persistence.h"
 
 namespace csrt::data {
+    // DEPRECATED: a use case that lives in data; it belongs in app (ADR-0001 debt).
     class RepertoireService : public QObject {
         Q_OBJECT
 
@@ -23,6 +24,7 @@ namespace csrt::data {
 
         [[nodiscard]] QStringList getRepertoireList() { return m_repertoire_title_list; }
 
+        // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
         domain::RepertoireData *getRepertoire() { return &m_current_repertoire; }
 
     public slots:
@@ -46,6 +48,7 @@ namespace csrt::data {
         void initConnections();
 
         RepertoirePersistence &m_persistence;
+        // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire (ADR-0003).
         domain::RepertoireData m_current_repertoire;
 
         QStringList m_repertoire_title_list;

@@ -13,6 +13,7 @@ class TestRepertoireSelectionWidget : public QObject {
 private:
     csrt::domain::RepertoireData testRepertoireData;
     QTemporaryDir *temp_dir;
+    // DEPRECATED: a UI test builds data-layer classes, but UI depends only on presentation (ADR-0001 debt).
     csrt::data::RepertoirePersistence* m_repertoirePersistence;
     csrt::data::RepertoireService *m_repertoireService;
     csrt::presentation::RepertoireSelectionViewmodel* m_viewmodel;

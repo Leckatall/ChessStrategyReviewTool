@@ -4,6 +4,7 @@
 
 #include "explorer_viewmodel.h"
 
+// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 using namespace csrt::data;
 
 namespace csrt::presentation {
@@ -24,6 +25,7 @@ namespace csrt::presentation {
         // Might cause an issue because of the using namespace if the signal don't put the redundant namespace before the class
         // Connect to service outputs
 
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         connect(&m_tableModel, &TableModel::moveClicked,
                 this, [this](const domain::UCIMove &uci) {
                     m_session.playMove(uci);
@@ -31,6 +33,7 @@ namespace csrt::presentation {
         connect(&m_session, &application::Session::positionChanged,
                 this, &ExplorerViewModel::onPositionChanged);
 
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         connect(this, &ExplorerViewModel::fenChanged, &m_service, &LichessExplorerService::fetch_opening_data);
         connect(&m_service, &LichessExplorerService::gotOpeningGraph,
                 this, &ExplorerViewModel::onGotPositionData);
@@ -56,6 +59,7 @@ namespace csrt::presentation {
         setErrorMessage({});
         setLoading(true);
 
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         m_service.fetch_opening_data(current);
     }
 

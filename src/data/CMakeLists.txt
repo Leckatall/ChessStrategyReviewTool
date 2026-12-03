@@ -11,6 +11,7 @@ add_library(csrt_data STATIC
     # Persistence
     persistence/QJson_parser.cpp
     persistence/QJson_parser.h
+    # DEPRECATED: RepertoireService is a use case and belongs in app (ADR-0001 debt).
     persistence/repertoire_service.cpp
     persistence/repertoire_service.h
     persistence/repertoire_persistence.cpp

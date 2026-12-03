@@ -5,6 +5,7 @@
 #include "board_table_viewmodel.h"
 
 namespace csrt::presentation {
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     BoardTableViewModel::BoardTableViewModel(application::Session &session, QObject *parent)
         : QObject(parent),
           m_session(session),
@@ -14,6 +15,7 @@ namespace csrt::presentation {
         initConnections();
     }
 
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void BoardTableViewModel::makeUciMove(const domain::UCIMove &uci) {
         m_session.playMove(uci);
     }
@@ -36,16 +38,19 @@ namespace csrt::presentation {
         m_boardProxyModel.flip();
     }
 
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void BoardTableViewModel::undoMove() {
         m_session.undoMove();
     }
 
     // The table model keeps a copy of the board for display; replace it whenever the session's board changes.
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void BoardTableViewModel::onPositionChanged() {
         m_boardTblModel.clear_selection();
         m_boardTblModel.set_state(m_session.board());
     }
 
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void BoardTableViewModel::initConnections() {
         connect(&m_session, &application::Session::positionChanged,
                 this, &BoardTableViewModel::onPositionChanged);

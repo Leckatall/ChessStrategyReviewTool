@@ -7,6 +7,7 @@
 #include <QTableView>
 #include <qtmetamacros.h>
 
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
 #include "models/datatypes.h"
 
 namespace csrt::ui{

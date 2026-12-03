@@ -12,8 +12,10 @@
 
 #include "chess/board.h"
 #include "types/uci_move.h"
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
 #include "models/datatypes.h"
 
+// DEPRECATED: declared outside namespace csrt::presentation.
 struct SquareData {
     csrt::domain::PieceType piece;
     bool isLight;

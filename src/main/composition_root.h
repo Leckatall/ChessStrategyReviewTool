@@ -33,6 +33,7 @@ namespace csrt::root {
         // so every object outlives everything that refers to it. None is given a Qt parent.
         data::LichessExplorerService m_lichessApi;
         data::RepertoirePersistence m_repertoirePersistence;
+        // DEPRECATED: the open repertoire is a bare value with no owning class to change and announce it (ADR-0003).
         domain::RepertoireData m_repertoire;
 
         application::Session m_session;

@@ -16,6 +16,7 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         explicit BoardTableViewModel(application::Session &session, QObject *parent = nullptr);
 
         BoardProxyTblModel *boardProxyModel() { return &m_boardProxyModel; }
@@ -35,6 +36,7 @@ namespace csrt::presentation {
     private:
         void initConnections();
 
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         application::Session &m_session;
         //TODO: WHY IS ALL THE BOARD LOGIC IN THIS STUPID TABLE MODEL
         BoardTblModel m_boardTblModel;

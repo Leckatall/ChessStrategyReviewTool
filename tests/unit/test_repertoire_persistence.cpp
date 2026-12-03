@@ -6,6 +6,7 @@
 
 #include <iostream>
 
+// DEPRECATED: include paths must not use "../".
 #include "../test_utils.h"
 namespace csrt::test {
     void TestRepertoirePersistence::initTestCase() {

@@ -9,6 +9,7 @@
 #include <QMap>
 #include <QString>
 
+// DEPRECATED: declared outside namespace csrt::data.
 inline QMap<QString, QString> loadEnv(const QString &filePath)
 {
     QMap<QString, QString> vars;

@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "types/position/position_graph.h"
+// DEPRECATED: unused include of a data-layer header (ADR-0001).
 #include "explorer/lichess_request_builder.h"
 
 namespace csrt::domain {

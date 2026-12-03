@@ -8,8 +8,10 @@
 #include <QtTest/QtTest>
 #include <qtemporarydir.h>
 
+// DEPRECATED: a presentation test depends on data (ADR-0001 debt).
 #include "persistence/repertoire_persistence.h"
 #include "viewmodels/repertoire_selection_viewmodel.h"
+// DEPRECATED: include paths must not use "../".
 #include "../../test_utils.h"
 
 namespace csrt::test {

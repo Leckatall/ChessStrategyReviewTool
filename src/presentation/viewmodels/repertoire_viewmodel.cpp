@@ -7,6 +7,7 @@
 #include <iostream>
 
 namespace csrt::presentation {
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     RepertoireViewModel::RepertoireViewModel(domain::RepertoireData &repertoire, application::Session &session,
                                              QObject *parent)
         : QObject(parent),
@@ -17,6 +18,7 @@ namespace csrt::presentation {
         refreshMoveList();
     }
 
+    // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
     void RepertoireViewModel::setRepertoire(
         const domain::RepertoireData &repertoire) {
         m_repertoire = repertoire;
@@ -24,6 +26,8 @@ namespace csrt::presentation {
         emit repertoireChanged();
     }
 
+    // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     bool RepertoireViewModel::addNextMove(const domain::MoveData &move) {
         if (m_repertoire.data.addMoveFromNode(m_session.board().fen(), move.uci, move.stats)) {
             // The session announces the new position, which refreshes the move list.
@@ -33,6 +37,8 @@ namespace csrt::presentation {
         return false;
     }
 
+    // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     bool RepertoireViewModel::removeMove(const domain::MoveData &move) {
         const auto current_node = m_repertoire.data.getNode(m_session.board().fen());
         const int starting_edge_count = current_node->edgeCount();
@@ -51,6 +57,7 @@ namespace csrt::presentation {
         return false;
     }
 
+    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void RepertoireViewModel::refreshMoveList() {
         const domain::FEN fen = m_session.board().fen();
         QList<domain::MoveData> move_data_list{};

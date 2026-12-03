@@ -4,6 +4,7 @@
 
 #include "test_repertoire_viewmodel.h"
 
+// DEPRECATED: include paths must not use "../".
 #include "../../test_utils.h"
 #include "types/collections.h"
 

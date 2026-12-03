@@ -8,10 +8,12 @@
 #include <QWidget>
 #include <utility>
 
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
 #include "models/datatypes.h"
 #include "models/explorer_tblmodel.h"
 
 
+// DEPRECATED: declared outside namespace csrt::ui.
 class StatsPainter {
 public:
     static void paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats);
@@ -37,6 +39,7 @@ private:
     static void draw_segment_text(QPainter *painter, const QRect &rect, const QString &text, const QColor &color);
 };
 
+// DEPRECATED: declared outside namespace csrt::ui.
 class StatsWidget : public QWidget {
     Q_OBJECT
 

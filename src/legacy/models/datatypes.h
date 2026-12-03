@@ -11,7 +11,7 @@
 #include <utility>
 #include "chess.hpp"
 
-// DEPRECATED
+// DEPRECATED: these types sit outside the layers (ADR-0001). Use csrt::domain types instead.
 namespace csrt::models {
     // Move to presentation
 

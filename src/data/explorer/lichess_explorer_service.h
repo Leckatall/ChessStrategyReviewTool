@@ -11,10 +11,12 @@
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
 #include "types/fen.h"
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
 #include "models/datatypes.h"
 #include "types/position/position_graph.h"
 
 namespace csrt::data {
+// DEPRECATED: implements no app-layer port, so presentation depends on this class (ADR-0001 debt).
 class LichessExplorerService : public QObject {
     Q_OBJECT
 

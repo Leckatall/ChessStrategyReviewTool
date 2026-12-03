@@ -15,6 +15,8 @@ namespace csrt::domain {
 }
 
 namespace csrt::domain {
+    // DEPRECATED: unused. View models call data::LichessExplorerService directly instead of going through a port
+    // (ADR-0001 debt).
     struct IExplorerService {
         virtual ~IExplorerService() = default;
 

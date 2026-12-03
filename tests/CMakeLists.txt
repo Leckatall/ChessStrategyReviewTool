@@ -26,6 +26,8 @@ create_test(test_square_primitive
     SOURCES unit/domain/test_square_primitive.cpp unit/domain/test_square_primitive.h
     LIBS csrt_domain
 )
+# DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer
+# class (ADR-0001 debt).
 # The test builds a RepertoirePersistence for the view model, so it names data types directly.
 create_test(test_repertoire_selection_viewmodel
     SOURCES unit/presentation/test_repertoire_selection_viewmodel.cpp unit/presentation/test_repertoire_selection_viewmodel.h

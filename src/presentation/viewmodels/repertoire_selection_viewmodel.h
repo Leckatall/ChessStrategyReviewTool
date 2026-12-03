@@ -6,7 +6,9 @@
 #define CHESSREPO_REPERTOIRE_SELECTION_VIEWMODEL_H
 #include <QObject>
 
+// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 #include "persistence/repertoire_persistence.h"
+// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 #include "persistence/repertoire_service.h"
 
 namespace csrt::presentation {
@@ -14,6 +16,7 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         explicit RepertoireSelectionViewmodel(data::RepertoireService &persistence,
                                               QObject *parent = nullptr);
 
@@ -40,6 +43,7 @@ namespace csrt::presentation {
     private:
         void initConnections();
 
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         data::RepertoireService &m_service;
     };
 }

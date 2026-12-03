@@ -118,6 +118,7 @@ namespace csrt::domain {
         bool operator==(const PositionGraph &other) const;
         void operator<<(const PositionGraph &other);
     private:
+        // DEPRECATED: copies of a graph share these nodes, so changing a copy changes the original (ADR-0003).
         std::unordered_map<PositionKey, PositionNode* > m_nodes{};
         PositionKey m_rootKey{};
     };
