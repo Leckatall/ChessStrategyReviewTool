@@ -1,33 +1,23 @@
 # Architecture conformance roadmap
+<show-structure depth="2"/>
 
-CSRT is moving towards the architecture described in [](layering-design.md). The roadmap identifies existing violations, restores the tests, and establishes working examples of both kinds of port before regular feature development begins. Qt usage in app and the mechanism for delivering change notifications through use cases remain open.
+This checklist tracks CSRT’s migration to the [layered architecture](layering-design.md).
 
-<timeline>
-    <item title="1. Tag non-conforming code">
-        <p>Review the code and build configuration against the accepted architecture conventions. Mark every violation with the existing <code>DEPRECATED</code> convention so contributors can recognise code that still needs to change.</p>
-        <p><emphasis>Complete when</emphasis> the review has covered the codebase and every identified violation is tagged.</p>
-    </item>
-    <item title="2. Restore the test base">
-        <p>Repair the existing test suite so it can serve as a baseline for the migration.</p>
-        <p><emphasis>Complete when</emphasis> the test suite builds, runs and passes.</p>
-    </item>
-    <item title="3. Build and test the first driven port">
-        <p>Establish the pattern for an app-layer operation that needs an external adapter. Use the opening explorer as the first example. The app requests opening statistics through a port it owns, and a data-layer adapter implements that port.</p>
-        <p><emphasis>Complete when</emphasis> the app exercises the port and app-layer tests verify the behaviour with a fake explorer, without widgets or network access.</p>
-    </item>
-    <item title="4. Build the first use-case port for presentation">
-        <p>Give a presenter a use-case port for one workflow, such as playing a move. Expose the commands, state reads and change notifications that the presenter needs for that workflow through use cases.</p>
-        <p><emphasis>Complete when</emphasis> a presenter uses the port through a working desktop workflow.</p>
-    </item>
-    <item title="5. Migrate presentation and data to app-owned ports">
-        <p>Migrate presentation's app commands, state reads and change subscriptions to use-case ports under <a href="0005-reach-the-app-layer-only-through-use-cases.md">ADR-0005</a>. Move direct session access from data behind app-owned driven ports. The session owns its state and announces changes from inside the app layer.</p>
-        <p><emphasis>Complete when</emphasis> presentation accesses app exclusively through use cases, data adapters interact with app through driven ports, and all direct communication and build dependencies between presentation and data have been removed.</p>
-    </item>
-    <item title="6. Resolve the remaining tagged violations">
-        <p>Fix or remove the remaining non-conforming code and build dependencies. Remove each architecture-related <code>DEPRECATED</code> tag once the underlying violation is resolved.</p>
-        <p><emphasis>Complete when</emphasis> all tagged architecture violations are resolved, their tags are gone, and the test suite still passes.</p>
-    </item>
-    <item title="7. Begin regular feature development">
-        <p>Use the working ports and their tests as examples when adding features to the codebase.</p>
-    </item>
-</timeline>
+## Migration checklist {id="migration-checklist"}
+
+- ☑ **Tag known architecture violations.** The code and build review marked identified violations with `DEPRECATED` in `c8fdbe0`.
+- ☑ **Restore the test baseline.** Commit `1a5851a` repaired the suite. The build and all six registered CTest tests passed on 3 December 2026. The repertoire creation test case remains disabled because the service can write an unnamed `.rep` file.
+- ☐ **Build and test the first driven port using the opening explorer.** Have app request opening statistics through a port it owns, with a data-layer adapter implementing it. Verify the behaviour in app-layer tests with a fake explorer, without widgets or network access.
+- ☐ **Build the first use-case port for presentation.** Expose the commands, state reads and change notifications a presenter needs for one workflow, such as playing a move. Verify that the presenter uses the port in a working desktop workflow.
+- ☐ **Migrate presentation and data to app-owned ports.** Route all presentation commands, state reads and change subscriptions through use cases under [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md). Route data adapters’ interactions with app through app-owned driven ports. Keep state ownership and change announcements in the app session. Remove all direct communication and build dependencies between presentation and data.
+- ☐ **Resolve the remaining tagged violations.** Fix or remove the non-conforming code and build dependencies, remove each architecture-related `DEPRECATED` tag once its violation is resolved, and verify that the test suite still passes.
+- ☐ **Begin regular feature development.** Use the working ports and their tests as examples when adding features.
+
+{type="none"}
+
+## Open design decisions {id="open-design-decisions"}
+
+- Decide how much Qt the app layer can use.
+- Choose how use cases deliver change notifications.
+
+Both decisions are tracked in the [layering design](layering-design.md#qt-usage-per-layer).
