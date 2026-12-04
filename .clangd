@@ -1,4 +1,4 @@
 CompileFlags:
-  CompilationDatabase: build
+  CompilationDatabase: build/debug
   Add:
     - --target=x86_64-w64-mingw32

@@ -6,4 +6,14 @@ A Qt Widgets desktop app for building and reviewing chess opening repertoires, w
 
 Requires CMake 3.21+, a C++20 compiler and Qt 6 (Core, Gui, Widgets, Network, Svg, Test). [chess-library](https://github.com/Disservin/chess-library) is downloaded at configure time.
 
+Build configurations are [CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) (`debug` and `release`, using Ninja). Set the `QT_ROOT` environment variable to your Qt kit folder (e.g. `C:/Qt/6.12.0/mingw_64`), make sure your compiler and Ninja are on `PATH` (an IDE's toolchain counts), then:
+
+```shell
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+```
+
+Put presets for your own machine in `CMakeUserPresets.json`, which is not committed.
+
 The Lichess explorer needs an API token: copy `.env.default` to `.env` and fill it in.
