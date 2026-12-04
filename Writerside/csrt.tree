@@ -9,6 +9,7 @@
     <toc-element topic="overview.md"/>
     <toc-element topic="architecture-overview.md"/>
     <toc-element topic="layering-design.md"/>
+    <toc-element topic="opening-explorer.md"/>
     <toc-element topic="architecture-conformance-roadmap.md"/>
     <toc-element toc-title="Architecture decisions">
         <toc-element topic="0001-organise-csrt-into-layers-whose-dependencies-point-inward.md"/>

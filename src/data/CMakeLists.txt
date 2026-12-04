@@ -23,13 +23,12 @@ add_library(csrt_data STATIC
     utils/env_loader.h
 )
 
-# Data depends on app (ADR-0001), and reaches the domain through it. Nothing in data uses app yet.
+# Data depends on app (ADR-0001), and reaches the domain through it. LichessExplorerService implements app's
+# OpeningExplorer port.
 target_link_libraries(csrt_data PUBLIC
     Qt6::Core
     Qt6::Network  # lichess_explorer_service.h holds a QNetworkAccessManager
     csrt_app
-    # DEPRECATED: lichess_explorer_service.h still includes models/datatypes.h.
-    csrt_legacy_models
 )
 
 target_include_directories(csrt_data PUBLIC

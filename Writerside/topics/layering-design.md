@@ -183,7 +183,7 @@ The current code differs from this design in the following ways.
 Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
 - Presentation links data, so UI can see it too.
-- View models depend on the concrete Lichess and persistence classes. The existing explorer interface is unused.
+- View models depend on the concrete persistence class.
 - `RepertoireService`, a use case, lives in data.
 
 Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md):

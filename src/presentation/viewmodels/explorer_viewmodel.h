@@ -10,11 +10,11 @@
 #include <qtypes.h>
 
 // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-#include "explorer/lichess_explorer_service.h"
-// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
 #include "persistence/repertoire_persistence.h"
 #include "models/explorer_tblmodel.h"
 #include "session/session.h"
+#include "types/position/position_moves.h"
+#include "usecases/explore_position.h"
 
 namespace csrt::presentation {
     class ExplorerViewModel : public QObject {
@@ -29,7 +29,7 @@ namespace csrt::presentation {
     public:
         // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-        explicit ExplorerViewModel(data::LichessExplorerService &service,
+        explicit ExplorerViewModel(application::ExplorePosition &explorePosition,
                                    data::RepertoirePersistence &persistence,
                                    application::Session &session,
                                    QObject *parent = nullptr);
@@ -59,14 +59,12 @@ namespace csrt::presentation {
 
         void positionSummaryChanged();
 
-        void fenChanged(domain::FEN fen);
-
     private slots:
         // Connected to the session
         void onPositionChanged();
 
-        // Connected to the service
-        void onGotPositionData(const domain::PositionGraph &position);
+        // Connected to the explore-position use case
+        void onExplored(const csrt::domain::PositionMoves &position);
 
         void onNetworkError(const QString &message);
 
@@ -79,8 +77,7 @@ namespace csrt::presentation {
 
         void updatePositionSummary(const domain::PositionStats &position);
 
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-        data::LichessExplorerService &m_service;
+        application::ExplorePosition &m_explorePosition;
         // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
         data::RepertoirePersistence &m_persistence;
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).

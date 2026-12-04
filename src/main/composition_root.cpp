@@ -17,7 +17,8 @@ namespace csrt::root {
     }
 
     CompositionRoot::CompositionRoot()
-        : m_explorerVM(m_lichessApi, m_repertoirePersistence, m_session),
+        : m_explorePosition(m_lichessApi),
+          m_explorerVM(m_explorePosition, m_repertoirePersistence, m_session),
           m_repertoireVM(m_repertoire, m_session),
           m_boardVM(m_session),
           m_mainWindow(&m_boardVM, &m_explorerVM, &m_repertoireVM) {

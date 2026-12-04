@@ -2,6 +2,13 @@
 add_library(csrt_app STATIC
     session/session.cpp
     session/session.h
+
+    # Ports
+    ports/opening_explorer.h
+
+    # Use cases
+    usecases/explore_position.cpp
+    usecases/explore_position.h
 )
 
 target_link_libraries(csrt_app PUBLIC

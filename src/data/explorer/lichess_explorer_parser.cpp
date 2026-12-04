@@ -9,9 +9,7 @@
 #include <QJsonObject>
 
 #include "types/fen.h"
-#include "types/position/position_graph.h"
 #include "types/position/position_stats.h"
-#include "utils/chess.h"
 
 using namespace csrt::data;
 using namespace csrt::domain;
@@ -34,19 +32,19 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
     return PositionStats{games, white_wins, draws, black_wins};
 }
 
-void LichessExplorerParser::addMoveEdge(PositionGraph &graph, const FEN &start_fen, const QJsonObject &moveInfo) {
-    const UCIMove uci(moveInfo.value("uci").toString().toStdString());
-    const FEN result_fen = csrt::utils::resultOfMove(start_fen, uci);
-    graph.addEdge(graph.getRootKey(), {PositionKey(result_fen), parseStats(moveInfo)}, uci, "");
+MoveData LichessExplorerParser::parseMove(const QJsonObject &moveInfo) {
+    return MoveData{UCIMove(moveInfo.value("uci").toString().toStdString()), parseStats(moveInfo)};
 }
 
-PositionGraph LichessExplorerParser::handle_reponse(const FEN &fen, const QByteArray &response) {
+PositionMoves LichessExplorerParser::parseResponse(const FEN &fen, const QByteArray &response) {
     const auto root = QJsonDocument::fromJson(response).object();
 
-    PositionGraph graph(PositionKey(fen), parseStats(root));
-    for (const auto &move : root.value("moves").toArray()) {
-        addMoveEdge(graph, fen, move.toObject());
+    PositionMoves position{fen, parseStats(root), {}};
+    const auto moves = root.value("moves").toArray();
+    position.moves.reserve(moves.size());
+    for (const auto &move : moves) {
+        position.moves.push_back(parseMove(move.toObject()));
     }
 
-    return graph;
+    return position;
 }

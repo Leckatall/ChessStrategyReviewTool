@@ -6,18 +6,19 @@
 #define LICHESSSERVICE_H
 #include <QObject>
 #include <QNetworkAccessManager>
+#include <unordered_map>
 #include <utility>
 
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
+#include "ports/opening_explorer.h"
+#include "types/position/position_moves.h"
 #include "types/fen.h"
-// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
-#include "models/datatypes.h"
-#include "types/position/position_graph.h"
+#include "types/position/position_key.h"
 
 namespace csrt::data {
-// DEPRECATED: implements no app-layer port, so presentation depends on this class (ADR-0001 debt).
-class LichessExplorerService : public QObject {
+// Implements the app layer's opening-explorer port with the Lichess opening explorer API.
+class LichessExplorerService : public application::OpeningExplorer {
     Q_OBJECT
 
 public:
@@ -26,30 +27,22 @@ public:
 
     explicit LichessExplorerService(const LichessRequestBuilder::Configs &config, QObject *parent = nullptr);
 
-    void fetch_opening_data(const domain::FEN &fen);
-
-signals:
-    void gotOpeningGraph(const domain::PositionGraph &position_graph);
-
-    void errorOccurred(QString errorMsg);
+    void explore(const domain::FEN &fen) override;
 
 private slots:
-    void handleOpeningReply(const domain::FEN &fen, QNetworkReply *reply);
-
-    static void handleNetworkError(const QString &errorMessage);
+    void handleOpeningReply(const csrt::domain::FEN &fen, QNetworkReply *reply);
 
 private:
 
     void setAPIKey();
     QString m_lichess_token;
 
-    void initConnections() const;
-
     QNetworkAccessManager m_net_client;
     LichessRequestBuilder m_request_builer;
     LichessExplorerParser m_parser;
 
-    domain::PositionGraph m_cache{};
+    // Only positions that were fetched. The key ignores move counters, so transpositions share an entry.
+    std::unordered_map<domain::PositionKey, domain::PositionMoves> m_cache{};
 
 };
 }

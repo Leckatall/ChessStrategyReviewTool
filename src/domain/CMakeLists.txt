@@ -15,6 +15,7 @@ add_library(csrt_domain STATIC
     types/position/position_key.h
     types/position/position_graph.cpp
     types/position/position_graph.h
+    types/position/position_moves.h
     types/position/position_stats.h
     types/position/position_record.h
 
@@ -28,10 +29,6 @@ add_library(csrt_domain STATIC
     # Repertoire
     repertoire/repertoire.cpp
     repertoire/repertoire.h
-
-    # Explorer
-    explorer/iexplorer_service.cpp
-    explorer/iexplorer_service.h
 
     # Utils
     utils/chess.h

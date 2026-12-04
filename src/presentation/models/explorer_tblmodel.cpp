@@ -75,16 +75,14 @@ QVariant TableModel::data(const QModelIndex &index, int role) const {
 
 }
 
-void TableModel::setGraph(const domain::PositionGraph &graph) {
+void TableModel::setPosition(const domain::PositionMoves &position) {
     beginResetModel();
-    const auto root_node = graph.getNode(graph.getRootKey());
-    m_root_FEN = root_node->getFen();
-    m_root_stats = root_node->stats;
-    const auto move_edges = root_node->edges;
+    m_root_FEN = position.fen;
+    m_root_stats = position.stats;
     m_moves.clear();
-    m_moves.reserve(move_edges.size());
-    for (const auto &edge : move_edges) {
-        m_moves.push_back(RowEntry{edge.uci, graph.getStats(edge)});
+    m_moves.reserve(static_cast<qsizetype>(position.moves.size()));
+    for (const auto &move : position.moves) {
+        m_moves.push_back(RowEntry{move.uci, move.stats});
     }
     endResetModel();
     emit dataChanged(createIndex(0, 0),

@@ -7,7 +7,7 @@
 #include <QAbstractTableModel>
 #include <utility>
 
-#include "types/position/position_graph.h"
+#include "types/position/position_moves.h"
 // DEPRECATED: unused include of a data-layer header (ADR-0001).
 #include "explorer/lichess_request_builder.h"
 
@@ -42,7 +42,7 @@ namespace csrt::presentation {
 
         [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
-        void setGraph(const domain::PositionGraph& graph);
+        void setPosition(const domain::PositionMoves &position);
 
     public slots:
             void handleClick(const QModelIndex &index);

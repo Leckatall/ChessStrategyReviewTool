@@ -4,16 +4,13 @@
 
 #include "explorer_viewmodel.h"
 
-// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-using namespace csrt::data;
-
 namespace csrt::presentation {
-    ExplorerViewModel::ExplorerViewModel(LichessExplorerService &service,
+    ExplorerViewModel::ExplorerViewModel(application::ExplorePosition &explorePosition,
                                          data::RepertoirePersistence &persistence,
                                          application::Session &session,
                                          QObject *parent)
         : QObject(parent),
-          m_service(service),
+          m_explorePosition(explorePosition),
           m_persistence(persistence),
           m_session(session),
           m_tableModel(this),
@@ -22,9 +19,6 @@ namespace csrt::presentation {
     }
 
     void ExplorerViewModel::initConnections() {
-        // Might cause an issue because of the using namespace if the signal don't put the redundant namespace before the class
-        // Connect to service outputs
-
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
         connect(&m_tableModel, &TableModel::moveClicked,
                 this, [this](const domain::UCIMove &uci) {
@@ -33,11 +27,9 @@ namespace csrt::presentation {
         connect(&m_session, &application::Session::positionChanged,
                 this, &ExplorerViewModel::onPositionChanged);
 
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-        connect(this, &ExplorerViewModel::fenChanged, &m_service, &LichessExplorerService::fetch_opening_data);
-        connect(&m_service, &LichessExplorerService::gotOpeningGraph,
-                this, &ExplorerViewModel::onGotPositionData);
-        connect(&m_service, &LichessExplorerService::errorOccurred,
+        connect(&m_explorePosition, &application::ExplorePosition::explored,
+                this, &ExplorerViewModel::onExplored);
+        connect(&m_explorePosition, &application::ExplorePosition::failed,
                 this, &ExplorerViewModel::onNetworkError);
     }
 
@@ -47,7 +39,7 @@ namespace csrt::presentation {
             return;
         }
         m_lastRequestedFen = current;
-        emit fenChanged(current);
+        m_explorePosition.explore(current);
     }
 
     void ExplorerViewModel::exploreCurrentFen() {
@@ -59,8 +51,7 @@ namespace csrt::presentation {
         setErrorMessage({});
         setLoading(true);
 
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-        m_service.fetch_opening_data(current);
+        m_explorePosition.explore(current);
     }
 
     void ExplorerViewModel::refresh() {
@@ -71,8 +62,9 @@ namespace csrt::presentation {
         m_tableModel.handleClick(index);
     }
 
-    void ExplorerViewModel::onGotPositionData(const domain::PositionGraph &position) {
-        m_tableModel.setGraph(position);
+    void ExplorerViewModel::onExplored(const domain::PositionMoves &position) {
+        m_tableModel.setPosition(position);
+        setLoading(false);
     }
 
     void ExplorerViewModel::onNetworkError(const QString &message) {

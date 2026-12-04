@@ -19,6 +19,10 @@ create_test(test_moves_deck_widget
     SOURCES unit/ui/test_moves_deck_widget.cpp unit/ui/test_moves_deck_widget.h
     LIBS csrt_ui
 )
+create_test(test_explore_position
+    SOURCES unit/app/test_explore_position.cpp unit/app/test_explore_position.h support/fake_opening_explorer.h
+    LIBS csrt_app
+)
 create_test(test_repertoire_viewmodel
     SOURCES unit/presentation/test_repertoire_viewmodel.cpp unit/presentation/test_repertoire_viewmodel.h
     LIBS csrt_presentation csrt_app

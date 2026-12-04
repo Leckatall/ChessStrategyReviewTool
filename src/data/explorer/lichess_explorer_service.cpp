@@ -9,26 +9,25 @@
 #include <QUrlQuery>
 #include <utility>
 
-#include "types/position/position_graph.h"
-
 namespace csrt::data {
     LichessExplorerService::LichessExplorerService(QObject *parent)
-        : QObject(parent),
+        : OpeningExplorer(parent),
           m_net_client(this) {
-        initConnections();
         setAPIKey();
     }
 
     LichessExplorerService::LichessExplorerService(const LichessRequestBuilder::Configs &config, QObject *parent)
-        : QObject(parent),
+        : OpeningExplorer(parent),
           m_net_client(this),
           m_request_builer(config) {
-        initConnections();
     }
 
-    void LichessExplorerService::fetch_opening_data(const domain::FEN &fen) {
-        if (m_cache.hasNode(fen)) {
-            emit gotOpeningGraph(m_cache.getSubGraph(fen));
+    void LichessExplorerService::explore(const domain::FEN &fen) {
+        if (const auto it = m_cache.find(domain::PositionKey(fen)); it != m_cache.end()) {
+            // The key ignores move counters, so answer with the exact FEN that was asked for.
+            auto position = it->second;
+            position.fen = fen;
+            emit explored(position);
             return;
         }
         QNetworkRequest request(m_request_builer.buildApiUrl(fen));
@@ -36,7 +35,7 @@ namespace csrt::data {
         request.setRawHeader("Authorization", ("Bearer " + m_lichess_token).toUtf8());
         QNetworkReply *reply = m_net_client.get(request);
 
-        connect(reply, &QNetworkReply::finished,
+        connect(reply, &QNetworkReply::finished, this,
                 [this, reply, fen] {
                     handleOpeningReply(fen, reply);
                     reply->deleteLater();
@@ -45,17 +44,13 @@ namespace csrt::data {
 
     void LichessExplorerService::handleOpeningReply(const domain::FEN &fen, QNetworkReply *reply) {
         if (reply->error() == QNetworkReply::NoError) {
-            const auto opening_graph = LichessExplorerParser::handle_reponse(fen, reply->readAll());
-            m_cache << opening_graph;
-            emit gotOpeningGraph(opening_graph);
+            const auto position = LichessExplorerParser::parseResponse(fen, reply->readAll());
+            m_cache.insert_or_assign(domain::PositionKey(fen), position);
+            emit explored(position);
         } else {
-            qDebug() << "error!!";
-            emit errorOccurred(reply->errorString());
+            qWarning() << "Lichess explorer request failed:" << reply->errorString();
+            emit failed(fen, reply->errorString());
         }
-    }
-
-    void LichessExplorerService::handleNetworkError(const QString &errorMessage) {
-        qDebug() << QString("Network error: %1").arg(errorMessage);
     }
 
     void LichessExplorerService::setAPIKey() {
@@ -63,9 +58,5 @@ namespace csrt::data {
         m_lichess_token = loadEnv(envPath).value("lichessToken");
         if (m_lichess_token.isEmpty())
             qFatal("API_KEY not set in .env");
-    }
-
-    void LichessExplorerService::initConnections() const {
-        connect(this, &LichessExplorerService::errorOccurred, this, &LichessExplorerService::handleNetworkError);
     }
 }
