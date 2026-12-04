@@ -48,7 +48,8 @@ clang-tidy cannot check these, so they rest on review:
 
 - `Standard: Latest`, because the project is C++20.
 - Namespace bodies are indented.
-- A function's opening brace stays on the line of its signature. Class and struct braces still go on their own line.
+- Opening braces of functions, classes and structs stay on the line of the declaration.
+- When an expression wraps, binary and ternary operators end the line rather than start the next one. Stream chains are the exception: clang-format always puts `<<` at the start of a wrapped line.
 - A constructor's initializer list starts with `:` on its own line, one initializer per line, with trailing commas.
 - When the arguments of a call or the parameters of a declaration don't fit on one line, each goes on its own line:
 

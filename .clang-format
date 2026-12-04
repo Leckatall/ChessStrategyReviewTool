@@ -1,7 +1,7 @@
 # Based on Qt Creator's .clang-format (commit 1badc9f4). Changes, see docs/conventions/coding-style.md:
-#   Standard: Latest (C++20); namespace bodies indented; function braces on the same line;
+#   Standard: Latest (C++20); namespace bodies indented; function, class and struct braces on the same line;
 #   constructor initializers after a leading colon, one per line, trailing commas;
-#   wrapped arguments and parameters one per line.
+#   wrapped arguments and parameters one per line; binary and ternary operators end a wrapped line.
 # .clang-format for Qt Creator
 #
 # This is for clang-format >= 5.0.
@@ -41,13 +41,13 @@ AlwaysBreakTemplateDeclarations: Yes
 BinPackArguments: false
 BinPackParameters: false
 BraceWrapping:
-  AfterClass:      true
+  AfterClass:      false
   AfterControlStatement: Never
   AfterEnum:       false
   AfterFunction:   false
   AfterNamespace:  false
   AfterObjCDeclaration: false
-  AfterStruct:     true
+  AfterStruct:     false
   AfterUnion:      false
   BeforeCatch:     false
   BeforeElse:      false
@@ -55,10 +55,10 @@ BraceWrapping:
   SplitEmptyFunction: false
   SplitEmptyRecord: false
   SplitEmptyNamespace: false
-BreakBeforeBinaryOperators: All
+BreakBeforeBinaryOperators: None
 BreakBeforeBraces: Custom
 BreakBeforeInheritanceComma: false
-BreakBeforeTernaryOperators: true
+BreakBeforeTernaryOperators: false
 BreakConstructorInitializersBeforeComma: false
 BreakConstructorInitializers: BeforeColon
 BreakAfterJavaFieldAnnotations: false
