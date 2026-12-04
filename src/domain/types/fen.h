@@ -9,8 +9,7 @@
 #include <qmetatype.h>
 
 namespace csrt::domain {
-    class FEN : public std::string
-    {
+    class FEN : public std::string {
     public:
         FEN(const std::string &fen);
 

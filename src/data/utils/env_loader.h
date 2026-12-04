@@ -30,9 +30,8 @@ inline QMap<QString, QString> loadEnv(const QString &filePath) {
         QString value = line.mid(sep + 1).trimmed();
 
         // Strip optional surrounding quotes  "value" or 'value'
-        if (value.size() >= 2
-            && ((value.startsWith('"') && value.endsWith('"'))
-                || (value.startsWith('\'') && value.endsWith('\'')))) {
+        if (value.size() >= 2 && ((value.startsWith('"') && value.endsWith('"')) ||
+                                  (value.startsWith('\'') && value.endsWith('\'')))) {
             value = value.sliced(1, value.size() - 2);
         }
 

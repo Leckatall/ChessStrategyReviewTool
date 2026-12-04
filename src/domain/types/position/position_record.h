@@ -11,8 +11,7 @@
 namespace csrt::domain {
     enum class StatsSource { LocalRepertoire, OnlineExplorer, EngineEval };
 
-    struct PositionRecord
-    {
+    struct PositionRecord {
         PositionKey key;
         PositionStats stats;
         StatsSource source;

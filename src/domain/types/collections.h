@@ -9,8 +9,7 @@
 #include "position/position_stats.h"
 
 namespace csrt::domain {
-    struct MoveData
-    {
+    struct MoveData {
         UCIMove uci;
         PositionStats stats;
 

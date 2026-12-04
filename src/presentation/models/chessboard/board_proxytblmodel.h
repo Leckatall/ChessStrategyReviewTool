@@ -11,8 +11,7 @@
 #include "chess/primitives.h"
 
 namespace csrt::presentation {
-    class BoardProxyTblModel : public QSortFilterProxyModel
-    {
+    class BoardProxyTblModel : public QSortFilterProxyModel {
     public:
         explicit BoardProxyTblModel(QObject *parent = nullptr)
             : QSortFilterProxyModel(parent),

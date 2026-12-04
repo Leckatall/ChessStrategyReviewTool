@@ -12,8 +12,7 @@
 
 namespace csrt::data {
     // DEPRECATED: a use case that lives in data; it belongs in app (ADR-0001 debt).
-    class RepertoireService : public QObject
-    {
+    class RepertoireService : public QObject {
         Q_OBJECT
 
     public:

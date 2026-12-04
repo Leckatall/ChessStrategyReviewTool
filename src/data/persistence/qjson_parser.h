@@ -16,8 +16,7 @@ namespace csrt::domain {
 } // namespace csrt::domain
 
 namespace csrt::data {
-    struct QJsonParser
-    {
+    struct QJsonParser {
         static QJsonObject toJson(const domain::Header &header);
 
         static QJsonObject toJson(const domain::MoveEdge &edge);

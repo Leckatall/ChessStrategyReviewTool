@@ -9,8 +9,7 @@
 namespace csrt::domain {
     enum class PositionIdentityPolicy { RulesAccurate, Aggregated };
 
-    class PositionKey
-    {
+    class PositionKey {
     public:
         PositionKey() = default;
         PositionKey(
@@ -34,8 +33,7 @@ Q_DECLARE_METATYPE(csrt::domain::PositionKey);
 
 namespace std {
     template<>
-    struct hash<csrt::domain::PositionKey>
-    {
+    struct hash<csrt::domain::PositionKey> {
         size_t operator()(const csrt::domain::PositionKey &k) const noexcept;
     };
 } // namespace std

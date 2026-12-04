@@ -11,8 +11,7 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {
-    class RepertoireManagerWidget : public QWidget
-    {
+    class RepertoireManagerWidget : public QWidget {
         Q_OBJECT
     public:
         explicit RepertoireManagerWidget(

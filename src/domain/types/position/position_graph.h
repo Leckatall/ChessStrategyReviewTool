@@ -16,8 +16,7 @@
 #include "types/uci_move.h"
 
 namespace csrt::domain {
-    struct MoveEdge
-    {
+    struct MoveEdge {
         UCIMove uci{};
         PositionKey target{};
         std::optional<std::string> comment;
@@ -30,8 +29,7 @@ namespace csrt::domain {
               comment(std::move(comment)) {}
     };
 
-    struct PositionNode
-    {
+    struct PositionNode {
         PositionKey key{};
         PositionStats stats{};
         std::vector<MoveEdge> edges{};
@@ -81,8 +79,7 @@ namespace csrt::domain {
         [[nodiscard]] FEN fen() const { return key.fen(); }
     };
 
-    class PositionGraph
-    {
+    class PositionGraph {
     public:
         PositionGraph() = default;
         explicit PositionGraph(const PositionNode &root);

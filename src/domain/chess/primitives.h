@@ -9,8 +9,7 @@
 #include "chess.hpp"
 
 namespace csrt::domain {
-    struct Square
-    {
+    struct Square {
         int mId = 64; // NULL SQUARE
 
         int rank() const { return (mId / 8) + 1; }
@@ -38,8 +37,7 @@ namespace csrt::domain {
             return chess::Square(chess::File(file() - 1), chess::Rank(rank() - 1));
         }
     };
-    struct Move
-    {
+    struct Move {
         Square from;
         Square to;
         Move() = default;
@@ -57,15 +55,13 @@ namespace csrt::domain {
 } // namespace csrt::domain
 namespace std {
     template<>
-    struct hash<csrt::domain::Square>
-    {
+    struct hash<csrt::domain::Square> {
         size_t operator()(const csrt::domain::Square &k) const noexcept {
             return hash<int>{}(k.file()) ^ hash<int>{}(k.rank());
         }
     };
     template<>
-    struct hash<csrt::domain::Move>
-    {
+    struct hash<csrt::domain::Move> {
         size_t operator()(const csrt::domain::Move &k) const noexcept {
             return hash<csrt::domain::Square>{}(k.from) ^ hash<csrt::domain::Square>{}(k.to);
         }

@@ -11,8 +11,7 @@
 #include "repertoire/repertoire.h"
 
 namespace csrt::test {
-    class TestRepertoirePersistence : public QObject
-    {
+    class TestRepertoirePersistence : public QObject {
         Q_OBJECT
     private slots:
         void initTestCase();    // Runs once before all tests

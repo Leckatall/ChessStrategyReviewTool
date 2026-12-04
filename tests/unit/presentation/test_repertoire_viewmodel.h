@@ -13,8 +13,7 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::test {
-    class TestRepertoireViewmodel : public QObject
-    {
+    class TestRepertoireViewmodel : public QObject {
         Q_OBJECT
     private slots:
         void init();    // Runs before each test

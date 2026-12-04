@@ -17,8 +17,7 @@
 #include "usecases/explore_position.h"
 
 namespace csrt::presentation {
-    class ExplorerViewModel : public QObject
-    {
+    class ExplorerViewModel : public QObject {
         Q_OBJECT
 
         Q_PROPERTY(TableModel *tableModel READ tableModel CONSTANT)

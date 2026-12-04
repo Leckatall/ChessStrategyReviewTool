@@ -16,8 +16,7 @@
 #include "models/datatypes.h"
 
 // DEPRECATED: declared outside namespace csrt::presentation.
-struct SquareData
-{
+struct SquareData {
     csrt::domain::PieceType piece;
     bool isLight;
     bool isSelected = false;
@@ -38,8 +37,7 @@ Q_DECLARE_METATYPE(SquareData);
 
 namespace csrt::presentation {
     // MAYBE: Could also implment a SquareModel so the flow would be BoardModel->get(index)->action();
-    class BoardTblModel : public QAbstractTableModel
-    {
+    class BoardTblModel : public QAbstractTableModel {
         Q_OBJECT
 
     public:

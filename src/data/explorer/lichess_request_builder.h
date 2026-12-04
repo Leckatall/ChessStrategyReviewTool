@@ -19,16 +19,14 @@ namespace csrt::domain {
 class QUrl;
 
 namespace csrt::data {
-    struct LichessRequestBuilder
-    {
+    struct LichessRequestBuilder {
         const std::string lichessUrl = "https://explorer.lichess.org/lichess";
         // Get the API key from the .env file in the application directory
 
         enum class ConfigOption { Variant, Modes, Speeds, Ratings, Since, Until };
 
         // Struct to hold request parameters
-        struct Configs
-        {
+        struct Configs {
             std::string variant = "standard";
             std::string modes = "rated";
             std::string speeds = "rapid,blitz";

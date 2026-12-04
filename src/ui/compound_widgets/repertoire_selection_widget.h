@@ -14,8 +14,7 @@
 #include "viewmodels/repertoire_selection_viewmodel.h"
 
 namespace csrt::ui {
-    class RepertoireSelectionWidget : public QFrame
-    {
+    class RepertoireSelectionWidget : public QFrame {
         Q_OBJECT
     public:
         explicit RepertoireSelectionWidget(

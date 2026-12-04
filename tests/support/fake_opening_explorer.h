@@ -14,8 +14,7 @@
 namespace csrt::test {
     // An in-memory opening explorer. It records each request and answers only when a test tells it to, unless
     // immediateReply is set.
-    class FakeOpeningExplorer : public application::OpeningExplorer
-    {
+    class FakeOpeningExplorer : public application::OpeningExplorer {
         Q_OBJECT
 
     public:

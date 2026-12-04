@@ -8,11 +8,11 @@
 #include "viewmodels/explorer_viewmodel.h"
 
 namespace csrt::presentation {
-    const QMap<TableModel::Column, QString> TableModel::COLUMN_NAMES
-        = {{MoveName, "Move"},
-           {Popularity, "Popularity"},
-           {Winrates, "Win Rates"},
-           {Evaluation, "Evaluation"}};
+    const QMap<TableModel::Column, QString> TableModel::COLUMN_NAMES =
+        {{MoveName, "Move"},
+         {Popularity, "Popularity"},
+         {Winrates, "Win Rates"},
+         {Evaluation, "Evaluation"}};
 
     TableModel::TableModel(QObject *parent, const Qt::Orientation &orientation)
         : QAbstractTableModel(parent),

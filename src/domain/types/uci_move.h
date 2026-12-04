@@ -9,8 +9,7 @@
 #include <qmetatype.h>
 
 namespace csrt::domain {
-    class UCIMove : public std::string
-    {
+    class UCIMove : public std::string {
     public:
         UCIMove() = default;
         UCIMove(const std::string &move)
@@ -33,8 +32,7 @@ Q_DECLARE_METATYPE(csrt::domain::UCIMove)
 
 namespace std {
     template<>
-    struct hash<csrt::domain::UCIMove>
-    {
+    struct hash<csrt::domain::UCIMove> {
         size_t operator()(const csrt::domain::UCIMove &uci) const noexcept;
     };
 } // namespace std

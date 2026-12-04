@@ -13,8 +13,7 @@
 #include "viewmodels/explorer_viewmodel.h"
 
 namespace csrt::ui {
-    class ExplorerTable : public QWidget
-    {
+    class ExplorerTable : public QWidget {
         Q_OBJECT
 
     public:

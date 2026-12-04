@@ -14,8 +14,7 @@
 #include "viewmodels/repertoire_selection_viewmodel.h"
 
 namespace csrt::test {
-    class TestRepertoireSelectionViewmodel : public QObject
-    {
+    class TestRepertoireSelectionViewmodel : public QObject {
         Q_OBJECT
 
     private slots:

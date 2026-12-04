@@ -12,28 +12,27 @@
 #include <QStyledItemDelegate>
 
 namespace csrt::ui {
-    inline QHash<QString, QString> STR_TO_UNICODE_PIECE
-        = {// White Pieces Lookup
-           {"P", "♙"},
-           {"N", "♘"},
-           {"B", "♗"},
-           {"R", "♖"},
-           {"Q", "♕"},
-           {"K", "♔"},
-           // Black Pieces Lookup
-           {"p", "♟"},
-           {"n", "♞"},
-           {"b", "♝"},
-           {"r", "♜"},
-           {"q", "♛"},
-           {"k", "♚"},
-           // No Piece
-           {".", " "}};
+    inline QHash<QString, QString> STR_TO_UNICODE_PIECE =
+        {// White Pieces Lookup
+         {"P", "♙"},
+         {"N", "♘"},
+         {"B", "♗"},
+         {"R", "♖"},
+         {"Q", "♕"},
+         {"K", "♔"},
+         // Black Pieces Lookup
+         {"p", "♟"},
+         {"n", "♞"},
+         {"b", "♝"},
+         {"r", "♜"},
+         {"q", "♛"},
+         {"k", "♚"},
+         // No Piece
+         {".", " "}};
 
     inline QList<QString> UNICODE_PIECE = {"♟", "♞", "♝", "♜", "♛", "♚", " "};
 
-    class SquareDelegate : public QStyledItemDelegate
-    {
+    class SquareDelegate : public QStyledItemDelegate {
     public:
         explicit SquareDelegate(QObject *parent = nullptr)
             : QStyledItemDelegate(parent) {}

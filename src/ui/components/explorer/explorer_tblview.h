@@ -11,8 +11,7 @@
 #include "models/datatypes.h"
 
 namespace csrt::ui {
-    class ExplorerTblView : public QTableView
-    {
+    class ExplorerTblView : public QTableView {
         Q_OBJECT
     public:
         explicit ExplorerTblView(QWidget *parent = nullptr);

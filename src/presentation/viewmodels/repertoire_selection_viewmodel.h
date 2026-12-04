@@ -12,8 +12,7 @@
 #include "persistence/repertoire_service.h"
 
 namespace csrt::presentation {
-    class RepertoireSelectionViewmodel : public QObject
-    {
+    class RepertoireSelectionViewmodel : public QObject {
         Q_OBJECT
 
     public:

@@ -41,8 +41,7 @@ namespace csrt::domain {
         return libToDomain.at(pieceStr);
     }
 
-    struct PieceData
-    {
+    struct PieceData {
         PieceType type{};
         Square square{};
     };

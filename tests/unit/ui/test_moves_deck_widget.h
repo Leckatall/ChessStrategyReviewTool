@@ -13,8 +13,7 @@
 #include "types/position/position_stats.h"
 
 namespace csrt::test {
-    class TestMovesDeckWidget : public QObject
-    {
+    class TestMovesDeckWidget : public QObject {
         Q_OBJECT
 
     private slots:

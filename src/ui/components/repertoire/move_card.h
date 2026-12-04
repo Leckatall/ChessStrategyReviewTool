@@ -13,8 +13,7 @@
 #include "types/collections.h"
 
 namespace csrt::ui {
-    class MoveCard : public QFrame
-    {
+    class MoveCard : public QFrame {
         Q_OBJECT
 
     public:

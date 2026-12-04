@@ -40,8 +40,7 @@ namespace {
     }
 
     // Records what the use case publishes.
-    struct Recorder
-    {
+    struct Recorder {
         std::vector<PositionMoves> explored;
         std::vector<QString> failed;
 

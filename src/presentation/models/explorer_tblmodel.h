@@ -17,8 +17,7 @@ namespace csrt::domain {
 } // namespace csrt::domain
 
 namespace csrt::presentation {
-    class TableModel : public QAbstractTableModel
-    {
+    class TableModel : public QAbstractTableModel {
         Q_OBJECT
 
     public:
@@ -53,8 +52,7 @@ namespace csrt::presentation {
     private:
         Qt::Orientation m_orientation;
         static const QMap<Column, QString> COLUMN_NAMES;
-        struct RowEntry
-        {
+        struct RowEntry {
             domain::UCIMove uciMove;
             domain::PositionStats stats;
         };

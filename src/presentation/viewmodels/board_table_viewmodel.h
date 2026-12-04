@@ -12,8 +12,7 @@
 
 namespace csrt::presentation {
     // TODO: Make this more than a shitty copy of the board_controller
-    class BoardTableViewModel : public QObject
-    {
+    class BoardTableViewModel : public QObject {
         Q_OBJECT
 
     public:

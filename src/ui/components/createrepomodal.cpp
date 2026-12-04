@@ -61,10 +61,10 @@ namespace csrt::ui {
             m_descEdit.toPlainText().toStdString(),
             m_authEdit.text().toStdString(),
             m_forWhiteCheckBox.isChecked(),
-            m_repHeader
-                ? m_repHeader->createdAt
-                : std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds>(
-                      std::chrono::sys_seconds::duration{QDateTime::currentSecsSinceEpoch()}),
+            m_repHeader ?
+                m_repHeader->createdAt :
+                std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds>(
+                    std::chrono::sys_seconds::duration{QDateTime::currentSecsSinceEpoch()}),
         };
     }
 } // namespace csrt::ui

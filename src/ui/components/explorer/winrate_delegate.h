@@ -12,8 +12,7 @@ namespace csrt::domain {
 
 // TODO: Use stats painter
 // DEPRECATED: declared outside namespace csrt::ui.
-class WinrateDelegate : public QStyledItemDelegate
-{
+class WinrateDelegate : public QStyledItemDelegate {
 public:
     explicit WinrateDelegate(QObject *parent = nullptr)
         : QStyledItemDelegate(parent) {}
@@ -30,8 +29,7 @@ private:
     static constexpr double MIN_DRAW_RATE_DISPLAY = 0.03;
 
     // Helper struct for width calculations
-    struct BarWidths
-    {
+    struct BarWidths {
         int white;
         int draw;
         int black;

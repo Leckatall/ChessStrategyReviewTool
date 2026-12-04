@@ -16,8 +16,7 @@ namespace csrt::models {
     // Move to presentation
 
     // DEPRECATED: use domain::UCIMove
-    class UCIMove : public QString
-    {
+    class UCIMove : public QString {
     public:
         explicit UCIMove(const QString &move = QString())
             : QString(move) {
@@ -39,8 +38,7 @@ namespace csrt::models {
     };
 
     // DEPRECATED: use domain::FEN
-    class FEN : public QString
-    {
+    class FEN : public QString {
     public:
         explicit FEN(const QString &fen = QString())
             : QString(fen) {
@@ -74,8 +72,7 @@ namespace csrt::models {
         }
     };
 
-    struct OpeningPosition
-    {
+    struct OpeningPosition {
         FEN position;
         UCIMove recommendedMove; // The move we want to play from this FEN
         QMap<UCIMove, FEN> responses;
@@ -105,8 +102,7 @@ namespace csrt::models {
         }
     };
 
-    struct Repertoire
-    {
+    struct Repertoire {
         QString name;
         bool forWhite{true};
         QString description;
@@ -179,8 +175,7 @@ namespace csrt::models {
         }
     };
 
-    struct Opening
-    {
+    struct Opening {
         QString eco;
         QString name;
 
@@ -193,8 +188,7 @@ namespace csrt::models {
         explicit operator bool() const { return !(eco.isEmpty() and name.isEmpty()); }
     };
     // DEPRECATED: use domain::PositionStats
-    struct PositionData
-    {
+    struct PositionData {
         std::int64_t games{};
         std::int64_t whiteWins{};
         std::int64_t draws{};
@@ -243,8 +237,7 @@ namespace csrt::models {
         // }
     };
     // DEPRECATED: Just use domain::UCIMove and generate san in presenter
-    struct Move
-    {
+    struct Move {
         UCIMove uci;
         QString san;
 
@@ -253,8 +246,7 @@ namespace csrt::models {
               san(sanStr) {}
     };
     // DEPRECATED: Use domain::PositionStats of resulting position
-    struct MoveData
-    {
+    struct MoveData {
         Move move;
         PositionData positionData;
 

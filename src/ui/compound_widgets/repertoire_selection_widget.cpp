@@ -21,8 +21,8 @@ namespace csrt::ui {
         m_deleteRepBtn = new QPushButton("Delete Repertoire", this);
         m_saveRepBtn = new QPushButton("Save Repertoire", this);
         m_editRepHeadBtn = new QPushButton("Edit Header", this);
-        m_newRepBtn
-            = new QPushButton("New Repertoire", this); //TODO: just put this as an option of CB
+        m_newRepBtn =
+            new QPushButton("New Repertoire", this); //TODO: just put this as an option of CB
         initLayout();
         initConnections();
     }

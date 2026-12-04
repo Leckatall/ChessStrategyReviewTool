@@ -16,8 +16,7 @@ namespace csrt::domain {
 }
 
 namespace csrt::data {
-    class LichessExplorerParser
-    {
+    class LichessExplorerParser {
     public:
         static domain::PositionMoves parseResponse(
             const domain::FEN &fen,

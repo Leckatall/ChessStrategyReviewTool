@@ -14,8 +14,7 @@ namespace csrt::domain {
 }
 
 namespace csrt::ui {
-    class MovesDeck : public QFrame
-    {
+    class MovesDeck : public QFrame {
         Q_OBJECT
 
     public:

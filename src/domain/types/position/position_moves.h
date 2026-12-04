@@ -13,8 +13,7 @@
 
 namespace csrt::domain {
     // A position's statistics, and the moves played from it with the statistics of each.
-    struct PositionMoves
-    {
+    struct PositionMoves {
         FEN fen;
         PositionStats stats;
         std::vector<MoveData> moves;

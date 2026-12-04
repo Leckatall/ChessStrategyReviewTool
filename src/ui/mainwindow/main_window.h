@@ -15,8 +15,7 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {
-    class MainWindow : public QMainWindow
-    {
+    class MainWindow : public QMainWindow {
         Q_OBJECT
 
     public:

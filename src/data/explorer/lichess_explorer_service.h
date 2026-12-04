@@ -18,8 +18,7 @@
 
 namespace csrt::data {
     // Implements the app layer's opening-explorer port with the Lichess opening explorer API.
-    class LichessExplorerService : public application::OpeningExplorer
-    {
+    class LichessExplorerService : public application::OpeningExplorer {
         Q_OBJECT
 
     public:

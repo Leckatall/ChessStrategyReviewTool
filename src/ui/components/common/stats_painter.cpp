@@ -38,15 +38,15 @@ StatsPainter::BarWidths StatsPainter::calculateWidths(
 std::tuple<QRect, QRect, QRect> StatsPainter::createRects(
     const QRect &baseRect,
     const BarWidths &widths) {
-    QRect rectW
-        = baseRect.adjusted(PADDING, PADDING, -baseRect.width() + widths.white + PADDING, -PADDING);
+    QRect rectW =
+        baseRect.adjusted(PADDING, PADDING, -baseRect.width() + widths.white + PADDING, -PADDING);
     QRect rectD = baseRect.adjusted(
         widths.white,
         PADDING,
         -baseRect.width() + widths.white + widths.draw,
         -PADDING);
-    QRect rectB
-        = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING, -PADDING, -PADDING);
+    QRect rectB =
+        baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING, -PADDING, -PADDING);
     return {rectW, rectD, rectB};
 }
 

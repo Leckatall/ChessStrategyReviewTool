@@ -12,8 +12,8 @@ namespace csrt::test {
         // The test repertoire's root is the starting position, with an e2e4 edge.
         m_repertoire = std::make_unique<domain::RepertoireData>(createTestRepertoire());
         m_session = std::make_unique<application::Session>();
-        m_repViewmodel
-            = std::make_unique<presentation::RepertoireViewModel>(*m_repertoire, *m_session);
+        m_repViewmodel =
+            std::make_unique<presentation::RepertoireViewModel>(*m_repertoire, *m_session);
     }
 
     void TestRepertoireViewmodel::cleanup() {

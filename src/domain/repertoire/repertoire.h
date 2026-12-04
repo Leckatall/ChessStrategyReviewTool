@@ -10,8 +10,7 @@
 #include "types/position/position_graph.h"
 
 namespace csrt::domain {
-    struct Header
-    {
+    struct Header {
         std::string name;
         bool forWhite{true};
         std::string description;
@@ -47,8 +46,7 @@ namespace csrt::domain {
         }
     };
 
-    struct RepertoireData
-    {
+    struct RepertoireData {
         Header header{};
         PositionGraph data{PositionKey(FEN::startingPosition())};
 

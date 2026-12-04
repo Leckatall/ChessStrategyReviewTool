@@ -13,8 +13,7 @@
 namespace csrt::application {
     // Driven port: move statistics for a position. The data layer implements it, and the app layer knows only this
     // interface.
-    class OpeningExplorer : public QObject
-    {
+    class OpeningExplorer : public QObject {
         Q_OBJECT
 
     public:

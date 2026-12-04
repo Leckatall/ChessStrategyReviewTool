@@ -15,8 +15,7 @@
 #include "repertoire/repertoire.h"
 
 namespace csrt::ui {
-    class RepertoireHeaderModal : public QDialog
-    {
+    class RepertoireHeaderModal : public QDialog {
         Q_OBJECT
         // TODO: Don't allow creation of repos with names that already exist
     public:

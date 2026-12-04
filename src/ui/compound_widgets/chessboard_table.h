@@ -13,8 +13,7 @@
 #include "viewmodels/board_table_viewmodel.h"
 
 namespace csrt::ui {
-    class ChessboardTable : public QWidget
-    {
+    class ChessboardTable : public QWidget {
         Q_OBJECT
 
     public:

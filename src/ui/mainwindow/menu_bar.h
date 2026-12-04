@@ -8,8 +8,7 @@
 #include <qtmetamacros.h>
 
 namespace csrt::ui {
-    class WindowMenuBar : public QMenuBar
-    {
+    class WindowMenuBar : public QMenuBar {
         Q_OBJECT
     public:
         explicit WindowMenuBar(QWidget *parent = nullptr)

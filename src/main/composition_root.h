@@ -21,8 +21,7 @@ namespace csrt::root {
     void registerMetatypes();
 
     // Constructs CSRT's object graph and hands each object its collaborators (ADR-0002). It defines no behaviour.
-    class CompositionRoot
-    {
+    class CompositionRoot {
     public:
         CompositionRoot();
         CompositionRoot(const CompositionRoot &) = delete;

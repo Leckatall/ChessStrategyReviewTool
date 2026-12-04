@@ -14,8 +14,7 @@
 
 namespace csrt::application {
     // Explores positions through the opening-explorer port. Only the answer to the most recent request is published.
-    class ExplorePosition : public QObject
-    {
+    class ExplorePosition : public QObject {
         Q_OBJECT
 
     public:

@@ -34,8 +34,7 @@ namespace csrt::data {
     inline constexpr bool is_qt_serializable_v<QList<T>> = is_qt_serializable_v<T>;
 
     template<typename T>
-    class Serializer
-    {
+    class Serializer {
     public:
         static QDataStream &serialize(QDataStream &stream, const T &value);
 

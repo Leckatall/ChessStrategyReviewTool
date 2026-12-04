@@ -8,8 +8,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
-    class TestExplorePosition : public QObject
-    {
+    class TestExplorePosition : public QObject {
         Q_OBJECT
     private slots:
         void forwardsRequestToPort();

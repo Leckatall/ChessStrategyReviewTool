@@ -11,8 +11,7 @@
 
 namespace csrt::application {
     // Only the session changes the board, and it announces every change.
-    class Session : public QObject
-    {
+    class Session : public QObject {
         Q_OBJECT
 
     public:

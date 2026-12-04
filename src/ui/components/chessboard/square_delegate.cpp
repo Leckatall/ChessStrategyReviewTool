@@ -40,8 +40,8 @@ namespace csrt::ui {
             piece -= 6;
         }
 
-        const QString unicodePiece = data.piece == domain::PieceType::None ? ""
-                                                                           : UNICODE_PIECE[piece];
+        const QString unicodePiece = data.piece == domain::PieceType::None ? "" :
+                                                                             UNICODE_PIECE[piece];
 
         painter->setFont(QFont(m_pieceFont, 24));
         painter->drawText(rect, Qt::AlignCenter, unicodePiece);
@@ -72,8 +72,8 @@ namespace csrt::ui {
                 rect.top() + padding,
                 rect.width() / 4,
                 rect.height() / 4);
-            QString rank
-                = index.model()->headerData(index.row(), Qt::Vertical, Qt::DisplayRole).toString();
+            QString rank =
+                index.model()->headerData(index.row(), Qt::Vertical, Qt::DisplayRole).toString();
             painter->drawText(topLeftRect, Qt::AlignCenter, rank);
         }
     }

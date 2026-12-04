@@ -8,8 +8,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
-    class TestSqaurePrimitive : public QObject
-    {
+    class TestSqaurePrimitive : public QObject {
         Q_OBJECT
     private slots:
         void idToRankFile();

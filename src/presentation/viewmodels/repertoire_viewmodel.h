@@ -17,8 +17,7 @@ namespace csrt::data {
 }
 
 namespace csrt::presentation {
-    class RepertoireViewModel : public QObject
-    {
+    class RepertoireViewModel : public QObject {
         Q_OBJECT
 
     public:

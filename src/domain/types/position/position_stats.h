@@ -7,8 +7,7 @@
 #include <cstdint>
 
 namespace csrt::domain {
-    struct PositionStats
-    {
+    struct PositionStats {
         std::int64_t games = 0;
         std::int64_t whiteWins = 0;
         std::int64_t draws = 0;

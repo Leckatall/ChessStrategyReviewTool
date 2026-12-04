@@ -14,8 +14,7 @@
 #include "types/uci_move.h"
 
 namespace csrt::domain {
-    class Board : chess::Board
-    {
+    class Board : chess::Board {
     public:
         Board() {
             m_legalMoves = {};

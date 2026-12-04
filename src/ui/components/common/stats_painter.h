@@ -13,8 +13,7 @@
 #include "models/explorer_tblmodel.h"
 
 // DEPRECATED: declared outside namespace csrt::ui.
-class StatsPainter
-{
+class StatsPainter {
 public:
     static void paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats);
 
@@ -24,8 +23,7 @@ private:
     static constexpr double MIN_DRAW_RATE_DISPLAY = 0.03;
 
     // Helper struct for width calculations
-    struct BarWidths
-    {
+    struct BarWidths {
         int white;
         int draw;
         int black;
@@ -53,8 +51,7 @@ private:
 };
 
 // DEPRECATED: declared outside namespace csrt::ui.
-class StatsWidget : public QWidget
-{
+class StatsWidget : public QWidget {
     Q_OBJECT
 
 public:

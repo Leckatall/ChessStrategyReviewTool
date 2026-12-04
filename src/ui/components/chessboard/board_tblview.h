@@ -9,8 +9,7 @@
 #include "models/chessboard/board_tblmodel.h"
 
 namespace csrt::ui {
-    class BoardTblView : public QTableView
-    {
+    class BoardTblView : public QTableView {
         Q_OBJECT
 
     public:
