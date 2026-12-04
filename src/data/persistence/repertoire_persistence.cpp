@@ -10,7 +10,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-#include "QJson_parser.h"
+#include "qjson_parser.h"
 
 namespace csrt::data {
     RepertoirePersistence::RepertoirePersistence(const std::string &repoDir, QObject* parent): QObject(parent), m_directory(repoDir) {

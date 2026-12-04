@@ -2,7 +2,7 @@
 // Created by Lecka on 20/09/2025.
 //
 
-#include "QJson_parser.h"
+#include "qjson_parser.h"
 
 #include <QJsonArray>
 
