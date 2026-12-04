@@ -23,6 +23,8 @@ namespace csrt::test {
         delete m_viewmodel;
     }
 
+    // QTRY_COMPARE expands to nested blocks, which count towards the nesting limit.
+    // NOLINTNEXTLINE(readability-function-size)
     void TestRepertoireSelectionViewmodel::testRepertoireListLoading() {
         // The service refreshes its list when the file watcher reports the save, through the event loop.
         QTRY_COMPARE(m_viewmodel->getRepertoireList().size(), 1);
