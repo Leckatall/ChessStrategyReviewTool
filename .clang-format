@@ -1,4 +1,7 @@
-# Copied from Qt Creator (commit 1badc9f4); the only change is Standard: Latest, for C++20.
+# Based on Qt Creator's .clang-format (commit 1badc9f4). Changes, see docs/conventions/coding-style.md:
+#   Standard: Latest (C++20); namespace bodies indented; function braces on the same line;
+#   constructor initializers after a leading colon, one per line, trailing commas;
+#   wrapped arguments and parameters one per line.
 # .clang-format for Qt Creator
 #
 # This is for clang-format >= 5.0.
@@ -25,7 +28,8 @@ AlignConsecutiveDeclarations: None
 AlignEscapedNewlines: DontAlign
 AlignOperands:   Align
 AlignTrailingComments: true
-AllowAllParametersOfDeclarationOnNextLine: true
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
 AllowShortBlocksOnASingleLine: Never
 AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Inline
@@ -40,7 +44,7 @@ BraceWrapping:
   AfterClass:      true
   AfterControlStatement: Never
   AfterEnum:       false
-  AfterFunction:   true
+  AfterFunction:   false
   AfterNamespace:  false
   AfterObjCDeclaration: false
   AfterStruct:     true
@@ -56,13 +60,12 @@ BreakBeforeBraces: Custom
 BreakBeforeInheritanceComma: false
 BreakBeforeTernaryOperators: true
 BreakConstructorInitializersBeforeComma: false
-BreakConstructorInitializers: BeforeComma
+BreakConstructorInitializers: BeforeColon
 BreakAfterJavaFieldAnnotations: false
 BreakStringLiterals: true
 ColumnLimit:    100
 CommentPragmas:  '^ IWYU pragma:'
 CompactNamespaces: false
-ConstructorInitializerAllOnOneLineOrOnePerLine: false
 ConstructorInitializerIndentWidth: 4
 ContinuationIndentWidth: 4
 Cpp11BracedListStyle: true
@@ -90,10 +93,11 @@ KeepEmptyLinesAtTheStartOfBlocks: false
 MacroBlockBegin: ""
 MacroBlockEnd:   ""
 MaxEmptyLinesToKeep: 1
-NamespaceIndentation: None
+NamespaceIndentation: All
 ObjCBlockIndentWidth: 4
 ObjCSpaceAfterProperty: false
 ObjCSpaceBeforeProtocolList: true
+PackConstructorInitializers: Never
 PenaltyBreakAssignment: 88
 PenaltyBreakBeforeFirstCallParameter: 300
 PenaltyBreakComment: 500

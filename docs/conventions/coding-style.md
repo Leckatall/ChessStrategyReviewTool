@@ -5,7 +5,7 @@ This convention governs the naming, formatting and function size of the C++ code
 Two tools check it, each from a config file at the repo root. The config files are the source of truth; where this document and a config file disagree, the config file wins and this document is out of date.
 
 - **clang-tidy** (`.clang-tidy`) checks identifier naming (`readability-identifier-naming`) and function complexity (`readability-function-cognitive-complexity`, `readability-function-size`). It enables no other checks.
-- **clang-format** (`.clang-format`) checks formatting. The file is Qt Creator's own `.clang-format`, unchanged except `Standard: Latest`, because the project is C++20.
+- **clang-format** (`.clang-format`) checks formatting. The file starts from Qt Creator's own `.clang-format`, with the changes listed under [Formatting](#formatting).
 
 Qt-specific linting is a separate tool, clazy, and is not part of this convention.
 
@@ -42,12 +42,32 @@ clang-tidy cannot check these, so they rest on review:
 - A boolean accessor whose name is an adjective takes `is` or `has`: `isEmpty()`, `hasMoves()`.
 - A file name is `snake_case` with its words separated: `board_table_viewmodel.h`, not `boardtableviewmodel.h`.
 
+## Formatting
+
+`.clang-format` starts from Qt Creator's file (4-space indent, 100-column limit, `&` and `*` next to the name) and changes it in these ways:
+
+- `Standard: Latest`, because the project is C++20.
+- Namespace bodies are indented.
+- A function's opening brace stays on the line of its signature. Class and struct braces still go on their own line.
+- A constructor's initializer list starts with `:` on its own line, one initializer per line, with trailing commas.
+- When the arguments of a call or the parameters of a declaration don't fit on one line, each goes on its own line:
+
+```cpp
+RepertoireViewModel::RepertoireViewModel(
+    domain::RepertoireData &repertoire,
+    application::Session &session,
+    QObject *parent)
+    : QObject(parent),
+      m_repertoire(repertoire),
+      m_session(session) {
+```
+
 ## Function complexity
 
 | Limit | Value |
 |---|---|
 | Cognitive complexity | 15, ignoring macros |
-| Lines | 60 |
+| Lines | 80 |
 | Parameters | 5 |
 | Nesting depth | 4 |
 
@@ -95,4 +115,4 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 
 ## Provenance
 
-The naming rules follow the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed under [Naming](#naming). `.clang-format` is Qt Creator's own file, taken from <https://github.com/qt-creator/qt-creator/blob/master/.clang-format> at commit `1badc9f4a8b367f0c090e508513b59af5c7c157a`; the only change is `Standard: Latest`.
+The naming rules follow the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed under [Naming](#naming). `.clang-format` is Qt Creator's own file, taken from <https://github.com/qt-creator/qt-creator/blob/master/.clang-format> at commit `1badc9f4a8b367f0c090e508513b59af5c7c157a`, with the changes listed under [Formatting](#formatting).
