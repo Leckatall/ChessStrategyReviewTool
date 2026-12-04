@@ -53,14 +53,14 @@ clang-tidy cannot check these, so they rest on review:
 
 There is no limit on the number of branches, because it counts every `case` of a Qt model's `data()` switch.
 
-The nesting limit counts blocks that macros expand to. Qt Test's `QCOMPARE` and `QTRY_COMPARE` expand to nested blocks, so a test that calls them inside loops can exceed it without nesting deeply in its own code.
+Code under `tests/` has no nesting limit. The limit counts blocks that macros expand to, and Qt Test's `QCOMPARE` and `QTRY_COMPARE` expand to nested blocks: a single `QTRY_COMPARE` at the top of a test function already exceeds it. `tests/.clang-tidy` inherits the root config and turns only that limit off.
 
-A function that must exceed a limit carries a `NOLINT` for that check, with the reason in a comment beside it:
+Any other function that must exceed a limit carries a `NOLINT` for that check, with the reason in a comment beside it:
 
 ```cpp
-// QCOMPARE expands to nested blocks, which count towards the nesting limit.
+// <why this function needs the exemption>
 // NOLINTNEXTLINE(readability-function-size)
-void TestSqaurePrimitive::idToRankFile()
+void Foo::bar()
 ```
 
 ## Running the checks

@@ -1,0 +1,5 @@
+InheritParentConfig: true
+CheckOptions:
+  # Qt Test's QCOMPARE and QTRY_COMPARE expand to nested blocks, which count towards the nesting
+  # limit: one QTRY_COMPARE at the top of a test function already exceeds it. The other limits stay.
+  readability-function-size.NestingThreshold: none

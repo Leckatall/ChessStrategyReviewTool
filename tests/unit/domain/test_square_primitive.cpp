@@ -6,8 +6,6 @@
 
 #include "chess/primitives.h"
 namespace csrt::test {
-// QCOMPARE expands to nested blocks, which count towards the nesting limit.
-// NOLINTNEXTLINE(readability-function-size)
 void TestSqaurePrimitive::idToRankFile()
 {
     for (int rank = 0; rank < 8; rank++) {
@@ -19,8 +17,6 @@ void TestSqaurePrimitive::idToRankFile()
     }
 }
 
-// QCOMPARE expands to nested blocks, which count towards the nesting limit.
-// NOLINTNEXTLINE(readability-function-size)
 void TestSqaurePrimitive::rankFileToId()
 {
     for (int rank = 0; rank < 8; rank++) {
