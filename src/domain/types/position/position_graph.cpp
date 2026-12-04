@@ -156,17 +156,18 @@ namespace csrt::domain {
 
     void PositionGraph::operator<<(const PositionGraph &other) {
         for (const auto& [k, v] : other.m_nodes) {
-            if (m_nodes.contains(k)) {
-                for (const auto &edge: v->edges) {
-                    // Avoid duplicate edges
-                    if (!m_nodes[k]->findMove(edge.uci)) {
-                        m_nodes[k]->addEdge(edge);
-                    }
-                }
-                m_nodes[k]->stats = v->stats;
+            const auto existing = m_nodes.find(k);
+            if (existing == m_nodes.end()) {
+                m_nodes[k] = v;
                 continue;
             }
-            m_nodes[k] = v;
+            for (const auto &edge: v->edges) {
+                // Avoid duplicate edges
+                if (!existing->second->findMove(edge.uci)) {
+                    existing->second->addEdge(edge);
+                }
+            }
+            existing->second->stats = v->stats;
         }
     }
 }
