@@ -14,34 +14,34 @@
 #include "viewmodels/repertoire_selection_viewmodel.h"
 
 namespace csrt::test {
-class TestRepertoireSelectionViewmodel : public QObject
-{
-    Q_OBJECT
+    class TestRepertoireSelectionViewmodel : public QObject
+    {
+        Q_OBJECT
 
-private slots:
-    void initTestCase();
+    private slots:
+        void initTestCase();
 
-    void cleanupTestCase();
+        void cleanupTestCase();
 
-    // void init();
-    //
-    // void cleanup();
+        // void init();
+        //
+        // void cleanup();
 
-    void testRepertoireListLoading();
-    void testRepertoireSelectionUpdates();
-    // void testRepertoireSavePropogation(); ???
-    //void testRepertoireDeletion(); TODO
-    // TODO: re-enable once RepertoireService stops saving an unnamed repertoire (see the .cpp).
-    // void testNewRepertoireCreation();
-    void testEditRepertoire();
+        void testRepertoireListLoading();
+        void testRepertoireSelectionUpdates();
+        // void testRepertoireSavePropogation(); ???
+        //void testRepertoireDeletion(); TODO
+        // TODO: re-enable once RepertoireService stops saving an unnamed repertoire (see the .cpp).
+        // void testNewRepertoireCreation();
+        void testEditRepertoire();
 
-private:
-    domain::RepertoireData m_testRepertoireData;
-    QTemporaryDir *m_tempDir;
-    data::RepertoirePersistence *m_repertoirePersistence;
-    data::RepertoireService *m_repertoireService;
-    presentation::RepertoireSelectionViewmodel *m_viewmodel;
-};
+    private:
+        domain::RepertoireData m_testRepertoireData;
+        QTemporaryDir *m_tempDir;
+        data::RepertoirePersistence *m_repertoirePersistence;
+        data::RepertoireService *m_repertoireService;
+        presentation::RepertoireSelectionViewmodel *m_viewmodel;
+    };
 } // namespace csrt::test
 
 #endif //CHESSREPO_TEST_REPERTOIRE_SELECTION_VIEWMODEL_H

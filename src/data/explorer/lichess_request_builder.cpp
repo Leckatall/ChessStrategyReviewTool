@@ -7,8 +7,7 @@
 #include <QUrlQuery>
 
 using namespace csrt::data;
-QUrl LichessRequestBuilder::buildApiUrl(const csrt::domain::FEN &fen) const
-{
+QUrl LichessRequestBuilder::buildApiUrl(const csrt::domain::FEN &fen) const {
     QUrl url(QString::fromStdString(lichessUrl));
     QUrlQuery query;
 

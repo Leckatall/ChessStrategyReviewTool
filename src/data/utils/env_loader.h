@@ -10,8 +10,7 @@
 #include <QTextStream>
 
 // DEPRECATED: declared outside namespace csrt::data.
-inline QMap<QString, QString> loadEnv(const QString &filePath)
-{
+inline QMap<QString, QString> loadEnv(const QString &filePath) {
     QMap<QString, QString> vars;
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))

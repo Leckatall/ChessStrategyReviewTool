@@ -11,49 +11,48 @@
 #include "repertoire_persistence.h"
 
 namespace csrt::data {
-// DEPRECATED: a use case that lives in data; it belongs in app (ADR-0001 debt).
-class RepertoireService : public QObject
-{
-    Q_OBJECT
-
-public:
-    explicit RepertoireService(RepertoirePersistence &persistence, QObject *parent = nullptr)
-        : QObject(parent)
-        , m_persistence(persistence)
+    // DEPRECATED: a use case that lives in data; it belongs in app (ADR-0001 debt).
+    class RepertoireService : public QObject
     {
-        initConnections();
-    }
+        Q_OBJECT
 
-    [[nodiscard]] QStringList repertoireList() { return m_repertoireTitleList; }
+    public:
+        explicit RepertoireService(RepertoirePersistence &persistence, QObject *parent = nullptr)
+            : QObject(parent),
+              m_persistence(persistence) {
+            initConnections();
+        }
 
-    // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
-    domain::RepertoireData *repertoire() { return &m_currentRepertoire; }
+        [[nodiscard]] QStringList repertoireList() { return m_repertoireTitleList; }
 
-public slots:
-    void saveLoadedRepertoire() const;
+        // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
+        domain::RepertoireData *repertoire() { return &m_currentRepertoire; }
 
-    void loadRepertoire(const QString &name);
+    public slots:
+        void saveLoadedRepertoire() const;
 
-    void editHeader(domain::Header newHeader);
+        void loadRepertoire(const QString &name);
 
-    void createRepertoire(domain::Header newRepHeader) const;
+        void editHeader(domain::Header newHeader);
 
-    void onRepertoireListChanged();
+        void createRepertoire(domain::Header newRepHeader) const;
 
-signals:
-    void repertoireListChanged();
+        void onRepertoireListChanged();
 
-    void repertoireLoaded();
+    signals:
+        void repertoireListChanged();
 
-private:
-    void initConnections();
+        void repertoireLoaded();
 
-    RepertoirePersistence &m_persistence;
-    // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire (ADR-0003).
-    domain::RepertoireData m_currentRepertoire;
+    private:
+        void initConnections();
 
-    QStringList m_repertoireTitleList;
-};
+        RepertoirePersistence &m_persistence;
+        // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire (ADR-0003).
+        domain::RepertoireData m_currentRepertoire;
+
+        QStringList m_repertoireTitleList;
+    };
 } // namespace csrt::data
 
 #endif //OPENINGSERVICE_H

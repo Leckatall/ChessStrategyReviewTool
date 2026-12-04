@@ -17,82 +17,82 @@
 #include "usecases/explore_position.h"
 
 namespace csrt::presentation {
-class ExplorerViewModel : public QObject
-{
-    Q_OBJECT
+    class ExplorerViewModel : public QObject
+    {
+        Q_OBJECT
 
-    Q_PROPERTY(TableModel *tableModel READ tableModel CONSTANT)
-    Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
-    Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
-    Q_PROPERTY(QString positionSummary READ positionSummary NOTIFY positionSummaryChanged)
-    //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
+        Q_PROPERTY(TableModel *tableModel READ tableModel CONSTANT)
+        Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+        Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
+        Q_PROPERTY(QString positionSummary READ positionSummary NOTIFY positionSummaryChanged)
+        //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
 
-public:
-    // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-    explicit ExplorerViewModel(
-        application::ExplorePosition &explorePosition,
-        data::RepertoirePersistence &persistence,
-        application::Session &session,
-        QObject *parent = nullptr);
+    public:
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        explicit ExplorerViewModel(
+            application::ExplorePosition &explorePosition,
+            data::RepertoirePersistence &persistence,
+            application::Session &session,
+            QObject *parent = nullptr);
 
-    TableModel *tableModel() { return &m_tableModel; }
+        TableModel *tableModel() { return &m_tableModel; }
 
-    [[nodiscard]] bool loading() const { return m_loading; }
-    [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
-    [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
+        [[nodiscard]] bool loading() const { return m_loading; }
+        [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
+        [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
 
-    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-    [[nodiscard]] domain::FEN fen() const { return m_session.board().fen(); }
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        [[nodiscard]] domain::FEN fen() const { return m_session.board().fen(); }
 
-public slots:
-    // Commands the view can trigger
-    void exploreCurrentFen();
+    public slots:
+        // Commands the view can trigger
+        void exploreCurrentFen();
 
-    void refresh();
+        void refresh();
 
-    void indexClicked(const QModelIndex &index);
+        void indexClicked(const QModelIndex &index);
 
-signals:
-    // Property change signals
-    void loadingChanged();
+    signals:
+        // Property change signals
+        void loadingChanged();
 
-    void errorMessageChanged();
+        void errorMessageChanged();
 
-    void positionSummaryChanged();
+        void positionSummaryChanged();
 
-private slots:
-    // Connected to the session
-    void onPositionChanged();
+    private slots:
+        // Connected to the session
+        void onPositionChanged();
 
-    // Connected to the explore-position use case
-    void onExplored(const csrt::domain::PositionMoves &position);
+        // Connected to the explore-position use case
+        void onExplored(const csrt::domain::PositionMoves &position);
 
-    void onNetworkError(const QString &message);
+        void onNetworkError(const QString &message);
 
-private:
-    void initConnections();
+    private:
+        void initConnections();
 
-    void setLoading(bool v);
+        void setLoading(bool v);
 
-    void setErrorMessage(const QString &m);
+        void setErrorMessage(const QString &m);
 
-    void updatePositionSummary(const domain::PositionStats &position);
+        void updatePositionSummary(const domain::PositionStats &position);
 
-    application::ExplorePosition &m_explorePosition;
-    // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-    data::RepertoirePersistence &m_persistence;
-    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-    application::Session &m_session;
-    TableModel m_tableModel;
+        application::ExplorePosition &m_explorePosition;
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
+        data::RepertoirePersistence &m_persistence;
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        application::Session &m_session;
+        TableModel m_tableModel;
 
-    // Not the current position (that is the session's): the last position a fetch was requested for,
-    // so the same position is not fetched twice.
-    domain::FEN m_lastRequestedFen;
-    bool m_loading{false};
-    QString m_errorMessage;
-    QString m_positionSummary = "Position summary will appear here.";
-};
+        // Not the current position (that is the session's): the last position a fetch was requested for,
+        // so the same position is not fetched twice.
+        domain::FEN m_lastRequestedFen;
+        bool m_loading{false};
+        QString m_errorMessage;
+        QString m_positionSummary = "Position summary will appear here.";
+    };
 }; // namespace csrt::presentation
 
 #endif //CHESSREPO_EXPLORER_VIEWMODEL_H

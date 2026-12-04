@@ -9,30 +9,30 @@
 #include "models/chessboard/board_tblmodel.h"
 
 namespace csrt::ui {
-class BoardTblView : public QTableView
-{
-    Q_OBJECT
+    class BoardTblView : public QTableView
+    {
+        Q_OBJECT
 
-public:
-    explicit BoardTblView(QWidget *parent = nullptr);
+    public:
+        explicit BoardTblView(QWidget *parent = nullptr);
 
-signals:
-    void geometryChanged();
+    signals:
+        void geometryChanged();
 
-protected:
-    void mousePressEvent(QMouseEvent *event) override;
+    protected:
+        void mousePressEvent(QMouseEvent *event) override;
 
-    void mouseDoubleClickEvent(QMouseEvent *event) override {}
+        void mouseDoubleClickEvent(QMouseEvent *event) override {}
 
-    void mouseReleaseEvent(QMouseEvent *event) override {}
+        void mouseReleaseEvent(QMouseEvent *event) override {}
 
-    // void paintEvent(QPaintEvent *event) override;
+        // void paintEvent(QPaintEvent *event) override;
 
-    void resizeEvent(QResizeEvent *event) override;
+        void resizeEvent(QResizeEvent *event) override;
 
-signals:
-    void squareClicked(QModelIndex index);
-};
+    signals:
+        void squareClicked(QModelIndex index);
+    };
 } // namespace csrt::ui
 
 #endif //BOARDTBLVIEW_H

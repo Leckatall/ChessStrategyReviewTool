@@ -8,17 +8,17 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
-class TestExplorePosition : public QObject
-{
-    Q_OBJECT
-private slots:
-    void forwardsRequestToPort();
-    void publishesReplyToLatestRequest();
-    void dropsReplyToEarlierRequest();
-    void publishesFailureOfLatestRequest();
-    void dropsFailureOfEarlierRequest();
-    void publishesReplyDeliveredDuringRequest();
-};
+    class TestExplorePosition : public QObject
+    {
+        Q_OBJECT
+    private slots:
+        void forwardsRequestToPort();
+        void publishesReplyToLatestRequest();
+        void dropsReplyToEarlierRequest();
+        void publishesFailureOfLatestRequest();
+        void dropsFailureOfEarlierRequest();
+        void publishesReplyDeliveredDuringRequest();
+    };
 } // namespace csrt::test
 
 #endif //CHESSREPO_TEST_EXPLORE_POSITION_H

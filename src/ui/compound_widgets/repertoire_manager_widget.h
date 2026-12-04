@@ -11,24 +11,25 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {
-class RepertoireManagerWidget : public QWidget
-{
-    Q_OBJECT
-public:
-    explicit RepertoireManagerWidget(
-        presentation::RepertoireViewModel *viewModel, QWidget *parent = nullptr);
+    class RepertoireManagerWidget : public QWidget
+    {
+        Q_OBJECT
+    public:
+        explicit RepertoireManagerWidget(
+            presentation::RepertoireViewModel *viewModel,
+            QWidget *parent = nullptr);
 
-signals:
-    void addLineRequested();
+    signals:
+        void addLineRequested();
 
-private:
-    void initLayout();
-    void initConnections();
+    private:
+        void initLayout();
+        void initConnections();
 
-    presentation::RepertoireViewModel *m_viewModel;
-    MovesDeck *m_deck;
-    QPushButton *m_addLineBtn;
-};
+        presentation::RepertoireViewModel *m_viewModel;
+        MovesDeck *m_deck;
+        QPushButton *m_addLineBtn;
+    };
 } // namespace csrt::ui
 
 #endif //CHESSREPO_REPERTOIRE_MANAGER_WIDGET_H

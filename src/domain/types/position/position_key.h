@@ -7,37 +7,37 @@
 #include "types/fen.h"
 
 namespace csrt::domain {
-enum class PositionIdentityPolicy { RulesAccurate, Aggregated };
+    enum class PositionIdentityPolicy { RulesAccurate, Aggregated };
 
-class PositionKey
-{
-public:
-    PositionKey() = default;
-    PositionKey(
-        const FEN &fen, const PositionIdentityPolicy policy = PositionIdentityPolicy::Aggregated)
-        : m_fen(fen)
-        , m_policy(policy)
-    {}
+    class PositionKey
+    {
+    public:
+        PositionKey() = default;
+        PositionKey(
+            const FEN &fen,
+            const PositionIdentityPolicy policy = PositionIdentityPolicy::Aggregated)
+            : m_fen(fen),
+              m_policy(policy) {}
 
-    [[nodiscard]] const FEN &fen() const noexcept { return m_fen; }
-    [[nodiscard]] PositionIdentityPolicy policy() const noexcept { return m_policy; }
+        [[nodiscard]] const FEN &fen() const noexcept { return m_fen; }
+        [[nodiscard]] PositionIdentityPolicy policy() const noexcept { return m_policy; }
 
-    // Equality/hash reflect the chosen policy (e.g., ignore halfmove/fullmove for Aggregated)
-    bool operator==(const PositionKey &other) const noexcept;
+        // Equality/hash reflect the chosen policy (e.g., ignore halfmove/fullmove for Aggregated)
+        bool operator==(const PositionKey &other) const noexcept;
 
-private:
-    FEN m_fen{FEN::emptyBoard()};
-    PositionIdentityPolicy m_policy{};
-};
+    private:
+        FEN m_fen{FEN::emptyBoard()};
+        PositionIdentityPolicy m_policy{};
+    };
 } // namespace csrt::domain
 Q_DECLARE_METATYPE(csrt::domain::PositionKey);
 
 namespace std {
-template<>
-struct hash<csrt::domain::PositionKey>
-{
-    size_t operator()(const csrt::domain::PositionKey &k) const noexcept;
-};
+    template<>
+    struct hash<csrt::domain::PositionKey>
+    {
+        size_t operator()(const csrt::domain::PositionKey &k) const noexcept;
+    };
 } // namespace std
 
 #endif //CHESSREPO_POSITION_KEY_H

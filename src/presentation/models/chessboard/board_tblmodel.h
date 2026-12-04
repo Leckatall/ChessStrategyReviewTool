@@ -28,80 +28,80 @@ struct SquareData
         const bool l = false,
         const bool s = false,
         const bool h = false)
-        : piece(p)
-        , isLight(l)
-        , isSelected(s)
-        , isHighlighted(h)
-    {}
+        : piece(p),
+          isLight(l),
+          isSelected(s),
+          isHighlighted(h) {}
 };
 
 Q_DECLARE_METATYPE(SquareData);
 
 namespace csrt::presentation {
-// MAYBE: Could also implment a SquareModel so the flow would be BoardModel->get(index)->action();
-class BoardTblModel : public QAbstractTableModel
-{
-    Q_OBJECT
-
-public:
-    explicit BoardTblModel(const domain::Board &board, QObject *parent = nullptr)
-        : QAbstractTableModel(parent)
-        , m_board(board)
-    {}
-
-    // Helper methods
-    [[nodiscard]] QModelIndex squareToIndex(const chess::Square &square) const
+    // MAYBE: Could also implment a SquareModel so the flow would be BoardModel->get(index)->action();
+    class BoardTblModel : public QAbstractTableModel
     {
-        return index(square.rank(), square.file());
-    }
-    [[nodiscard]] static chess::Square indexToSquare(const QModelIndex &index)
-    {
-        return {index.row() * 8 + index.column()};
-    }
+        Q_OBJECT
 
-    // Get table info
-    [[nodiscard]] int rowCount(const QModelIndex &parent) const override { return 8; }
+    public:
+        explicit BoardTblModel(const domain::Board &board, QObject *parent = nullptr)
+            : QAbstractTableModel(parent),
+              m_board(board) {}
 
-    [[nodiscard]] int columnCount(const QModelIndex &parent) const override { return 8; }
+        // Helper methods
+        [[nodiscard]] QModelIndex squareToIndex(const chess::Square &square) const {
+            return index(square.rank(), square.file());
+        }
+        [[nodiscard]] static chess::Square indexToSquare(const QModelIndex &index) {
+            return {index.row() * 8 + index.column()};
+        }
 
-    [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+        // Get table info
+        [[nodiscard]] int rowCount(const QModelIndex &parent) const override { return 8; }
 
-    [[nodiscard]] Qt::ItemFlags flags(const QModelIndex &index) const override;
+        [[nodiscard]] int columnCount(const QModelIndex &parent) const override { return 8; }
 
-    [[nodiscard]] QVariant headerData(
-        int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
+        [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole)
+            const override;
 
-    // Set table info
-    bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
+        [[nodiscard]] Qt::ItemFlags flags(const QModelIndex &index) const override;
 
-    [[nodiscard]] bool squareSelected() const { return m_selectedSquare.isValid(); }
-    [[nodiscard]] QModelIndex selectedSquare() const { return m_selectedSquare; }
+        [[nodiscard]] QVariant headerData(
+            int section,
+            Qt::Orientation orientation,
+            int role = Qt::DisplayRole) const override;
 
-    void trySelect(const QModelIndex &index);
+        // Set table info
+        bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole)
+            override;
 
-    void clearSelection();
+        [[nodiscard]] bool squareSelected() const { return m_selectedSquare.isValid(); }
+        [[nodiscard]] QModelIndex selectedSquare() const { return m_selectedSquare; }
 
-    void beginUpdate() { beginResetModel(); }
-    void endUpdate() { endResetModel(); }
+        void trySelect(const QModelIndex &index);
 
-public slots:
+        void clearSelection();
 
-    void setState(const domain::Board &board);
+        void beginUpdate() { beginResetModel(); }
+        void endUpdate() { endResetModel(); }
 
-    void emitUpdate();
+    public slots:
 
-private:
-    void select(const QModelIndex &index);
+        void setState(const domain::Board &board);
 
-    void target(const QModelIndex &index);
+        void emitUpdate();
 
-    void deselect(const QModelIndex &index);
+    private:
+        void select(const QModelIndex &index);
 
-    domain::Board m_board;
+        void target(const QModelIndex &index);
 
-    QModelIndex m_selectedSquare = {};
-    QSet<QModelIndex> m_targetSquares;
-};
+        void deselect(const QModelIndex &index);
+
+        domain::Board m_board;
+
+        QModelIndex m_selectedSquare = {};
+        QSet<QModelIndex> m_targetSquares;
+    };
 } // namespace csrt::presentation
 
 #endif //CHESSBOARD_H

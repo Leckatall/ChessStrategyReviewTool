@@ -6,51 +6,45 @@
 #include <QDebug>
 
 namespace csrt::data {
-void RepertoireService::initConnections()
-{
-    connect(
-        &m_persistence,
-        &RepertoirePersistence::repertoireListChanged,
-        this,
-        &RepertoireService::onRepertoireListChanged);
-}
-
-void RepertoireService::saveLoadedRepertoire() const
-{
-    m_persistence.saveRepertoire(m_currentRepertoire, true);
-}
-
-void RepertoireService::loadRepertoire(const QString &name)
-{
-    m_currentRepertoire = m_persistence.repertoire(name.toStdString());
-    emit repertoireLoaded();
-}
-
-// DEPRECATED: changes the open repertoire without announcing it (ADR-0003).
-void RepertoireService::editHeader(domain::Header newHeader)
-{
-    if (m_currentRepertoire.header.name != newHeader.name) {
-        qDebug() << "Cannot change header name";
-        return;
+    void RepertoireService::initConnections() {
+        connect(
+            &m_persistence,
+            &RepertoirePersistence::repertoireListChanged,
+            this,
+            &RepertoireService::onRepertoireListChanged);
     }
-    m_currentRepertoire.header = newHeader;
-    saveLoadedRepertoire();
-}
 
-void RepertoireService::createRepertoire(domain::Header newRepHeader) const
-{
-    m_persistence.saveRepertoire(
-        {newRepHeader,
-         domain::PositionGraph(domain::PositionKey(domain::FEN::startingPosition()), {})},
-        false);
-}
-
-void RepertoireService::onRepertoireListChanged()
-{
-    m_repertoireTitleList.clear();
-    for (const auto &repName : m_persistence.repertoireList()) {
-        m_repertoireTitleList.append(QString::fromStdString(repName));
+    void RepertoireService::saveLoadedRepertoire() const {
+        m_persistence.saveRepertoire(m_currentRepertoire, true);
     }
-    emit repertoireListChanged();
-}
+
+    void RepertoireService::loadRepertoire(const QString &name) {
+        m_currentRepertoire = m_persistence.repertoire(name.toStdString());
+        emit repertoireLoaded();
+    }
+
+    // DEPRECATED: changes the open repertoire without announcing it (ADR-0003).
+    void RepertoireService::editHeader(domain::Header newHeader) {
+        if (m_currentRepertoire.header.name != newHeader.name) {
+            qDebug() << "Cannot change header name";
+            return;
+        }
+        m_currentRepertoire.header = newHeader;
+        saveLoadedRepertoire();
+    }
+
+    void RepertoireService::createRepertoire(domain::Header newRepHeader) const {
+        m_persistence.saveRepertoire(
+            {newRepHeader,
+             domain::PositionGraph(domain::PositionKey(domain::FEN::startingPosition()), {})},
+            false);
+    }
+
+    void RepertoireService::onRepertoireListChanged() {
+        m_repertoireTitleList.clear();
+        for (const auto &repName : m_persistence.repertoireList()) {
+            m_repertoireTitleList.append(QString::fromStdString(repName));
+        }
+        emit repertoireListChanged();
+    }
 } // namespace csrt::data

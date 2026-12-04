@@ -11,38 +11,38 @@
 #include "session/session.h"
 
 namespace csrt::presentation {
-// TODO: Make this more than a shitty copy of the board_controller
-class BoardTableViewModel : public QObject
-{
-    Q_OBJECT
+    // TODO: Make this more than a shitty copy of the board_controller
+    class BoardTableViewModel : public QObject
+    {
+        Q_OBJECT
 
-public:
-    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-    explicit BoardTableViewModel(application::Session &session, QObject *parent = nullptr);
+    public:
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        explicit BoardTableViewModel(application::Session &session, QObject *parent = nullptr);
 
-    BoardProxyTblModel *boardProxyModel() { return &m_boardProxyModel; }
+        BoardProxyTblModel *boardProxyModel() { return &m_boardProxyModel; }
 
-public slots:
-    void makeUciMove(const domain::UCIMove &uci);
+    public slots:
+        void makeUciMove(const domain::UCIMove &uci);
 
-    void handleSquareClicked(const QModelIndex &proxyIndex);
+        void handleSquareClicked(const QModelIndex &proxyIndex);
 
-    void flipBoard();
+        void flipBoard();
 
-    void undoMove();
+        void undoMove();
 
-private slots:
-    void onPositionChanged();
+    private slots:
+        void onPositionChanged();
 
-private:
-    void initConnections();
+    private:
+        void initConnections();
 
-    // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
-    application::Session &m_session;
-    //TODO: WHY IS ALL THE BOARD LOGIC IN THIS STUPID TABLE MODEL
-    BoardTblModel m_boardTblModel;
-    BoardProxyTblModel m_boardProxyModel;
-};
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        application::Session &m_session;
+        //TODO: WHY IS ALL THE BOARD LOGIC IN THIS STUPID TABLE MODEL
+        BoardTblModel m_boardTblModel;
+        BoardProxyTblModel m_boardProxyModel;
+    };
 } // namespace csrt::presentation
 
 #endif //CHESSREPO_BOARD_TABLE_VIEWMODEL_H

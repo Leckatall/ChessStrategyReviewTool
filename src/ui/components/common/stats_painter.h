@@ -32,16 +32,24 @@ private:
     };
 
     [[nodiscard]] static BarWidths calculateWidths(
-        int totalWidth, const csrt::domain::PositionStats &data);
+        int totalWidth,
+        const csrt::domain::PositionStats &data);
 
     static std::tuple<QRect, QRect, QRect> createRects(
-        const QRect &baseRect, const BarWidths &widths);
+        const QRect &baseRect,
+        const BarWidths &widths);
 
     static void drawSegmentBackground(
-        QPainter *painter, const QRect &rect, const QColor &color, bool rounded);
+        QPainter *painter,
+        const QRect &rect,
+        const QColor &color,
+        bool rounded);
 
     static void drawSegmentText(
-        QPainter *painter, const QRect &rect, const QString &text, const QColor &color);
+        QPainter *painter,
+        const QRect &rect,
+        const QString &text,
+        const QColor &color);
 };
 
 // DEPRECATED: declared outside namespace csrt::ui.
@@ -51,13 +59,11 @@ class StatsWidget : public QWidget
 
 public:
     explicit StatsWidget(csrt::domain::PositionStats stats, QWidget *parent = nullptr)
-        : QWidget(parent)
-        , m_stats(std::move(stats))
-    {}
+        : QWidget(parent),
+          m_stats(std::move(stats)) {}
 
 protected:
-    void paintEvent(QPaintEvent *) override
-    {
+    void paintEvent(QPaintEvent *) override {
         QPainter painter(this);
         StatsPainter::paint(&painter, rect(), m_stats);
     }

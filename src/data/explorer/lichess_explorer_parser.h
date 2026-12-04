@@ -12,20 +12,22 @@
 #include "types/position/position_stats.h"
 
 namespace csrt::domain {
-class FEN;
+    class FEN;
 }
 
 namespace csrt::data {
-class LichessExplorerParser
-{
-public:
-    static domain::PositionMoves parseResponse(const domain::FEN &fen, const QByteArray &response);
+    class LichessExplorerParser
+    {
+    public:
+        static domain::PositionMoves parseResponse(
+            const domain::FEN &fen,
+            const QByteArray &response);
 
-private:
-    static domain::PositionStats parseStats(const QJsonObject &pos);
+    private:
+        static domain::PositionStats parseStats(const QJsonObject &pos);
 
-    static domain::MoveData parseMove(const QJsonObject &moveInfo);
-};
+        static domain::MoveData parseMove(const QJsonObject &moveInfo);
+    };
 } // namespace csrt::data
 
 #endif //CHESSREPO_LICHESS_EXPLORER_PARSER_H

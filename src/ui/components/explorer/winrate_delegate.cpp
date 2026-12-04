@@ -12,8 +12,9 @@
 #include "utils.h"
 
 void WinrateDelegate::paint(
-    QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
-{
+    QPainter *painter,
+    const QStyleOptionViewItem &option,
+    const QModelIndex &index) const {
     painter->save();
     const auto posData = index.data(Qt::UserRole).value<csrt::domain::PositionStats>();
 
@@ -29,23 +30,23 @@ void WinrateDelegate::paint(
     drawSegmentBackground(painter, rectB, QColor(0, 0, 0, 100), true);
     drawSegmentBackground(painter, rectD, QColor(150, 150, 150), false);
 
+    drawSegmentText(painter, rectW, csrt::presentation::formatPercentage(posData.whiteWr()), Qt::black);
     drawSegmentText(
-        painter, rectW, csrt::presentation::formatPercentage(posData.whiteWr()), Qt::black);
-    drawSegmentText(
-        painter, rectD, csrt::presentation::formatPercentage(posData.drawRate()), Qt::white);
-    drawSegmentText(
-        painter, rectB, csrt::presentation::formatPercentage(posData.blackWr()), Qt::white);
+        painter,
+        rectD,
+        csrt::presentation::formatPercentage(posData.drawRate()),
+        Qt::white);
+    drawSegmentText(painter, rectB, csrt::presentation::formatPercentage(posData.blackWr()), Qt::white);
     painter->restore();
 }
 
-QSize WinrateDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
-{
+QSize WinrateDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
     return QStyledItemDelegate::sizeHint(option, index);
 }
 
 WinrateDelegate::BarWidths WinrateDelegate::calculateWidths(
-    const int totalWidth, const csrt::domain::PositionStats &data)
-{
+    const int totalWidth,
+    const csrt::domain::PositionStats &data) {
     const int widthW = static_cast<int>(totalWidth * data.whiteWr());
     const int widthB = static_cast<int>(totalWidth * data.blackWr());
     const int widthD = totalWidth - widthW - widthB;
@@ -53,20 +54,25 @@ WinrateDelegate::BarWidths WinrateDelegate::calculateWidths(
 }
 
 std::tuple<QRect, QRect, QRect> WinrateDelegate::createRects(
-    const QRect &baseRect, const BarWidths &widths)
-{
+    const QRect &baseRect,
+    const BarWidths &widths) {
     QRect rectW
         = baseRect.adjusted(PADDING, PADDING, -baseRect.width() + widths.white + PADDING, -PADDING);
     QRect rectD = baseRect.adjusted(
-        widths.white, PADDING, -baseRect.width() + widths.white + widths.draw, -PADDING);
+        widths.white,
+        PADDING,
+        -baseRect.width() + widths.white + widths.draw,
+        -PADDING);
     QRect rectB
         = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING, -PADDING, -PADDING);
     return {rectW, rectD, rectB};
 }
 
 void WinrateDelegate::drawSegmentBackground(
-    QPainter *painter, const QRect &rect, const QColor &color, const bool rounded)
-{
+    QPainter *painter,
+    const QRect &rect,
+    const QColor &color,
+    const bool rounded) {
     painter->setPen(Qt::NoPen);
     QPainterPath path;
     if (rounded) {
@@ -78,8 +84,10 @@ void WinrateDelegate::drawSegmentBackground(
 }
 
 void WinrateDelegate::drawSegmentText(
-    QPainter *painter, const QRect &rect, const QString &text, const QColor &color)
-{
+    QPainter *painter,
+    const QRect &rect,
+    const QString &text,
+    const QColor &color) {
     painter->setPen(color);
     // Ensure text fits in rectangle
     const QFontMetrics fm(painter->font());

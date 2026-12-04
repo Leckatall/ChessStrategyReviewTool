@@ -15,30 +15,30 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {
-class MainWindow : public QMainWindow
-{
-    Q_OBJECT
+    class MainWindow : public QMainWindow
+    {
+        Q_OBJECT
 
-public:
-    MainWindow(
-        presentation::BoardTableViewModel *boardVM,
-        presentation::ExplorerViewModel *explorerVM,
-        presentation::RepertoireViewModel *repertoireVM,
-        QWidget *parent = nullptr);
+    public:
+        MainWindow(
+            presentation::BoardTableViewModel *boardVM,
+            presentation::ExplorerViewModel *explorerVM,
+            presentation::RepertoireViewModel *repertoireVM,
+            QWidget *parent = nullptr);
 
-private slots:
-    void updateStatusBar();
+    private slots:
+        void updateStatusBar();
 
-private:
-    void initLayout();
-    void initConnections();
+    private:
+        void initLayout();
+        void initConnections();
 
-    presentation::RepertoireViewModel *m_repertoireVM;
-    QFrame *m_container;
-    ChessboardTable *m_boardTable;
-    ExplorerTable *m_explorerView;
-    RepertoireManagerWidget *m_repertoireManagerWidget;
-};
+        presentation::RepertoireViewModel *m_repertoireVM;
+        QFrame *m_container;
+        ChessboardTable *m_boardTable;
+        ExplorerTable *m_explorerView;
+        RepertoireManagerWidget *m_repertoireManagerWidget;
+    };
 } // namespace csrt::ui
 
 #endif //CHESSREPO_MAINWINDOW_MAIN_WINDOW_H

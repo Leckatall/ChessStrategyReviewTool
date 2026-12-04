@@ -10,26 +10,26 @@
 #include "types/uci_move.h"
 
 namespace csrt::application {
-// Only the session changes the board, and it announces every change.
-class Session : public QObject
-{
-    Q_OBJECT
+    // Only the session changes the board, and it announces every change.
+    class Session : public QObject
+    {
+        Q_OBJECT
 
-public:
-    explicit Session(QObject *parent = nullptr);
+    public:
+        explicit Session(QObject *parent = nullptr);
 
-    [[nodiscard]] const domain::Board &board() const { return m_board; }
+        [[nodiscard]] const domain::Board &board() const { return m_board; }
 
-    bool playMove(const domain::UCIMove &move);
+        bool playMove(const domain::UCIMove &move);
 
-    bool undoMove();
+        bool undoMove();
 
-signals:
-    void positionChanged();
+    signals:
+        void positionChanged();
 
-private:
-    domain::Board m_board;
-};
+    private:
+        domain::Board m_board;
+    };
 } // namespace csrt::application
 
 #endif //CHESSREPO_SESSION_H

@@ -9,35 +9,34 @@
 #include <qmetatype.h>
 
 namespace csrt::domain {
-class UCIMove : public std::string
-{
-public:
-    UCIMove() = default;
-    UCIMove(const std::string &move)
-        : std::string(move)
+    class UCIMove : public std::string
     {
-        if (!isValid(move)) {
-            throw std::invalid_argument("Invalid UCI move: " + move);
+    public:
+        UCIMove() = default;
+        UCIMove(const std::string &move)
+            : std::string(move) {
+            if (!isValid(move)) {
+                throw std::invalid_argument("Invalid UCI move: " + move);
+            }
         }
-    }
 
-    [[nodiscard]] static bool isValid(const std::string &move);
+        [[nodiscard]] static bool isValid(const std::string &move);
 
-    [[nodiscard]] std::string from() const;
+        [[nodiscard]] std::string from() const;
 
-    [[nodiscard]] std::string to() const;
+        [[nodiscard]] std::string to() const;
 
-    [[nodiscard]] char promotion() const;
-};
+        [[nodiscard]] char promotion() const;
+    };
 } // namespace csrt::domain
 Q_DECLARE_METATYPE(csrt::domain::UCIMove)
 
 namespace std {
-template<>
-struct hash<csrt::domain::UCIMove>
-{
-    size_t operator()(const csrt::domain::UCIMove &uci) const noexcept;
-};
+    template<>
+    struct hash<csrt::domain::UCIMove>
+    {
+        size_t operator()(const csrt::domain::UCIMove &uci) const noexcept;
+    };
 } // namespace std
 
 #endif //CHESSREPO_UCI_MOVE_H

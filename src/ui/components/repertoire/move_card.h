@@ -13,30 +13,29 @@
 #include "types/collections.h"
 
 namespace csrt::ui {
-class MoveCard : public QFrame
-{
-    Q_OBJECT
-
-public:
-    explicit MoveCard(domain::MoveData moveData, QWidget *parent = nullptr);
-
-signals:
-    void clicked(domain::MoveData moveData);
-
-private:
-    // void initLayout();
-    void mousePressEvent(QMouseEvent *event) override
+    class MoveCard : public QFrame
     {
-        if (event->button() == Qt::LeftButton)
-            emit clicked(m_moveData);
-    }
-    domain::MoveData m_moveData;
-    bool m_recommended;
+        Q_OBJECT
 
-    QLabel *m_moveLbl;
-    StatsWidget *m_moveStats;
-    QHBoxLayout *m_layout;
-};
+    public:
+        explicit MoveCard(domain::MoveData moveData, QWidget *parent = nullptr);
+
+    signals:
+        void clicked(domain::MoveData moveData);
+
+    private:
+        // void initLayout();
+        void mousePressEvent(QMouseEvent *event) override {
+            if (event->button() == Qt::LeftButton)
+                emit clicked(m_moveData);
+        }
+        domain::MoveData m_moveData;
+        bool m_recommended;
+
+        QLabel *m_moveLbl;
+        StatsWidget *m_moveStats;
+        QHBoxLayout *m_layout;
+    };
 } // namespace csrt::ui
 
 #endif //CHESSREPO_MOVE_CARD_H

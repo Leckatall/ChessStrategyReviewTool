@@ -8,10 +8,10 @@
 #include "types/collections.h"
 
 namespace csrt::test {
-domain::MoveData createTestMoveData();
-domain::RepertoireData createHeaderOnlyRepertoire();
+    domain::MoveData createTestMoveData();
+    domain::RepertoireData createHeaderOnlyRepertoire();
 
-domain::RepertoireData createTestRepertoire();
+    domain::RepertoireData createTestRepertoire();
 } // namespace csrt::test
 
 #endif //CHESSREPO_TEST_UTILS_H
