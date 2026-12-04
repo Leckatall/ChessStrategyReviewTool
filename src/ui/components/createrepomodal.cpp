@@ -56,7 +56,7 @@ namespace csrt::ui {
         connect(&m_buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
     }
 
-    domain::Header RepertoireHeaderModal::getHeader() const {
+    domain::Header RepertoireHeaderModal::header() const {
         return domain::Header{
             m_nameEdit.text().toStdString(),
             m_descEdit.toPlainText().toStdString(),

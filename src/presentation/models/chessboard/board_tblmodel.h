@@ -67,7 +67,7 @@ namespace csrt::presentation {
         bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
 
         [[nodiscard]] bool squareSelected() const { return m_selectedSquare.isValid(); }
-        [[nodiscard]] QModelIndex getSelectedSquare() const { return m_selectedSquare; }
+        [[nodiscard]] QModelIndex selectedSquare() const { return m_selectedSquare; }
 
         void trySelect(const QModelIndex &index);
 

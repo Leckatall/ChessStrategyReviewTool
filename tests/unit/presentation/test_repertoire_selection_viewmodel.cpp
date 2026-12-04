@@ -27,14 +27,14 @@ namespace csrt::test {
     // NOLINTNEXTLINE(readability-function-size)
     void TestRepertoireSelectionViewmodel::testRepertoireListLoading() {
         // The service refreshes its list when the file watcher reports the save, through the event loop.
-        QTRY_COMPARE(m_viewmodel->getRepertoireList().size(), 1);
-        auto repList = m_viewmodel->getRepertoireList();
+        QTRY_COMPARE(m_viewmodel->repertoireList().size(), 1);
+        auto repList = m_viewmodel->repertoireList();
         QCOMPARE(repList.first(), QString::fromStdString(m_testRepertoireData.header.name));
     }
 
     void TestRepertoireSelectionViewmodel::testRepertoireSelectionUpdates() {
         m_viewmodel->selectRepertoire(QString::fromStdString(m_testRepertoireData.header.name));
-        auto repData = m_viewmodel->getRepertoireData();
+        auto repData = m_viewmodel->repertoireData();
         QCOMPARE(repData.header.name, m_testRepertoireData.header.name);
     }
 
@@ -46,8 +46,8 @@ namespace csrt::test {
     //         "Tester",
     //         true,
     //         std::chrono::time_point_cast<std::chrono::seconds>(std::chrono::system_clock::now())});
-    //     QTRY_COMPARE(m_viewmodel->getRepertoireList().size(), 2);
-    //     auto rep_list = m_viewmodel->getRepertoireList();
+    //     QTRY_COMPARE(m_viewmodel->repertoireList().size(), 2);
+    //     auto rep_list = m_viewmodel->repertoireList();
     //     QVERIFY(rep_list.contains("New Rep"));
     // }
 
@@ -59,12 +59,12 @@ namespace csrt::test {
             true,
             std::chrono::time_point_cast<std::chrono::seconds>(std::chrono::system_clock::now())});
         m_viewmodel->selectRepertoire("New Rep");
-        auto repData = m_viewmodel->getRepertoireData();
+        auto repData = m_viewmodel->repertoireData();
         QCOMPARE(repData.header.name, "New Rep");
         domain::Header newHeader = repData.header;
         newHeader.author = "Edited Author";
         m_viewmodel->editRepertoireHeader(newHeader);
-        repData = m_viewmodel->getRepertoireData();
+        repData = m_viewmodel->repertoireData();
         QCOMPARE(repData.header.author, "Edited Author");
     }
 }

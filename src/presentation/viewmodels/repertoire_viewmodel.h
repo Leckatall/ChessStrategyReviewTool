@@ -26,7 +26,7 @@ namespace csrt::presentation {
         explicit RepertoireViewModel(domain::RepertoireData& repertoire, application::Session &session,
                                      QObject *parent = nullptr);
 
-        [[nodiscard]] domain::RepertoireData getRepertoire() const { return m_repertoire; }
+        [[nodiscard]] domain::RepertoireData repertoire() const { return m_repertoire; }
 
         [[nodiscard]] QString repertoireName() const {
             return QString::fromStdString(m_repertoire.header.name);

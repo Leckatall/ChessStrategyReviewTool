@@ -17,7 +17,7 @@ namespace csrt::data {
     }
 
     void RepertoireService::loadRepertoire(const QString &name) {
-        m_currentRepertoire = m_persistence.getRepertoire(name.toStdString());
+        m_currentRepertoire = m_persistence.repertoire(name.toStdString());
         emit repertoireLoaded();
     }
 
@@ -43,7 +43,7 @@ namespace csrt::data {
 
     void RepertoireService::onRepertoireListChanged() {
         m_repertoireTitleList.clear();
-        for (const auto &repName: m_persistence.getRepertoireList()) {
+        for (const auto &repName: m_persistence.repertoireList()) {
             m_repertoireTitleList.append(QString::fromStdString(repName));
         }
         emit repertoireListChanged();

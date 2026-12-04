@@ -145,7 +145,7 @@ namespace csrt::models {
             return positions.contains(fen);
         }
 
-        [[nodiscard]] QString getRecommendedMove(const FEN &position) const {
+        [[nodiscard]] QString recommendedMove(const FEN &position) const {
             auto it = positions.find(position);
             if (it != positions.end()) {
                 return it->recommendedMove;

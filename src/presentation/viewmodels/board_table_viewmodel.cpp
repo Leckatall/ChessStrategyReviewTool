@@ -25,7 +25,7 @@ namespace csrt::presentation {
         m_boardTblModel.beginUpdate();
         // Has a piece already been selected?
         if (m_boardTblModel.squareSelected()) {
-            const chess::Square source = m_boardTblModel.indexToSquare(m_boardTblModel.getSelectedSquare());
+            const chess::Square source = m_boardTblModel.indexToSquare(m_boardTblModel.selectedSquare());
             const chess::Square target = m_boardTblModel.indexToSquare(index);
             makeUciMove(chess::uci::moveToUci(chess::Move::make(source, target)));
         }

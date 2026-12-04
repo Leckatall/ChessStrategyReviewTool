@@ -31,15 +31,15 @@ namespace csrt::domain {
         void setFen(const FEN &fen) { setFen(fen);}
 
         [[nodiscard]] std::unordered_set<Square>
-        getLegalTargetsFrom(const Square &square) const;
+        legalTargetsFrom(const Square &square) const;
         PieceType pieceAt(const Square &square) const {
             return pieceTypeFactory(std::string(at(square.toChessLib())));
         }
         [[nodiscard]] bool isEnabledSquare(const Square &square) const;
-        std::vector<PieceData> getAllPieces();
+        std::vector<PieceData> allPieces();
 
         // New Functionality
-        std::stack<chess::Move> getHistory() { return m_moveStack; }
+        std::stack<chess::Move> history() { return m_moveStack; }
 
         bool undoLastMove() {
             if (m_moveStack.empty()) { return false; }

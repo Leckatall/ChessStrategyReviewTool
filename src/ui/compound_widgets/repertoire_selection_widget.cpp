@@ -15,7 +15,7 @@ namespace csrt::ui {
     : QFrame(parent),
       m_viewmodel(viewmodel) {
         m_selectedRepertoireComboBox = new QComboBox(this);
-        m_selectedRepertoireComboBox->addItems(m_viewmodel->getRepertoireList());
+        m_selectedRepertoireComboBox->addItems(m_viewmodel->repertoireList());
         m_selectedRepertoireComboBox->setPlaceholderText("Select a Repertoire");
         m_deleteRepBtn = new QPushButton("Delete Repertoire", this);
         m_saveRepBtn = new QPushButton("Save Repertoire", this);
@@ -50,17 +50,17 @@ namespace csrt::ui {
     }
 
     void RepertoireSelectionWidget::editRepertoireHeader() {
-        auto repData = m_viewmodel->getRepertoireData();
+        auto repData = m_viewmodel->repertoireData();
         RepertoireHeaderModal modal(repData.header, this);
         if (modal.exec() == QDialog::Accepted) {
-            m_viewmodel->editRepertoireHeader(modal.getHeader());
+            m_viewmodel->editRepertoireHeader(modal.header());
         }
     }
 
     void RepertoireSelectionWidget::createNewRepertoire() {
         RepertoireHeaderModal modal(this);
         if (modal.exec() == QDialog::Accepted) {
-            m_viewmodel->createNewRepertoire(modal.getHeader());
+            m_viewmodel->createNewRepertoire(modal.header());
         }
     }
 }

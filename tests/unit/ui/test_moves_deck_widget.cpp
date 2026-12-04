@@ -67,7 +67,7 @@ void TestMovesDeckWidget::testEmittingMove() {
     cards.append(createTestMoveData({"c2c4"}));
     m_moveDeck->setMoves(cards);
     QSignalSpy spy(m_moveDeck, &ui::MovesDeck::moveClicked);
-    QTest::mouseClick(m_moveDeck->getMoveCard(), Qt::LeftButton);
+    QTest::mouseClick(m_moveDeck->moveCard(), Qt::LeftButton);
     QCOMPARE(spy.count(), 1);
     QVERIFY(spy.takeFirst().at(0).value<domain::MoveData>().uci == card1Move);
 }

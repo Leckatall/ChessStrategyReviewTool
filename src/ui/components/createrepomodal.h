@@ -22,7 +22,7 @@ namespace csrt::ui {
         explicit RepertoireHeaderModal(QWidget* parent = nullptr);
         explicit RepertoireHeaderModal(const domain::Header &repHeader, QWidget* parent = nullptr);
 
-        [[nodiscard]] domain::Header getHeader() const;
+        [[nodiscard]] domain::Header header() const;
 
     private slots:
         void validateForm() const;

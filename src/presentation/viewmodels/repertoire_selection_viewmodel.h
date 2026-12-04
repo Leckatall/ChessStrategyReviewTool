@@ -21,17 +21,17 @@ namespace csrt::presentation {
                                               QObject *parent = nullptr);
 
     public slots:
-        [[nodiscard]] QStringList getRepertoireList() const;
+        [[nodiscard]] QStringList repertoireList() const;
 
-        [[nodiscard]] domain::RepertoireData getRepertoireData();
+        [[nodiscard]] domain::RepertoireData repertoireData();
 
         void selectRepertoire(const QString &repName) const {
             m_service.saveLoadedRepertoire();
             m_service.loadRepertoire(repName);
         }
 
-        [[nodiscard]] QString getSelectedRepertoireName() const {
-            return m_service.getRepertoire()->header.name.data();
+        [[nodiscard]] QString selectedRepertoireName() const {
+            return m_service.repertoire()->header.name.data();
         }
 
         [[nodiscard]] bool deleteRepertoire(const QString &repName) const;

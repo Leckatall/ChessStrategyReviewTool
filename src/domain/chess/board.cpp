@@ -18,7 +18,7 @@ namespace csrt::domain {
         return false;
     }
 
-    std::unordered_set<Square> Board::getLegalTargetsFrom(const Square &square) const {
+    std::unordered_set<Square> Board::legalTargetsFrom(const Square &square) const {
         if (!isEnabledSquare(square)) return {};
         return m_legalMoves.at(square);
     }
@@ -27,7 +27,7 @@ namespace csrt::domain {
         return m_legalMoves.contains(square);
     }
 
-    std::vector<PieceData> Board::getAllPieces() {
+    std::vector<PieceData> Board::allPieces() {
         std::vector<PieceData> pieces = {};
         for (int i = 0; i < 64; i++) {
             const auto square = chess::Square(i);

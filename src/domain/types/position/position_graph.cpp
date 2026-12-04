@@ -21,12 +21,12 @@ namespace csrt::domain {
         addNode(rootKey, rootStats);
     }
 
-    const PositionNode * PositionGraph::getNode(const PositionKey &key) const {
+    const PositionNode * PositionGraph::node(const PositionKey &key) const {
         if (const auto it = m_nodes.find(key); it != m_nodes.end()) return it->second;
         return nullptr;
     }
 
-    PositionNode * PositionGraph::getNode(const PositionKey &key) {
+    PositionNode * PositionGraph::node(const PositionKey &key) {
         if (const auto it = m_nodes.find(key); it != m_nodes.end()) return it->second;
         return nullptr;
     }
@@ -56,13 +56,13 @@ namespace csrt::domain {
         return m_nodes.size();
     }
 
-    const PositionKey& PositionGraph::getRootKey() const {
+    const PositionKey& PositionGraph::rootKey() const {
         return m_rootKey;
     }
 
     // Add edge between existing nodes
     bool PositionGraph::addEdgeToNodes(const PositionKey &from, const PositionKey &to, const UCIMove& move, std::string comment) {
-        auto* fromNode = getNode(from);
+        auto* fromNode = node(from);
         if (!fromNode || !hasNode(to)) {
             return false;
         }
@@ -72,14 +72,14 @@ namespace csrt::domain {
 
     bool PositionGraph::addEdge(const PositionKey &from, const PositionNode &to, const UCIMove &move,
         std::string comment) {
-        if (!getNode(from)) return false;
+        if (!node(from)) return false;
         ensureNode(to);
         return addEdgeToNodes(from, to.key, move, std::move(comment));
     }
 
     bool PositionGraph::addMoveFromNode(const PositionKey &from, const UCIMove &move, const PositionStats &toStats,
         std::string comment) {
-        auto* fromNode = getNode(from);
+        auto* fromNode = node(from);
         if (!fromNode) return false;
         const auto toFEN = utils::resultOfMove(from.fen(), move);
         const PositionKey toKey(toFEN, from.policy());
@@ -88,50 +88,50 @@ namespace csrt::domain {
     }
 
     // Get edges from a position
-    std::span<const MoveEdge> PositionGraph::getEdges(const PositionKey &key) const {
+    std::span<const MoveEdge> PositionGraph::edges(const PositionKey &key) const {
         // Old vector implementation
         // static const std::vector<MoveEdge> kEmpty;
-        // const auto* node = getNode(key);
-        // return node ? node->edges : kEmpty;
-        const auto* node = getNode(key);
-        return node ? std::span(node->edges) : std::span<const MoveEdge>();
+        // const auto* found = node(key);
+        // return found ? found->edges : kEmpty;
+        const auto* found = node(key);
+        return found ? std::span(found->edges) : std::span<const MoveEdge>();
     }
 
-    PositionStats PositionGraph::getMoveStats(const PositionKey &from, const UCIMove &move) const {
-        const auto origin = getNode(from);
+    PositionStats PositionGraph::moveStats(const PositionKey &from, const UCIMove &move) const {
+        const auto origin = node(from);
         if (!origin) return {};
         const auto moveEdge = origin->findMove(move);
         if (!moveEdge) return {};
 
-        return getStats(*moveEdge);
+        return stats(*moveEdge);
     }
 
-    PositionStats PositionGraph::getStats(const MoveEdge &moveEdge) const {
-        const auto target = getNode(moveEdge.target);
+    PositionStats PositionGraph::stats(const MoveEdge &moveEdge) const {
+        const auto target = node(moveEdge.target);
         if (!target) return {};
         return target->stats;
     }
 
-    std::vector<PositionNode> PositionGraph::getNodes() const {
-        std::vector<PositionNode> nodes;
-        nodes.reserve(m_nodes.size());
+    std::vector<PositionNode> PositionGraph::nodes() const {
+        std::vector<PositionNode> result;
+        result.reserve(m_nodes.size());
         for (const auto &node: m_nodes | std::views::values) {
-            nodes.push_back(*node);
+            result.push_back(*node);
         }
-        return nodes;
+        return result;
     }
 
-    PositionGraph PositionGraph::getSubGraph(PositionKey from) {
-        PositionGraph subGraph(from, getNode(from)->stats);
-        for (const auto &edge: getEdges(from)) {
-            subGraph << getSubGraph(edge.target);
-            subGraph.addEdgeToNodes(from, edge.target, edge.uci, edge.comment.value());
+    PositionGraph PositionGraph::subGraph(PositionKey from) {
+        PositionGraph result(from, node(from)->stats);
+        for (const auto &edge: edges(from)) {
+            result << subGraph(edge.target);
+            result.addEdgeToNodes(from, edge.target, edge.uci, edge.comment.value());
         }
-        return subGraph;
+        return result;
     }
 
-    PositionGraph PositionGraph::getLine(const PositionKey &from, std::deque<UCIMove>& moves) {
-        const auto* fromNode = getNode(from);
+    PositionGraph PositionGraph::line(const PositionKey &from, std::deque<UCIMove>& moves) {
+        const auto* fromNode = node(from);
         if (!fromNode) return {};
         PositionGraph lineGraph(from, fromNode->stats);
         if (moves.empty()) return lineGraph;
@@ -139,7 +139,7 @@ namespace csrt::domain {
         moves.pop_front();
         const auto* moveEdge = fromNode->findMove(firstMove);
         if (!moveEdge) return lineGraph;
-        lineGraph << getLine(moveEdge->target, moves);
+        lineGraph << line(moveEdge->target, moves);
         lineGraph.addEdgeToNodes(from, moveEdge->target, moveEdge->uci, moveEdge->comment.value());
         return lineGraph;
     }

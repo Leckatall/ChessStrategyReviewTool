@@ -37,7 +37,7 @@ namespace csrt::data {
 
     QJsonObject QJsonParser::toJson(const PositionNode &node) {
         QJsonObject root;
-        root["fen"] = QString::fromStdString(node.getFen());
+        root["fen"] = QString::fromStdString(node.fen());
         root["stats"] = toJson(node.stats);
         QJsonArray edgesJson;
         for (const auto &edge : node.edges) {
@@ -47,9 +47,9 @@ namespace csrt::data {
     }
     QJsonObject QJsonParser::toJson(const PositionGraph &graph) {
         QJsonObject root;
-        root["root_fen"] = QString::fromStdString(graph.getRootKey().fen());
+        root["root_fen"] = QString::fromStdString(graph.rootKey().fen());
         QJsonArray nodesJson;
-        for (const auto &node : graph.getNodes()) {
+        for (const auto &node : graph.nodes()) {
             nodesJson.append(toJson(node));
         }
         return root;

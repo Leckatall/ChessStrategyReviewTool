@@ -80,7 +80,7 @@ namespace csrt::presentation {
 
         // Target all the legal target squares
         m_targetSquares.clear();
-        for (auto targetSquare: m_board.getLegalTargetsFrom(indexToSquare(index))) {
+        for (auto targetSquare: m_board.legalTargetsFrom(indexToSquare(index))) {
             target(squareToIndex(targetSquare.toChessLib()));
         }
     }

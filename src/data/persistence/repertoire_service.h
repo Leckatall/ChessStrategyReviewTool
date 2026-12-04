@@ -22,10 +22,10 @@ namespace csrt::data {
             initConnections();
         }
 
-        [[nodiscard]] QStringList getRepertoireList() { return m_repertoireTitleList; }
+        [[nodiscard]] QStringList repertoireList() { return m_repertoireTitleList; }
 
         // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
-        domain::RepertoireData *getRepertoire() { return &m_currentRepertoire; }
+        domain::RepertoireData *repertoire() { return &m_currentRepertoire; }
 
     public slots:
         void saveLoadedRepertoire() const;

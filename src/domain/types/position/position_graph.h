@@ -70,7 +70,7 @@ namespace csrt::domain {
         [[nodiscard]] bool hasMove(const UCIMove &move) const { return findMove(move) != nullptr; }
         [[nodiscard]] size_t edgeCount() const { return edges.size(); }
 
-        [[nodiscard]] FEN getFen() const {return key.fen();}
+        [[nodiscard]] FEN fen() const {return key.fen();}
     };
 
     class PositionGraph {
@@ -80,9 +80,9 @@ namespace csrt::domain {
 
         explicit PositionGraph(const PositionKey &rootKey, const PositionStats &rootStats = {});
 
-        const PositionNode *getNode(const PositionKey &key) const;
+        const PositionNode *node(const PositionKey &key) const;
 
-        PositionNode *getNode(const PositionKey &key);
+        PositionNode *node(const PositionKey &key);
 
         void addNode(const PositionNode &node);
 
@@ -96,7 +96,7 @@ namespace csrt::domain {
 
         size_t nodeCount() const;
 
-        const PositionKey &getRootKey() const;
+        const PositionKey &rootKey() const;
 
         bool addEdgeToNodes(const PositionKey &from, const PositionKey &to, const UCIMove &move, std::string comment);
 
@@ -104,16 +104,16 @@ namespace csrt::domain {
 
         bool addMoveFromNode(const PositionKey &from, const UCIMove &move, const PositionStats &toStats, std::string comment = "");
 
-        std::span<const MoveEdge> getEdges(const PositionKey &key) const;
+        std::span<const MoveEdge> edges(const PositionKey &key) const;
 
-        PositionStats getMoveStats(const PositionKey &from, const UCIMove &move) const;
+        PositionStats moveStats(const PositionKey &from, const UCIMove &move) const;
 
-        PositionStats getStats(const MoveEdge &moveEdge) const;
+        PositionStats stats(const MoveEdge &moveEdge) const;
 
-        std::vector<PositionNode> getNodes() const;
+        std::vector<PositionNode> nodes() const;
 
-        PositionGraph getSubGraph(PositionKey from);
-        PositionGraph getLine(const PositionKey &from, std::deque<UCIMove>& moves);
+        PositionGraph subGraph(PositionKey from);
+        PositionGraph line(const PositionKey &from, std::deque<UCIMove>& moves);
 
         bool operator==(const PositionGraph &other) const;
         void operator<<(const PositionGraph &other);

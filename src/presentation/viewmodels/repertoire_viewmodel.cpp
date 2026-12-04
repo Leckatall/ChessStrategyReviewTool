@@ -40,7 +40,7 @@ namespace csrt::presentation {
     // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
     // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     bool RepertoireViewModel::removeMove(const domain::MoveData &move) {
-        const auto currentNode = m_repertoire.data.getNode(m_session.board().fen());
+        const auto currentNode = m_repertoire.data.node(m_session.board().fen());
         const int startingEdgeCount = currentNode->edgeCount();
         if (currentNode->findMove(move.uci)) {
             std::erase_if(currentNode->edges,
@@ -61,13 +61,13 @@ namespace csrt::presentation {
     void RepertoireViewModel::refreshMoveList() {
         const domain::FEN fen = m_session.board().fen();
         QList<domain::MoveData> moveDataList{};
-        const domain::PositionNode *node = m_repertoire.data.getNode({fen});
+        const domain::PositionNode *node = m_repertoire.data.node({fen});
         if (!node) return;
         moveDataList.reserve(node->edgeCount());
         for (const auto &moveEdge: node->edges) {
             domain::MoveData moveData{};
             moveData.uci = moveEdge.uci;
-            moveData.stats = m_repertoire.data.getNode(moveEdge.target)->stats;
+            moveData.stats = m_repertoire.data.node(moveEdge.target)->stats;
             moveDataList.append(moveData);
         }
         emit moveListChanged(moveDataList);

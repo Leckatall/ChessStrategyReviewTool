@@ -33,7 +33,7 @@ namespace csrt::test {
     void TestRepertoireViewmodel::testSetAndGetRepertoire() {
         const domain::RepertoireData repertoire = createTestRepertoire();
         m_repViewmodel->setRepertoire(repertoire);
-        QCOMPARE(m_repViewmodel->getRepertoire(), repertoire);
+        QCOMPARE(m_repViewmodel->repertoire(), repertoire);
     }
 
     void TestRepertoireViewmodel::testAddMove() {

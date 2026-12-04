@@ -48,7 +48,7 @@ namespace csrt::data {
 
     }
 
-    domain::RepertoireData RepertoirePersistence::getRepertoire(const std::string &name) {
+    domain::RepertoireData RepertoirePersistence::repertoire(const std::string &name) {
         QFile file(m_directory.data() + QString::fromStdString(name) + m_repertoireFileExtension.data());
         if (m_cachedRepertoires.contains(name)) {
             return m_cachedRepertoires[name];

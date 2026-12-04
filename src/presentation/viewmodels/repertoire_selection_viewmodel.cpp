@@ -16,17 +16,17 @@ namespace csrt::presentation {
 
     }
 
-    QStringList RepertoireSelectionViewmodel::getRepertoireList() const {
-        return m_service.getRepertoireList();
+    QStringList RepertoireSelectionViewmodel::repertoireList() const {
+        return m_service.repertoireList();
     }
 
-    domain::RepertoireData RepertoireSelectionViewmodel::getRepertoireData() {
-        auto* rep = m_service.getRepertoire();
+    domain::RepertoireData RepertoireSelectionViewmodel::repertoireData() {
+        auto* rep = m_service.repertoire();
         if (rep == nullptr) {
             qDebug() << "No repertoire loaded";
             return {};
         }
-        return *m_service.getRepertoire();
+        return *m_service.repertoire();
     }
 
 

@@ -34,7 +34,7 @@ void TestRepertoirePersistence::testSaveAndLoad() {
     QVERIFY_THROWS_NO_EXCEPTION(m_persistence->saveRepertoire(originalRepertoire));
 
     auto newPersistence = new data::RepertoirePersistence(m_tempDir->path().toStdString() + "/");
-    auto loadedRepertoire = newPersistence->getRepertoire(originalRepertoire.header.name);
+    auto loadedRepertoire = newPersistence->repertoire(originalRepertoire.header.name);
 
     // Assert
     QCOMPARE(originalRepertoire, loadedRepertoire);
@@ -48,13 +48,13 @@ void TestRepertoirePersistence::testCaching() {
     QVERIFY(QFile::remove(m_tempDir->filePath(QString::fromStdString(repertoire.header.name) + ".rep")));
 
     // No event loop runs here, so the file watcher can't clear the cache before this load.
-    QCOMPARE(m_persistence->getRepertoire(repertoire.header.name), repertoire);
+    QCOMPARE(m_persistence->repertoire(repertoire.header.name), repertoire);
 }
 
 void TestRepertoirePersistence::testFileNotFound() {
     QString nonExistentFile = "does_not_exist";
 
-    QVERIFY(m_persistence->getRepertoire(nonExistentFile.toStdString()) == domain::RepertoireData{});
+    QVERIFY(m_persistence->repertoire(nonExistentFile.toStdString()) == domain::RepertoireData{});
 }
 
 void TestRepertoirePersistence::testRoundTripPreservation() {
@@ -64,7 +64,7 @@ void TestRepertoirePersistence::testRoundTripPreservation() {
 
     // Save and load
     m_persistence->saveRepertoire(original);
-    auto loaded = m_persistence->getRepertoire(original.header.name);
+    auto loaded = m_persistence->repertoire(original.header.name);
 
     // Deep comparison - you might want to implement operator== for your types
     QVERIFY(original == loaded);

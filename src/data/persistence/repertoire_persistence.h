@@ -28,11 +28,11 @@ namespace csrt::data {
         // DEPRECATED: changes the repertoire list without announcing it (ADR-0003).
         void updateRepertoireList();
 
-        [[nodiscard]] std::vector<std::string> getRepertoireList() const { return m_repertoireList; }
+        [[nodiscard]] std::vector<std::string> repertoireList() const { return m_repertoireList; }
 
         bool saveRepertoire(const domain::RepertoireData &repertoire, bool overwrite = false);
 
-        domain::RepertoireData getRepertoire(const std::string &name);
+        domain::RepertoireData repertoire(const std::string &name);
 
         // DEPRECATED: replaces the repertoire list without announcing it (ADR-0003).
         void setRepertoireDir(const std::string &dir) { m_directory = dir; updateRepertoireList(); }

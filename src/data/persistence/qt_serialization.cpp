@@ -117,7 +117,7 @@ namespace csrt::data {
         for (const auto &edge: node.edges) {
             qEdges.append(edge);
         }
-        stream << QString::fromStdString(node.getFen())
+        stream << QString::fromStdString(node.fen())
                 << node.stats
                 << qEdges;
         return stream;
@@ -140,11 +140,11 @@ namespace csrt::data {
     IMPLEMENT_QT_SERIALIZATION(PositionGraph, graph) {
         QList<PositionNode> qNodes;
         qNodes.reserve(graph.nodeCount());
-        for (const auto &node: graph.getNodes()) {
+        for (const auto &node: graph.nodes()) {
             qNodes.append(node);
         }
         stream << qNodes
-                << QString::fromStdString(graph.getRootKey().fen());
+                << QString::fromStdString(graph.rootKey().fen());
         return stream;
     }
 
