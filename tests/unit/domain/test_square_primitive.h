@@ -8,14 +8,13 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
-    class TestSqaurePrimitive: public QObject {
-        Q_OBJECT
-    private slots:
-        void idToRankFile();
-        void rankFileToId();
-    };
-}
-
-
+class TestSqaurePrimitive : public QObject
+{
+    Q_OBJECT
+private slots:
+    void idToRankFile();
+    void rankFileToId();
+};
+} // namespace csrt::test
 
 #endif //CHESSREPO_TEST_SQUARE_PRIMITIVE_H

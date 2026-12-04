@@ -8,19 +8,18 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
-    class TestResources: public QObject {
-        Q_OBJECT
-    private slots:
-        void listResources();
-        void testResourceExists();
+class TestResources : public QObject
+{
+    Q_OBJECT
+private slots:
+    void listResources();
+    void testResourceExists();
 
-    private:
-        // QMainWindow m_window;
-        // QSvgRenderer m_renderer;
-        // QGraphicsWidget *m_graphicsWidget;
-    };
-}
-
-
+private:
+    // QMainWindow m_window;
+    // QSvgRenderer m_renderer;
+    // QGraphicsWidget *m_graphicsWidget;
+};
+} // namespace csrt::test
 
 #endif //CHESSREPO_TEST_RESOURCES_H

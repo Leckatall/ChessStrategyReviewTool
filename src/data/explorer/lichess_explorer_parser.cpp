@@ -14,8 +14,8 @@
 using namespace csrt::data;
 using namespace csrt::domain;
 
-
-PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
+PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos)
+{
     const std::int64_t whiteWins = pos.value("white").toInt();
     const std::int64_t draws = pos.value("draws").toInt();
     const std::int64_t blackWins = pos.value("black").toInt();
@@ -32,11 +32,13 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
     return PositionStats{games, whiteWins, draws, blackWins};
 }
 
-MoveData LichessExplorerParser::parseMove(const QJsonObject &moveInfo) {
+MoveData LichessExplorerParser::parseMove(const QJsonObject &moveInfo)
+{
     return MoveData{UCIMove(moveInfo.value("uci").toString().toStdString()), parseStats(moveInfo)};
 }
 
-PositionMoves LichessExplorerParser::parseResponse(const FEN &fen, const QByteArray &response) {
+PositionMoves LichessExplorerParser::parseResponse(const FEN &fen, const QByteArray &response)
+{
     const auto root = QJsonDocument::fromJson(response).object();
 
     PositionMoves position{fen, parseStats(root), {}};

@@ -10,43 +10,52 @@
 #include "menu_bar.h"
 
 namespace csrt::ui {
-    MainWindow::MainWindow(presentation::BoardTableViewModel *boardVM,
-                           presentation::ExplorerViewModel *explorerVM,
-                           presentation::RepertoireViewModel *repertoireVM,
-                           QWidget *parent)
-        : QMainWindow(parent),
-          m_repertoireVM(repertoireVM),
-          m_container(new QFrame(this)),
-          m_boardTable(new ChessboardTable(boardVM, m_container)),
-          m_explorerView(new ExplorerTable(explorerVM, m_container)),
-          m_repertoireManagerWidget(new RepertoireManagerWidget(repertoireVM, m_container)) {
-        setWindowTitle(tr("Chess Strategy Review Tool"));
-        setGeometry(0, 0, 1200, 800);
-        setCentralWidget(m_container);
-        setMenuBar(new WindowMenuBar(this));
-        initLayout();
-        initConnections();
-        updateStatusBar();
-    }
-
-    void MainWindow::initLayout() {
-        const auto layout = new QGridLayout(m_container);
-        m_boardTable->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
-        layout->addWidget(m_boardTable, 0, 0, 2, 1);
-        m_repertoireManagerWidget->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
-        layout->addWidget(m_repertoireManagerWidget, 0, 1);
-        m_explorerView->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
-        layout->addWidget(m_explorerView, 1, 1);
-        layout->setColumnStretch(0, 2);
-        layout->setColumnStretch(1, 1);
-    }
-
-    void MainWindow::initConnections() {
-        connect(m_repertoireVM, &presentation::RepertoireViewModel::repertoireChanged,
-                this, &MainWindow::updateStatusBar);
-    }
-
-    void MainWindow::updateStatusBar() {
-        statusBar()->showMessage(tr("Loaded Repertoire: ") + m_repertoireVM->repertoireName());
-    }
+MainWindow::MainWindow(
+    presentation::BoardTableViewModel *boardVM,
+    presentation::ExplorerViewModel *explorerVM,
+    presentation::RepertoireViewModel *repertoireVM,
+    QWidget *parent)
+    : QMainWindow(parent)
+    , m_repertoireVM(repertoireVM)
+    , m_container(new QFrame(this))
+    , m_boardTable(new ChessboardTable(boardVM, m_container))
+    , m_explorerView(new ExplorerTable(explorerVM, m_container))
+    , m_repertoireManagerWidget(new RepertoireManagerWidget(repertoireVM, m_container))
+{
+    setWindowTitle(tr("Chess Strategy Review Tool"));
+    setGeometry(0, 0, 1200, 800);
+    setCentralWidget(m_container);
+    setMenuBar(new WindowMenuBar(this));
+    initLayout();
+    initConnections();
+    updateStatusBar();
 }
+
+void MainWindow::initLayout()
+{
+    const auto layout = new QGridLayout(m_container);
+    m_boardTable->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
+    layout->addWidget(m_boardTable, 0, 0, 2, 1);
+    m_repertoireManagerWidget
+        ->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
+    layout->addWidget(m_repertoireManagerWidget, 0, 1);
+    m_explorerView->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
+    layout->addWidget(m_explorerView, 1, 1);
+    layout->setColumnStretch(0, 2);
+    layout->setColumnStretch(1, 1);
+}
+
+void MainWindow::initConnections()
+{
+    connect(
+        m_repertoireVM,
+        &presentation::RepertoireViewModel::repertoireChanged,
+        this,
+        &MainWindow::updateStatusBar);
+}
+
+void MainWindow::updateStatusBar()
+{
+    statusBar()->showMessage(tr("Loaded Repertoire: ") + m_repertoireVM->repertoireName());
+}
+} // namespace csrt::ui

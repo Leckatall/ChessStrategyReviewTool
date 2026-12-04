@@ -6,34 +6,34 @@
 #define CHESSREPO_CHESSBOARD_TABLE_H
 #include <QLabel>
 #include <QPushButton>
-#include <qtmetamacros.h>
 #include <QWidget>
+#include <qtmetamacros.h>
 
 #include "components/chessboard/board_tblview.h"
 #include "viewmodels/board_table_viewmodel.h"
 
 namespace csrt::ui {
-    class ChessboardTable : public QWidget {
-        Q_OBJECT
+class ChessboardTable : public QWidget
+{
+    Q_OBJECT
 
-    public:
-        explicit ChessboardTable(presentation::BoardTableViewModel *viewModel,
-                                 QWidget *parent = nullptr);
+public:
+    explicit ChessboardTable(presentation::BoardTableViewModel *viewModel, QWidget *parent = nullptr);
 
-    public slots:
-        void setHistoryLabel(const QString &pgnStr) const;
+public slots:
+    void setHistoryLabel(const QString &pgnStr) const;
 
-    private:
-        void initLayout();
+private:
+    void initLayout();
 
-        void initConnections();
+    void initConnections();
 
-        presentation::BoardTableViewModel *m_viewModel;
-        QPushButton *m_flipBtn;
-        QPushButton *m_undoBtn;
-        QLabel *m_moveHistoryLbl;
-        BoardTblView *m_tblView;
-    };
-}
+    presentation::BoardTableViewModel *m_viewModel;
+    QPushButton *m_flipBtn;
+    QPushButton *m_undoBtn;
+    QLabel *m_moveHistoryLbl;
+    BoardTblView *m_tblView;
+};
+} // namespace csrt::ui
 
 #endif //CHESSREPO_CHESSBOARD_TABLE_H

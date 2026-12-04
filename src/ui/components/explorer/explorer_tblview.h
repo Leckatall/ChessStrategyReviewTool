@@ -10,27 +10,24 @@
 // DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
 #include "models/datatypes.h"
 
-namespace csrt::ui{
-    class ExplorerTblView : public QTableView {
-        Q_OBJECT
-    public:
-        explicit ExplorerTblView(QWidget *parent = nullptr);
+namespace csrt::ui {
+class ExplorerTblView : public QTableView
+{
+    Q_OBJECT
+public:
+    explicit ExplorerTblView(QWidget *parent = nullptr);
 
-        void initUI();
-        //
-        // protected:
-        //     void mousePressEvent(QMouseEvent *event) override;
-        //
-        //     void mouseDoubleClickEvent(QMouseEvent *event) override {}
-        //
-        //     void mouseReleaseEvent(QMouseEvent *event) override {}
-        //
-        //     // void paintEvent(QPaintEvent *event) override;
-
-    };
-}
-
-
-
+    void initUI();
+    //
+    // protected:
+    //     void mousePressEvent(QMouseEvent *event) override;
+    //
+    //     void mouseDoubleClickEvent(QMouseEvent *event) override {}
+    //
+    //     void mouseReleaseEvent(QMouseEvent *event) override {}
+    //
+    //     // void paintEvent(QPaintEvent *event) override;
+};
+} // namespace csrt::ui
 
 #endif //EXPLORERTBLVIEW_H

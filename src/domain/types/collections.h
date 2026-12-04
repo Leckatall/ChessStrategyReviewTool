@@ -9,22 +9,27 @@
 #include "position/position_stats.h"
 
 namespace csrt::domain {
-    struct MoveData {
-        UCIMove uci;
-        PositionStats stats;
+struct MoveData
+{
+    UCIMove uci;
+    PositionStats stats;
 
-        MoveData() = default;
+    MoveData() = default;
 
-        MoveData(const UCIMove &uci, const PositionStats &stats) : uci(uci), stats(stats) {
-        }
+    MoveData(const UCIMove &uci, const PositionStats &stats)
+        : uci(uci)
+        , stats(stats)
+    {}
 
-        bool operator==(const MoveData &other) const {
-            if (this->uci != other.uci) return false;
-            if (this->stats != other.stats) return false;
-            return true;
-        }
-    };
-}
-
+    bool operator==(const MoveData &other) const
+    {
+        if (this->uci != other.uci)
+            return false;
+        if (this->stats != other.stats)
+            return false;
+        return true;
+    }
+};
+} // namespace csrt::domain
 
 #endif //CHESSREPO_COLLECTIONS_H

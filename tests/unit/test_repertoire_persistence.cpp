@@ -8,25 +8,25 @@
 
 #include "test_utils.h"
 namespace csrt::test {
-    void TestRepertoirePersistence::initTestCase() {
+void TestRepertoirePersistence::initTestCase()
+{
     m_tempDir = new QTemporaryDir();
     QVERIFY(m_tempDir->isValid());
     m_persistence = new data::RepertoirePersistence(m_tempDir->path().toStdString() + "/");
 }
 
-void TestRepertoirePersistence::cleanupTestCase() {
+void TestRepertoirePersistence::cleanupTestCase()
+{
     delete m_persistence;
     delete m_tempDir;
 }
 
-void TestRepertoirePersistence::init() {
-}
+void TestRepertoirePersistence::init() {}
 
-void TestRepertoirePersistence::cleanup() {
+void TestRepertoirePersistence::cleanup() {}
 
-}
-
-void TestRepertoirePersistence::testSaveAndLoad() {
+void TestRepertoirePersistence::testSaveAndLoad()
+{
     // Arrange
     auto originalRepertoire = createTestRepertoire();
 
@@ -40,24 +40,28 @@ void TestRepertoirePersistence::testSaveAndLoad() {
     QCOMPARE(originalRepertoire, loadedRepertoire);
 }
 
-void TestRepertoirePersistence::testCaching() {
+void TestRepertoirePersistence::testCaching()
+{
     // Saving caches the repertoire, so it still loads once its file is gone.
     auto repertoire = createTestRepertoire();
 
     QVERIFY(m_persistence->saveRepertoire(repertoire));
-    QVERIFY(QFile::remove(m_tempDir->filePath(QString::fromStdString(repertoire.header.name) + ".rep")));
+    QVERIFY(
+        QFile::remove(m_tempDir->filePath(QString::fromStdString(repertoire.header.name) + ".rep")));
 
     // No event loop runs here, so the file watcher can't clear the cache before this load.
     QCOMPARE(m_persistence->repertoire(repertoire.header.name), repertoire);
 }
 
-void TestRepertoirePersistence::testFileNotFound() {
+void TestRepertoirePersistence::testFileNotFound()
+{
     QString nonExistentFile = "does_not_exist";
 
     QVERIFY(m_persistence->repertoire(nonExistentFile.toStdString()) == domain::RepertoireData{});
 }
 
-void TestRepertoirePersistence::testRoundTripPreservation() {
+void TestRepertoirePersistence::testRoundTripPreservation()
+{
     // Create complex test data
     auto original = createTestRepertoire();
     // Add complex nested data, optional fields, edge cases...
@@ -70,6 +74,6 @@ void TestRepertoirePersistence::testRoundTripPreservation() {
     QVERIFY(original == loaded);
 }
 
-}
+} // namespace csrt::test
 QTEST_GUILESS_MAIN(csrt::test::TestRepertoirePersistence)
 //#include "test_repertoire_persistence.moc"

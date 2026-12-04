@@ -4,40 +4,39 @@
 
 #ifndef CHESSREPO_MOVE_CARD_H
 #define CHESSREPO_MOVE_CARD_H
-#include <qboxlayout.h>
 #include <QFrame>
 #include <QLabel>
 #include <QMouseEvent>
+#include <qboxlayout.h>
 
-#include "types/collections.h"
 #include "components/common/stats_painter.h"
-
+#include "types/collections.h"
 
 namespace csrt::ui {
-    class MoveCard : public QFrame {
-        Q_OBJECT
+class MoveCard : public QFrame
+{
+    Q_OBJECT
 
-    public:
-        explicit MoveCard(domain::MoveData moveData, QWidget *parent = nullptr);
+public:
+    explicit MoveCard(domain::MoveData moveData, QWidget *parent = nullptr);
 
-        signals:
-            void clicked(domain::MoveData moveData);
+signals:
+    void clicked(domain::MoveData moveData);
 
-    private:
-        // void initLayout();
-        void mousePressEvent(QMouseEvent* event) override {
-            if (event->button() == Qt::LeftButton)
-                emit clicked(m_moveData);
-        }
-        domain::MoveData m_moveData;
-        bool m_recommended;
+private:
+    // void initLayout();
+    void mousePressEvent(QMouseEvent *event) override
+    {
+        if (event->button() == Qt::LeftButton)
+            emit clicked(m_moveData);
+    }
+    domain::MoveData m_moveData;
+    bool m_recommended;
 
-        QLabel* m_moveLbl;
-        StatsWidget* m_moveStats;
-        QHBoxLayout* m_layout;
-    };
-}
-
-
+    QLabel *m_moveLbl;
+    StatsWidget *m_moveStats;
+    QHBoxLayout *m_layout;
+};
+} // namespace csrt::ui
 
 #endif //CHESSREPO_MOVE_CARD_H

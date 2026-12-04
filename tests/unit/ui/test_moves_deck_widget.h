@@ -7,42 +7,42 @@
 #include <QMainWindow>
 #include <QtTest/QtTest>
 
-#include "components/repertoire/moves_deck.h"
 #include "components/repertoire/move_card.h"
-#include "types/position/position_stats.h"
+#include "components/repertoire/moves_deck.h"
 #include "types/collections.h"
+#include "types/position/position_stats.h"
 
 namespace csrt::test {
-    class TestMovesDeckWidget : public QObject {
-        Q_OBJECT
+class TestMovesDeckWidget : public QObject
+{
+    Q_OBJECT
 
-    private slots:
-        void initTestCase(); // Runs once before all tests
-        void cleanupTestCase(); // Runs once after all tests
-        void init(); // Runs before each test
-        void cleanup(); // Runs after each test
+private slots:
+    void initTestCase();    // Runs once before all tests
+    void cleanupTestCase(); // Runs once after all tests
+    void init();            // Runs before each test
+    void cleanup();         // Runs after each test
 
-        void testEmptyDeck();
+    void testEmptyDeck();
 
-        void testSettingCard();
+    void testSettingCard();
 
-        void testSettingSomeCards();
+    void testSettingSomeCards();
 
-        void testSettingManyCards();
+    void testSettingManyCards();
 
-        void testClearingCards();
+    void testClearingCards();
 
-        void testEmittingMove();
+    void testEmittingMove();
 
-    private:
-        domain::MoveData createTestMoveData(const domain::UCIMove &move,
-                                                   const domain::PositionStats &stats = {3, 1, 1, 1});
+private:
+    domain::MoveData createTestMoveData(
+        const domain::UCIMove &move, const domain::PositionStats &stats = {3, 1, 1, 1});
 
-        QMainWindow *m_window;
-        ui::MovesDeck *m_moveDeck;
-        QList<domain::MoveData> m_cards;
-    };
-}
-
+    QMainWindow *m_window;
+    ui::MovesDeck *m_moveDeck;
+    QList<domain::MoveData> m_cards;
+};
+} // namespace csrt::test
 
 #endif //CHESSREPO_TEST_MOVES_DECK_WIDGET_H

@@ -4,37 +4,37 @@
 
 #ifndef MOVES_DECK_H
 #define MOVES_DECK_H
-#include <qboxlayout.h>
 #include <QScrollArea>
+#include <qboxlayout.h>
 
 #include "move_card.h"
 
 namespace csrt::domain {
-    struct MoveData;
+struct MoveData;
 }
 
 namespace csrt::ui {
-    class MovesDeck : public QFrame {
-        Q_OBJECT
+class MovesDeck : public QFrame
+{
+    Q_OBJECT
 
-    public:
-        explicit MovesDeck(QWidget *parent = nullptr);
+public:
+    explicit MovesDeck(QWidget *parent = nullptr);
 
-        MoveCard *moveCard() {return m_moveCards.first();}
+    MoveCard *moveCard() { return m_moveCards.first(); }
 
-    public slots:
-        void setMoves(QList<domain::MoveData> moves);
+public slots:
+    void setMoves(QList<domain::MoveData> moves);
 
-    signals:
-        void moveClicked(domain::MoveData move);
+signals:
+    void moveClicked(domain::MoveData move);
 
-    private:
-        QScrollArea *m_scrollArea;
-        QWidget *m_scrollWidget;
-        QVBoxLayout *m_scrollLayout;
-        QList<MoveCard *> m_moveCards;
-    };
-}
-
+private:
+    QScrollArea *m_scrollArea;
+    QWidget *m_scrollWidget;
+    QVBoxLayout *m_scrollLayout;
+    QList<MoveCard *> m_moveCards;
+};
+} // namespace csrt::ui
 
 #endif //MOVES_DECK_H

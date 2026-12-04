@@ -5,9 +5,6 @@
 #ifndef CHESSREPO_STATS_H
 #define CHESSREPO_STATS_H
 
-namespace csrt::domain {
-
-}
-
+namespace csrt::domain {}
 
 #endif //CHESSREPO_STATS_H

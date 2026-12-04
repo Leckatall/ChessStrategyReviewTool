@@ -17,112 +17,138 @@ using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 
 namespace {
-    FEN positionA() { return FEN::startingPosition(); }
-
-    FEN positionB() { return FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"); }
-
-    // A distinct answer for each position, so a test can tell which one was published.
-    PositionMoves positionFor(const FEN &fen) {
-        if (fen == positionA()) {
-            return {fen, PositionStats{100, 40, 30, 30}, {MoveData{UCIMove("e2e4"), PositionStats{60, 25, 20, 15}}}};
-        }
-        return {fen, PositionStats{60, 25, 20, 15}, {MoveData{UCIMove("e7e5"), PositionStats{30, 12, 10, 8}}}};
-    }
-
-    // Records what the use case publishes.
-    struct Recorder {
-        std::vector<PositionMoves> explored;
-        std::vector<QString> failed;
-
-        explicit Recorder(ExplorePosition &useCase) {
-            QObject::connect(&useCase, &ExplorePosition::explored, &useCase,
-                             [this](const PositionMoves &position) { explored.push_back(position); });
-            QObject::connect(&useCase, &ExplorePosition::failed, &useCase,
-                             [this](const QString &message) { failed.push_back(message); });
-        }
-    };
+FEN positionA()
+{
+    return FEN::startingPosition();
 }
+
+FEN positionB()
+{
+    return FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
+}
+
+// A distinct answer for each position, so a test can tell which one was published.
+PositionMoves positionFor(const FEN &fen)
+{
+    if (fen == positionA()) {
+        return {
+            fen,
+            PositionStats{100, 40, 30, 30},
+            {MoveData{UCIMove("e2e4"), PositionStats{60, 25, 20, 15}}}};
+    }
+    return {
+        fen,
+        PositionStats{60, 25, 20, 15},
+        {MoveData{UCIMove("e7e5"), PositionStats{30, 12, 10, 8}}}};
+}
+
+// Records what the use case publishes.
+struct Recorder
+{
+    std::vector<PositionMoves> explored;
+    std::vector<QString> failed;
+
+    explicit Recorder(ExplorePosition &useCase)
+    {
+        QObject::connect(
+            &useCase, &ExplorePosition::explored, &useCase, [this](const PositionMoves &position) {
+                explored.push_back(position);
+            });
+        QObject::connect(&useCase, &ExplorePosition::failed, &useCase, [this](const QString &message) {
+            failed.push_back(message);
+        });
+    }
+};
+} // namespace
 
 namespace csrt::test {
-    void TestExplorePosition::forwardsRequestToPort() {
-        FakeOpeningExplorer fake;
-        ExplorePosition useCase(fake);
+void TestExplorePosition::forwardsRequestToPort()
+{
+    FakeOpeningExplorer fake;
+    ExplorePosition useCase(fake);
 
-        useCase.explore(positionA());
+    useCase.explore(positionA());
 
-        QCOMPARE(fake.requests.size(), 1u);
-        QCOMPARE(QString::fromStdString(fake.requests.front()), QString::fromStdString(positionA()));
-    }
-
-    void TestExplorePosition::publishesReplyToLatestRequest() {
-        FakeOpeningExplorer fake;
-        ExplorePosition useCase(fake);
-        Recorder recorder(useCase);
-
-        useCase.explore(positionA());
-        fake.reply(positionFor(positionA()));
-
-        QCOMPARE(recorder.explored.size(), 1u);
-        const auto &published = recorder.explored.front();
-        QCOMPARE(QString::fromStdString(published.fen), QString::fromStdString(positionA()));
-        QVERIFY(published.stats == positionFor(positionA()).stats);
-        QVERIFY(published.moves == positionFor(positionA()).moves);
-        QVERIFY(recorder.failed.empty());
-    }
-
-    void TestExplorePosition::dropsReplyToEarlierRequest() {
-        FakeOpeningExplorer fake;
-        ExplorePosition useCase(fake);
-        Recorder recorder(useCase);
-
-        useCase.explore(positionA());
-        useCase.explore(positionB());
-        fake.reply(positionFor(positionA()));
-
-        QVERIFY(recorder.explored.empty());
-
-        fake.reply(positionFor(positionB()));
-
-        QCOMPARE(recorder.explored.size(), 1u);
-        QCOMPARE(QString::fromStdString(recorder.explored.front().fen), QString::fromStdString(positionB()));
-    }
-
-    void TestExplorePosition::publishesFailureOfLatestRequest() {
-        FakeOpeningExplorer fake;
-        ExplorePosition useCase(fake);
-        Recorder recorder(useCase);
-
-        useCase.explore(positionA());
-        fake.fail(positionA(), QStringLiteral("msg"));
-
-        QCOMPARE(recorder.failed.size(), 1u);
-        QCOMPARE(recorder.failed.front(), QStringLiteral("msg"));
-        QVERIFY(recorder.explored.empty());
-    }
-
-    void TestExplorePosition::dropsFailureOfEarlierRequest() {
-        FakeOpeningExplorer fake;
-        ExplorePosition useCase(fake);
-        Recorder recorder(useCase);
-
-        useCase.explore(positionA());
-        useCase.explore(positionB());
-        fake.fail(positionA(), QStringLiteral("msg"));
-
-        QVERIFY(recorder.failed.empty());
-    }
-
-    void TestExplorePosition::publishesReplyDeliveredDuringRequest() {
-        FakeOpeningExplorer fake;
-        fake.immediateReply = positionFor(positionA());
-        ExplorePosition useCase(fake);
-        Recorder recorder(useCase);
-
-        useCase.explore(positionA());
-
-        QCOMPARE(recorder.explored.size(), 1u);
-        QCOMPARE(QString::fromStdString(recorder.explored.front().fen), QString::fromStdString(positionA()));
-    }
+    QCOMPARE(fake.requests.size(), 1u);
+    QCOMPARE(QString::fromStdString(fake.requests.front()), QString::fromStdString(positionA()));
 }
+
+void TestExplorePosition::publishesReplyToLatestRequest()
+{
+    FakeOpeningExplorer fake;
+    ExplorePosition useCase(fake);
+    Recorder recorder(useCase);
+
+    useCase.explore(positionA());
+    fake.reply(positionFor(positionA()));
+
+    QCOMPARE(recorder.explored.size(), 1u);
+    const auto &published = recorder.explored.front();
+    QCOMPARE(QString::fromStdString(published.fen), QString::fromStdString(positionA()));
+    QVERIFY(published.stats == positionFor(positionA()).stats);
+    QVERIFY(published.moves == positionFor(positionA()).moves);
+    QVERIFY(recorder.failed.empty());
+}
+
+void TestExplorePosition::dropsReplyToEarlierRequest()
+{
+    FakeOpeningExplorer fake;
+    ExplorePosition useCase(fake);
+    Recorder recorder(useCase);
+
+    useCase.explore(positionA());
+    useCase.explore(positionB());
+    fake.reply(positionFor(positionA()));
+
+    QVERIFY(recorder.explored.empty());
+
+    fake.reply(positionFor(positionB()));
+
+    QCOMPARE(recorder.explored.size(), 1u);
+    QCOMPARE(
+        QString::fromStdString(recorder.explored.front().fen), QString::fromStdString(positionB()));
+}
+
+void TestExplorePosition::publishesFailureOfLatestRequest()
+{
+    FakeOpeningExplorer fake;
+    ExplorePosition useCase(fake);
+    Recorder recorder(useCase);
+
+    useCase.explore(positionA());
+    fake.fail(positionA(), QStringLiteral("msg"));
+
+    QCOMPARE(recorder.failed.size(), 1u);
+    QCOMPARE(recorder.failed.front(), QStringLiteral("msg"));
+    QVERIFY(recorder.explored.empty());
+}
+
+void TestExplorePosition::dropsFailureOfEarlierRequest()
+{
+    FakeOpeningExplorer fake;
+    ExplorePosition useCase(fake);
+    Recorder recorder(useCase);
+
+    useCase.explore(positionA());
+    useCase.explore(positionB());
+    fake.fail(positionA(), QStringLiteral("msg"));
+
+    QVERIFY(recorder.failed.empty());
+}
+
+void TestExplorePosition::publishesReplyDeliveredDuringRequest()
+{
+    FakeOpeningExplorer fake;
+    fake.immediateReply = positionFor(positionA());
+    ExplorePosition useCase(fake);
+    Recorder recorder(useCase);
+
+    useCase.explore(positionA());
+
+    QCOMPARE(recorder.explored.size(), 1u);
+    QCOMPARE(
+        QString::fromStdString(recorder.explored.front().fen), QString::fromStdString(positionA()));
+}
+} // namespace csrt::test
 
 QTEST_MAIN(csrt::test::TestExplorePosition)

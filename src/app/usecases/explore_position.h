@@ -13,28 +13,29 @@
 #include "types/position/position_moves.h"
 
 namespace csrt::application {
-    // Explores positions through the opening-explorer port. Only the answer to the most recent request is published.
-    class ExplorePosition : public QObject {
-        Q_OBJECT
+// Explores positions through the opening-explorer port. Only the answer to the most recent request is published.
+class ExplorePosition : public QObject
+{
+    Q_OBJECT
 
-    public:
-        explicit ExplorePosition(OpeningExplorer &explorer, QObject *parent = nullptr);
+public:
+    explicit ExplorePosition(OpeningExplorer &explorer, QObject *parent = nullptr);
 
-        void explore(const domain::FEN &fen);
+    void explore(const domain::FEN &fen);
 
-    signals:
-        void explored(const csrt::domain::PositionMoves &position);
+signals:
+    void explored(const csrt::domain::PositionMoves &position);
 
-        void failed(const QString &message);
+    void failed(const QString &message);
 
-    private:
-        void onExplored(const domain::PositionMoves &position);
+private:
+    void onExplored(const domain::PositionMoves &position);
 
-        void onFailed(const domain::FEN &fen, const QString &message);
+    void onFailed(const domain::FEN &fen, const QString &message);
 
-        OpeningExplorer &m_explorer;
-        std::optional<domain::FEN> m_latestRequest;
-    };
-}
+    OpeningExplorer &m_explorer;
+    std::optional<domain::FEN> m_latestRequest;
+};
+} // namespace csrt::application
 
 #endif //CHESSREPO_EXPLORE_POSITION_H

@@ -9,7 +9,8 @@
 #include "utils.h"
 #include "viewmodels/explorer_viewmodel.h"
 
-void StatsPainter::paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats) {
+void StatsPainter::paint(QPainter *painter, QRect rect, const csrt::domain::PositionStats &stats)
+{
     if (stats.games == 0) {
         painter->drawText(rect, Qt::AlignCenter, "No games");
         return;
@@ -26,24 +27,30 @@ void StatsPainter::paint(QPainter *painter, QRect rect, const csrt::domain::Posi
     drawSegmentText(painter, rectB, csrt::presentation::formatPercentage(stats.blackWr()), Qt::white);
 }
 
-StatsPainter::BarWidths StatsPainter::calculateWidths(int totalWidth, const csrt::domain::PositionStats &data) {
+StatsPainter::BarWidths StatsPainter::calculateWidths(
+    int totalWidth, const csrt::domain::PositionStats &data)
+{
     const int widthW = static_cast<int>(totalWidth * data.whiteWr());
     const int widthB = static_cast<int>(totalWidth * data.blackWr());
     const int widthD = totalWidth - widthW - widthB;
     return {widthW, widthD, widthB};
 }
 
-std::tuple<QRect, QRect, QRect> StatsPainter::createRects(const QRect &baseRect, const BarWidths &widths) {
-    QRect rectW = baseRect.adjusted(PADDING, PADDING,
-                                     -baseRect.width() + widths.white + PADDING, -PADDING);
-    QRect rectD = baseRect.adjusted(widths.white, PADDING,
-                                     -baseRect.width() + widths.white + widths.draw, -PADDING);
-    QRect rectB = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING,
-                                     -PADDING, -PADDING);
+std::tuple<QRect, QRect, QRect> StatsPainter::createRects(
+    const QRect &baseRect, const BarWidths &widths)
+{
+    QRect rectW
+        = baseRect.adjusted(PADDING, PADDING, -baseRect.width() + widths.white + PADDING, -PADDING);
+    QRect rectD = baseRect.adjusted(
+        widths.white, PADDING, -baseRect.width() + widths.white + widths.draw, -PADDING);
+    QRect rectB
+        = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING, -PADDING, -PADDING);
     return {rectW, rectD, rectB};
 }
 
-void StatsPainter::drawSegmentBackground(QPainter *painter, const QRect &rect, const QColor &color, bool rounded) {
+void StatsPainter::drawSegmentBackground(
+    QPainter *painter, const QRect &rect, const QColor &color, bool rounded)
+{
     painter->setPen(Qt::NoPen);
     QPainterPath path;
     if (rounded) {
@@ -54,7 +61,9 @@ void StatsPainter::drawSegmentBackground(QPainter *painter, const QRect &rect, c
     painter->fillPath(path, color);
 }
 
-void StatsPainter::drawSegmentText(QPainter *painter, const QRect &rect, const QString &text, const QColor &color) {
+void StatsPainter::drawSegmentText(
+    QPainter *painter, const QRect &rect, const QString &text, const QColor &color)
+{
     painter->setPen(color);
     // Ensure text fits in rectangle
     const QFontMetrics fm(painter->font());

@@ -12,12 +12,13 @@
 #include "position_stats.h"
 
 namespace csrt::domain {
-    // A position's statistics, and the moves played from it with the statistics of each.
-    struct PositionMoves {
-        FEN fen;
-        PositionStats stats;
-        std::vector<MoveData> moves;
-    };
-}
+// A position's statistics, and the moves played from it with the statistics of each.
+struct PositionMoves
+{
+    FEN fen;
+    PositionStats stats;
+    std::vector<MoveData> moves;
+};
+} // namespace csrt::domain
 
 #endif //CHESSREPO_POSITION_MOVES_H

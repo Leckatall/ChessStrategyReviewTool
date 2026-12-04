@@ -9,13 +9,14 @@
 
 // Might not be needed
 namespace csrt::domain {
-    enum class StatsSource { LocalRepertoire, OnlineExplorer, EngineEval };
+enum class StatsSource { LocalRepertoire, OnlineExplorer, EngineEval };
 
-    struct PositionRecord {
-        PositionKey key;
-        PositionStats stats;
-        StatsSource source;
-        std::string tag;
-    };
-}
+struct PositionRecord
+{
+    PositionKey key;
+    PositionStats stats;
+    StatsSource source;
+    std::string tag;
+};
+} // namespace csrt::domain
 #endif //CHESSREPO_POSITION_AGGREGATE_H
