@@ -59,3 +59,6 @@ add_subdirectory(src/main)
 # Enable testing
 enable_testing()
 add_subdirectory(tests)
+
+# Code style check targets: lint, lint-fix, format-check, format
+include(cmake/lint.cmake)
