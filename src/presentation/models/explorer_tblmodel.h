@@ -54,11 +54,11 @@ namespace csrt::presentation {
         Qt::Orientation m_orientation;
         static const QMap<Column, QString> COLUMN_NAMES;
         struct RowEntry {
-            domain::UCIMove uci_move;
+            domain::UCIMove uciMove;
             domain::PositionStats stats;
         };
-        domain::PositionStats m_root_stats;
-        domain::FEN m_root_FEN;
+        domain::PositionStats m_rootStats;
+        domain::FEN m_rootFen;
         QList<RowEntry> m_moves;
     };
 }

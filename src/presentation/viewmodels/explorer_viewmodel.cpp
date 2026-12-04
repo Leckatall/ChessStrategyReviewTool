@@ -87,9 +87,9 @@ namespace csrt::presentation {
     void ExplorerViewModel::updatePositionSummary(const domain::PositionStats &position) {
         QString text = QString("Games: %1\nWhite Wins: %2\nDraws: %3\nBlack Wins: %4")
                 .arg(position.games)
-                .arg(position.white_wins)
+                .arg(position.whiteWins)
                 .arg(position.draws)
-                .arg(position.black_wins);
+                .arg(position.blackWins);
         // if (position.opening) {
         //     text += QString("\nOpening(name: \"%1\" eco: \"%2\")")
         //             .arg(position.opening.name, position.opening.eco);

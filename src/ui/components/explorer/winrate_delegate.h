@@ -33,13 +33,13 @@ private:
         int black;
     };
 
-    [[nodiscard]] static BarWidths calculate_widths(int totalWidth, const csrt::domain::PositionStats& data);
+    [[nodiscard]] static BarWidths calculateWidths(int totalWidth, const csrt::domain::PositionStats& data);
 
     static std::tuple<QRect, QRect, QRect> createRects(const QRect& baseRect, const BarWidths& widths);
 
-    static void draw_segment_background(QPainter* painter, const QRect& rect, const QColor& color, bool rounded);
+    static void drawSegmentBackground(QPainter* painter, const QRect& rect, const QColor& color, bool rounded);
 
-    static void draw_segment_text(QPainter *painter, const QRect &rect, const QString &text, const QColor &color);
+    static void drawSegmentText(QPainter *painter, const QRect &rect, const QString &text, const QColor &color);
 
 
 };

@@ -17,11 +17,11 @@ namespace csrt::ui {
         Q_OBJECT
 
     public:
-        explicit ExplorerTable(presentation::ExplorerViewModel* view_model,
+        explicit ExplorerTable(presentation::ExplorerViewModel* viewModel,
                                QWidget *parent = nullptr);
 
     signals:
-        void moveIndexClicked(QModelIndex uci_move);
+        void moveIndexClicked(QModelIndex uciMove);
 
     public slots:
         void updatePositionStatsLabel() const;
@@ -31,7 +31,7 @@ namespace csrt::ui {
         void initConnections();
         presentation::ExplorerViewModel* m_viewModel;
         ExplorerTblView *m_tblView;
-        QLabel *m_current_pos_label;
+        QLabel *m_currentPosLabel;
     };
 }
 

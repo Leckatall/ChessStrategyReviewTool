@@ -10,30 +10,30 @@
 
 namespace csrt::domain {
     struct Square {
-        int m_id = 64; // NULL SQUARE
+        int mId = 64; // NULL SQUARE
 
-        int rank() const {return (m_id / 8) + 1;}
+        int rank() const {return (mId / 8) + 1;}
 
-        int file() const {return (m_id % 8) + 1;}
+        int file() const {return (mId % 8) + 1;}
 
         Square() = default;
 
-        Square(const int file, const int rank): m_id(((rank - 1) * 8) + (file - 1)) {
+        Square(const int file, const int rank): mId(((rank - 1) * 8) + (file - 1)) {
         }
 
-        Square(const chess::Square square) { m_id = square.index();}
+        Square(const chess::Square square) { mId = square.index();}
 
-        explicit Square(const int id): m_id(id) {
+        explicit Square(const int id): mId(id) {
         }
         bool operator==(const Square &other) const {
-            return m_id == other.m_id;
+            return mId == other.mId;
         }
         bool operator<(const Square &other) const {
-            return m_id < other.m_id;
+            return mId < other.mId;
         }
 
         operator bool() const {
-            return m_id != 0;
+            return mId != 0;
         }
         operator std::string() const { return static_cast<char>('a' + (file() - 1)) + std::to_string(rank());}
 

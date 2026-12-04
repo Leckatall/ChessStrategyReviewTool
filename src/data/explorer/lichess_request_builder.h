@@ -20,7 +20,7 @@ class QUrl;
 
 namespace csrt::data {
     struct LichessRequestBuilder {
-        const std::string LICHESS_URL = "https://explorer.lichess.org/lichess";
+        const std::string lichessUrl = "https://explorer.lichess.org/lichess";
         // Get the API key from the .env file in the application directory
 
         enum class ConfigOption {

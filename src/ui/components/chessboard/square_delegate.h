@@ -41,9 +41,9 @@ namespace csrt::ui {
         void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 
     private:
-        QString piece_font = "Consolas";
-        QColor light_square_color = QColor(100, 100, 100, 100);
-        QColor dark_square_color = QColor(0, 0, 0, 100);
+        QString m_pieceFont = "Consolas";
+        QColor m_lightSquareColor = QColor(100, 100, 100, 100);
+        QColor m_darkSquareColor = QColor(0, 0, 0, 100);
     };
 }
 

@@ -82,91 +82,91 @@ namespace csrt::data {
 
     IMPLEMENT_QT_SERIALIZATION(PositionStats, stats) {
         stream << stats.games
-                << stats.white_wins
+                << stats.whiteWins
                 << stats.draws
-                << stats.black_wins;
+                << stats.blackWins;
         return stream;
     }
 
     IMPLEMENT_QT_DESERIALIZATION(PositionStats, stats) {
-        stream >> stats.games >> stats.white_wins >> stats.draws >> stats.black_wins;
+        stream >> stats.games >> stats.whiteWins >> stats.draws >> stats.blackWins;
         return stream;
     }
 
-    IMPLEMENT_QT_SERIALIZATION(MoveEdge, move_edge) {
-        stream << QString::fromStdString(move_edge.uci)
-                << QString::fromStdString(move_edge.target.fen())
-                << QString::fromStdString(move_edge.comment ? move_edge.comment.value() : "");
+    IMPLEMENT_QT_SERIALIZATION(MoveEdge, moveEdge) {
+        stream << QString::fromStdString(moveEdge.uci)
+                << QString::fromStdString(moveEdge.target.fen())
+                << QString::fromStdString(moveEdge.comment ? moveEdge.comment.value() : "");
         return stream;
     }
 
-    IMPLEMENT_QT_DESERIALIZATION(MoveEdge, move_edge) {
-        QString uci, target_fen, comment;
-        stream >> uci >> target_fen >> comment;
-        move_edge.uci = UCIMove(uci.toStdString());
-        move_edge.target = PositionKey(target_fen.toStdString());
-        move_edge.comment = comment.toStdString();
+    IMPLEMENT_QT_DESERIALIZATION(MoveEdge, moveEdge) {
+        QString uci, targetFen, comment;
+        stream >> uci >> targetFen >> comment;
+        moveEdge.uci = UCIMove(uci.toStdString());
+        moveEdge.target = PositionKey(targetFen.toStdString());
+        moveEdge.comment = comment.toStdString();
         return stream;
     }
 
     IMPLEMENT_QT_CONTAINER_SERIALIZATION(QVector, MoveEdge)
 
     IMPLEMENT_QT_SERIALIZATION(PositionNode, node) {
-        QList<MoveEdge> q_edges;
-        q_edges.reserve(node.edges.size());
+        QList<MoveEdge> qEdges;
+        qEdges.reserve(node.edges.size());
         for (const auto &edge: node.edges) {
-            q_edges.append(edge);
+            qEdges.append(edge);
         }
         stream << QString::fromStdString(node.getFen())
                 << node.stats
-                << q_edges;
+                << qEdges;
         return stream;
     }
 
     IMPLEMENT_QT_DESERIALIZATION(PositionNode, node) {
         QString fen;
         PositionStats stats;
-        QList<MoveEdge> qt_edges;
-        stream >> fen >> stats >> qt_edges;
+        QList<MoveEdge> qtEdges;
+        stream >> fen >> stats >> qtEdges;
         node.key = PositionKey(fen.toStdString());
         node.stats = stats;
         node.edges.clear();
-        node.edges.reserve(qt_edges.size());
+        node.edges.reserve(qtEdges.size());
         return stream;
     }
 
     IMPLEMENT_QT_CONTAINER_SERIALIZATION(QVector, PositionNode)
 
     IMPLEMENT_QT_SERIALIZATION(PositionGraph, graph) {
-        QList<PositionNode> q_nodes;
-        q_nodes.reserve(graph.nodeCount());
+        QList<PositionNode> qNodes;
+        qNodes.reserve(graph.nodeCount());
         for (const auto &node: graph.getNodes()) {
-            q_nodes.append(node);
+            qNodes.append(node);
         }
-        stream << q_nodes
+        stream << qNodes
                 << QString::fromStdString(graph.getRootKey().fen());
         return stream;
     }
 
     IMPLEMENT_QT_DESERIALIZATION(PositionGraph, graph) {
         QList<PositionNode> nodes;
-        QString root_fen;
-        stream >> nodes >> root_fen;
-        graph = PositionGraph(PositionKey(root_fen.toStdString()));
+        QString rootFen;
+        stream >> nodes >> rootFen;
+        graph = PositionGraph(PositionKey(rootFen.toStdString()));
         for (const auto &node: nodes) {
             graph.addNode(node);
         }
         return stream;
     }
 
-    IMPLEMENT_QT_SERIALIZATION(domain::RepertoireData, repertoire_data) {
-        stream << repertoire_data.header
-                << repertoire_data.data;
+    IMPLEMENT_QT_SERIALIZATION(domain::RepertoireData, repertoireData) {
+        stream << repertoireData.header
+                << repertoireData.data;
         return stream;
     }
 
-    IMPLEMENT_QT_DESERIALIZATION(domain::RepertoireData, repertoire_data) {
-        stream >> repertoire_data.header >> repertoire_data.data;
+    IMPLEMENT_QT_DESERIALIZATION(domain::RepertoireData, repertoireData) {
+        stream >> repertoireData.header >> repertoireData.data;
         return stream;
     }
 }

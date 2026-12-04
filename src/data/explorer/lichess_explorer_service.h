@@ -35,10 +35,10 @@ private slots:
 private:
 
     void setAPIKey();
-    QString m_lichess_token;
+    QString m_lichessToken;
 
-    QNetworkAccessManager m_net_client;
-    LichessRequestBuilder m_request_builer;
+    QNetworkAccessManager m_netClient;
+    LichessRequestBuilder m_requestBuiler;
     LichessExplorerParser m_parser;
 
     // Only positions that were fetched. The key ignores move counters, so transpositions share an entry.

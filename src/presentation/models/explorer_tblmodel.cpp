@@ -17,7 +17,7 @@ namespace csrt::presentation {
 
 TableModel::TableModel(QObject *parent, const Qt::Orientation &orientation)
     : QAbstractTableModel(parent),
-      m_orientation(orientation), m_root_FEN(domain::FEN::startingPosition()) {
+      m_orientation(orientation), m_rootFen(domain::FEN::startingPosition()) {
 }
 
 QVariant TableModel::headerData(int section, const Qt::Orientation orientation, const int role) const {
@@ -50,13 +50,13 @@ QVariant TableModel::data(const QModelIndex &index, int role) const {
     if (!index.isValid() || index.row() >= m_moves.size()) {
         return {};
     }
-    const auto &[uci_move, stats] = m_moves[index.row()];
+    const auto &[uciMove, stats] = m_moves[index.row()];
     if (role == Qt::DisplayRole || role == Qt::EditRole) {
         switch (static_cast<Column>(index.column())) {
             case MoveName:
-                return uciToSan(m_root_FEN, uci_move);
+                return uciToSan(m_rootFen, uciMove);
             case Popularity:
-                return toPercentage(stats.games, m_root_stats.games);
+                return toPercentage(stats.games, m_rootStats.games);
             case Winrates:
                 return {};
             case Evaluation:
@@ -77,8 +77,8 @@ QVariant TableModel::data(const QModelIndex &index, int role) const {
 
 void TableModel::setPosition(const domain::PositionMoves &position) {
     beginResetModel();
-    m_root_FEN = position.fen;
-    m_root_stats = position.stats;
+    m_rootFen = position.fen;
+    m_rootStats = position.stats;
     m_moves.clear();
     m_moves.reserve(static_cast<qsizetype>(position.moves.size()));
     for (const auto &move : position.moves) {
@@ -92,8 +92,8 @@ void TableModel::setPosition(const domain::PositionMoves &position) {
 void TableModel::handleClick(const QModelIndex &index) {
     if (!index.isValid() || index.row() >= m_moves.size())
         return;
-    qDebug() << "Clicked on move: " << m_moves[index.row()].uci_move;
-    emit moveClicked(domain::UCIMove(m_moves[index.row()].uci_move));
+    qDebug() << "Clicked on move: " << m_moves[index.row()].uciMove;
+    emit moveClicked(domain::UCIMove(m_moves[index.row()].uciMove));
 }
 }
 

@@ -8,10 +8,10 @@
 
 namespace csrt::domain {
     bool UCIMove::isValid(const std::string &move) {
-        static const std::regex uci_regex(
+        static const std::regex UCI_REGEX(
             R"(^[a-h][1-8][a-h][1-8][qrbn]?$)"
         );
-        return std::regex_match(move, uci_regex);
+        return std::regex_match(move, UCI_REGEX);
     }
 
     std::string UCIMove::from() const { return this->substr(0, 2); }

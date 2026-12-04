@@ -20,7 +20,7 @@ namespace csrt::ui {
             // TODO: Don't allow creation of repos with names that already exist
         public:
         explicit RepertoireHeaderModal(QWidget* parent = nullptr);
-        explicit RepertoireHeaderModal(const domain::Header &rep_header, QWidget* parent = nullptr);
+        explicit RepertoireHeaderModal(const domain::Header &repHeader, QWidget* parent = nullptr);
 
         [[nodiscard]] domain::Header getHeader() const;
 
@@ -30,13 +30,13 @@ namespace csrt::ui {
     private:
         void initUI();
 
-        std::optional<domain::Header> m_rep_header;
+        std::optional<domain::Header> m_repHeader;
         QFormLayout m_layout;
-        QLineEdit m_name_edit;
-        QTextEdit m_desc_edit;
-        QLineEdit m_auth_edit;
-        QCheckBox m_for_white_check_box;
-        QDialogButtonBox m_button_box;
+        QLineEdit m_nameEdit;
+        QTextEdit m_descEdit;
+        QLineEdit m_authEdit;
+        QCheckBox m_forWhiteCheckBox;
+        QDialogButtonBox m_buttonBox;
     };
 }
 

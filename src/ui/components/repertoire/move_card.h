@@ -18,22 +18,22 @@ namespace csrt::ui {
         Q_OBJECT
 
     public:
-        explicit MoveCard(domain::MoveData move_data, QWidget *parent = nullptr);
+        explicit MoveCard(domain::MoveData moveData, QWidget *parent = nullptr);
 
         signals:
-            void clicked(domain::MoveData move_data);
+            void clicked(domain::MoveData moveData);
 
     private:
         // void initLayout();
         void mousePressEvent(QMouseEvent* event) override {
             if (event->button() == Qt::LeftButton)
-                emit clicked(m_move_data);
+                emit clicked(m_moveData);
         }
-        domain::MoveData m_move_data;
+        domain::MoveData m_moveData;
         bool m_recommended;
 
-        QLabel* m_move_lbl;
-        StatsWidget* m_move_stats;
+        QLabel* m_moveLbl;
+        StatsWidget* m_moveStats;
         QHBoxLayout* m_layout;
     };
 }

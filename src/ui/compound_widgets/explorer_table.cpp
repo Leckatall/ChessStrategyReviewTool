@@ -7,12 +7,12 @@
 #include <qboxlayout.h>
 
 namespace csrt::ui {
-    ExplorerTable::ExplorerTable(presentation::ExplorerViewModel *view_model,
+    ExplorerTable::ExplorerTable(presentation::ExplorerViewModel *viewModel,
                                  QWidget *parent)
         : QWidget(parent),
-          m_viewModel(view_model),
+          m_viewModel(viewModel),
           m_tblView(new ExplorerTblView(this)),
-          m_current_pos_label(new QLabel(this)) {
+          m_currentPosLabel(new QLabel(this)) {
         m_tblView->setModel(m_viewModel->tableModel());
         m_tblView->initUI();
         initLayout();
@@ -20,7 +20,7 @@ namespace csrt::ui {
     }
 
     void ExplorerTable::updatePositionStatsLabel() const {
-        m_current_pos_label->setText(m_viewModel->positionSummary());
+        m_currentPosLabel->setText(m_viewModel->positionSummary());
     }
 
     void ExplorerTable::initLayout() {
@@ -28,8 +28,8 @@ namespace csrt::ui {
         const auto layout = new QVBoxLayout(this);
         m_tblView->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
         layout->addWidget(m_tblView);
-        m_current_pos_label->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
-        layout->addWidget(m_current_pos_label);
+        m_currentPosLabel->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
+        layout->addWidget(m_currentPosLabel);
         setLayout(layout);
     }
 

@@ -14,7 +14,7 @@ namespace csrt::ui {
     class RepertoireManagerWidget: public QWidget {
         Q_OBJECT
     public:
-        explicit RepertoireManagerWidget(presentation::RepertoireViewModel* view_model, QWidget *parent = nullptr);
+        explicit RepertoireManagerWidget(presentation::RepertoireViewModel* viewModel, QWidget *parent = nullptr);
 
         signals:
         void addLineRequested();
@@ -25,7 +25,7 @@ namespace csrt::ui {
 
         presentation::RepertoireViewModel* m_viewModel;
         MovesDeck* m_deck;
-        QPushButton* m_add_line_btn;
+        QPushButton* m_addLineBtn;
     };
 }
 

@@ -17,7 +17,7 @@ namespace csrt::domain {
     class Board : chess::Board {
 
     public:
-        Board() {m_legal_moves = {}; update_legal_moves();}
+        Board() {m_legalMoves = {}; updateLegalMoves();}
 
         // explicit Board(const chess::Board &new_board) : chess::Board(new_board) {
         // }
@@ -28,34 +28,34 @@ namespace csrt::domain {
         bool playMove(const Square &from, const Square &to) { return playMove({from, to});}
 
         FEN fen() const { return getFen(); }
-        void set_fen(const FEN &fen) { setFen(fen);}
+        void setFen(const FEN &fen) { setFen(fen);}
 
         [[nodiscard]] std::unordered_set<Square>
-        get_legal_targets_from(const Square &square) const;
-        PieceType piece_at(const Square &square) const {
-            return PieceTypeFactory(std::string(at(square.toChessLib())));
+        getLegalTargetsFrom(const Square &square) const;
+        PieceType pieceAt(const Square &square) const {
+            return pieceTypeFactory(std::string(at(square.toChessLib())));
         }
-        [[nodiscard]] bool is_enabled_square(const Square &square) const;
+        [[nodiscard]] bool isEnabledSquare(const Square &square) const;
         std::vector<PieceData> getAllPieces();
 
         // New Functionality
-        std::stack<chess::Move> get_history() { return m_move_stack; }
+        std::stack<chess::Move> getHistory() { return m_moveStack; }
 
-        bool undo_last_move() {
-            if (m_move_stack.empty()) { return false; }
-            if (!undo_move(m_move_stack.top())) { return false; }
-            m_move_stack.pop();
+        bool undoLastMove() {
+            if (m_moveStack.empty()) { return false; }
+            if (!undoMove(m_moveStack.top())) { return false; }
+            m_moveStack.pop();
             return true;
         }
 
     private:
         // Move history must be stored in chess lib format as the same Move object can only undo itself
-        bool undo_move(const chess::Move &m);
-        void update_legal_moves();
+        bool undoMove(const chess::Move &m);
+        void updateLegalMoves();
 
-        std::stack<chess::Move> m_move_stack{};
+        std::stack<chess::Move> m_moveStack{};
         //std::unordered_map<FEN, std::vector<PieceData>> m_position_cache{};
-        std::unordered_map<Square, std::unordered_set<Square>> m_legal_moves{};
+        std::unordered_map<Square, std::unordered_set<Square>> m_legalMoves{};
     };
 }
 

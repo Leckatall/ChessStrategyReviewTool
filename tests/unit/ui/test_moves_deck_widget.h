@@ -39,7 +39,7 @@ namespace csrt::test {
                                                    const domain::PositionStats &stats = {3, 1, 1, 1});
 
         QMainWindow *m_window;
-        ui::MovesDeck *m_move_deck;
+        ui::MovesDeck *m_moveDeck;
         QList<domain::MoveData> m_cards;
     };
 }

@@ -24,7 +24,7 @@ namespace csrt::test {
         for (int rank = 0; rank < 8; rank++) {
             for (int file = 0; file < 8; file++) {
                 domain::Square square(file + 1, rank+1);
-                QCOMPARE(square.m_id, (rank*8) + file);
+                QCOMPARE(square.mId, (rank*8) + file);
             }
         }
     }

@@ -50,8 +50,8 @@ namespace csrt::ui {
     }
 
     void RepertoireSelectionWidget::editRepertoireHeader() {
-        auto rep_data = m_viewmodel->getRepertoireData();
-        RepertoireHeaderModal modal(rep_data.header, this);
+        auto repData = m_viewmodel->getRepertoireData();
+        RepertoireHeaderModal modal(repData.header, this);
         if (modal.exec() == QDialog::Accepted) {
             m_viewmodel->editRepertoireHeader(modal.getHeader());
         }

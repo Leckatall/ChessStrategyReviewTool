@@ -28,8 +28,8 @@ namespace csrt::test {
         void testRoundTripPreservation();
 
     private:
-        data::RepertoirePersistence* persistence;
-        QTemporaryDir *temp_dir;
+        data::RepertoirePersistence* m_persistence;
+        QTemporaryDir *m_tempDir;
 
     };
 }

@@ -23,8 +23,8 @@ namespace csrt::domain {
         None
     };
 
-    inline PieceType PieceTypeFactory(const std::string &piece_str) {
-        std::unordered_map<std::string, PieceType> lib_to_domain{
+    inline PieceType pieceTypeFactory(const std::string &pieceStr) {
+        std::unordered_map<std::string, PieceType> libToDomain{
             {"P", PieceType::WhitePawn},
                 {"N", PieceType::WhiteKnight},
                 {"B", PieceType::WhiteBishop},
@@ -39,7 +39,7 @@ namespace csrt::domain {
                 {"k", PieceType::BlackKing},
                 {".", PieceType::None}
         };
-        return lib_to_domain.at(piece_str);
+        return libToDomain.at(pieceStr);
     }
 
     struct PieceData {

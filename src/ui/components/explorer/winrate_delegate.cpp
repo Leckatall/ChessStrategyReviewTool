@@ -13,22 +13,22 @@
 
 void WinrateDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const {
     painter->save();
-    const auto pos_data = index.data(Qt::UserRole).value<csrt::domain::PositionStats>();
+    const auto posData = index.data(Qt::UserRole).value<csrt::domain::PositionStats>();
 
-    if (pos_data.games == 0) {
+    if (posData.games == 0) {
         painter->drawText(option.rect, Qt::AlignCenter, "No games");
         return;
     }
 
-    auto [rect_w, rect_d, rect_b] = createRects(option.rect, calculate_widths(option.rect.width(), pos_data));
+    auto [rectW, rectD, rectB] = createRects(option.rect, calculateWidths(option.rect.width(), posData));
     // painter->setRenderHint(QPainter::Antialiasing);
-    draw_segment_background(painter, rect_w, QColor(255, 255, 255, 100), true);
-    draw_segment_background(painter, rect_b, QColor(0, 0, 0, 100), true);
-    draw_segment_background(painter, rect_d, QColor(150, 150, 150), false);
+    drawSegmentBackground(painter, rectW, QColor(255, 255, 255, 100), true);
+    drawSegmentBackground(painter, rectB, QColor(0, 0, 0, 100), true);
+    drawSegmentBackground(painter, rectD, QColor(150, 150, 150), false);
 
-    draw_segment_text(painter, rect_w, csrt::presentation::formatPercentage(pos_data.white_wr()), Qt::black);
-    draw_segment_text(painter, rect_d, csrt::presentation::formatPercentage(pos_data.draw_rate()), Qt::white);
-    draw_segment_text(painter, rect_b, csrt::presentation::formatPercentage(pos_data.black_wr()), Qt::white);
+    drawSegmentText(painter, rectW, csrt::presentation::formatPercentage(posData.whiteWr()), Qt::black);
+    drawSegmentText(painter, rectD, csrt::presentation::formatPercentage(posData.drawRate()), Qt::white);
+    drawSegmentText(painter, rectB, csrt::presentation::formatPercentage(posData.blackWr()), Qt::white);
     painter->restore();
 }
 
@@ -36,25 +36,25 @@ QSize WinrateDelegate::sizeHint(const QStyleOptionViewItem &option, const QModel
     return QStyledItemDelegate::sizeHint(option, index);
 }
 
-WinrateDelegate::BarWidths WinrateDelegate::calculate_widths(const int totalWidth, const csrt::domain::PositionStats &data) {
-    const int width_w = static_cast<int>(totalWidth * data.white_wr());
-    const int width_b = static_cast<int>(totalWidth * data.black_wr());
-    const int width_d = totalWidth - width_w - width_b;
-    return {width_w, width_d, width_b};
+WinrateDelegate::BarWidths WinrateDelegate::calculateWidths(const int totalWidth, const csrt::domain::PositionStats &data) {
+    const int widthW = static_cast<int>(totalWidth * data.whiteWr());
+    const int widthB = static_cast<int>(totalWidth * data.blackWr());
+    const int widthD = totalWidth - widthW - widthB;
+    return {widthW, widthD, widthB};
 }
 
 std::tuple<QRect, QRect, QRect> WinrateDelegate::createRects(const QRect &baseRect, const BarWidths &widths) {
-    QRect rect_w = baseRect.adjusted(PADDING, PADDING,
+    QRect rectW = baseRect.adjusted(PADDING, PADDING,
                                      -baseRect.width() + widths.white + PADDING, -PADDING);
-    QRect rect_d = baseRect.adjusted(widths.white, PADDING,
+    QRect rectD = baseRect.adjusted(widths.white, PADDING,
                                      -baseRect.width() + widths.white + widths.draw, -PADDING);
-    QRect rect_b = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING,
+    QRect rectB = baseRect.adjusted(baseRect.width() - widths.black - PADDING, PADDING,
                                      -PADDING, -PADDING);
-    return {rect_w, rect_d, rect_b};
+    return {rectW, rectD, rectB};
 }
 
 
-void WinrateDelegate::draw_segment_background(QPainter *painter, const QRect &rect, const QColor &color,
+void WinrateDelegate::drawSegmentBackground(QPainter *painter, const QRect &rect, const QColor &color,
                                               const bool rounded) {
     painter->setPen(Qt::NoPen);
     QPainterPath path;
@@ -66,7 +66,7 @@ void WinrateDelegate::draw_segment_background(QPainter *painter, const QRect &re
     painter->fillPath(path, color);
 }
 
-void WinrateDelegate::draw_segment_text(QPainter* painter, const QRect& rect, const QString& text, const QColor& color) {
+void WinrateDelegate::drawSegmentText(QPainter* painter, const QRect& rect, const QString& text, const QColor& color) {
     painter->setPen(color);
     // Ensure text fits in rectangle
     const QFontMetrics fm(painter->font());

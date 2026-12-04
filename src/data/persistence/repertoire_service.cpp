@@ -13,27 +13,27 @@ namespace csrt::data {
     }
 
     void RepertoireService::saveLoadedRepertoire() const {
-        m_persistence.save_repertoire(m_current_repertoire, true);
+        m_persistence.saveRepertoire(m_currentRepertoire, true);
     }
 
     void RepertoireService::loadRepertoire(const QString &name) {
-        m_current_repertoire = m_persistence.get_repertoire(name.toStdString());
+        m_currentRepertoire = m_persistence.getRepertoire(name.toStdString());
         emit repertoireLoaded();
     }
 
     // DEPRECATED: changes the open repertoire without announcing it (ADR-0003).
-    void RepertoireService::editHeader(domain::Header new_header) {
-        if (m_current_repertoire.header.name != new_header.name) {
+    void RepertoireService::editHeader(domain::Header newHeader) {
+        if (m_currentRepertoire.header.name != newHeader.name) {
             qDebug() << "Cannot change header name";
             return;
         }
-        m_current_repertoire.header = new_header;
+        m_currentRepertoire.header = newHeader;
         saveLoadedRepertoire();
     }
 
-    void RepertoireService::createRepertoire(domain::Header new_rep_header) const {
-        m_persistence.save_repertoire({
-                                          new_rep_header,
+    void RepertoireService::createRepertoire(domain::Header newRepHeader) const {
+        m_persistence.saveRepertoire({
+                                          newRepHeader,
                                           domain::PositionGraph(
                                               domain::PositionKey(domain::FEN::startingPosition()),
                                               {})
@@ -42,9 +42,9 @@ namespace csrt::data {
     }
 
     void RepertoireService::onRepertoireListChanged() {
-        m_repertoire_title_list.clear();
-        for (const auto &rep_name: m_persistence.get_repertoire_list()) {
-            m_repertoire_title_list.append(QString::fromStdString(rep_name));
+        m_repertoireTitleList.clear();
+        for (const auto &repName: m_persistence.getRepertoireList()) {
+            m_repertoireTitleList.append(QString::fromStdString(repName));
         }
         emit repertoireListChanged();
     }

@@ -21,18 +21,18 @@ namespace csrt::data {
 
     public:
 
-        explicit RepertoirePersistence(const std::string &repo_dir, QObject *parent = nullptr);
+        explicit RepertoirePersistence(const std::string &repoDir, QObject *parent = nullptr);
 
         explicit RepertoirePersistence(QObject *parent = nullptr): RepertoirePersistence("../../../persistence/", parent) {}
 
         // DEPRECATED: changes the repertoire list without announcing it (ADR-0003).
         void updateRepertoireList();
 
-        [[nodiscard]] std::vector<std::string> get_repertoire_list() const { return m_repertoire_list; }
+        [[nodiscard]] std::vector<std::string> getRepertoireList() const { return m_repertoireList; }
 
-        bool save_repertoire(const domain::RepertoireData &repertoire, bool overwrite = false);
+        bool saveRepertoire(const domain::RepertoireData &repertoire, bool overwrite = false);
 
-        domain::RepertoireData get_repertoire(const std::string &name);
+        domain::RepertoireData getRepertoire(const std::string &name);
 
         // DEPRECATED: replaces the repertoire list without announcing it (ADR-0003).
         void setRepertoireDir(const std::string &dir) { m_directory = dir; updateRepertoireList(); }
@@ -45,12 +45,12 @@ namespace csrt::data {
 
     private:
         std::string m_directory;
-        std::string_view REPERTOIRE_FILE_EXTENSION = ".rep";
+        std::string_view m_repertoireFileExtension = ".rep";
 
         QFileSystemWatcher m_watcher;
 
-        std::unordered_map<std::string, domain::RepertoireData> m_cached_repertoires;
-        std::vector<std::string> m_repertoire_list;
+        std::unordered_map<std::string, domain::RepertoireData> m_cachedRepertoires;
+        std::vector<std::string> m_repertoireList;
     };
 }
 

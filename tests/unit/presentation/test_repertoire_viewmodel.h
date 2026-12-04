@@ -31,7 +31,7 @@ namespace csrt::test {
         // Declared in this order so the view model is destroyed before the repertoire and session it references.
         std::unique_ptr<domain::RepertoireData> m_repertoire;
         std::unique_ptr<application::Session> m_session;
-        std::unique_ptr<presentation::RepertoireViewModel> m_rep_viewmodel;
+        std::unique_ptr<presentation::RepertoireViewModel> m_repViewmodel;
     };
 }
 

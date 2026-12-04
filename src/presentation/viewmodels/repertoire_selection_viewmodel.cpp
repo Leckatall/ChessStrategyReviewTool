@@ -30,7 +30,7 @@ namespace csrt::presentation {
     }
 
 
-    bool RepertoireSelectionViewmodel::deleteRepertoire(const QString &rep_name) const {
+    bool RepertoireSelectionViewmodel::deleteRepertoire(const QString &repName) const {
         qDebug() << "Not implemented: RepertoireSelectionViewmodel::deleteRepertoire";
         return false;
     }
@@ -39,12 +39,12 @@ namespace csrt::presentation {
         m_service.saveLoadedRepertoire();
     }
 
-    void RepertoireSelectionViewmodel::editRepertoireHeader(const domain::Header &new_header) const {
-        m_service.editHeader(new_header);
+    void RepertoireSelectionViewmodel::editRepertoireHeader(const domain::Header &newHeader) const {
+        m_service.editHeader(newHeader);
     }
 
 
-    void RepertoireSelectionViewmodel::createNewRepertoire(const domain::Header &new_header) const {
-        m_service.createRepertoire(new_header);
+    void RepertoireSelectionViewmodel::createNewRepertoire(const domain::Header &newHeader) const {
+        m_service.createRepertoire(newHeader);
     }
 }

@@ -15,8 +15,8 @@ namespace csrt::ui {
         const auto data = index.data().value<SquareData>();
         // TODO: This should really be like 5 methods lol
 
-        const auto square_color = data.isLight ? light_square_color : dark_square_color;
-        painter->fillRect(rect, square_color);
+        const auto squareColor = data.isLight ? m_lightSquareColor : m_darkSquareColor;
+        painter->fillRect(rect, squareColor);
 
 
         if (data.isSelected) {
@@ -39,33 +39,33 @@ namespace csrt::ui {
             piece -= 6;
         }
 
-        const QString unicode_piece = data.piece == domain::PieceType::None ? "" : UNICODE_PIECE[piece];
+        const QString unicodePiece = data.piece == domain::PieceType::None ? "" : UNICODE_PIECE[piece];
 
-        painter->setFont(QFont(piece_font, 24));
-        painter->drawText(rect, Qt::AlignCenter, unicode_piece);
+        painter->setFont(QFont(m_pieceFont, 24));
+        painter->drawText(rect, Qt::AlignCenter, unicodePiece);
 
         // Draw coords
         // MAYBE: put drawing of coords in seperate  method
-        const auto coords_color = data.isLight ? dark_square_color : light_square_color;
+        const auto coordsColor = data.isLight ? m_darkSquareColor : m_lightSquareColor;
         int padding = 2;
-        painter->setPen(coords_color);
+        painter->setPen(coordsColor);
         painter->setFont(QFont("Arial", 16, QFont::Weight::Bold));
         // Draw coords if appropriate
         if (index.row() == 7) {
             // Draw file headings
-            auto bottom_right_rect = QRect(rect.right() - rect.width() / 4 - padding,
+            auto bottomRightRect = QRect(rect.right() - rect.width() / 4 - padding,
                                            rect.bottom() - rect.height() / 4 - padding,
                                            rect.width() / 4, rect.height() / 4);
             QString file = index.model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
-            painter->drawText(bottom_right_rect, Qt::AlignCenter, file);
+            painter->drawText(bottomRightRect, Qt::AlignCenter, file);
         }
         if (index.column() == 0) {
             // Draw rank headings
-            auto top_left_rect = QRect(rect.left() + padding,
+            auto topLeftRect = QRect(rect.left() + padding,
                                        rect.top() + padding,
                                        rect.width() / 4, rect.height() / 4);
             QString rank = index.model()->headerData(index.row(), Qt::Vertical, Qt::DisplayRole).toString();
-            painter->drawText(top_left_rect, Qt::AlignCenter, rank);
+            painter->drawText(topLeftRect, Qt::AlignCenter, rank);
         }
     }
 }

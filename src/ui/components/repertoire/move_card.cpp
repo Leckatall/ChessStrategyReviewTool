@@ -7,15 +7,15 @@
 #include <qboxlayout.h>
 
 namespace csrt::ui {
-    MoveCard::MoveCard(domain::MoveData move_data, QWidget *parent)
+    MoveCard::MoveCard(domain::MoveData moveData, QWidget *parent)
         : QFrame(parent),
-          m_move_data(move_data),
-          m_move_lbl(new QLabel(QString::fromStdString(move_data.uci), this)),
-          m_move_stats(new StatsWidget(move_data.stats, this)),
+          m_moveData(moveData),
+          m_moveLbl(new QLabel(QString::fromStdString(moveData.uci), this)),
+          m_moveStats(new StatsWidget(moveData.stats, this)),
           m_layout(new QHBoxLayout(this)) {
         setFrameStyle(StyledPanel);
-        m_layout->addWidget(m_move_lbl);
-        m_layout->addWidget(m_move_stats);
+        m_layout->addWidget(m_moveLbl);
+        m_layout->addWidget(m_moveStats);
         setLayout(m_layout);
     }
 }

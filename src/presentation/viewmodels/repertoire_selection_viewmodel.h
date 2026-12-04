@@ -25,20 +25,20 @@ namespace csrt::presentation {
 
         [[nodiscard]] domain::RepertoireData getRepertoireData();
 
-        void selectRepertoire(const QString &rep_name) const {
+        void selectRepertoire(const QString &repName) const {
             m_service.saveLoadedRepertoire();
-            m_service.loadRepertoire(rep_name);
+            m_service.loadRepertoire(repName);
         }
 
         [[nodiscard]] QString getSelectedRepertoireName() const {
             return m_service.getRepertoire()->header.name.data();
         }
 
-        [[nodiscard]] bool deleteRepertoire(const QString &rep_name) const;
+        [[nodiscard]] bool deleteRepertoire(const QString &repName) const;
 
         void saveRepertoire() const;
-        void editRepertoireHeader(const domain::Header &new_header) const;
-        void createNewRepertoire(const domain::Header &new_header) const;
+        void editRepertoireHeader(const domain::Header &newHeader) const;
+        void createNewRepertoire(const domain::Header &newHeader) const;
 
     private:
         void initConnections();

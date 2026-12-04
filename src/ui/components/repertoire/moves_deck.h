@@ -20,7 +20,7 @@ namespace csrt::ui {
     public:
         explicit MovesDeck(QWidget *parent = nullptr);
 
-        MoveCard *getMoveCard() {return m_move_cards.first();}
+        MoveCard *getMoveCard() {return m_moveCards.first();}
 
     public slots:
         void setMoves(QList<domain::MoveData> moves);
@@ -30,9 +30,9 @@ namespace csrt::ui {
 
     private:
         QScrollArea *m_scrollArea;
-        QWidget *m_scroll_widget;
-        QVBoxLayout *m_scroll_layout;
-        QList<MoveCard *> m_move_cards;
+        QWidget *m_scrollWidget;
+        QVBoxLayout *m_scrollLayout;
+        QList<MoveCard *> m_moveCards;
     };
 }
 

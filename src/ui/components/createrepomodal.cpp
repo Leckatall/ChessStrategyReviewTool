@@ -11,59 +11,59 @@ namespace csrt::ui {
     RepertoireHeaderModal::RepertoireHeaderModal(QWidget *parent)
         : QDialog(parent),
           m_layout(this),
-          m_name_edit(this),
-          m_desc_edit(this),
-          m_auth_edit(this),
-          m_for_white_check_box(this),
-          m_button_box({QDialogButtonBox::Ok | QDialogButtonBox::Cancel}, this) {
+          m_nameEdit(this),
+          m_descEdit(this),
+          m_authEdit(this),
+          m_forWhiteCheckBox(this),
+          m_buttonBox({QDialogButtonBox::Ok | QDialogButtonBox::Cancel}, this) {
         setWindowTitle("Create New Repertoire");
         initUI();
     }
 
-    RepertoireHeaderModal::RepertoireHeaderModal(const domain::Header &rep_header, QWidget *parent)
+    RepertoireHeaderModal::RepertoireHeaderModal(const domain::Header &repHeader, QWidget *parent)
         : RepertoireHeaderModal(parent) {
-        m_rep_header = rep_header;
-        m_name_edit.setText(QString::fromStdString(m_rep_header->name));
-        m_name_edit.setReadOnly(true);
-        m_desc_edit.setText(QString::fromStdString(m_rep_header->description));
-        m_auth_edit.setText(QString::fromStdString(m_rep_header->author));
-        m_for_white_check_box.setChecked(m_rep_header->forWhite);
+        m_repHeader = repHeader;
+        m_nameEdit.setText(QString::fromStdString(m_repHeader->name));
+        m_nameEdit.setReadOnly(true);
+        m_descEdit.setText(QString::fromStdString(m_repHeader->description));
+        m_authEdit.setText(QString::fromStdString(m_repHeader->author));
+        m_forWhiteCheckBox.setChecked(m_repHeader->forWhite);
         validateForm();
     }
 
 
     void RepertoireHeaderModal::validateForm() const {
-        m_button_box.button(QDialogButtonBox::Ok)->setEnabled(!m_name_edit.text().trimmed().isEmpty());
+        m_buttonBox.button(QDialogButtonBox::Ok)->setEnabled(!m_nameEdit.text().trimmed().isEmpty());
     }
 
     void RepertoireHeaderModal::initUI() {
-        const auto confirm_btn = m_button_box.button(QDialogButtonBox::Ok);
-        confirm_btn->setText("Save");
-        confirm_btn->setEnabled(false);
-        confirm_btn->setDefault(true);
+        const auto confirmBtn = m_buttonBox.button(QDialogButtonBox::Ok);
+        confirmBtn->setText("Save");
+        confirmBtn->setEnabled(false);
+        confirmBtn->setDefault(true);
 
-        m_name_edit.setPlaceholderText("Required");
-        m_for_white_check_box.setChecked(true);
+        m_nameEdit.setPlaceholderText("Required");
+        m_forWhiteCheckBox.setChecked(true);
 
-        m_layout.addRow("Name:", &m_name_edit);
-        m_layout.addRow("Description:", &m_desc_edit);
-        m_layout.addRow("Author:", &m_auth_edit);
-        m_layout.addRow("For White:", &m_for_white_check_box);
-        m_layout.addRow(&m_button_box);
+        m_layout.addRow("Name:", &m_nameEdit);
+        m_layout.addRow("Description:", &m_descEdit);
+        m_layout.addRow("Author:", &m_authEdit);
+        m_layout.addRow("For White:", &m_forWhiteCheckBox);
+        m_layout.addRow(&m_buttonBox);
 
-        connect(&m_name_edit, &QLineEdit::textChanged, this, &RepertoireHeaderModal::validateForm);
-        connect(&m_button_box, &QDialogButtonBox::accepted, this, &QDialog::accept);
-        connect(&m_button_box, &QDialogButtonBox::rejected, this, &QDialog::reject);
+        connect(&m_nameEdit, &QLineEdit::textChanged, this, &RepertoireHeaderModal::validateForm);
+        connect(&m_buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
+        connect(&m_buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
     }
 
     domain::Header RepertoireHeaderModal::getHeader() const {
         return domain::Header{
-            m_name_edit.text().toStdString(),
-            m_desc_edit.toPlainText().toStdString(),
-            m_auth_edit.text().toStdString(),
-            m_for_white_check_box.isChecked(),
-            m_rep_header
-                ? m_rep_header->createdAt
+            m_nameEdit.text().toStdString(),
+            m_descEdit.toPlainText().toStdString(),
+            m_authEdit.text().toStdString(),
+            m_forWhiteCheckBox.isChecked(),
+            m_repHeader
+                ? m_repHeader->createdAt
                 : std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds>(
                     std::chrono::sys_seconds::duration{QDateTime::currentSecsSinceEpoch()}),
         };

@@ -9,20 +9,20 @@
 namespace csrt::domain {
     struct PositionStats {
         std::int64_t games = 0;
-        std::int64_t white_wins = 0;
+        std::int64_t whiteWins = 0;
         std::int64_t draws = 0;
-        std::int64_t black_wins = 0;
+        std::int64_t blackWins = 0;
 
         // helper methods
-        [[nodiscard]] double white_wr() const {
-            return games > 0 ? static_cast<double>(white_wins) / games : 0.0;
+        [[nodiscard]] double whiteWr() const {
+            return games > 0 ? static_cast<double>(whiteWins) / games : 0.0;
         }
 
-        [[nodiscard]] double black_wr() const {
-            return games > 0 ? static_cast<double>(black_wins) / games : 0.0;
+        [[nodiscard]] double blackWr() const {
+            return games > 0 ? static_cast<double>(blackWins) / games : 0.0;
         }
 
-        [[nodiscard]] double draw_rate() const {
+        [[nodiscard]] double drawRate() const {
             return games > 0 ? static_cast<double>(draws) / games : 0.0;
         }
 

@@ -17,21 +17,21 @@ namespace csrt::ui {
         Q_OBJECT
 
     public:
-        explicit ChessboardTable(presentation::BoardTableViewModel *view_model,
+        explicit ChessboardTable(presentation::BoardTableViewModel *viewModel,
                                  QWidget *parent = nullptr);
 
     public slots:
-        void setHistoryLabel(const QString &pgn_str) const;
+        void setHistoryLabel(const QString &pgnStr) const;
 
     private:
         void initLayout();
 
         void initConnections();
 
-        presentation::BoardTableViewModel *m_view_model;
-        QPushButton *m_flip_btn;
-        QPushButton *m_undo_btn;
-        QLabel *m_move_history_lbl;
+        presentation::BoardTableViewModel *m_viewModel;
+        QPushButton *m_flipBtn;
+        QPushButton *m_undoBtn;
+        QLabel *m_moveHistoryLbl;
         BoardTblView *m_tblView;
     };
 }

@@ -16,10 +16,10 @@ using namespace csrt::domain;
 
 
 PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
-    const std::int64_t white_wins = pos.value("white").toInt();
+    const std::int64_t whiteWins = pos.value("white").toInt();
     const std::int64_t draws = pos.value("draws").toInt();
-    const std::int64_t black_wins = pos.value("black").toInt();
-    const std::int64_t games = white_wins + draws + black_wins;
+    const std::int64_t blackWins = pos.value("black").toInt();
+    const std::int64_t games = whiteWins + draws + blackWins;
 
     // TODO: Re-implement opening names and eco codes
     // csrt::models::Opening opener;
@@ -29,7 +29,7 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
     //     opener.eco = opening.value("eco").toString();
     // }
 
-    return PositionStats{games, white_wins, draws, black_wins};
+    return PositionStats{games, whiteWins, draws, blackWins};
 }
 
 MoveData LichessExplorerParser::parseMove(const QJsonObject &moveInfo) {

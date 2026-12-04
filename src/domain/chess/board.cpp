@@ -8,23 +8,23 @@
 
 namespace csrt::domain {
     bool Board::playMove(const chess::Move &move) {
-        const auto prev_state = getFen();
+        const auto prevState = getFen();
         makeMove(move);
-        if (getFen() != prev_state) {
-            m_move_stack.push(move);
-            update_legal_moves();
+        if (getFen() != prevState) {
+            m_moveStack.push(move);
+            updateLegalMoves();
             return true;
         }
         return false;
     }
 
-    std::unordered_set<Square> Board::get_legal_targets_from(const Square &square) const {
-        if (!is_enabled_square(square)) return {};
-        return m_legal_moves.at(square);
+    std::unordered_set<Square> Board::getLegalTargetsFrom(const Square &square) const {
+        if (!isEnabledSquare(square)) return {};
+        return m_legalMoves.at(square);
     }
 
-    bool Board::is_enabled_square(const Square &square) const {
-        return m_legal_moves.contains(square);
+    bool Board::isEnabledSquare(const Square &square) const {
+        return m_legalMoves.contains(square);
     }
 
     std::vector<PieceData> Board::getAllPieces() {
@@ -33,28 +33,28 @@ namespace csrt::domain {
             const auto square = chess::Square(i);
             const auto piece = at(square);
             if (piece != chess::Piece::NONE) {
-                pieces.push_back({PieceTypeFactory(std::string(piece)), {square}});
+                pieces.push_back({pieceTypeFactory(std::string(piece)), {square}});
             }
         }
         return pieces;
     }
 
-    bool Board::undo_move(const chess::Move &m) {
-        const auto prev_state = getFen();
+    bool Board::undoMove(const chess::Move &m) {
+        const auto prevState = getFen();
         unmakeMove(m);
-        if (getFen() != prev_state) {
-            update_legal_moves();
+        if (getFen() != prevState) {
+            updateLegalMoves();
             return true;
         }
         return false;
     }
 
-    void Board::update_legal_moves() {
-        m_legal_moves.clear();
+    void Board::updateLegalMoves() {
+        m_legalMoves.clear();
         chess::Movelist moves;
         chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(moves, *this);
         for (auto move: moves) {
-            m_legal_moves[{move.from()}].insert({move.to()});
+            m_legalMoves[{move.from()}].insert({move.to()});
         }
     }
 }

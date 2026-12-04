@@ -29,9 +29,9 @@ namespace csrt::data {
     QJsonObject QJsonParser::toJson(const PositionStats &stats) {
         QJsonObject root;
         root["games"] = stats.games;
-        root["white_wins"] = stats.white_wins;
+        root["white_wins"] = stats.whiteWins;
         root["draws"] = stats.draws;
-        root["black_wins"] = stats.black_wins;
+        root["black_wins"] = stats.blackWins;
         return root;
     }
 

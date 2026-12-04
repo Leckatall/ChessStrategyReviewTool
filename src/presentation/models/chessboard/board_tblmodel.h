@@ -44,10 +44,10 @@ namespace csrt::presentation {
         }
 
         // Helper methods
-        [[nodiscard]] QModelIndex square_to_index(const chess::Square &square) const {
+        [[nodiscard]] QModelIndex squareToIndex(const chess::Square &square) const {
             return index(square.rank(), square.file());
         }
-        [[nodiscard]] static chess::Square index_to_square(const QModelIndex &index) {
+        [[nodiscard]] static chess::Square indexToSquare(const QModelIndex &index) {
             return {index.row() * 8 + index.column()};
         }
 
@@ -66,21 +66,21 @@ namespace csrt::presentation {
         // Set table info
         bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
 
-        [[nodiscard]] bool square_selected() const { return m_selected_square.isValid(); }
-        [[nodiscard]] QModelIndex get_selected_square() const { return m_selected_square; }
+        [[nodiscard]] bool squareSelected() const { return m_selectedSquare.isValid(); }
+        [[nodiscard]] QModelIndex getSelectedSquare() const { return m_selectedSquare; }
 
-        void try_select(const QModelIndex &index);
+        void trySelect(const QModelIndex &index);
 
-        void clear_selection();
+        void clearSelection();
 
-        void begin_update() { beginResetModel(); }
-        void end_update() { endResetModel(); }
+        void beginUpdate() { beginResetModel(); }
+        void endUpdate() { endResetModel(); }
 
     public slots:
 
-        void set_state(const domain::Board &board);
+        void setState(const domain::Board &board);
 
-        void emit_update();
+        void emitUpdate();
 
     private:
         void select(const QModelIndex &index);
@@ -92,8 +92,8 @@ namespace csrt::presentation {
 
         domain::Board m_board;
 
-        QModelIndex m_selected_square = {};
-        QSet<QModelIndex> m_target_squares;
+        QModelIndex m_selectedSquare = {};
+        QSet<QModelIndex> m_targetSquares;
     };
 }
 

@@ -22,19 +22,19 @@ namespace csrt::data {
             initConnections();
         }
 
-        [[nodiscard]] QStringList getRepertoireList() { return m_repertoire_title_list; }
+        [[nodiscard]] QStringList getRepertoireList() { return m_repertoireTitleList; }
 
         // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
-        domain::RepertoireData *getRepertoire() { return &m_current_repertoire; }
+        domain::RepertoireData *getRepertoire() { return &m_currentRepertoire; }
 
     public slots:
         void saveLoadedRepertoire() const;
 
         void loadRepertoire(const QString &name);
 
-        void editHeader(domain::Header new_header);
+        void editHeader(domain::Header newHeader);
 
-        void createRepertoire(domain::Header new_rep_header) const;
+        void createRepertoire(domain::Header newRepHeader) const;
 
 
         void onRepertoireListChanged();
@@ -49,9 +49,9 @@ namespace csrt::data {
 
         RepertoirePersistence &m_persistence;
         // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire (ADR-0003).
-        domain::RepertoireData m_current_repertoire;
+        domain::RepertoireData m_currentRepertoire;
 
-        QStringList m_repertoire_title_list;
+        QStringList m_repertoireTitleList;
     };
 }
 

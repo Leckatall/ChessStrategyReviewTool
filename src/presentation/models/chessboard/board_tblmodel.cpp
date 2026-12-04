@@ -34,12 +34,12 @@ namespace csrt::presentation {
             return {};
         }
         if (role == Qt::DisplayRole) {
-            const auto square = index_to_square(index);
+            const auto square = indexToSquare(index);
             return QVariant::fromValue(SquareData(
-                m_board.piece_at(square),
+                m_board.pieceAt(square),
                 square.is_light(),
-                m_selected_square == index,
-                m_target_squares.contains(index)));
+                m_selectedSquare == index,
+                m_targetSquares.contains(index)));
         }
         if (role == Qt::TextAlignmentRole)
             return Qt::AlignCenter;
@@ -48,7 +48,7 @@ namespace csrt::presentation {
 
     Qt::ItemFlags BoardTblModel::flags(const QModelIndex &index) const {
         Qt::ItemFlags flags = Qt::ItemIsEnabled;
-        if (m_board.is_enabled_square(index_to_square(index))) {
+        if (m_board.isEnabledSquare(indexToSquare(index))) {
             flags = flags | Qt::ItemIsSelectable | Qt::ItemIsDragEnabled;
         } else {
             flags = flags | Qt::ItemIsDropEnabled;
@@ -56,37 +56,37 @@ namespace csrt::presentation {
         return flags;
     }
 
-    void BoardTblModel::set_state(const domain::Board &board) {
+    void BoardTblModel::setState(const domain::Board &board) {
         m_board = board;
-        emit_update();
+        emitUpdate();
     }
 
-    void BoardTblModel::emit_update() {
+    void BoardTblModel::emitUpdate() {
         emit dataChanged(createIndex(0, 0), createIndex(7, 7));
     }
 
-    void BoardTblModel::try_select(const QModelIndex &index) {
-        if (m_board.is_enabled_square(index_to_square(index))) {
+    void BoardTblModel::trySelect(const QModelIndex &index) {
+        if (m_board.isEnabledSquare(indexToSquare(index))) {
             select(index);
         }
     }
 
     void BoardTblModel::select(const QModelIndex &index) {
         // Select clicked square
-        m_selected_square = index;
+        m_selectedSquare = index;
         auto square = data(index).value<SquareData>();
         square.isSelected = true;
         setData(index, QVariant::fromValue(square));
 
         // Target all the legal target squares
-        m_target_squares.clear();
-        for (auto target_square: m_board.get_legal_targets_from(index_to_square(index))) {
-            target(square_to_index(target_square.toChessLib()));
+        m_targetSquares.clear();
+        for (auto targetSquare: m_board.getLegalTargetsFrom(indexToSquare(index))) {
+            target(squareToIndex(targetSquare.toChessLib()));
         }
     }
 
     void BoardTblModel::target(const QModelIndex &index) {
-        m_target_squares << index;
+        m_targetSquares << index;
         auto square = data(index).value<SquareData>();
         square.isHighlighted = true;
         setData(index, QVariant::fromValue(square));
@@ -99,13 +99,13 @@ namespace csrt::presentation {
         setData(index, QVariant::fromValue(square));
     }
 
-    void BoardTblModel::clear_selection() {
-        deselect(m_selected_square);
-        m_selected_square = {};
-        for (auto targ: m_target_squares) {
+    void BoardTblModel::clearSelection() {
+        deselect(m_selectedSquare);
+        m_selectedSquare = {};
+        for (auto targ: m_targetSquares) {
             deselect(targ);
         }
-        m_target_squares = {};
+        m_targetSquares = {};
     }
 
 }

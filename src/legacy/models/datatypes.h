@@ -27,8 +27,8 @@ namespace csrt::models {
 
         [[nodiscard]] static bool isValid(const QString &move) {
             if (move.isEmpty()) return false;
-            static const QRegularExpression uciFormat("^[a-h][1-8][a-h][1-8][nbrq]?$");
-            return uciFormat.match(move).hasMatch();
+            static const QRegularExpression UCI_FORMAT("^[a-h][1-8][a-h][1-8][nbrq]?$");
+            return UCI_FORMAT.match(move).hasMatch();
         }
 
         [[nodiscard]] QString from() const { return left(2); }
@@ -109,11 +109,11 @@ namespace csrt::models {
 
         QMap<FEN, OpeningPosition> positions{};
 
-        Repertoire(QString name_, const bool forWhite_, QString description_ = "", QString author_ = "")
-            : name(std::move(name_)),
-              forWhite(forWhite_),
-              description(std::move(description_)),
-              author(std::move(author_)),
+        Repertoire(QString name, const bool forWhite, QString description = "", QString author = "")
+            : name(std::move(name)),
+              forWhite(forWhite),
+              description(std::move(description)),
+              author(std::move(author)),
               createdAt(QDateTime::currentDateTime()) {
         }
 
@@ -179,7 +179,7 @@ namespace csrt::models {
         QString eco;
         QString name;
 
-        Opening(QString eco_str, QString name_str): eco(std::move(eco_str)), name(std::move(name_str)) {
+        Opening(QString ecoStr, QString nameStr): eco(std::move(ecoStr)), name(std::move(nameStr)) {
         }
 
         Opening() = default;
@@ -189,32 +189,32 @@ namespace csrt::models {
     // DEPRECATED: use domain::PositionStats
     struct PositionData {
         std::int64_t games{};
-        std::int64_t white_wins{};
+        std::int64_t whiteWins{};
         std::int64_t draws{};
-        std::int64_t black_wins{};
+        std::int64_t blackWins{};
         Opening opening;
 
         PositionData(const std::int64_t g, const std::int64_t w, const std::int64_t d, const std::int64_t b,
                      Opening o = {})
             : games(g),
-              white_wins(w),
+              whiteWins(w),
               draws(d),
-              black_wins(b),
+              blackWins(b),
               opening(std::move(o)) {
         }
 
         PositionData() = default;
 
         // helper methods
-        [[nodiscard]] double white_wr() const {
-            return games > 0 ? static_cast<double>(white_wins) / static_cast<double>(games) : 0.0;
+        [[nodiscard]] double whiteWr() const {
+            return games > 0 ? static_cast<double>(whiteWins) / static_cast<double>(games) : 0.0;
         }
 
-        [[nodiscard]] double black_wr() const {
-            return games > 0 ? static_cast<double>(black_wins) / static_cast<double>(games) : 0.0;
+        [[nodiscard]] double blackWr() const {
+            return games > 0 ? static_cast<double>(blackWins) / static_cast<double>(games) : 0.0;
         }
 
-        [[nodiscard]] double draw_rate() const {
+        [[nodiscard]] double drawRate() const {
             return games > 0 ? static_cast<double>(draws) / static_cast<double>(games) : 0.0;
         }
 
@@ -237,20 +237,20 @@ namespace csrt::models {
         UCIMove uci;
         QString san;
 
-        Move(const QString &uci_str,
-             const QString &san_str)
-            : uci(uci_str),
-              san(san_str) {
+        Move(const QString &uciStr,
+             const QString &sanStr)
+            : uci(uciStr),
+              san(sanStr) {
         }
     };
     // DEPRECATED: Use domain::PositionStats of resulting position
     struct MoveData {
         Move move;
-        PositionData position_data;
+        PositionData positionData;
 
-        MoveData(Move move_struct, PositionData position)
-            : move(std::move(move_struct)),
-              position_data(std::move(position)) {
+        MoveData(Move moveStruct, PositionData position)
+            : move(std::move(moveStruct)),
+              positionData(std::move(position)) {
         }
     };
 }

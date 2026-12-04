@@ -12,14 +12,14 @@
 namespace csrt::data {
     LichessExplorerService::LichessExplorerService(QObject *parent)
         : OpeningExplorer(parent),
-          m_net_client(this) {
+          m_netClient(this) {
         setAPIKey();
     }
 
     LichessExplorerService::LichessExplorerService(const LichessRequestBuilder::Configs &config, QObject *parent)
         : OpeningExplorer(parent),
-          m_net_client(this),
-          m_request_builer(config) {
+          m_netClient(this),
+          m_requestBuiler(config) {
     }
 
     void LichessExplorerService::explore(const domain::FEN &fen) {
@@ -30,10 +30,10 @@ namespace csrt::data {
             emit explored(position);
             return;
         }
-        QNetworkRequest request(m_request_builer.buildApiUrl(fen));
+        QNetworkRequest request(m_requestBuiler.buildApiUrl(fen));
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-        request.setRawHeader("Authorization", ("Bearer " + m_lichess_token).toUtf8());
-        QNetworkReply *reply = m_net_client.get(request);
+        request.setRawHeader("Authorization", ("Bearer " + m_lichessToken).toUtf8());
+        QNetworkReply *reply = m_netClient.get(request);
 
         connect(reply, &QNetworkReply::finished, this,
                 [this, reply, fen] {
@@ -55,8 +55,8 @@ namespace csrt::data {
 
     void LichessExplorerService::setAPIKey() {
         const QString envPath = QCoreApplication::applicationDirPath() + "/.env";
-        m_lichess_token = loadEnv(envPath).value("lichessToken");
-        if (m_lichess_token.isEmpty())
+        m_lichessToken = loadEnv(envPath).value("lichessToken");
+        if (m_lichessToken.isEmpty())
             qFatal("API_KEY not set in .env");
     }
 }

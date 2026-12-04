@@ -17,7 +17,7 @@ namespace csrt::application {
     }
 
     bool Session::undoMove() {
-        if (!m_board.undo_last_move()) {
+        if (!m_board.undoLastMove()) {
             return false;
         }
         emit positionChanged();

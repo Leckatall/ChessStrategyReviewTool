@@ -15,10 +15,10 @@ namespace csrt::domain {
     }
 
     bool FEN::isValid(const std::string &fen) {
-        static const std::regex fen_regex(
+        static const std::regex FEN_REGEX(
             R"(^([rnbqkpRNBQKP1-8]{1,8}/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (K?Q?k?q?|-) ([a-h][36]|-) \d+ \d+$)"
         );
-        return std::regex_match(fen, fen_regex);
+        return std::regex_match(fen, FEN_REGEX);
     }
 
     FEN FEN::startingPosition() {

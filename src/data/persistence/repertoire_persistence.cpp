@@ -13,7 +13,7 @@
 #include "QJson_parser.h"
 
 namespace csrt::data {
-    RepertoirePersistence::RepertoirePersistence(const std::string &repo_dir, QObject* parent): QObject(parent), m_directory(repo_dir) {
+    RepertoirePersistence::RepertoirePersistence(const std::string &repoDir, QObject* parent): QObject(parent), m_directory(repoDir) {
         updateRepertoireList();
 
         // Monitors the repertoire directory for any changes
@@ -23,7 +23,7 @@ namespace csrt::data {
     }
 
     // DEPRECATED: changes a stored repertoire without announcing it (ADR-0003).
-    bool RepertoirePersistence::save_repertoire(const domain::RepertoireData &repertoire, const bool overwrite) {
+    bool RepertoirePersistence::saveRepertoire(const domain::RepertoireData &repertoire, const bool overwrite) {
         QFile file(m_directory.data() + QString::fromStdString(repertoire.header.name) + ".rep");
         if (overwrite && file.exists()) {
             qDebug() << "Repertoire already exists";
@@ -42,16 +42,16 @@ namespace csrt::data {
         //     return false;
         // }
 
-        m_cached_repertoires[repertoire.header.name] = repertoire;
+        m_cachedRepertoires[repertoire.header.name] = repertoire;
         //emit repertoireChanged(repertoire.name);
         return true;
 
     }
 
-    domain::RepertoireData RepertoirePersistence::get_repertoire(const std::string &name) {
-        QFile file(m_directory.data() + QString::fromStdString(name) + REPERTOIRE_FILE_EXTENSION.data());
-        if (m_cached_repertoires.contains(name)) {
-            return m_cached_repertoires[name];
+    domain::RepertoireData RepertoirePersistence::getRepertoire(const std::string &name) {
+        QFile file(m_directory.data() + QString::fromStdString(name) + m_repertoireFileExtension.data());
+        if (m_cachedRepertoires.contains(name)) {
+            return m_cachedRepertoires[name];
         }
         if (!file.open(QIODevice::ReadOnly)) {
             qDebug() << "Could not open file for writing: " << file.errorString();
@@ -66,17 +66,17 @@ namespace csrt::data {
     }
 
     void RepertoirePersistence::updateRepertoireList() {
-        m_repertoire_list.clear();
-        QStringList repertoire_list = QDir(m_directory.data()).entryList({"*" + REPERTOIRE_FILE_EXTENSION}, QDir::Files)
-            .replaceInStrings(REPERTOIRE_FILE_EXTENSION.data(), "");
-        m_repertoire_list.reserve(repertoire_list.size());
-        for (const auto repertoire : repertoire_list) {
-            m_repertoire_list.push_back(repertoire.toStdString());
+        m_repertoireList.clear();
+        QStringList repertoireList = QDir(m_directory.data()).entryList({"*" + m_repertoireFileExtension}, QDir::Files)
+            .replaceInStrings(m_repertoireFileExtension.data(), "");
+        m_repertoireList.reserve(repertoireList.size());
+        for (const auto repertoire : repertoireList) {
+            m_repertoireList.push_back(repertoire.toStdString());
         }
     }
     void RepertoirePersistence::onDirectoryChanged() {
         updateRepertoireList();
-        m_cached_repertoires.clear();
+        m_cachedRepertoires.clear();
         qDebug() << "Repertoire directory modified. repertoire cache cleared";
         emit repertoireListChanged();
     }

@@ -17,11 +17,11 @@ namespace csrt::utils {
     }
     inline std::vector<domain::UCIMove> legalMovesFromFen(const domain::FEN &fen) {
         const chess::Board board(fen);
-        chess::Movelist move_list;
-        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(move_list, board);
+        chess::Movelist moveList;
+        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(moveList, board);
         std::vector<domain::UCIMove> moves;
-        moves.reserve(move_list.size());
-        for (const auto &move: move_list) {
+        moves.reserve(moveList.size());
+        for (const auto &move: moveList) {
             moves.push_back(chess::uci::moveToUci(move));
         }
         return moves;

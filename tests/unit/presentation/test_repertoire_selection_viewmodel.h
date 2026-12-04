@@ -35,8 +35,8 @@ namespace csrt::test {
         void testEditRepertoire();
 
     private:
-        domain::RepertoireData testRepertoireData;
-        QTemporaryDir *temp_dir;
+        domain::RepertoireData m_testRepertoireData;
+        QTemporaryDir *m_tempDir;
         data::RepertoirePersistence* m_repertoirePersistence;
         data::RepertoireService *m_repertoireService;
         presentation::RepertoireSelectionViewmodel* m_viewmodel;

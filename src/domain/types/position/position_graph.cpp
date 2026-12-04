@@ -131,13 +131,13 @@ namespace csrt::domain {
     }
 
     PositionGraph PositionGraph::getLine(const PositionKey &from, std::deque<UCIMove>& moves) {
-        const auto* from_node = getNode(from);
-        if (!from_node) return {};
-        PositionGraph lineGraph(from, from_node->stats);
+        const auto* fromNode = getNode(from);
+        if (!fromNode) return {};
+        PositionGraph lineGraph(from, fromNode->stats);
         if (moves.empty()) return lineGraph;
         const auto firstMove = moves.front();
         moves.pop_front();
-        const auto* moveEdge = from_node->findMove(firstMove);
+        const auto* moveEdge = fromNode->findMove(firstMove);
         if (!moveEdge) return lineGraph;
         lineGraph << getLine(moveEdge->target, moves);
         lineGraph.addEdgeToNodes(from, moveEdge->target, moveEdge->uci, moveEdge->comment.value());
@@ -147,9 +147,9 @@ namespace csrt::domain {
     bool PositionGraph::operator==(const PositionGraph &other) const {
         if (this->m_rootKey != other.m_rootKey) return false;
         if (this->m_nodes.size() != other.m_nodes.size()) return false;
-        for (const auto &[position_key, node]: m_nodes) {
-            if (!other.m_nodes.contains(position_key)) return false;
-            if (node->stats != other.m_nodes.at(position_key)->stats) return false;
+        for (const auto &[positionKey, node]: m_nodes) {
+            if (!other.m_nodes.contains(positionKey)) return false;
+            if (node->stats != other.m_nodes.at(positionKey)->stats) return false;
         }
         return true;
     }

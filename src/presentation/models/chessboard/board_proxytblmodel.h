@@ -13,7 +13,7 @@
 namespace csrt::presentation {
     class BoardProxyTblModel : public QSortFilterProxyModel {
     public:
-        explicit BoardProxyTblModel(QObject *parent = nullptr): QSortFilterProxyModel(parent), m_white_on_bottom(true) {
+        explicit BoardProxyTblModel(QObject *parent = nullptr): QSortFilterProxyModel(parent), m_whiteOnBottom(true) {
         }
 
         [[nodiscard]] QModelIndex mapFromSource(const QModelIndex &sourceIndex) const override;
@@ -23,12 +23,12 @@ namespace csrt::presentation {
         [[nodiscard]] QModelIndex squareToIndex(domain::Square square) const;
 
         void flip() {
-            m_white_on_bottom = !m_white_on_bottom;
+            m_whiteOnBottom = !m_whiteOnBottom;
             invalidate();
         }
 
     private:
-        bool m_white_on_bottom;
+        bool m_whiteOnBottom;
     };
 }
 

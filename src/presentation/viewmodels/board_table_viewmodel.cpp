@@ -20,17 +20,17 @@ namespace csrt::presentation {
         m_session.playMove(uci);
     }
 
-    void BoardTableViewModel::handleSquareClicked(const QModelIndex &proxy_index) {
-        const auto index = m_boardProxyModel.mapToSource(proxy_index);
-        m_boardTblModel.begin_update();
+    void BoardTableViewModel::handleSquareClicked(const QModelIndex &proxyIndex) {
+        const auto index = m_boardProxyModel.mapToSource(proxyIndex);
+        m_boardTblModel.beginUpdate();
         // Has a piece already been selected?
-        if (m_boardTblModel.square_selected()) {
-            const chess::Square source = m_boardTblModel.index_to_square(m_boardTblModel.get_selected_square());
-            const chess::Square target = m_boardTblModel.index_to_square(index);
+        if (m_boardTblModel.squareSelected()) {
+            const chess::Square source = m_boardTblModel.indexToSquare(m_boardTblModel.getSelectedSquare());
+            const chess::Square target = m_boardTblModel.indexToSquare(index);
             makeUciMove(chess::uci::moveToUci(chess::Move::make(source, target)));
         }
-        m_boardTblModel.try_select(index);
-        m_boardTblModel.end_update();
+        m_boardTblModel.trySelect(index);
+        m_boardTblModel.endUpdate();
     }
 
 
@@ -46,8 +46,8 @@ namespace csrt::presentation {
     // The table model keeps a copy of the board for display; replace it whenever the session's board changes.
     // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
     void BoardTableViewModel::onPositionChanged() {
-        m_boardTblModel.clear_selection();
-        m_boardTblModel.set_state(m_session.board());
+        m_boardTblModel.clearSelection();
+        m_boardTblModel.setState(m_session.board());
     }
 
     // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).

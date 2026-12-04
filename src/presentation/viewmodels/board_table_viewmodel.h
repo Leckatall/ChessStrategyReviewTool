@@ -24,7 +24,7 @@ namespace csrt::presentation {
     public slots:
         void makeUciMove(const domain::UCIMove &uci);
 
-        void handleSquareClicked(const QModelIndex &proxy_index);
+        void handleSquareClicked(const QModelIndex &proxyIndex);
 
         void flipBoard();
 
