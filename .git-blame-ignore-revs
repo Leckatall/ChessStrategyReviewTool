@@ -1,3 +1,5 @@
 # Formatting-only commits, skipped by git blame (GitHub reads this file automatically).
 # style: apply clang-format
 3b3d61fb9f51eac4d8120570bbc12683c7381055
+# style: reformat with the adjusted clang-format rules
+b27925ad9588243f5e84f822b7861f143487c4bf
