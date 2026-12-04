@@ -16,5 +16,6 @@
         <toc-element topic="0003-one-source-of-truth-for-every-piece-of-shared-state.md"/>
         <toc-element topic="0004-build-the-composition-root-as-a-library-that-executables-link.md"/>
         <toc-element topic="0005-reach-the-app-layer-only-through-use-cases.md"/>
+        <toc-element topic="0006-allow-qt-core-in-the-app-layer.md"/>
     </toc-element>
 </instance-profile>

@@ -80,7 +80,7 @@ Two placements to avoid:
 - **Ports declared in the data layer.** The app layer would then depend on data, and nothing would be inverted.
 - **A shared "contracts" package outside the layering**, holding interfaces from several layers. Packages like this tend to grow include cycles between themselves and the layers they serve.
 
-If the app layer's interfaces are ever split into their own target (for example `csrt_app_api`), that target still belongs to the app layer. It holds only ports and boundary types, and depends only on the domain.
+If the app layer's interfaces are ever split into their own target (for example `csrt_app_api`), that target still belongs to the app layer. It holds only ports and boundary types, depends on the domain, and may use Qt Core.
 
 ## Where state lives {id="where-state-lives"}
 
@@ -108,7 +108,7 @@ Data and presentation both depend on app, yet app runs workflows that involve bo
 |---|---|---|---|
 | Presentation issues a command or reads state | presentation → app | presentation → app | Presentation calls a use-case interface that exposes the operation. |
 | App needs something from outside | app → data | **data → app** | App calls a port it declared. A data-layer adapter implements it. App never names the adapter. |
-| App tells presentation that something changed | app → presentation | **presentation → app** | The state owner announces the change, and presentation subscribes through a use-case interface. The notification mechanism is open. |
+| App tells presentation that something changed | app → presentation | **presentation → app** | The state owner announces the change, and presentation subscribes through a use-case interface. |
 
 ### Example: the user plays a move on the board
 
@@ -119,7 +119,7 @@ Data and presentation both depend on app, yet app runs workflows that involve bo
 5. The adapter makes the request and delivers the result back through the port. The use case checks that the request is still the current one and publishes the result (app → presentation, through observation).
 6. The explorer presenter updates its item model, and the table repaints.
 
-App drives the whole workflow, yet it includes only domain headers and its own interfaces. It can be tested with a fake explorer and a listener that records notifications: no network and no widgets.
+App drives the whole workflow through its own interfaces. A test can exercise it with a fake explorer and a listener that records notifications, without network access or widgets.
 
 ## The composition root {id="the-composition-root"}
 
@@ -154,20 +154,17 @@ Tools that need the whole application, such as a screenshot tool, link `csrt_roo
 
 ## Qt usage per layer {id="qt-usage-per-layer"}
 
-> **Open decision.** This choice needs to be made, and recorded as an ADR, before the app layer's interfaces are written.
-{style="warning"}
+The app layer's Qt dependency limit is set by [ADR-0006](0006-allow-qt-core-in-the-app-layer.md). The other rows describe the target design for their layers.
 
 | Layer | Qt allowed |
 |---|---|
 | Domain | None. The domain is plain C++. |
-| App | **Option A:** non-visual Qt only (Qt Core, plus Qt GUI for `QUndoStack`), and port headers stay Qt-free. **Option B:** no Qt; the app layer provides its own notification mechanism and undo history. |
+| App | Qt Core only, including in public port and use-case headers. |
 | Data | Qt Core and Qt Network as needed. |
 | Presentation | Qt Core and Qt GUI, including item models. No widgets. |
 | UI | Qt Widgets. |
 
-Option A is recommended. Qt's undo framework and signals fit the session naturally. The risk this design guards against is not Qt in the app layer; it is the app layer depending on outer layers.
-
-The choice of mechanism for delivering change notifications through use-case interfaces is also open.
+Ports and use cases may use Qt signals for notifications. The project-wide mechanism for delivering change notifications through use cases is still open.
 
 ## How the rules are enforced {id="how-the-rules-are-enforced"}
 
@@ -175,7 +172,7 @@ A rule that nothing checks drifts, so these rules are meant to be enforced by th
 
 - **One include root per target, and no global include path.** A header from a layer that isn't a dependency won't be found.
 - **Link dependencies match the diagram.** Targets link `PRIVATE` unless a dependency's types appear in their public headers.
-- **The core is verified Qt-free.** The domain (and, under option A, the port headers) declare their headers in a CMake header set with `VERIFY_INTERFACE_HEADER_SETS`, and a test builds the verifier.
+- **The domain stays Qt-free.** A planned build check will verify that public domain headers compile without Qt include directories, using a CMake header set with `VERIFY_INTERFACE_HEADER_SETS`.
 - **An include-check test** compares every `#include` against the list of folders each layer may use.
 - **Tests are organised by layer.** Each test links only its layer and that layer's dependencies.
 
@@ -212,7 +209,7 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 | The composition root is built as a library that executables link | [](#the-composition-root) | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |
 | Interfaces are declared by the layer that uses them | [](#where-interfaces-live) | Planned |
 | The build enforces layer dependencies | [](#how-the-rules-are-enforced) | Planned |
-| Which Qt modules each layer may use | [](#qt-usage-per-layer) | Open |
+| The app layer may use Qt Core, including in port and use-case headers | [](#qt-usage-per-layer) | [ADR-0006](0006-allow-qt-core-in-the-app-layer.md) |
 | Which mechanism delivers change notifications through use cases | [](#qt-usage-per-layer) | Open |
 | One source of truth for every piece of shared state | [](#where-state-lives) | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | Session state lives in an app-layer session; screen state stays in presentation | [](#where-state-lives) | Planned |
@@ -226,4 +223,4 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 - Martin Fowler, "GUI Architectures": record, session and screen state.
 - Mark Seemann: "Composition Root", "Composition Root location" and "Composition Root reuse" (blog.ploeh.dk).
 - Robert C. Martin: the Stable Dependencies and Stable Abstractions principles.
-- Qt documentation: Model/View programming, Object Trees & Ownership, the Undo Framework.
+- Qt documentation: Model/View programming, Object Trees & Ownership, and Signals & Slots.

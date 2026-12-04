@@ -66,7 +66,7 @@ The domain
 The application
 : Everything CSRT does with those concepts. It holds the use cases (exploring a position, editing a repertoire, managing the repertoire library), the session that owns what the user is working on, and the ports through which the outside world reaches the core and the core reaches the outside world.
 
-The core does no I/O: no network, no files, no widgets. Whether it may use non-visual Qt, such as signals and the undo framework, is still open (see [](layering-design.md#qt-usage-per-layer)).
+Adapters handle network access, file access and the user interface. The app layer may use Qt Core, including signals in ports and use cases. [ADR-0006](0006-allow-qt-core-in-the-app-layer.md)
 
 ## Ports {id="ports"}
 
@@ -149,6 +149,7 @@ CSRT implements the hexagon as layers, each a static library.
 | Driving and driven adapters never depend on each other. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
 | Ports are declared by the core, not by the adapters that implement them. | Planned (see [](layering-design.md#where-interfaces-live)) |
 | Presentation accesses the app layer only through use cases, including commands, state reads and change subscriptions. | [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) |
+| Qt Core is the only Qt module the app layer may use, including in public port and use-case headers. | [ADR-0006](0006-allow-qt-core-in-the-app-layer.md) |
 | Every piece of shared state has one owner, and only that owner changes it. | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | The composition root only constructs and connects objects. | [ADR-0002](0002-keep-the-composition-root-free-of-application-behaviour.md) |
 | The composition root is a library, so other executables can reuse it. | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |

@@ -17,7 +17,4 @@ This checklist tracks CSRT’s migration to the [layered architecture](layering-
 
 ## Open design decisions {id="open-design-decisions"}
 
-- Decide how much Qt the app layer can use.
-- Choose how use cases deliver change notifications.
-
-Both decisions are tracked in the [layering design](layering-design.md#qt-usage-per-layer).
+- Choose a common mechanism for delivering use-case change notifications to presentation. Qt signals are an option under [ADR-0006](0006-allow-qt-core-in-the-app-layer.md).
