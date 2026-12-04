@@ -3,3 +3,5 @@
 3b3d61fb9f51eac4d8120570bbc12683c7381055
 # style: reformat with the adjusted clang-format rules
 b27925ad9588243f5e84f822b7861f143487c4bf
+# style: reformat with class brace and operator rules
+e0add3834c18c89e0f8c9ef2ed5183adfb85879d
