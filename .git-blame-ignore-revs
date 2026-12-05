@@ -5,3 +5,5 @@
 b27925ad9588243f5e84f822b7861f143487c4bf
 # style: reformat with class brace and operator rules
 e0add3834c18c89e0f8c9ef2ed5183adfb85879d
+# style: keep code within the 100-column limit
+2919d06af77d774b41c824c34fc8f7ce45125403
