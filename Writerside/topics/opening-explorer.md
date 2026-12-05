@@ -5,41 +5,13 @@ The Opening Explorer shows which moves were played from the current board positi
 
 ## How statistics reach the table {id="request-flow"}
 
-When `Session` announces a position change, `ExplorerViewModel` reads the current FEN and requests its statistics through `ExplorePosition`, the use case exposed to presentation.
+When `Session` emits `positionChanged`, `ExplorerViewModel` reads the current FEN and requests its statistics through `ExplorePosition`, the use case exposed to presentation.
 
-```mermaid
-C4Dynamic
-    Container_Boundary(desktop, "CSRT desktop app") {
-        Component(view, "ExplorerViewModel", "View model")
-        Component(table, "TableModel", "Item model")
-        Component(adapter, "LichessExplorerService", "Data adapter")
-        Component(session, "Session", "App session")
-        Component(explore, "ExplorePosition", "Use case")
-    }
+Follow the numbered arrows for a successful lookup. Solid arrows are calls and dashed arrows are notifications. Steps 3 and 4 cross the App–Data boundary through the same `OpeningExplorer` port.
 
-    Rel(session, view, "positionChanged")
-    Rel(view, explore, "explore(fen)")
-    Rel(explore, adapter, "explore(fen)", "OpeningExplorer port")
-    Rel(adapter, explore, "explored(position)")
-    Rel(explore, view, "explored(position)")
-    Rel(view, table, "setPosition()")
+![The app session notifies the presentation view model, which requests stats from the app use case. The lookup and result cross the OpeningExplorer port between App and Data. The use case forwards the matching result, and the view model updates the table.](../images/opening-explorer/opening-explorer-request-flow.svg)
 
-    UpdateElementStyle(view, $bgColor="#195781")
-    UpdateElementStyle(table, $bgColor="#195781")
-    UpdateElementStyle(adapter, $bgColor="#195781")
-    UpdateElementStyle(session, $bgColor="#195781")
-    UpdateElementStyle(explore, $bgColor="#195781")
-
-    UpdateRelStyle(session, view, $offsetX="-125")
-    UpdateRelStyle(view, explore, $offsetX="-34", $offsetY="-41")
-    UpdateRelStyle(explore, view, $offsetX="-98", $offsetY="18")
-    UpdateRelStyle(explore, adapter, $offsetX="5", $offsetY="24")
-    UpdateRelStyle(adapter, explore, $offsetX="-108", $offsetY="-24")
-    UpdateRelStyle(view, table, $offsetX="-45", $offsetY="-16")
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
-```
-
-`ExplorePosition` records the FEN before calling `OpeningExplorer` so it can handle a reply during the call. It forwards a result or error only if the reply matches the most recently requested FEN. On success, the view model fills the table through `TableModel::setPosition`. See `src/app/usecases/explore_position.cpp` and `src/presentation/viewmodels/explorer_viewmodel.cpp`.
+`ExplorePosition` records the FEN before calling `OpeningExplorer::explore(fen)` so it can handle a reply during the call. It forwards a result or error only if the reply matches the most recently requested FEN. On success, it forwards `explored(position)` to the view model, which fills the table through `TableModel::setPosition`. See `src/app/usecases/explore_position.cpp` and `src/presentation/viewmodels/explorer_viewmodel.cpp`.
 
 `OpeningExplorer` is the driven port owned by the app layer. The composition root supplies `LichessExplorerService` as its runtime implementation. The adapter serves a cached result or fetches and parses the statistics from Lichess. See `src/main/composition_root.cpp` and `src/app/ports/opening_explorer.h`.
 

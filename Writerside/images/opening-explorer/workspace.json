@@ -1,0 +1,354 @@
+{
+  "configuration": {},
+  "description": "Description",
+  "documentation": {},
+  "id": 0,
+  "model": {
+    "softwareSystems": [
+      {
+        "containers": [
+          {
+            "components": [
+              {
+                "description": "Tracks the board position.",
+                "documentation": {},
+                "id": "3",
+                "name": "Session",
+                "properties": {
+                  "structurizr.dsl.identifier": "session"
+                },
+                "relationships": [
+                  {
+                    "description": "Announces position change",
+                    "destinationId": "4",
+                    "id": "8",
+                    "properties": {
+                      "structurizr.dsl.identifier": "positionChanged"
+                    },
+                    "sourceId": "3",
+                    "tags": "Relationship,Notification"
+                  }
+                ],
+                "tags": "Element,Component,App",
+                "technology": "Session state"
+              },
+              {
+                "description": "Requests stats for the current FEN.",
+                "documentation": {},
+                "id": "4",
+                "name": "ExplorerViewModel",
+                "properties": {
+                  "structurizr.dsl.identifier": "view"
+                },
+                "relationships": [
+                  {
+                    "description": "Requests stats for FEN",
+                    "destinationId": "6",
+                    "id": "9",
+                    "properties": {
+                      "structurizr.dsl.identifier": "requestStats"
+                    },
+                    "sourceId": "4",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Updates move table",
+                    "destinationId": "5",
+                    "id": "13",
+                    "properties": {
+                      "structurizr.dsl.identifier": "updateTable"
+                    },
+                    "sourceId": "4",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component,Presentation",
+                "technology": "View model"
+              },
+              {
+                "description": "Provides rows for the move table.",
+                "documentation": {},
+                "id": "5",
+                "name": "TableModel",
+                "properties": {
+                  "structurizr.dsl.identifier": "table"
+                },
+                "tags": "Element,Component,Presentation",
+                "technology": "Qt item model"
+              },
+              {
+                "description": "Filters replies by the current FEN.",
+                "documentation": {},
+                "id": "6",
+                "name": "ExplorePosition",
+                "properties": {
+                  "structurizr.dsl.identifier": "explore"
+                },
+                "relationships": [
+                  {
+                    "description": "explore(fen)",
+                    "destinationId": "7",
+                    "id": "10",
+                    "properties": {
+                      "structurizr.dsl.identifier": "queryAdapter"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Port call"
+                  },
+                  {
+                    "description": "Forwards matching result",
+                    "destinationId": "4",
+                    "id": "12",
+                    "properties": {
+                      "structurizr.dsl.identifier": "currentStats"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Notification"
+                  }
+                ],
+                "tags": "Element,Component,App",
+                "technology": "Use case"
+              },
+              {
+                "description": "Implements OpeningExplorer for cached or remote stats.",
+                "documentation": {},
+                "id": "7",
+                "name": "LichessExplorerService",
+                "properties": {
+                  "structurizr.dsl.identifier": "adapter"
+                },
+                "relationships": [
+                  {
+                    "description": "explored(position)",
+                    "destinationId": "6",
+                    "id": "11",
+                    "properties": {
+                      "structurizr.dsl.identifier": "statsFound"
+                    },
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,Port notification"
+                  }
+                ],
+                "tags": "Element,Component,Data",
+                "technology": "Data adapter"
+              }
+            ],
+            "description": "Shows chess positions and analysis.",
+            "documentation": {},
+            "id": "2",
+            "name": "CSRT desktop app",
+            "properties": {
+              "structurizr.dsl.identifier": "desktop"
+            },
+            "tags": "Element,Container",
+            "technology": "C++ and Qt"
+          }
+        ],
+        "documentation": {},
+        "id": "1",
+        "name": "ChessStrategyReviewTool",
+        "properties": {
+          "structurizr.dsl.identifier": "csrt"
+        },
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "Opening Explorer",
+  "properties": {
+    "structurizr.inspection.error": "14",
+    "structurizr.dsl": "d29ya3NwYWNlICJPcGVuaW5nIEV4cGxvcmVyIiB7DQogICAgbW9kZWwgew0KICAgICAgICBjc3J0ID0gc29mdHdhcmVTeXN0ZW0gIkNoZXNzU3RyYXRlZ3lSZXZpZXdUb29sIiB7DQogICAgICAgICAgICBkZXNrdG9wID0gY29udGFpbmVyICJDU1JUIGRlc2t0b3AgYXBwIiAiU2hvd3MgY2hlc3MgcG9zaXRpb25zIGFuZCBhbmFseXNpcy4iICJDKysgYW5kIFF0IiB7DQogICAgICAgICAgICAgICAgc2Vzc2lvbiA9IGNvbXBvbmVudCAiU2Vzc2lvbiIgIlRyYWNrcyB0aGUgYm9hcmQgcG9zaXRpb24uIiAiU2Vzc2lvbiBzdGF0ZSIgIkFwcCINCiAgICAgICAgICAgICAgICB2aWV3ID0gY29tcG9uZW50ICJFeHBsb3JlclZpZXdNb2RlbCIgIlJlcXVlc3RzIHN0YXRzIGZvciB0aGUgY3VycmVudCBGRU4uIiAiVmlldyBtb2RlbCIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICB0YWJsZSA9IGNvbXBvbmVudCAiVGFibGVNb2RlbCIgIlByb3ZpZGVzIHJvd3MgZm9yIHRoZSBtb3ZlIHRhYmxlLiIgIlF0IGl0ZW0gbW9kZWwiICJQcmVzZW50YXRpb24iDQogICAgICAgICAgICAgICAgZXhwbG9yZSA9IGNvbXBvbmVudCAiRXhwbG9yZVBvc2l0aW9uIiAiRmlsdGVycyByZXBsaWVzIGJ5IHRoZSBjdXJyZW50IEZFTi4iICJVc2UgY2FzZSIgIkFwcCINCiAgICAgICAgICAgICAgICBhZGFwdGVyID0gY29tcG9uZW50ICJMaWNoZXNzRXhwbG9yZXJTZXJ2aWNlIiAiSW1wbGVtZW50cyBPcGVuaW5nRXhwbG9yZXIgZm9yIGNhY2hlZCBvciByZW1vdGUgc3RhdHMuIiAiRGF0YSBhZGFwdGVyIiAiRGF0YSINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KDQogICAgICAgIHBvc2l0aW9uQ2hhbmdlZCA9IHNlc3Npb24gLT4gdmlldyAiQW5ub3VuY2VzIHBvc2l0aW9uIGNoYW5nZSIgIiIgIk5vdGlmaWNhdGlvbiINCiAgICAgICAgcmVxdWVzdFN0YXRzID0gdmlldyAtPiBleHBsb3JlICJSZXF1ZXN0cyBzdGF0cyBmb3IgRkVOIg0KICAgICAgICBxdWVyeUFkYXB0ZXIgPSBleHBsb3JlIC0+IGFkYXB0ZXIgImV4cGxvcmUoZmVuKSIgIiIgIlBvcnQgY2FsbCINCiAgICAgICAgc3RhdHNGb3VuZCA9IGFkYXB0ZXIgLT4gZXhwbG9yZSAiZXhwbG9yZWQocG9zaXRpb24pIiAiIiAiTm90aWZpY2F0aW9uLFBvcnQgbm90aWZpY2F0aW9uIg0KICAgICAgICBjdXJyZW50U3RhdHMgPSBleHBsb3JlIC0+IHZpZXcgIkZvcndhcmRzIG1hdGNoaW5nIHJlc3VsdCIgIiIgIk5vdGlmaWNhdGlvbiINCiAgICAgICAgdXBkYXRlVGFibGUgPSB2aWV3IC0+IHRhYmxlICJVcGRhdGVzIG1vdmUgdGFibGUiDQogICAgfQ0KDQogICAgdmlld3Mgew0KICAgICAgICBkeW5hbWljIGRlc2t0b3AgIk9wZW5pbmdFeHBsb3JlciIgIkEgc3VjY2Vzc2Z1bCBsb29rdXAgZm9yIHRoZSBjdXJyZW50IGJvYXJkIHBvc2l0aW9uLiIgew0KICAgICAgICAgICAgdGl0bGUgIk9wZW5pbmcgRXhwbG9yZXIgcmVxdWVzdCBmbG93Ig0KICAgICAgICAgICAgcHJvcGVydGllcyB7DQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLnRpdGxlIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmRlc2NyaXB0aW9uIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiDQogICAgICAgICAgICB9DQoNCiAgICAgICAgICAgIHBvc2l0aW9uQ2hhbmdlZA0KICAgICAgICAgICAgcmVxdWVzdFN0YXRzDQogICAgICAgICAgICBxdWVyeUFkYXB0ZXINCiAgICAgICAgICAgIHN0YXRzRm91bmQNCiAgICAgICAgICAgIGN1cnJlbnRTdGF0cw0KICAgICAgICAgICAgdXBkYXRlVGFibGUNCiAgICAgICAgfQ0KDQogICAgICAgIHN0eWxlcyB7DQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsNCiAgICAgICAgICAgICAgICBzaGFwZSBSb3VuZGVkQm94DQogICAgICAgICAgICAgICAgd2lkdGggMzQyDQogICAgICAgICAgICAgICAgaGVpZ2h0IDE0Mg0KICAgICAgICAgICAgICAgIGZvbnRTaXplIDIwDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJQcmVzZW50YXRpb24iIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlN2YwZmMNCiAgICAgICAgICAgICAgICBzdHJva2UgIzUyN2RiMw0KICAgICAgICAgICAgICAgIGNvbG9yICMxNDMzNTUNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkFwcCIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U1ZjRlZg0KICAgICAgICAgICAgICAgIHN0cm9rZSAjNDg4NDcyDQogICAgICAgICAgICAgICAgY29sb3IgIzE0M2UzMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YSIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2ZiZWZkYw0KICAgICAgICAgICAgICAgIHN0cm9rZSAjYTk3OTQxDQogICAgICAgICAgICAgICAgY29sb3IgIzUxMzQxYg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjMjk0ZTZkDQogICAgICAgICAgICAgICAgc3R5bGUgU29saWQNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMg0KICAgICAgICAgICAgICAgIHdpZHRoIDE4Mg0KICAgICAgICAgICAgICAgIHRoaWNrbmVzcyAzDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIk5vdGlmaWNhdGlvbiIgew0KICAgICAgICAgICAgICAgIGNvbG9yICM1OTY4NzkNCiAgICAgICAgICAgICAgICBzdHlsZSBEYXNoZWQNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUG9ydCBjYWxsIiB7DQogICAgICAgICAgICAgICAgcG9zaXRpb24gNDUNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJQb3J0IG5vdGlmaWNhdGlvbiIgew0KICAgICAgICAgICAgICAgIHBvc2l0aW9uIDU1DQogICAgICAgICAgICAgICAgd2lkdGggMjM4DQogICAgICAgICAgICAgICAgZm9udFNpemUgMjANCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0=",
+    "structurizr.inspection.info": "0",
+    "structurizr.inspection.ignore": "0",
+    "structurizr.inspection.warning": "0"
+  },
+  "views": {
+    "configuration": {
+      "styles": {
+        "elements": [
+          {
+            "background": "#e5f4ef",
+            "color": "#143e32",
+            "stroke": "#488472",
+            "tag": "App"
+          },
+          {
+            "fontSize": 20,
+            "height": 142,
+            "shape": "RoundedBox",
+            "tag": "Component",
+            "width": 342
+          },
+          {
+            "background": "#fbefdc",
+            "color": "#51341b",
+            "stroke": "#a97941",
+            "tag": "Data"
+          },
+          {
+            "background": "#e7f0fc",
+            "color": "#143355",
+            "stroke": "#527db3",
+            "tag": "Presentation"
+          }
+        ],
+        "relationships": [
+          {
+            "color": "#596879",
+            "style": "Dashed",
+            "tag": "Notification"
+          },
+          {
+            "fontSize": 20,
+            "position": 45,
+            "tag": "Port call"
+          },
+          {
+            "fontSize": 20,
+            "position": 55,
+            "tag": "Port notification",
+            "width": 238
+          },
+          {
+            "color": "#294e6d",
+            "fontSize": 22,
+            "style": "Solid",
+            "tag": "Relationship",
+            "thickness": 3,
+            "width": 182
+          }
+        ]
+      },
+      "terminology": {}
+    },
+    "dynamicViews": [
+      {
+        "description": "A successful lookup for the current board position.",
+        "elementId": "2",
+        "elements": [
+          {
+            "id": "3",
+            "x": 580,
+            "y": 104
+          },
+          {
+            "id": "4",
+            "x": 38,
+            "y": 302
+          },
+          {
+            "id": "5",
+            "x": 38,
+            "y": 532
+          },
+          {
+            "id": "6",
+            "x": 580,
+            "y": 302
+          },
+          {
+            "id": "7",
+            "x": 1190,
+            "y": 302
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "OpeningExplorer",
+        "name": "Dynamic View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 1,
+        "properties": {
+          "structurizr.title": "false",
+          "structurizr.description": "false",
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "8",
+            "order": "1",
+            "response": false,
+            "vertices": [
+              {
+                "x": 486,
+                "y": 175
+              },
+              {
+                "x": 270,
+                "y": 244
+              }
+            ]
+          },
+          {
+            "id": "9",
+            "order": "2",
+            "response": false,
+            "vertices": [
+              {
+                "x": 407,
+                "y": 332
+              },
+              {
+                "x": 550,
+                "y": 332
+              }
+            ]
+          },
+          {
+            "id": "10",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 955,
+                "y": 332
+              },
+              {
+                "x": 1155,
+                "y": 332
+              }
+            ]
+          },
+          {
+            "id": "11",
+            "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1155,
+                "y": 413
+              },
+              {
+                "x": 955,
+                "y": 413
+              }
+            ]
+          },
+          {
+            "id": "12",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 550,
+                "y": 413
+              },
+              {
+                "x": 407,
+                "y": 413
+              }
+            ]
+          },
+          {
+            "id": "13",
+            "order": "6",
+            "response": false
+          }
+        ],
+        "title": "Opening Explorer request flow",
+        "dimensions": {
+          "width": 1570,
+          "height": 710
+        }
+      }
+    ]
+  }
+}
