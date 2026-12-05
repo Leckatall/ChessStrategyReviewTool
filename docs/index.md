@@ -52,14 +52,10 @@ Win rate and engine evaluation
 - Architecture decisions: the decisions behind that design, recorded as ADRs, starting with [ADR-0001](adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
 
 ```{toctree}
-:caption: Architecture
 :maxdepth: 2
 :hidden:
 
-architecture/architecture-overview
-architecture/layering-design
-architecture/opening-explorer
-architecture/architecture-conformance-roadmap
+Architecture <architecture/architecture-overview>
 ```
 
 ```{toctree}

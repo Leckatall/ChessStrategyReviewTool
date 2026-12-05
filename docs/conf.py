@@ -26,9 +26,10 @@ exclude_patterns = ["_build"]
 html_theme = "breeze"
 html_title = "CSRT"
 
-# Breeze: header tabs off, so the root toctree captions group the sidebar instead of each page
-# becoming a tab. The secondary sidebar drops the GitHub stars badge, which calls the GitHub API
-# from the reader's browser.
+# Breeze: header tabs off, so the sidebar shows the whole table of contents instead of each page
+# becoming a tab. A group is a root page whose own toctree nests the group's pages under it; a
+# group without a root page yet is a caption on its toctree in index.md. The secondary sidebar
+# drops the GitHub stars badge, which calls the GitHub API from the reader's browser.
 html_theme_options = {
     "header_tabs": False,
     "external_links": ["https://github.com/Leckatall/ChessStrategyReviewTool"],
