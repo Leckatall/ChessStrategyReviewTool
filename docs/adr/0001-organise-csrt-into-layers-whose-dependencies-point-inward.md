@@ -46,7 +46,7 @@ This decision governs which layers exist and which way dependencies between them
 
 ## Links
 
-- Layering design: [its layer table](layering-design.md#the-layers) and [its dependency rules](layering-design.md#dependency-rules).
+- Layering design: [its layer table](../architecture/layering-design.md#the-layers) and [its dependency rules](../architecture/layering-design.md#dependency-rules).
 - `docs/architecture/improvement-recommendations.md`, sections 1 and 2.
 
 ## Amendments

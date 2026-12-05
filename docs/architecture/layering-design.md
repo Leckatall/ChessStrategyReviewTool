@@ -1,13 +1,13 @@
 # Layering design
 
-<show-structure depth="2"/>
-
 This topic describes how ChessStrategyReviewTool (CSRT) is divided into layers, which way dependencies point, where interfaces and state live, and how the layers work together at runtime. It is written for anyone deciding where a piece of code belongs.
 
-> **Status: partly decided.** This topic describes the target design. See [](#today-vs-design) for the work that remains and [](#related-decisions) for accepted decisions, planned decisions and open questions.
-{style="note"}
+:::{note}
+**Status: partly decided.** This topic describes the target design. See [Today's code compared with this design](#todays-code-compared-with-this-design) for the work that remains and [Related decisions](#related-decisions) for accepted decisions, planned decisions and open questions.
 
-## The layers {id="the-layers"}
+:::
+
+## The layers
 
 CSRT has five layers and one entry component.
 
@@ -22,9 +22,9 @@ CSRT has five layers and one entry component.
 
 "App" means the application layer only. It is not the executable and does not contain the composition root.
 
-## Dependency rules {id="dependency-rules"}
+## Dependency rules
 
-The layers and dependency directions are decided in [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md). [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) defines how presentation accesses app.
+The layers and dependency directions are decided in [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md). [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) defines how presentation accesses app.
 
 ```mermaid
 flowchart BT
@@ -45,7 +45,7 @@ An arrow means "depends on": the layer at the tail may include headers from, and
 5. **No layer depends on main.** Main is built as the `csrt_root` library, which only executables link: `csrt`, and tools in this repository such as a screenshot tool.
 6. **Presentation reaches app only through use cases.** This covers commands, reads of session state, and subscriptions to change notifications. Each presenter receives use-case interfaces that expose the app capabilities it needs.
 
-## What the app layer contains {id="what-the-app-layer-contains"}
+## What the app layer contains
 
 The app layer is the hub of the design, and the layer most often misunderstood, so its contents are listed in full.
 
@@ -55,7 +55,7 @@ It contains:
 - **Driving ports.** These are the use-case interfaces that presentation uses to issue commands, read state and subscribe to changes.
 - **Driven ports.** These are the interfaces the application needs from outside, such as an opening explorer, a repertoire repository and settings. The app layer declares them and the data layer implements them.
 - **Boundary data.** Each use case owns its own request and result types. They are plain and free of framework types. Domain value types can cross boundaries directly, because every layer depends on the domain.
-- **The session** (see [](#where-state-lives)).
+- **The session** (see [Where state lives](#where-state-lives)).
 
 It does not contain:
 
@@ -64,7 +64,7 @@ It does not contain:
 - network, file or serialisation code (data);
 - chess rules (domain).
 
-## Where interfaces live {id="where-interfaces-live"}
+## Where interfaces live
 
 **An interface lives with the more stable, inner layer, which is normally the layer that uses it.** This is Fowler's *Separated Interface* pattern, and it follows from dependency inversion and Martin's stable-dependencies principle.
 
@@ -82,11 +82,11 @@ Two placements to avoid:
 
 If the app layer's interfaces are ever split into their own target (for example `csrt_app_api`), that target still belongs to the app layer. It holds only ports and boundary types, depends on the domain, and may use Qt Core.
 
-## Where state lives {id="where-state-lives"}
+## Where state lives
 
 Martin Fowler separates three kinds of state in a GUI application. Each has one owner in CSRT.
 
-That every entity and every piece of shared state has exactly one owner, which is its single source of truth, is decided in [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md). Other components may hold copies, but only the owner changes the state. Which layer each owner lives in, as set out in the table below, is not yet decided.
+That every entity and every piece of shared state has exactly one owner, which is its single source of truth, is decided in [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md). Other components may hold copies, but only the owner changes the state. Which layer each owner lives in, as set out in the table below, is not yet decided.
 
 | Kind of state | Meaning | Examples in CSRT | Owner |
 |---|---|---|---|
@@ -100,7 +100,7 @@ The session belongs in the app layer:
 
 Qt item models adapt session state without storing a separate copy. The session announces changes to the state it owns. Presentation receives those notifications through use cases, and the models announce the resulting changes so the views repaint.
 
-## How app coordinates layers that depend on it {id="how-app-coordinates"}
+## How app coordinates layers that depend on it
 
 Data and presentation both depend on app, yet app runs workflows that involve both. This works because **the direction of a call and the direction of a source-code dependency don't have to match**. App coordinates through interfaces it declares itself, so calls can flow outward while every dependency points inward.
 
@@ -121,7 +121,7 @@ Data and presentation both depend on app, yet app runs workflows that involve bo
 
 App drives the whole workflow through its own interfaces. A test can exercise it with a fake explorer and a listener that records notifications, without network access or widgets.
 
-## The composition root {id="the-composition-root"}
+## The composition root
 
 Main is the **composition root**: the one place where concrete objects are created and connected. Mark Seemann places it "as close as possible to the application's entry point". Robert Martin calls the same role the *Main component*, the lowest-level detail of the system.
 
@@ -152,9 +152,9 @@ Tests don't reuse the production root. Each test builds the small object graph i
 
 Tools that need the whole application, such as a screenshot tool, link `csrt_root` and build a `CompositionRoot`.
 
-## Qt usage per layer {id="qt-usage-per-layer"}
+## Qt usage per layer
 
-The app layer's Qt dependency limit is set by [ADR-0006](0006-allow-qt-core-in-the-app-layer.md). The other rows describe the target design for their layers.
+The app layer's Qt dependency limit is set by [ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md). The other rows describe the target design for their layers.
 
 | Layer | Qt allowed |
 |---|---|
@@ -166,7 +166,7 @@ The app layer's Qt dependency limit is set by [ADR-0006](0006-allow-qt-core-in-t
 
 Ports and use cases may use Qt signals for notifications. The project-wide mechanism for delivering change notifications through use cases is still open.
 
-## How the rules are enforced {id="how-the-rules-are-enforced"}
+## How the rules are enforced
 
 A rule that nothing checks drifts, so these rules are meant to be enforced by the build:
 
@@ -176,21 +176,21 @@ A rule that nothing checks drifts, so these rules are meant to be enforced by th
 - **An include-check test** compares every `#include` against the list of folders each layer may use.
 - **Tests are organised by layer.** Each test links only its layer and that layer's dependencies.
 
-## Today's code compared with this design {id="today-vs-design"}
+## Today's code compared with this design
 
 The current code differs from this design in the following ways.
 
-Nonconforming debt under [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
+Nonconforming debt under [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
 - Presentation links data, so UI can see it too.
 - View models depend on the concrete persistence class.
 - `RepertoireService`, a use case, lives in data.
 
-Nonconforming debt under [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md):
+Nonconforming debt under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md):
 
 - `RepertoireViewModel` changes the open repertoire through a reference into `RepertoireService`, rather than through its owner.
 
-Nonconforming debt under [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md):
+Nonconforming debt under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md):
 
 - `BoardTableViewModel` calls `Session::playMove` directly, and `ExplorerViewModel` subscribes directly to `Session::positionChanged`.
 
@@ -199,23 +199,23 @@ Differences that will become nonconforming debt once the matching ADR is accepte
 - Domain headers include Qt only for `Q_DECLARE_METATYPE`.
 - The open repertoire is not owned by the app-layer session, which so far owns only the current position.
 
-## Related decisions {id="related-decisions"}
+## Related decisions
 
 This design depends on the following decisions. Each is recorded as an `ADRs/NNNN-*.md` topic in this documentation once accepted, following `docs/conventions/architecture-decision-records.md`.
 
 | Decision | Covers | Record |
 |---|---|---|
-| Organise CSRT into layers whose dependencies point inward | [](#the-layers), [](#dependency-rules) | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
-| The composition root is built as a library that executables link | [](#the-composition-root) | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |
-| Interfaces are declared by the layer that uses them | [](#where-interfaces-live) | Planned |
-| The build enforces layer dependencies | [](#how-the-rules-are-enforced) | Planned |
-| The app layer may use Qt Core, including in port and use-case headers | [](#qt-usage-per-layer) | [ADR-0006](0006-allow-qt-core-in-the-app-layer.md) |
-| Which mechanism delivers change notifications through use cases | [](#qt-usage-per-layer) | Open |
-| One source of truth for every piece of shared state | [](#where-state-lives) | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
-| Session state lives in an app-layer session; screen state stays in presentation | [](#where-state-lives) | Planned |
-| Presentation issues commands, reads app state and subscribes to app changes only through use cases | [](#dependency-rules), [](#how-app-coordinates) | [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) |
+| Organise CSRT into layers whose dependencies point inward | [The layers](#the-layers), [Dependency rules](#dependency-rules) | [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| The composition root is built as a library that executables link | [The composition root](#the-composition-root) | [ADR-0004](../adr/0004-build-the-composition-root-as-a-library-that-executables-link.md) |
+| Interfaces are declared by the layer that uses them | [Where interfaces live](#where-interfaces-live) | Planned |
+| The build enforces layer dependencies | [How the rules are enforced](#how-the-rules-are-enforced) | Planned |
+| The app layer may use Qt Core, including in port and use-case headers | [Qt usage per layer](#qt-usage-per-layer) | [ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md) |
+| Which mechanism delivers change notifications through use cases | [Qt usage per layer](#qt-usage-per-layer) | Open |
+| One source of truth for every piece of shared state | [Where state lives](#where-state-lives) | [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
+| Session state lives in an app-layer session; screen state stays in presentation | [Where state lives](#where-state-lives) | Planned |
+| Presentation issues commands, reads app state and subscribes to app changes only through use cases | [Dependency rules](#dependency-rules), [How app coordinates layers that depend on it](#how-app-coordinates-layers-that-depend-on-it) | [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) |
 
-## References {id="references"}
+## References
 
 - Robert C. Martin, *Clean Architecture*: the Dependency Rule, crossing boundaries, ch. 26 "The Main Component".
 - Alistair Cockburn, Hexagonal Architecture (ports and adapters): driving and driven ports.

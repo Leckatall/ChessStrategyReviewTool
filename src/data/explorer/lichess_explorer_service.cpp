@@ -24,6 +24,7 @@ namespace csrt::data {
           m_requestBuiler(config) {}
 
     void LichessExplorerService::explore(const domain::FEN &fen) {
+        // [docs: reply-from-cache]
         if (const auto it = m_cache.find(domain::PositionKey(fen)); it != m_cache.end()) {
             // The key ignores move counters, so answer with the exact FEN that was asked for.
             auto position = it->second;
@@ -31,6 +32,7 @@ namespace csrt::data {
             emit explored(position);
             return;
         }
+        // [/docs: reply-from-cache]
         QNetworkRequest request(m_requestBuiler.buildApiUrl(fen));
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
         request.setRawHeader("Authorization", ("Bearer " + m_lichessToken).toUtf8());

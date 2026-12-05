@@ -1,13 +1,13 @@
 # Architecture overview
 
-<show-structure depth="2"/>
+This topic gives the broad shape of ChessStrategyReviewTool (CSRT): a hexagonal architecture, also known as ports and adapters. It is written for anyone who wants the big picture before reading the detail in [Layering design](layering-design.md).
 
-This topic gives the broad shape of ChessStrategyReviewTool (CSRT): a hexagonal architecture, also known as ports and adapters. It is written for anyone who wants the big picture before reading the detail in [](layering-design.md).
+:::{note}
+**Status: future implementation.** This document outlines the intended architecture, not the code as it stands today. It will be updated once that architecture has been implemented.
 
-> **Status: future implementation.** This document outlines the intended architecture, not the code as it stands today. It will be updated once that architecture has been implemented.
-{style="note"}
+:::
 
-## Why a hexagonal architecture {id="why-hexagonal"}
+## Why a hexagonal architecture
 
 CSRT's core is chess and repertoire logic. Everything around it is a detail that may change: where move statistics come from, how repertoires are stored, which engine analyses a position, and how the whole thing is shown on screen. A hexagonal architecture keeps those details at the edge, so that:
 
@@ -15,7 +15,7 @@ CSRT's core is chess and repertoire logic. Everything around it is a detail that
 - **External sources can be swapped or added.** The Lichess opening explorer, the repertoire storage format and a future chess engine each sit behind an interface that the core owns.
 - **The user interface can change without touching the core.** Widgets, dialogs and layouts are adapters, like any other.
 
-## The hexagon {id="the-hexagon"}
+## The hexagon
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ A solid arrow is a call through an interface that the core declares. A dashed ar
 - **On the left** are the driving adapters, which ask the core to do things.
 - **On the right** are the driven adapters, which the core asks for things.
 
-## The core {id="the-core"}
+## The core
 
 The core has two parts.
 
@@ -66,21 +66,21 @@ The domain
 The application
 : Everything CSRT does with those concepts. It holds the use cases (exploring a position, editing a repertoire, managing the repertoire library), the session that owns what the user is working on, and the ports through which the outside world reaches the core and the core reaches the outside world.
 
-Adapters handle network access, file access and the user interface. The app layer may use Qt Core, including signals in ports and use cases. [ADR-0006](0006-allow-qt-core-in-the-app-layer.md)
+Adapters handle network access, file access and the user interface. The app layer may use Qt Core, including signals in ports and use cases. [ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md)
 
-## Ports {id="ports"}
+## Ports
 
 A port is an interface that the core declares, describing a conversation with the outside world in the core's own terms.
 
-### Driving ports {id="driving-ports"}
+### Driving ports
 
-Presentation reaches the app layer exclusively through use-case ports. Each presenter receives interfaces that expose the commands, state reads and change notifications it needs. The session owns its state and announces changes within the app layer. [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md)
+Presentation reaches the app layer exclusively through use-case ports. Each presenter receives interfaces that expose the commands, state reads and change notifications it needs. The session owns its state and announces changes within the app layer. [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md)
 
 | Port | Purpose |
 |---|---|
 | Use cases | One interface per user task, such as exploring the current position or editing the open repertoire. Requests and results use plain types. |
 
-### Driven ports {id="driven-ports"}
+### Driven ports
 
 Driven ports are how the core asks the outside world for something. The core calls them, and driven adapters implement them.
 
@@ -91,7 +91,7 @@ Driven ports are how the core asks the outside world for something. The core cal
 | Settings | Read and write user preferences and credentials. |
 | Chess engine (planned) | Evaluate positions and find the best moves, for finding tricky lines and checking whether moves are sound. |
 
-## Adapters {id="adapters"}
+## Adapters
 
 An adapter translates between a port and a particular technology.
 
@@ -106,15 +106,15 @@ An adapter translates between a port and a particular technology.
 
 Adapters never talk to each other. The UI never calls the Lichess client, and the repertoire storage never updates a view. Any interaction between them goes through the core.
 
-## Configuration {id="configuration"}
+## Configuration
 
 Something has to decide which adapter goes with which port. In CSRT that is the composition root in `src/main/`. It creates the driven adapters, passes them to the core, creates the driving adapters on top of the core and shows the main window. It contains no other behaviour.
 
 Tests do the same job on a smaller scale: each builds just the core objects it needs and plugs in fakes.
 
-The composition root is described in [](layering-design.md#the-composition-root).
+The composition root is described in [The composition root](layering-design.md#the-composition-root).
 
-## How a request flows {id="how-a-request-flows"}
+## How a request flows
 
 When the user plays a move on the board:
 
@@ -124,9 +124,9 @@ When the user plays a move on the board:
 4. The use case calls the opening-explorer port. At runtime this is the Lichess client, but the use case knows only the port.
 5. The result comes back through the port. The use case publishes it, and the explorer view model updates the table.
 
-The core drives the whole workflow without naming a single adapter. The same flow, with the direction of each dependency, is worked through in [](layering-design.md#how-app-coordinates).
+The core drives the whole workflow without naming a single adapter. The same flow, with the direction of each dependency, is worked through in [How app coordinates layers that depend on it](layering-design.md#how-app-coordinates-layers-that-depend-on-it).
 
-## How the hexagon maps onto the code {id="mapping-onto-the-code"}
+## How the hexagon maps onto the code
 
 CSRT implements the hexagon as layers, each a static library.
 
@@ -139,23 +139,23 @@ CSRT implements the hexagon as layers, each a static library.
 | Driving adapters | UI | `src/ui/` | `csrt_ui` |
 | Configuration | Main | `src/main/` | `csrt_root`, linked by the `csrt` executable |
 
-[](layering-design.md) gives the detail: the exact dependency rules, where each interface is declared, which component owns each kind of state, and how the rules are enforced.
+[Layering design](layering-design.md) gives the detail: the exact dependency rules, where each interface is declared, which component owns each kind of state, and how the rules are enforced.
 
-## Rules the architecture relies on {id="rules"}
+## Rules the architecture relies on
 
 | Rule | Decided in |
 |---|---|
-| Every dependency points into the core. The core never depends on an adapter. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
-| Driving and driven adapters never depend on each other. | [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
-| Ports are declared by the core, not by the adapters that implement them. | Planned (see [](layering-design.md#where-interfaces-live)) |
-| Presentation accesses the app layer only through use cases, including commands, state reads and change subscriptions. | [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md) |
-| Qt Core is the only Qt module the app layer may use, including in public port and use-case headers. | [ADR-0006](0006-allow-qt-core-in-the-app-layer.md) |
-| Every piece of shared state has one owner, and only that owner changes it. | [ADR-0003](0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
-| The composition root only constructs and connects objects. | [ADR-0002](0002-keep-the-composition-root-free-of-application-behaviour.md) |
-| The composition root is a library, so other executables can reuse it. | [ADR-0004](0004-build-the-composition-root-as-a-library-that-executables-link.md) |
+| Every dependency points into the core. The core never depends on an adapter. | [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| Driving and driven adapters never depend on each other. | [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| Ports are declared by the core, not by the adapters that implement them. | Planned (see [Where interfaces live](layering-design.md#where-interfaces-live)) |
+| Presentation accesses the app layer only through use cases, including commands, state reads and change subscriptions. | [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) |
+| Qt Core is the only Qt module the app layer may use, including in public port and use-case headers. | [ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md) |
+| Every piece of shared state has one owner, and only that owner changes it. | [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
+| The composition root only constructs and connects objects. | [ADR-0002](../adr/0002-keep-the-composition-root-free-of-application-behaviour.md) |
+| The composition root is a library, so other executables can reuse it. | [ADR-0004](../adr/0004-build-the-composition-root-as-a-library-that-executables-link.md) |
 
-## Further reading {id="further-reading"}
+## Further reading
 
-- [](layering-design.md): the detailed design of the layers that implement the hexagon.
-- The architecture decisions, starting with [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
+- [Layering design](layering-design.md): the detailed design of the layers that implement the hexagon.
+- The architecture decisions, starting with [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
 - Alistair Cockburn, "Hexagonal Architecture" (alistair.cockburn.us): the original description of ports and adapters.

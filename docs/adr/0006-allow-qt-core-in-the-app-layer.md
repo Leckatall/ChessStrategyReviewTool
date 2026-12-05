@@ -24,6 +24,6 @@ The app layer may use Qt Core, including in the public headers of its ports and 
 
 ## Links
 
-- [Qt options in the layering design](layering-design.md#qt-usage-per-layer)
+- [Qt options in the layering design](../architecture/layering-design.md#qt-usage-per-layer)
 - [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md)
 - [ADR-0005](0005-reach-the-app-layer-only-through-use-cases.md)

@@ -25,4 +25,4 @@ The available evidence does not establish which alternatives were considered.
 
 ## Links
 
-- [Layering design](layering-design.md)
+- [Layering design](../architecture/layering-design.md)

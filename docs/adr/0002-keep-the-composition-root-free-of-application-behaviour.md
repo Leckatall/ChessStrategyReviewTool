@@ -29,4 +29,4 @@ The available evidence does not preserve any alternatives that were considered.
 ## Links
 
 - [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md)
-- Layering design: [the composition root](layering-design.md#the-composition-root).
+- Layering design: [the composition root](../architecture/layering-design.md#the-composition-root).

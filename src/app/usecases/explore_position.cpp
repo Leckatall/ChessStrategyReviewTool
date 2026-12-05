@@ -12,6 +12,7 @@ namespace csrt::application {
         connect(&m_explorer, &OpeningExplorer::failed, this, &ExplorePosition::onFailed);
     }
 
+    // [docs: match-explorer-replies]
     void ExplorePosition::explore(const domain::FEN &fen) {
         // Set before asking: the explorer may answer during the call.
         m_latestRequest = fen;
@@ -31,4 +32,5 @@ namespace csrt::application {
         }
         emit failed(message);
     }
+    // [/docs: match-explorer-replies]
 } // namespace csrt::application

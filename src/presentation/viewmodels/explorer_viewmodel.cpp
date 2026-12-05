@@ -42,6 +42,7 @@ namespace csrt::presentation {
             &ExplorerViewModel::onNetworkError);
     }
 
+    // [docs: request-position-statistics]
     void ExplorerViewModel::onPositionChanged() {
         const domain::FEN current = fen();
         if (m_lastRequestedFen == current) {
@@ -50,6 +51,7 @@ namespace csrt::presentation {
         m_lastRequestedFen = current;
         m_explorePosition.explore(current);
     }
+    // [/docs: request-position-statistics]
 
     void ExplorerViewModel::exploreCurrentFen() {
         const domain::FEN current = fen();
@@ -71,10 +73,12 @@ namespace csrt::presentation {
         m_tableModel.handleClick(index);
     }
 
+    // [docs: update-explorer-table]
     void ExplorerViewModel::onExplored(const domain::PositionMoves &position) {
         m_tableModel.setPosition(position);
         setLoading(false);
     }
+    // [/docs: update-explorer-table]
 
     void ExplorerViewModel::onNetworkError(const QString &message) {
         setLoading(false);

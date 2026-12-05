@@ -130,6 +130,7 @@ namespace csrt::test {
         QVERIFY(recorder.failed.empty());
     }
 
+    // [docs: test-reply-during-request]
     void TestExplorePosition::publishesReplyDeliveredDuringRequest() {
         FakeOpeningExplorer fake;
         fake.immediateReply = positionFor(positionA());
@@ -143,6 +144,7 @@ namespace csrt::test {
             QString::fromStdString(recorder.explored.front().fen),
             QString::fromStdString(positionA()));
     }
+    // [/docs: test-reply-during-request]
 } // namespace csrt::test
 
 QTEST_MAIN(csrt::test::TestExplorePosition)
