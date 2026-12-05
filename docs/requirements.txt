@@ -1,5 +1,5 @@
-sphinx>=8
+sphinx>=9.2
 myst-parser>=4
-furo
+sphinx-breeze-theme>=0.14,<0.15
 sphinxcontrib-mermaid
 sphinx-autobuild

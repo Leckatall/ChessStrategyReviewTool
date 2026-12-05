@@ -15,5 +15,25 @@ myst_fence_as_directive = ["mermaid"]
 
 exclude_patterns = ["_build"]
 
-html_theme = "furo"
+html_theme = "breeze"
 html_title = "CSRT"
+
+# Breeze: header tabs off, so the root toctree captions group the sidebar instead of each page
+# becoming a tab. The secondary sidebar drops the GitHub stars badge, which calls the GitHub API
+# from the reader's browser.
+html_theme_options = {
+    "header_tabs": False,
+    "external_links": ["https://github.com/Leckatall/ChessStrategyReviewTool"],
+    "sidebar_secondary": ["sidebar-toc.html", "edit-this-page.html"],
+}
+
+# Read by Breeze's "Edit this page" link.
+html_context = {
+    "github_user": "Leckatall",
+    "github_repo": "ChessStrategyReviewTool",
+    "github_version": "main",
+    "doc_path": "docs",
+}
+
+# Breeze loads sphinxext.opengraph itself. Its share-preview images are off: the site isn't published.
+ogp_social_cards = {"enable": False}
