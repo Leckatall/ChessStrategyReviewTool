@@ -62,3 +62,6 @@ add_subdirectory(tests)
 
 # Code style check targets: lint, lint-fix, format-check, format
 include(cmake/lint.cmake)
+
+# Documentation site: docs target and docs_build test
+include(cmake/docs.cmake)
