@@ -3,7 +3,9 @@
 #
 #   lint          clang-tidy over every src/ and tests/ translation unit; fails on any warning
 #   lint-fix      the same, applying clang-tidy's fixes
-#   format-check  clang-format dry run over src/ and tests/; fails if any file would change
+#   format-check  clang-format dry run over src/ and tests/; fails if any file would change.
+#                 First lists every line over the column limit, comments included, without failing
+#                 (scripts/check-line-length.py; needs Python)
 #   format        clang-format in place over src/ and tests/
 #
 # A missing tool only skips the targets that need it; configuring never fails because of one.
@@ -77,7 +79,20 @@ else()
     set(_csrt_format_list_file ${CMAKE_BINARY_DIR}/format_files.txt)
     file(WRITE ${_csrt_format_list_file} "${_csrt_format_list}\n")
 
+    # Line length: clang-format never rewraps comments, so a script lists long lines first. It
+    # only warns, so it runs before clang-format and its list appears even when formatting fails.
+    set(_csrt_line_length_command)
+    if(Python3_Interpreter_FOUND)
+        set(_csrt_line_length_command
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/check-line-length.py
+                ${_csrt_format_list_file}
+        )
+    else()
+        message(STATUS "format-check: line-length warnings off, missing Python3")
+    endif()
+
     add_custom_target(format-check
+        ${_csrt_line_length_command}
         COMMAND ${CSRT_CLANG_FORMAT} --dry-run --Werror --files=${_csrt_format_list_file}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         USES_TERMINAL

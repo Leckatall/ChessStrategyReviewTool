@@ -2,3 +2,6 @@ CompileFlags:
   CompilationDatabase: build/debug
   Add:
     - --target=x86_64-w64-mingw32
+    # Doc comment mistakes, such as a @param naming no parameter. Clang only: GCC, which builds
+    # the project, rejects the flag, so it can't go in the CMake compile options.
+    - -Wdocumentation

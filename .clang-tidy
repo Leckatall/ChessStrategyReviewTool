@@ -2,7 +2,12 @@ Checks: >-
   -*,
   readability-identifier-naming,
   readability-function-cognitive-complexity,
-  readability-function-size
+  readability-function-size,
+  clang-diagnostic-documentation
+# Doc comments: clang's -Wdocumentation, reported as clang-diagnostic-documentation. It goes here,
+# not in the CMake compile options, because GCC rejects the flag. See docs/conventions/comments.md.
+ExtraArgs:
+  - -Wdocumentation
 HeaderFilterRegex: '.*[\\/](src|tests)[\\/].*'
 ExcludeHeaderFilterRegex: '.*[\\/]build[\\/].*'
 CheckOptions:
