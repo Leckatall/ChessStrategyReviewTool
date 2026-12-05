@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 04/12/2026.
-//
+/**
+ * @file
+ * The port through which the app layer asks for move statistics of a position.
+ */
 
 #ifndef CHESSREPO_OPENING_EXPLORER_H
 #define CHESSREPO_OPENING_EXPLORER_H
@@ -11,23 +12,41 @@
 #include "types/position/position_moves.h"
 
 namespace csrt::application {
-    // Driven port: move statistics for a position. The data layer implements it, and the app layer knows only this
-    // interface.
+    /**
+     * Driven port: move statistics for a position. The data layer implements it, and the app
+     * layer knows only this interface.
+     *
+     * Requests are asynchronous: explore() asks, and the explored() or failed() signal answers.
+     * Several requests may be in flight at once, and their answers may arrive in any order; each
+     * answer names the position it is for.
+     */
     class OpeningExplorer : public QObject {
         Q_OBJECT
 
     public:
+        /** Creates the port, owned by @p parent if one is given. */
         explicit OpeningExplorer(QObject *parent = nullptr)
             : QObject(parent) {}
 
-        // Asks for the statistics of fen. The answer is an explored() or failed() signal for that FEN, which may be
-        // emitted before this call returns.
+        /**
+         * Asks for the statistics of @p fen. The answer is an explored() or failed() signal for
+         * that FEN, which may be emitted before this call returns.
+         */
         virtual void explore(const domain::FEN &fen) = 0;
 
     signals:
+        /** Answers a request with the moves played from @p position's FEN and their statistics. */
         void explored(const csrt::domain::PositionMoves &position);
 
+        // [docs: comment-params]
+        /**
+         * Answers the request for @p fen with an error instead of statistics.
+         *
+         * @param fen The position whose request failed.
+         * @param message What went wrong, readable by a user (for example a network error).
+         */
         void failed(const csrt::domain::FEN &fen, const QString &message);
+        // [/docs: comment-params]
     };
 } // namespace csrt::application
 

@@ -1,7 +1,3 @@
-//
-// Created by Lecka on 02/12/2026.
-//
-
 #include "session.h"
 
 namespace csrt::application {

@@ -4,10 +4,10 @@ This convention governs the naming, formatting and function size of the C++ code
 
 Two tools check it, each from a config file at the repo root. The config files are the source of truth; where this document and a config file disagree, the config file wins and this document is out of date.
 
-- **clang-tidy** (`.clang-tidy`) checks identifier naming (`readability-identifier-naming`) and function complexity (`readability-function-cognitive-complexity`, `readability-function-size`). It enables no other checks.
+- **clang-tidy** (`.clang-tidy`) checks identifier naming (`readability-identifier-naming`) and function complexity (`readability-function-cognitive-complexity`, `readability-function-size`). It also reports clang's `-Wdocumentation` warnings about doc comments (`clang-diagnostic-documentation`), which belong to the [comments convention](comments.md). It enables no other checks.
 - **clang-format** (`.clang-format`) checks formatting. The file starts from Qt Creator's own `.clang-format`, with the changes listed under [Formatting](#formatting).
 
-Qt-specific linting is a separate tool, clazy, and is not part of this convention.
+Qt-specific linting is a separate tool, clazy, and is not part of this convention. Comments, and doc comments in particular, have a convention of their own: [Comments](comments.md).
 
 ## Naming
 
@@ -51,6 +51,7 @@ clang-tidy cannot check these, so they rest on review:
 - Opening braces of functions, classes and structs stay on the line of the declaration.
 - When an expression wraps, binary and ternary operators end the line rather than start the next one. Stream chains are the exception: clang-format always puts `<<` at the start of a wrapped line.
 - A constructor's initializer list starts with `:` on its own line, one initializer per line, with trailing commas.
+- Code never goes past the 100-column limit: `PenaltyExcessCharacter` is raised from Qt Creator's 50, at which clang-format would leave a line a few columns over rather than break it. Comments are not rewrapped (`ReflowComments: false`); `format-check` lists any line over the limit, as the [comments convention](comments.md) describes.
 - When the arguments of a call or the parameters of a declaration don't fit on one line, each goes on its own line:
 
 ```cpp
@@ -96,7 +97,7 @@ cmake --build --preset debug --target lint
 |---|---|
 | `lint` | Runs clang-tidy over every `src/` and `tests/` translation unit. Fails on any warning. |
 | `lint-fix` | Runs clang-tidy and applies its fixes, such as renames. Review the diff before committing it. |
-| `format-check` | Runs clang-format as a dry run over `src/` and `tests/`. Fails if any file would change. |
+| `format-check` | Runs clang-format as a dry run over `src/` and `tests/`. Fails if any file would change. First lists every line over 100 columns, comments included, as a warning that doesn't fail the target (`scripts/check-line-length.py`). |
 | `format` | Runs clang-format in place over `src/` and `tests/`. |
 
 The targets use the standalone LLVM install (`C:\Program Files\LLVM\bin`) and Python. If a tool is missing, configuring reports it and skips the targets that need it.

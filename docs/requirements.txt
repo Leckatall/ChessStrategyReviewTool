@@ -3,3 +3,4 @@ myst-parser>=4
 sphinx-breeze-theme>=0.14,<0.15
 sphinxcontrib-mermaid
 sphinx-autobuild
+breathe>=5.1,<6

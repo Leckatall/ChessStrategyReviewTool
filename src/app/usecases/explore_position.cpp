@@ -1,7 +1,3 @@
-//
-// Created by Lecka on 04/12/2026.
-//
-
 #include "explore_position.h"
 
 namespace csrt::application {

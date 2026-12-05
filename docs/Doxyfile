@@ -1,0 +1,29 @@
+# Doxygen settings for the API reference. docs/conf.py runs Doxygen with this file on every Sphinx
+# build and adds OUTPUT_DIRECTORY, a folder beside the Sphinx output. Only the settings that differ
+# from Doxygen's defaults are listed, plus the two deliberate EXTRACT_ settings.
+# See docs/conventions/comments.md.
+
+PROJECT_NAME      = CSRT
+
+# Paths are relative to docs/, where conf.py runs Doxygen. A layer's doc comments are checked once
+# its folder is listed here: every undocumented public member is then a warning that fails the
+# docs build.
+INPUT             = ../src/app
+FILE_PATTERNS     = *.h
+RECURSIVE         = YES
+
+# Breathe reads the XML; Sphinx makes the HTML.
+GENERATE_HTML     = NO
+GENERATE_LATEX    = NO
+GENERATE_XML      = YES
+
+# Only documented members are extracted, so an undocumented public member is warned about.
+# Private members stay off the site; their doc comments are for readers of the header.
+EXTRACT_ALL       = NO
+EXTRACT_PRIVATE   = NO
+
+# The first sentence of a doc comment is its summary; no @brief.
+JAVADOC_AUTOBRIEF = YES
+
+# Only warnings on the output, which conf.py passes on as Sphinx warnings.
+QUIET             = YES

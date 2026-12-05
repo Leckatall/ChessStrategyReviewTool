@@ -78,4 +78,13 @@ adr/*
 
 conventions/architecture-decision-records
 conventions/coding-style
+conventions/comments
+```
+
+```{toctree}
+:caption: API reference
+:maxdepth: 1
+:hidden:
+
+api/app
 ```

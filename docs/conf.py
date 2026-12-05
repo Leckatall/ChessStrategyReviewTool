@@ -1,10 +1,18 @@
 """Sphinx configuration for the CSRT documentation site. Build it with the docs CMake target."""
 
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from sphinx.util import logging
+
 project = "ChessStrategyReviewTool"
 
 extensions = [
     "myst_parser",
     "sphinxcontrib.mermaid",
+    "breathe",
 ]
 
 # MyST: :::{note} admonitions, "Term / : definition" lists, GitHub-style anchors for headings
@@ -37,3 +45,93 @@ html_context = {
 
 # Breeze loads sphinxext.opengraph itself. Its share-preview images are off: the site isn't published.
 ogp_social_cards = {"enable": False}
+
+# Breathe: the API reference pages in api/ render the Doxygen XML that run_doxygen() writes.
+# breathe_projects is filled in by run_doxygen(), because the XML goes beside the Sphinx output
+# folder, which is only known once Sphinx starts. "undoc-members" keeps a member whose doc comment
+# is missing visible in the preview; the docs build fails on it anyway (see run_doxygen()).
+breathe_default_project = "csrt"
+breathe_default_members = ("members", "undoc-members")
+
+_DOCS_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _DOCS_DIR.parent
+_DOXYGEN_WARNING = re.compile(r"^(?P<path>.+?):(?P<line>\d+): (?:warning|error): (?P<text>.*)$")
+_logger = logging.getLogger(__name__)
+
+
+def _source_location(path, line):
+    """Returns path:line relative to the repo root where possible, as Sphinx prints locations."""
+    try:
+        path = Path(path).resolve().relative_to(_REPO_ROOT).as_posix()
+    except ValueError:
+        pass
+    return f"{path}:{line}"
+
+
+def _report_doxygen_warnings(stderr):
+    """Passes each Doxygen warning on as a Sphinx warning, so `-W` fails the docs build on it.
+
+    Doxygen wraps some warnings (parameter lists, for one) over several lines; a line that
+    doesn't start with path:line: continues the warning before it.
+    """
+    warnings = []
+    for line in stderr.splitlines():
+        if not line.strip():
+            continue
+        match = _DOXYGEN_WARNING.match(line)
+        if match:
+            location = _source_location(match["path"], match["line"])
+            warnings.append([location, match["text"]])
+        elif warnings:
+            warnings[-1][1] += "\n" + line
+        else:
+            warnings.append([None, line])
+    for location, text in warnings:
+        _logger.warning(text, location=location, type="doxygen", subtype="warning")
+
+
+def run_doxygen(app, config):
+    """Runs Doxygen with docs/Doxyfile and points Breathe at its XML.
+
+    Runs on config-inited, so it happens on every build, preview included, before any page reads
+    the XML. A problem here is only ever a Sphinx warning, never an exception: `docs` and
+    `docs_build` fail on warnings (`-W`), while the preview, which has no `-W`, still builds.
+    """
+    outdir = Path(app.outdir)
+    doxygen_dir = outdir.parent / f"{outdir.name}-doxygen"
+    config.breathe_projects = {"csrt": str(doxygen_dir / "xml")}
+
+    doxygen = shutil.which("doxygen")
+    if doxygen is None:
+        _logger.warning(
+            "Doxygen not found on PATH: the API reference has no content", type="doxygen"
+        )
+        return
+
+    doxygen_dir.mkdir(parents=True, exist_ok=True)
+    # "doxygen -" reads the configuration from stdin; the later OUTPUT_DIRECTORY overrides any
+    # earlier one.
+    doxyfile = (_DOCS_DIR / "Doxyfile").read_text(encoding="utf-8")
+    doxyfile += f"\nOUTPUT_DIRECTORY = \"{doxygen_dir.as_posix()}\"\n"
+    try:
+        result = subprocess.run(
+            [doxygen, "-"],
+            cwd=_DOCS_DIR,
+            input=doxyfile,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    except OSError as error:
+        _logger.warning(f"Doxygen could not be run: {error}", type="doxygen")
+        return
+
+    _report_doxygen_warnings(result.stderr)
+    if result.returncode != 0:
+        _logger.warning(f"Doxygen exited with code {result.returncode}", type="doxygen")
+
+
+def setup(app):
+    app.connect("config-inited", run_doxygen)
