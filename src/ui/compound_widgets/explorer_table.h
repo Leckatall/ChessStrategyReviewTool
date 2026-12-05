@@ -17,7 +17,9 @@ namespace csrt::ui {
         Q_OBJECT
 
     public:
-        explicit ExplorerTable(presentation::ExplorerViewModel *viewModel, QWidget *parent = nullptr);
+        explicit ExplorerTable(
+            presentation::ExplorerViewModel *viewModel,
+            QWidget *parent = nullptr);
 
     signals:
         void moveIndexClicked(QModelIndex uciMove);

@@ -30,7 +30,8 @@ namespace csrt::test {
         // Act
         QVERIFY_THROWS_NO_EXCEPTION(m_persistence->saveRepertoire(originalRepertoire));
 
-        auto newPersistence = new data::RepertoirePersistence(m_tempDir->path().toStdString() + "/");
+        auto newPersistence = new data::RepertoirePersistence(
+            m_tempDir->path().toStdString() + "/");
         auto loadedRepertoire = newPersistence->repertoire(originalRepertoire.header.name);
 
         // Assert

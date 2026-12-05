@@ -30,17 +30,26 @@ void WinrateDelegate::paint(
     drawSegmentBackground(painter, rectB, QColor(0, 0, 0, 100), true);
     drawSegmentBackground(painter, rectD, QColor(150, 150, 150), false);
 
-    drawSegmentText(painter, rectW, csrt::presentation::formatPercentage(posData.whiteWr()), Qt::black);
+    drawSegmentText(
+        painter,
+        rectW,
+        csrt::presentation::formatPercentage(posData.whiteWr()),
+        Qt::black);
     drawSegmentText(
         painter,
         rectD,
         csrt::presentation::formatPercentage(posData.drawRate()),
         Qt::white);
-    drawSegmentText(painter, rectB, csrt::presentation::formatPercentage(posData.blackWr()), Qt::white);
+    drawSegmentText(
+        painter,
+        rectB,
+        csrt::presentation::formatPercentage(posData.blackWr()),
+        Qt::white);
     painter->restore();
 }
 
-QSize WinrateDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
+QSize WinrateDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index)
+    const {
     return QStyledItemDelegate::sizeHint(option, index);
 }
 

@@ -21,9 +21,21 @@ void StatsPainter::paint(QPainter *painter, QRect rect, const csrt::domain::Posi
     drawSegmentBackground(painter, rectB, QColor(0, 0, 0), true);
     drawSegmentBackground(painter, rectD, QColor(150, 150, 150), false);
 
-    drawSegmentText(painter, rectW, csrt::presentation::formatPercentage(stats.whiteWr()), Qt::black);
-    drawSegmentText(painter, rectD, csrt::presentation::formatPercentage(stats.drawRate()), Qt::white);
-    drawSegmentText(painter, rectB, csrt::presentation::formatPercentage(stats.blackWr()), Qt::white);
+    drawSegmentText(
+        painter,
+        rectW,
+        csrt::presentation::formatPercentage(stats.whiteWr()),
+        Qt::black);
+    drawSegmentText(
+        painter,
+        rectD,
+        csrt::presentation::formatPercentage(stats.drawRate()),
+        Qt::white);
+    drawSegmentText(
+        painter,
+        rectB,
+        csrt::presentation::formatPercentage(stats.blackWr()),
+        Qt::white);
 }
 
 StatsPainter::BarWidths StatsPainter::calculateWidths(

@@ -24,7 +24,8 @@ namespace csrt::domain {
             std::string description,
             std::string author,
             const bool forWhite,
-            const std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds> createdAt)
+            const std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds>
+                createdAt)
             : name(std::move(name)),
               forWhite(forWhite),
               description(std::move(description)),

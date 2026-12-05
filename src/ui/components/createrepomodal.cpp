@@ -32,7 +32,8 @@ namespace csrt::ui {
     }
 
     void RepertoireHeaderModal::validateForm() const {
-        m_buttonBox.button(QDialogButtonBox::Ok)->setEnabled(!m_nameEdit.text().trimmed().isEmpty());
+        m_buttonBox.button(QDialogButtonBox::Ok)
+            ->setEnabled(!m_nameEdit.text().trimmed().isEmpty());
     }
 
     void RepertoireHeaderModal::initUI() {

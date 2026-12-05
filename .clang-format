@@ -1,7 +1,8 @@
 # Based on Qt Creator's .clang-format (commit 1badc9f4). Changes, see docs/conventions/coding-style.md:
 #   Standard: Latest (C++20); namespace bodies indented; function, class and struct braces on the same line;
 #   constructor initializers after a leading colon, one per line, trailing commas;
-#   wrapped arguments and parameters one per line; binary and ternary operators end a wrapped line.
+#   wrapped arguments and parameters one per line; binary and ternary operators end a wrapped line;
+#   PenaltyExcessCharacter raised so code never goes past the column limit.
 # .clang-format for Qt Creator
 #
 # This is for clang-format >= 5.0.
@@ -103,7 +104,7 @@ PenaltyBreakBeforeFirstCallParameter: 300
 PenaltyBreakComment: 500
 PenaltyBreakFirstLessLess: 400
 PenaltyBreakString: 600
-PenaltyExcessCharacter: 50
+PenaltyExcessCharacter: 1000000
 PenaltyReturnTypeOnItsOwnLine: 300
 PointerAlignment: Right
 ReflowComments:  false

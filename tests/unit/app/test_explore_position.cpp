@@ -67,7 +67,9 @@ namespace csrt::test {
         useCase.explore(positionA());
 
         QCOMPARE(fake.requests.size(), 1u);
-        QCOMPARE(QString::fromStdString(fake.requests.front()), QString::fromStdString(positionA()));
+        QCOMPARE(
+            QString::fromStdString(fake.requests.front()),
+            QString::fromStdString(positionA()));
     }
 
     void TestExplorePosition::publishesReplyToLatestRequest() {

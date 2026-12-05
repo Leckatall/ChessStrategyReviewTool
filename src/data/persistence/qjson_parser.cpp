@@ -13,7 +13,8 @@ namespace csrt::data {
         QJsonObject root;
         root["name"] = QString::fromStdString(header.name);
         root["forWhite"] = header.forWhite;
-        root["createdAt"] = QJsonValue::fromVariant(QDateTime::fromStdTimePoint({header.createdAt}));
+        root["createdAt"] = QJsonValue::fromVariant(
+            QDateTime::fromStdTimePoint({header.createdAt}));
         root["author"] = QString::fromStdString(header.author);
         return root;
     }
