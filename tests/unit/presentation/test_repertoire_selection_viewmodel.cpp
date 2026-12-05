@@ -24,7 +24,8 @@ namespace csrt::test {
     }
 
     void TestRepertoireSelectionViewmodel::testRepertoireListLoading() {
-        // The service refreshes its list when the file watcher reports the save, through the event loop.
+        // The service refreshes its list when the file watcher reports the save,
+        // through the event loop.
         QTRY_COMPARE(m_viewmodel->repertoireList().size(), 1);
         auto repList = m_viewmodel->repertoireList();
         QCOMPARE(repList.first(), QString::fromStdString(m_testRepertoireData.header.name));
@@ -36,14 +37,16 @@ namespace csrt::test {
         QCOMPARE(repData.header.name, m_testRepertoireData.header.name);
     }
 
-    // TODO: RepertoireService::saveLoadedRepertoire writes an unnamed ".rep" file when no repertoire is loaded,
-    // so the list gains a phantom "" entry (testRepertoireSelectionUpdates triggers it) and holds 3 names, not 2.
+    // TODO: RepertoireService::saveLoadedRepertoire writes an unnamed ".rep" file when no
+    // repertoire is loaded, so the list gains a phantom "" entry
+    // (testRepertoireSelectionUpdates triggers it) and holds 3 names, not 2.
     // void TestRepertoireSelectionViewmodel::testNewRepertoireCreation() {
     //     m_viewmodel->createNewRepertoire(domain::Header{"New Rep",
     //         "A new repertoire",
     //         "Tester",
     //         true,
-    //         std::chrono::time_point_cast<std::chrono::seconds>(std::chrono::system_clock::now())});
+    //         std::chrono::time_point_cast<std::chrono::seconds>(
+    //             std::chrono::system_clock::now())});
     //     QTRY_COMPARE(m_viewmodel->repertoireList().size(), 2);
     //     auto rep_list = m_viewmodel->repertoireList();
     //     QVERIFY(rep_list.contains("New Rep"));

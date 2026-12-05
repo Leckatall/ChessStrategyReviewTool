@@ -20,7 +20,8 @@ namespace csrt::presentation {
     }
 
     void ExplorerViewModel::initConnections() {
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
+        // (ADR-0005).
         connect(&m_tableModel, &TableModel::moveClicked, this, [this](const domain::UCIMove &uci) {
             m_session.playMove(uci);
         });

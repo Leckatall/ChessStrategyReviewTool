@@ -12,7 +12,8 @@
 
 #include "chess/board.h"
 #include "types/uci_move.h"
-// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers
+// (ADR-0001 debt).
 #include "models/datatypes.h"
 
 // DEPRECATED: declared outside namespace csrt::presentation.
@@ -36,7 +37,8 @@ struct SquareData {
 Q_DECLARE_METATYPE(SquareData);
 
 namespace csrt::presentation {
-    // MAYBE: Could also implment a SquareModel so the flow would be BoardModel->get(index)->action();
+    // MAYBE: Could also implment a SquareModel
+    // so the flow would be BoardModel->get(index)->action();
     class BoardTblModel : public QAbstractTableModel {
         Q_OBJECT
 

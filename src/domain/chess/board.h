@@ -54,7 +54,8 @@ namespace csrt::domain {
         }
 
     private:
-        // Move history must be stored in chess lib format as the same Move object can only undo itself
+        // Move history must be stored in chess lib format,
+        // as the same Move object can only undo itself
         bool undoMove(const chess::Move &m);
         void updateLegalMoves();
 

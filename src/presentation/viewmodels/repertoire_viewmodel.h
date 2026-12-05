@@ -21,8 +21,10 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
-        // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        // DEPRECATED: changes the open repertoire through a reference instead of through an owner
+        // that announces it (ADR-0003).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
+        // (ADR-0005).
         explicit RepertoireViewModel(
             domain::RepertoireData &repertoire,
             application::Session &session,
@@ -49,13 +51,16 @@ namespace csrt::presentation {
         void saveRepertoire(domain::RepertoireData repertoire);
 
     private slots:
-        // Connected to the session; lists the repertoire's moves from the session's current position.
+        // Connected to the session;
+        // lists the repertoire's moves from the session's current position.
         void refreshMoveList();
 
     private:
-        // DEPRECATED: changes the open repertoire through a reference instead of through an owner that announces it (ADR-0003).
+        // DEPRECATED: changes the open repertoire through a reference instead of through an owner
+        // that announces it (ADR-0003).
         domain::RepertoireData &m_repertoire;
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases (ADR-0005).
+        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
+        // (ADR-0005).
         application::Session &m_session;
     };
 } // namespace csrt::presentation

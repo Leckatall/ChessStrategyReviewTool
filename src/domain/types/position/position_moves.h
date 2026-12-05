@@ -8,7 +8,8 @@
 
 #include "types/collections.h"
 #include "types/fen.h"
-// After the headers above: position_stats.h uses Q_DECLARE_METATYPE without including <qmetatype.h>.
+// After the headers above: position_stats.h uses Q_DECLARE_METATYPE
+// without including <qmetatype.h>.
 #include "position_stats.h"
 
 namespace csrt::domain {

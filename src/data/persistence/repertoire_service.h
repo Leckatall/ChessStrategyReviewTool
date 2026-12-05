@@ -24,7 +24,8 @@ namespace csrt::data {
 
         [[nodiscard]] QStringList repertoireList() { return m_repertoireTitleList; }
 
-        // DEPRECATED: lets callers change the open repertoire without the owner announcing it (ADR-0003).
+        // DEPRECATED: lets callers change the open repertoire without the owner announcing it
+        // (ADR-0003).
         domain::RepertoireData *repertoire() { return &m_currentRepertoire; }
 
     public slots:
@@ -47,7 +48,8 @@ namespace csrt::data {
         void initConnections();
 
         RepertoirePersistence &m_persistence;
-        // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire (ADR-0003).
+        // DEPRECATED: a second holder of the open repertoire, beside CompositionRoot::m_repertoire
+        // (ADR-0003).
         domain::RepertoireData m_currentRepertoire;
 
         QStringList m_repertoireTitleList;

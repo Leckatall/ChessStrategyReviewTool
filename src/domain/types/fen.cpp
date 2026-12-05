@@ -15,8 +15,10 @@ namespace csrt::domain {
     }
 
     bool FEN::isValid(const std::string &fen) {
+        // Piece placement, then side to move, castling rights, en passant square and the clocks.
         static const std::regex FEN_REGEX(
-            R"(^([rnbqkpRNBQKP1-8]{1,8}/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (K?Q?k?q?|-) ([a-h][36]|-) \d+ \d+$)");
+            R"(^([rnbqkpRNBQKP1-8]{1,8}/){7}[rnbqkpRNBQKP1-8]{1,8})"
+            R"( [wb] (K?Q?k?q?|-) ([a-h][36]|-) \d+ \d+$)");
         return std::regex_match(fen, FEN_REGEX);
     }
 

@@ -76,7 +76,8 @@ namespace csrt::models {
         FEN position;
         UCIMove recommendedMove; // The move we want to play from this FEN
         QMap<UCIMove, FEN> responses;
-        // A mapping of the UCIMoves our opponent could make (after we play the recommended move) to the resulting FEN
+        // A mapping of the UCIMoves our opponent could make
+        // (after we play the recommended move) to the resulting FEN
         int wins{0};
         int draws{0};
         int losses{0};
@@ -223,7 +224,8 @@ namespace csrt::models {
         }
 
         // [[nodiscard]] QString toToolTip() const {
-        //     return QString("Total games: %1\nWhite wins: %2 (%3)\nDraws: %4 (%5)\nBlack wins: %6 (%7)")
+        //     return QString("Total games: %1\nWhite wins: %2 (%3)\n"
+        //                    "Draws: %4 (%5)\nBlack wins: %6 (%7)")
         //             .arg(games)
         //
         //             .arg(white_wins)

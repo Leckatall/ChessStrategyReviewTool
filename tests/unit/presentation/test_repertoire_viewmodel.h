@@ -28,7 +28,8 @@ namespace csrt::test {
         // TODO void testMoveClicked();
 
     private:
-        // Declared in this order so the view model is destroyed before the repertoire and session it references.
+        // Declared in this order so the view model is destroyed
+        // before the repertoire and session it references.
         std::unique_ptr<domain::RepertoireData> m_repertoire;
         std::unique_ptr<application::Session> m_session;
         std::unique_ptr<presentation::RepertoireViewModel> m_repViewmodel;

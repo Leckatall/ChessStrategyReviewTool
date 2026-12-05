@@ -12,8 +12,8 @@
 #include "types/position/position_moves.h"
 
 namespace csrt::test {
-    // An in-memory opening explorer. It records each request and answers only when a test tells it to, unless
-    // immediateReply is set.
+    // An in-memory opening explorer. It records each request and answers only when a test tells
+    // it to, unless immediateReply is set.
     class FakeOpeningExplorer : public application::OpeningExplorer {
         Q_OBJECT
 
@@ -33,7 +33,8 @@ namespace csrt::test {
         void fail(const domain::FEN &fen, const QString &message) { emit failed(fen, message); }
 
         std::vector<domain::FEN> requests;
-        // When set, explore() answers with it before returning, the way an adapter answers from its cache.
+        // When set, explore() answers with it before returning,
+        // the way an adapter answers from its cache.
         std::optional<domain::PositionMoves> immediateReply;
     };
 } // namespace csrt::test

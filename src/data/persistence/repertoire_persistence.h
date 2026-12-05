@@ -15,7 +15,8 @@
 class QFile;
 
 namespace csrt::data {
-    // DEPRECATED: implements no app-layer port, so presentation depends on this class (ADR-0001 debt).
+    // DEPRECATED: implements no app-layer port, so presentation depends on this class
+    // (ADR-0001 debt).
     class RepertoirePersistence : public QObject {
         Q_OBJECT
 

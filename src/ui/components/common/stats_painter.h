@@ -8,7 +8,8 @@
 #include <QPainter>
 #include <QWidget>
 
-// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers (ADR-0001 debt).
+// DEPRECATED: includes the legacy csrt::models header, which sits outside the layers
+// (ADR-0001 debt).
 #include "models/datatypes.h"
 #include "models/explorer_tblmodel.h"
 

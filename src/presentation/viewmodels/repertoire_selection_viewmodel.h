@@ -16,7 +16,8 @@ namespace csrt::presentation {
         Q_OBJECT
 
     public:
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data
+        // (ADR-0001).
         explicit RepertoireSelectionViewmodel(
             data::RepertoireService &persistence,
             QObject *parent = nullptr);
@@ -44,7 +45,8 @@ namespace csrt::presentation {
     private:
         void initConnections();
 
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
+        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data
+        // (ADR-0001).
         data::RepertoireService &m_service;
     };
 } // namespace csrt::presentation

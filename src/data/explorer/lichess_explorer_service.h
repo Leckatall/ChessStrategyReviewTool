@@ -42,7 +42,8 @@ namespace csrt::data {
         LichessRequestBuilder m_requestBuiler;
         LichessExplorerParser m_parser;
 
-        // Only positions that were fetched. The key ignores move counters, so transpositions share an entry.
+        // Only positions that were fetched. The key ignores move counters, so transpositions share
+        // an entry.
         std::unordered_map<domain::PositionKey, domain::PositionMoves> m_cache{};
     };
 } // namespace csrt::data
