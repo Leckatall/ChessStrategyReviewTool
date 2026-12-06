@@ -1,0 +1,1051 @@
+{
+  "configuration": {},
+  "description": "Description",
+  "documentation": {},
+  "id": 0,
+  "model": {
+    "customElements": [
+      {
+        "description": "Switches the board's orientation.",
+        "id": "37",
+        "name": "Flip",
+        "properties": {
+          "structurizr.dsl.identifier": "flip"
+        },
+        "relationships": [
+          {
+            "description": "Reposition square items",
+            "destinationId": "34",
+            "id": "43",
+            "sourceId": "37",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,UI"
+      },
+      {
+        "description": "Scales the scene to fit the viewport.",
+        "id": "36",
+        "name": "Resize",
+        "properties": {
+          "structurizr.dsl.identifier": "resize"
+        },
+        "relationships": [
+          {
+            "description": "Set the transform",
+            "destinationId": "33",
+            "id": "42",
+            "sourceId": "36",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,UI"
+      },
+      {
+        "description": "Selection, pieces and arrows use square IDs.",
+        "id": "35",
+        "name": "Chess squares",
+        "properties": {
+          "structurizr.dsl.identifier": "squares"
+        },
+        "relationships": [
+          {
+            "description": "squareOrigin() places items",
+            "destinationId": "34",
+            "id": "40",
+            "sourceId": "35",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Coordinates"
+      },
+      {
+        "description": "64 square items store square IDs.",
+        "id": "34",
+        "name": "Scene coordinates",
+        "properties": {
+          "structurizr.dsl.identifier": "scene"
+        },
+        "relationships": [
+          {
+            "description": "Read the hit square's ID",
+            "destinationId": "35",
+            "id": "39",
+            "sourceId": "34",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Apply the view transform",
+            "destinationId": "33",
+            "id": "41",
+            "sourceId": "34",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Coordinates"
+      },
+      {
+        "description": "Mouse events arrive here.",
+        "id": "33",
+        "name": "Viewport pixels",
+        "properties": {
+          "structurizr.dsl.identifier": "viewport"
+        },
+        "relationships": [
+          {
+            "description": "mapToScene()",
+            "destinationId": "34",
+            "id": "38",
+            "sourceId": "33",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Coordinates"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "containers": [
+          {
+            "components": [
+              {
+                "description": "UI · Hosts the board and its controls.",
+                "documentation": {},
+                "id": "3",
+                "name": "BoardComponent",
+                "properties": {
+                  "structurizr.dsl.identifier": "component"
+                },
+                "relationships": [
+                  {
+                    "description": "Hosts",
+                    "destinationId": "4",
+                    "id": "11",
+                    "sourceId": "3",
+                    "tags": "Relationship,Ownership"
+                  }
+                ],
+                "tags": "Element,Component,UI"
+              },
+              {
+                "description": "UI · Owns the scene, orientation and active drag.",
+                "documentation": {},
+                "id": "4",
+                "name": "BoardGraphicsView",
+                "properties": {
+                  "structurizr.dsl.identifier": "view"
+                },
+                "relationships": [
+                  {
+                    "description": "Reads state",
+                    "destinationId": "5",
+                    "id": "12",
+                    "sourceId": "4",
+                    "tags": "Relationship,Ownership"
+                  },
+                  {
+                    "description": "squareClicked(e4)",
+                    "destinationId": "5",
+                    "id": "16",
+                    "properties": {
+                      "structurizr.dsl.identifier": "clicked"
+                    },
+                    "sourceId": "4",
+                    "tags": "Relationship,Notification,Flow"
+                  },
+                  {
+                    "description": "arrowDrawn(e2, e4)",
+                    "destinationId": "5",
+                    "id": "22",
+                    "properties": {
+                      "structurizr.dsl.identifier": "drawn"
+                    },
+                    "sourceId": "4",
+                    "tags": "Relationship,Notification,Flow"
+                  }
+                ],
+                "tags": "Element,Component,UI"
+              },
+              {
+                "description": "Presentation · Owns selection and target dots.",
+                "documentation": {},
+                "id": "5",
+                "name": "BoardViewModel",
+                "properties": {
+                  "structurizr.dsl.identifier": "boardVM"
+                },
+                "relationships": [
+                  {
+                    "description": "Uses",
+                    "destinationId": "6",
+                    "id": "13",
+                    "sourceId": "5",
+                    "tags": "Relationship,Ownership"
+                  },
+                  {
+                    "description": "playMove(e2, e4)",
+                    "destinationId": "6",
+                    "id": "17",
+                    "properties": {
+                      "structurizr.dsl.identifier": "tryMove"
+                    },
+                    "sourceId": "5",
+                    "tags": "Relationship,Flow"
+                  },
+                  {
+                    "description": "changed → rebuild",
+                    "destinationId": "4",
+                    "id": "21",
+                    "properties": {
+                      "structurizr.dsl.identifier": "rebuild"
+                    },
+                    "sourceId": "5",
+                    "tags": "Relationship,Notification,Flow"
+                  },
+                  {
+                    "description": "drawArrow",
+                    "destinationId": "6",
+                    "id": "23",
+                    "properties": {
+                      "structurizr.dsl.identifier": "draw"
+                    },
+                    "sourceId": "5",
+                    "tags": "Relationship,Flow"
+                  },
+                  {
+                    "description": "Undo",
+                    "destinationId": "6",
+                    "id": "29",
+                    "sourceId": "5",
+                    "tags": "Relationship,SharedPosition"
+                  }
+                ],
+                "tags": "Element,Component,Presentation"
+              },
+              {
+                "description": "App · Board commands, reads and signals.",
+                "documentation": {},
+                "id": "6",
+                "name": "PlayOnBoard",
+                "properties": {
+                  "structurizr.dsl.identifier": "play"
+                },
+                "relationships": [
+                  {
+                    "description": "Uses",
+                    "destinationId": "7",
+                    "id": "14",
+                    "sourceId": "6",
+                    "tags": "Relationship,Ownership"
+                  },
+                  {
+                    "description": "playMove(e2e4)",
+                    "destinationId": "7",
+                    "id": "18",
+                    "properties": {
+                      "structurizr.dsl.identifier": "playUci"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Flow"
+                  },
+                  {
+                    "description": "positionChanged",
+                    "destinationId": "5",
+                    "id": "20",
+                    "properties": {
+                      "structurizr.dsl.identifier": "relayPosition"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Notification,Flow,SharedPosition"
+                  },
+                  {
+                    "description": "addArrow",
+                    "destinationId": "7",
+                    "id": "24",
+                    "properties": {
+                      "structurizr.dsl.identifier": "add"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Flow"
+                  },
+                  {
+                    "description": "arrowsChanged",
+                    "destinationId": "5",
+                    "id": "26",
+                    "properties": {
+                      "structurizr.dsl.identifier": "relayArrows"
+                    },
+                    "sourceId": "6",
+                    "tags": "Relationship,Notification,Flow"
+                  },
+                  {
+                    "description": "Undo the last move",
+                    "destinationId": "7",
+                    "id": "30",
+                    "sourceId": "6",
+                    "tags": "Relationship,SharedPosition"
+                  }
+                ],
+                "tags": "Element,Component,App"
+              },
+              {
+                "description": "App · Owns the shared position and arrows.",
+                "documentation": {},
+                "id": "7",
+                "name": "Session",
+                "properties": {
+                  "structurizr.dsl.identifier": "session"
+                },
+                "relationships": [
+                  {
+                    "description": "Holds",
+                    "destinationId": "8",
+                    "id": "15",
+                    "sourceId": "7",
+                    "tags": "Relationship,Ownership"
+                  },
+                  {
+                    "description": "positionChanged",
+                    "destinationId": "6",
+                    "id": "19",
+                    "properties": {
+                      "structurizr.dsl.identifier": "positionChanged"
+                    },
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,Flow,SharedPosition"
+                  },
+                  {
+                    "description": "arrowsChanged",
+                    "destinationId": "6",
+                    "id": "25",
+                    "properties": {
+                      "structurizr.dsl.identifier": "arrowsChanged"
+                    },
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,Flow"
+                  },
+                  {
+                    "description": "positionChanged",
+                    "destinationId": "9",
+                    "id": "31",
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,SharedPosition"
+                  },
+                  {
+                    "description": "positionChanged",
+                    "destinationId": "10",
+                    "id": "32",
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,SharedPosition"
+                  }
+                ],
+                "tags": "Element,Component,App"
+              },
+              {
+                "description": "Domain · Owns move history and legal targets.",
+                "documentation": {},
+                "id": "8",
+                "name": "domain::Board",
+                "properties": {
+                  "structurizr.dsl.identifier": "board"
+                },
+                "tags": "Element,Component,Domain"
+              },
+              {
+                "description": "Presentation · Requests position statistics.",
+                "documentation": {},
+                "id": "9",
+                "name": "ExplorerViewModel",
+                "properties": {
+                  "structurizr.dsl.identifier": "explorer"
+                },
+                "relationships": [
+                  {
+                    "description": "Play a listed move",
+                    "destinationId": "7",
+                    "id": "27",
+                    "sourceId": "9",
+                    "tags": "Relationship,SharedPosition"
+                  }
+                ],
+                "tags": "Element,Component,Presentation"
+              },
+              {
+                "description": "Presentation · Refreshes repertoire moves.",
+                "documentation": {},
+                "id": "10",
+                "name": "RepertoireViewModel",
+                "properties": {
+                  "structurizr.dsl.identifier": "repertoire"
+                },
+                "relationships": [
+                  {
+                    "description": "Play a repertoire move",
+                    "destinationId": "7",
+                    "id": "28",
+                    "sourceId": "10",
+                    "tags": "Relationship,SharedPosition"
+                  }
+                ],
+                "tags": "Element,Component,Presentation"
+              }
+            ],
+            "description": "Shows chess positions and analysis.",
+            "documentation": {},
+            "id": "2",
+            "name": "CSRT desktop app",
+            "properties": {
+              "structurizr.dsl.identifier": "desktop"
+            },
+            "tags": "Element,Container",
+            "technology": "C++ and Qt"
+          }
+        ],
+        "documentation": {},
+        "id": "1",
+        "name": "ChessStrategyReviewTool",
+        "properties": {
+          "structurizr.dsl.identifier": "csrt"
+        },
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "Chessboard",
+  "properties": {
+    "structurizr.inspection.error": "37",
+    "structurizr.dsl": "d29ya3NwYWNlICJDaGVzc2JvYXJkIiB7DQogICAgbW9kZWwgew0KICAgICAgICBjc3J0ID0gc29mdHdhcmVTeXN0ZW0gIkNoZXNzU3RyYXRlZ3lSZXZpZXdUb29sIiB7DQogICAgICAgICAgICBkZXNrdG9wID0gY29udGFpbmVyICJDU1JUIGRlc2t0b3AgYXBwIiAiU2hvd3MgY2hlc3MgcG9zaXRpb25zIGFuZCBhbmFseXNpcy4iICJDKysgYW5kIFF0IiB7DQogICAgICAgICAgICAgICAgY29tcG9uZW50ID0gY29tcG9uZW50ICJCb2FyZENvbXBvbmVudCIgIlVJIMK3IEhvc3RzIHRoZSBib2FyZCBhbmQgaXRzIGNvbnRyb2xzLiIgIiIgIlVJIg0KICAgICAgICAgICAgICAgIHZpZXcgPSBjb21wb25lbnQgIkJvYXJkR3JhcGhpY3NWaWV3IiAiVUkgwrcgT3ducyB0aGUgc2NlbmUsIG9yaWVudGF0aW9uIGFuZCBhY3RpdmUgZHJhZy4iICIiICJVSSINCiAgICAgICAgICAgICAgICBib2FyZFZNID0gY29tcG9uZW50ICJCb2FyZFZpZXdNb2RlbCIgIlByZXNlbnRhdGlvbiDCtyBPd25zIHNlbGVjdGlvbiBhbmQgdGFyZ2V0IGRvdHMuIiAiIiAiUHJlc2VudGF0aW9uIg0KICAgICAgICAgICAgICAgIHBsYXkgPSBjb21wb25lbnQgIlBsYXlPbkJvYXJkIiAiQXBwIMK3IEJvYXJkIGNvbW1hbmRzLCByZWFkcyBhbmQgc2lnbmFscy4iICIiICJBcHAiDQogICAgICAgICAgICAgICAgc2Vzc2lvbiA9IGNvbXBvbmVudCAiU2Vzc2lvbiIgIkFwcCDCtyBPd25zIHRoZSBzaGFyZWQgcG9zaXRpb24gYW5kIGFycm93cy4iICIiICJBcHAiDQogICAgICAgICAgICAgICAgYm9hcmQgPSBjb21wb25lbnQgImRvbWFpbjo6Qm9hcmQiICJEb21haW4gwrcgT3ducyBtb3ZlIGhpc3RvcnkgYW5kIGxlZ2FsIHRhcmdldHMuIiAiIiAiRG9tYWluIg0KICAgICAgICAgICAgICAgIGV4cGxvcmVyID0gY29tcG9uZW50ICJFeHBsb3JlclZpZXdNb2RlbCIgIlByZXNlbnRhdGlvbiDCtyBSZXF1ZXN0cyBwb3NpdGlvbiBzdGF0aXN0aWNzLiIgIiIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICByZXBlcnRvaXJlID0gY29tcG9uZW50ICJSZXBlcnRvaXJlVmlld01vZGVsIiAiUHJlc2VudGF0aW9uIMK3IFJlZnJlc2hlcyByZXBlcnRvaXJlIG1vdmVzLiIgIiIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KDQogICAgICAgIGNvbXBvbmVudCAtPiB2aWV3ICJIb3N0cyIgIiIgIk93bmVyc2hpcCINCiAgICAgICAgdmlldyAtPiBib2FyZFZNICJSZWFkcyBzdGF0ZSIgIiIgIk93bmVyc2hpcCINCiAgICAgICAgYm9hcmRWTSAtPiBwbGF5ICJVc2VzIiAiIiAiT3duZXJzaGlwIg0KICAgICAgICBwbGF5IC0+IHNlc3Npb24gIlVzZXMiICIiICJPd25lcnNoaXAiDQogICAgICAgIHNlc3Npb24gLT4gYm9hcmQgIkhvbGRzIiAiIiAiT3duZXJzaGlwIg0KDQogICAgICAgIGNsaWNrZWQgPSB2aWV3IC0+IGJvYXJkVk0gInNxdWFyZUNsaWNrZWQoZTQpIiAiIiAiTm90aWZpY2F0aW9uLEZsb3ciDQogICAgICAgIHRyeU1vdmUgPSBib2FyZFZNIC0+IHBsYXkgInBsYXlNb3ZlKGUyLCBlNCkiICIiICJGbG93Ig0KICAgICAgICBwbGF5VWNpID0gcGxheSAtPiBzZXNzaW9uICJwbGF5TW92ZShlMmU0KSIgIiIgIkZsb3ciDQogICAgICAgIHBvc2l0aW9uQ2hhbmdlZCA9IHNlc3Npb24gLT4gcGxheSAicG9zaXRpb25DaGFuZ2VkIiAiIiAiTm90aWZpY2F0aW9uLEZsb3csU2hhcmVkUG9zaXRpb24iDQogICAgICAgIHJlbGF5UG9zaXRpb24gPSBwbGF5IC0+IGJvYXJkVk0gInBvc2l0aW9uQ2hhbmdlZCIgIiIgIk5vdGlmaWNhdGlvbixGbG93LFNoYXJlZFBvc2l0aW9uIg0KICAgICAgICByZWJ1aWxkID0gYm9hcmRWTSAtPiB2aWV3ICJjaGFuZ2VkIOKGkiByZWJ1aWxkIiAiIiAiTm90aWZpY2F0aW9uLEZsb3ciDQoNCiAgICAgICAgZHJhd24gPSB2aWV3IC0+IGJvYXJkVk0gImFycm93RHJhd24oZTIsIGU0KSIgIiIgIk5vdGlmaWNhdGlvbixGbG93Ig0KICAgICAgICBkcmF3ID0gYm9hcmRWTSAtPiBwbGF5ICJkcmF3QXJyb3ciICIiICJGbG93Ig0KICAgICAgICBhZGQgPSBwbGF5IC0+IHNlc3Npb24gImFkZEFycm93IiAiIiAiRmxvdyINCiAgICAgICAgYXJyb3dzQ2hhbmdlZCA9IHNlc3Npb24gLT4gcGxheSAiYXJyb3dzQ2hhbmdlZCIgIiIgIk5vdGlmaWNhdGlvbixGbG93Ig0KICAgICAgICByZWxheUFycm93cyA9IHBsYXkgLT4gYm9hcmRWTSAiYXJyb3dzQ2hhbmdlZCIgIiIgIk5vdGlmaWNhdGlvbixGbG93Ig0KDQogICAgICAgIGV4cGxvcmVyIC0+IHNlc3Npb24gIlBsYXkgYSBsaXN0ZWQgbW92ZSIgIiIgIlNoYXJlZFBvc2l0aW9uIg0KICAgICAgICByZXBlcnRvaXJlIC0+IHNlc3Npb24gIlBsYXkgYSByZXBlcnRvaXJlIG1vdmUiICIiICJTaGFyZWRQb3NpdGlvbiINCiAgICAgICAgYm9hcmRWTSAtPiBwbGF5ICJVbmRvIiAiIiAiU2hhcmVkUG9zaXRpb24iDQogICAgICAgIHBsYXkgLT4gc2Vzc2lvbiAiVW5kbyB0aGUgbGFzdCBtb3ZlIiAiIiAiU2hhcmVkUG9zaXRpb24iDQogICAgICAgIHNlc3Npb24gLT4gZXhwbG9yZXIgInBvc2l0aW9uQ2hhbmdlZCIgIiIgIk5vdGlmaWNhdGlvbixTaGFyZWRQb3NpdGlvbiINCiAgICAgICAgc2Vzc2lvbiAtPiByZXBlcnRvaXJlICJwb3NpdGlvbkNoYW5nZWQiICIiICJOb3RpZmljYXRpb24sU2hhcmVkUG9zaXRpb24iDQoNCiAgICAgICAgdmlld3BvcnQgPSBlbGVtZW50ICJWaWV3cG9ydCBwaXhlbHMiICIiICJNb3VzZSBldmVudHMgYXJyaXZlIGhlcmUuIiAiQ29vcmRpbmF0ZXMiDQogICAgICAgIHNjZW5lID0gZWxlbWVudCAiU2NlbmUgY29vcmRpbmF0ZXMiICIiICI2NCBzcXVhcmUgaXRlbXMgc3RvcmUgc3F1YXJlIElEcy4iICJDb29yZGluYXRlcyINCiAgICAgICAgc3F1YXJlcyA9IGVsZW1lbnQgIkNoZXNzIHNxdWFyZXMiICIiICJTZWxlY3Rpb24sIHBpZWNlcyBhbmQgYXJyb3dzIHVzZSBzcXVhcmUgSURzLiIgIkNvb3JkaW5hdGVzIg0KICAgICAgICByZXNpemUgPSBlbGVtZW50ICJSZXNpemUiICIiICJTY2FsZXMgdGhlIHNjZW5lIHRvIGZpdCB0aGUgdmlld3BvcnQuIiAiVUkiDQogICAgICAgIGZsaXAgPSBlbGVtZW50ICJGbGlwIiAiIiAiU3dpdGNoZXMgdGhlIGJvYXJkJ3Mgb3JpZW50YXRpb24uIiAiVUkiDQoNCiAgICAgICAgdmlld3BvcnQgLT4gc2NlbmUgIm1hcFRvU2NlbmUoKSINCiAgICAgICAgc2NlbmUgLT4gc3F1YXJlcyAiUmVhZCB0aGUgaGl0IHNxdWFyZSdzIElEIg0KICAgICAgICBzcXVhcmVzIC0+IHNjZW5lICJzcXVhcmVPcmlnaW4oKSBwbGFjZXMgaXRlbXMiDQogICAgICAgIHNjZW5lIC0+IHZpZXdwb3J0ICJBcHBseSB0aGUgdmlldyB0cmFuc2Zvcm0iDQogICAgICAgIHJlc2l6ZSAtPiB2aWV3cG9ydCAiU2V0IHRoZSB0cmFuc2Zvcm0iDQogICAgICAgIGZsaXAgLT4gc2NlbmUgIlJlcG9zaXRpb24gc3F1YXJlIGl0ZW1zIg0KICAgIH0NCg0KICAgIHZpZXdzIHsNCiAgICAgICAgY29tcG9uZW50IGRlc2t0b3AgIkJvYXJkQ29tcG9uZW50cyIgIlRoZSBDaGVzc2JvYXJkIGNvbXBvbmVudHMgYW5kIHRoZWlyIHJlc3BvbnNpYmlsaXRpZXMuIiB7DQogICAgICAgICAgICBpbmNsdWRlIGNvbXBvbmVudCB2aWV3IGJvYXJkVk0gcGxheSBzZXNzaW9uIGJvYXJkDQogICAgICAgICAgICBleGNsdWRlICJyZWxhdGlvbnNoaXAudGFnIT1Pd25lcnNoaXAiDQogICAgICAgIH0NCg0KICAgICAgICBkeW5hbWljIGRlc2t0b3AgIkJvYXJkTW92ZSIgIkEgY2xpY2sgb24gZTQgd2l0aCBlMiBzZWxlY3RlZC4iIHsNCiAgICAgICAgICAgIGNsaWNrZWQNCiAgICAgICAgICAgIHRyeU1vdmUNCiAgICAgICAgICAgIHBsYXlVY2kNCiAgICAgICAgICAgIHBvc2l0aW9uQ2hhbmdlZA0KICAgICAgICAgICAgcmVsYXlQb3NpdGlvbg0KICAgICAgICAgICAgcmVidWlsZA0KICAgICAgICB9DQoNCiAgICAgICAgY29tcG9uZW50IGRlc2t0b3AgIkJvYXJkU2hhcmVkUG9zaXRpb24iICJIb3cgZmVhdHVyZXMgY2hhbmdlIGFuZCBvYnNlcnZlIHRoZSBzaGFyZWQgcG9zaXRpb24uIiB7DQogICAgICAgICAgICBpbmNsdWRlIGV4cGxvcmVyIHNlc3Npb24gcmVwZXJ0b2lyZSBwbGF5IGJvYXJkVk0NCiAgICAgICAgICAgIGV4Y2x1ZGUgInJlbGF0aW9uc2hpcC50YWchPVNoYXJlZFBvc2l0aW9uIg0KICAgICAgICB9DQoNCiAgICAgICAgZHluYW1pYyBkZXNrdG9wICJCb2FyZEFycm93cyIgIkFkZGluZyBhbiBhcnJvdyBiZXR3ZWVuIHR3byBzcXVhcmVzLiIgew0KICAgICAgICAgICAgZHJhd24NCiAgICAgICAgICAgIGRyYXcNCiAgICAgICAgICAgIGFkZA0KICAgICAgICAgICAgYXJyb3dzQ2hhbmdlZA0KICAgICAgICAgICAgcmVsYXlBcnJvd3MNCiAgICAgICAgICAgIHJlYnVpbGQNCiAgICAgICAgfQ0KDQogICAgICAgIGN1c3RvbSAiQm9hcmRDb29yZGluYXRlcyIgIkRyYXdpbmcgYW5kIGhpdC10ZXN0aW5nIHVzZSB0aGUgc2FtZSBzY2VuZS4iIHsNCiAgICAgICAgICAgIGluY2x1ZGUgdmlld3BvcnQgc2NlbmUgc3F1YXJlcyByZXNpemUgZmxpcA0KICAgICAgICB9DQoNCiAgICAgICAgcHJvcGVydGllcyB7DQogICAgICAgICAgICAic3RydWN0dXJpenIudGl0bGUiICJmYWxzZSINCiAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5kZXNjcmlwdGlvbiIgImZhbHNlIg0KICAgICAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiDQogICAgICAgIH0NCg0KICAgICAgICBzdHlsZXMgew0KICAgICAgICAgICAgZWxlbWVudCAiRWxlbWVudCIgew0KICAgICAgICAgICAgICAgIHNoYXBlIFJvdW5kZWRCb3gNCiAgICAgICAgICAgICAgICB3aWR0aCAzMjQNCiAgICAgICAgICAgICAgICBoZWlnaHQgMTI0DQogICAgICAgICAgICAgICAgZm9udFNpemUgMTkNCiAgICAgICAgICAgICAgICBtZXRhZGF0YSBmYWxzZQ0KICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDINCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIlVJIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZWRmMWY3DQogICAgICAgICAgICAgICAgc3Ryb2tlICM2Njc4OTMNCiAgICAgICAgICAgICAgICBjb2xvciAjMjYzNjRiDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJQcmVzZW50YXRpb24iIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlN2YwZmMNCiAgICAgICAgICAgICAgICBzdHJva2UgIzUyN2RiMw0KICAgICAgICAgICAgICAgIGNvbG9yICMxNDMzNTUNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkFwcCIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U1ZjRlZg0KICAgICAgICAgICAgICAgIHN0cm9rZSAjNDg4NDcyDQogICAgICAgICAgICAgICAgY29sb3IgIzE0M2UzMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiRG9tYWluIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZmJlZmRjDQogICAgICAgICAgICAgICAgc3Ryb2tlICNhOTc5NDENCiAgICAgICAgICAgICAgICBjb2xvciAjNTEzNDFiDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJDb29yZGluYXRlcyIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U3ZjBmYw0KICAgICAgICAgICAgICAgIHN0cm9rZSAjNTI3ZGIzDQogICAgICAgICAgICAgICAgY29sb3IgIzE0MzM1NQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjMzA0NzVmDQogICAgICAgICAgICAgICAgZm9udFNpemUgMjINCiAgICAgICAgICAgICAgICB0aGlja25lc3MgMw0KICAgICAgICAgICAgICAgIHdpZHRoIDIyMA0KICAgICAgICAgICAgICAgIHN0eWxlIFNvbGlkDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIk5vdGlmaWNhdGlvbiIgew0KICAgICAgICAgICAgICAgIGNvbG9yICM1OTY4NzkNCiAgICAgICAgICAgICAgICBzdHlsZSBEYXNoZWQNCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0=",
+    "structurizr.inspection.info": "0",
+    "structurizr.inspection.ignore": "0",
+    "structurizr.inspection.warning": "0"
+  },
+  "views": {
+    "componentViews": [
+      {
+        "containerId": "2",
+        "description": "The Chessboard components and their responsibilities.",
+        "elements": [
+          {
+            "id": "3",
+            "x": 36,
+            "y": 36
+          },
+          {
+            "id": "4",
+            "x": 572,
+            "y": 36
+          },
+          {
+            "id": "5",
+            "x": 1108,
+            "y": 36
+          },
+          {
+            "id": "6",
+            "x": 1108,
+            "y": 326
+          },
+          {
+            "id": "7",
+            "x": 572,
+            "y": 326
+          },
+          {
+            "id": "8",
+            "x": 36,
+            "y": 326
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "BoardComponents",
+        "name": "Component View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 1,
+        "relationships": [
+          {
+            "id": "11"
+          },
+          {
+            "id": "12"
+          },
+          {
+            "id": "13"
+          },
+          {
+            "id": "14"
+          },
+          {
+            "id": "15"
+          }
+        ],
+        "dimensions": {
+          "width": 1468,
+          "height": 530
+        }
+      },
+      {
+        "containerId": "2",
+        "description": "How features change and observe the shared position.",
+        "elements": [
+          {
+            "id": "5",
+            "x": 1170,
+            "y": 420
+          },
+          {
+            "id": "6",
+            "x": 600,
+            "y": 420
+          },
+          {
+            "id": "7",
+            "x": 600,
+            "y": 36
+          },
+          {
+            "id": "9",
+            "x": 30,
+            "y": 36
+          },
+          {
+            "id": "10",
+            "x": 1170,
+            "y": 36
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "BoardSharedPosition",
+        "name": "Component View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 3,
+        "relationships": [
+          {
+            "id": "19",
+            "vertices": [
+              {
+                "x": 890,
+                "y": 229
+              },
+              {
+                "x": 890,
+                "y": 351
+              }
+            ]
+          },
+          {
+            "id": "20",
+            "vertices": [
+              {
+                "x": 949,
+                "y": 515
+              },
+              {
+                "x": 1120,
+                "y": 515
+              }
+            ]
+          },
+          {
+            "id": "27",
+            "vertices": [
+              {
+                "x": 383,
+                "y": 63
+              },
+              {
+                "x": 543,
+                "y": 63
+              }
+            ]
+          },
+          {
+            "id": "28",
+            "vertices": [
+              {
+                "x": 1120,
+                "y": 63
+              },
+              {
+                "x": 949,
+                "y": 63
+              }
+            ]
+          },
+          {
+            "id": "29",
+            "vertices": [
+              {
+                "x": 1120,
+                "y": 447
+              },
+              {
+                "x": 949,
+                "y": 447
+              }
+            ]
+          },
+          {
+            "id": "30",
+            "vertices": [
+              {
+                "x": 645,
+                "y": 351
+              },
+              {
+                "x": 645,
+                "y": 229
+              }
+            ]
+          },
+          {
+            "id": "31",
+            "vertices": [
+              {
+                "x": 543,
+                "y": 131
+              },
+              {
+                "x": 383,
+                "y": 131
+              }
+            ]
+          },
+          {
+            "id": "32",
+            "vertices": [
+              {
+                "x": 949,
+                "y": 131
+              },
+              {
+                "x": 1120,
+                "y": 131
+              }
+            ]
+          }
+        ],
+        "dimensions": {
+          "width": 1524,
+          "height": 592
+        }
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "structurizr.title": "false",
+        "structurizr.description": "false",
+        "structurizr.metadata": "false"
+      },
+      "styles": {
+        "elements": [
+          {
+            "background": "#e5f4ef",
+            "color": "#143e32",
+            "stroke": "#488472",
+            "tag": "App"
+          },
+          {
+            "background": "#e7f0fc",
+            "color": "#143355",
+            "stroke": "#527db3",
+            "tag": "Coordinates"
+          },
+          {
+            "background": "#fbefdc",
+            "color": "#51341b",
+            "stroke": "#a97941",
+            "tag": "Domain"
+          },
+          {
+            "fontSize": 19,
+            "height": 124,
+            "metadata": false,
+            "shape": "RoundedBox",
+            "strokeWidth": 2,
+            "tag": "Element",
+            "width": 324
+          },
+          {
+            "background": "#e7f0fc",
+            "color": "#143355",
+            "stroke": "#527db3",
+            "tag": "Presentation"
+          },
+          {
+            "background": "#edf1f7",
+            "color": "#26364b",
+            "stroke": "#667893",
+            "tag": "UI"
+          }
+        ],
+        "relationships": [
+          {
+            "color": "#596879",
+            "style": "Dashed",
+            "tag": "Notification"
+          },
+          {
+            "color": "#30475f",
+            "fontSize": 22,
+            "style": "Solid",
+            "tag": "Relationship",
+            "thickness": 3,
+            "width": 220
+          }
+        ]
+      },
+      "terminology": {}
+    },
+    "customViews": [
+      {
+        "elements": [
+          {
+            "id": "33",
+            "x": 30,
+            "y": 36
+          },
+          {
+            "id": "34",
+            "x": 600,
+            "y": 36
+          },
+          {
+            "id": "35",
+            "x": 1170,
+            "y": 36
+          },
+          {
+            "id": "36",
+            "x": 30,
+            "y": 360
+          },
+          {
+            "id": "37",
+            "x": 1170,
+            "y": 360
+          }
+        ],
+        "key": "BoardCoordinates",
+        "name": "Custom View: Drawing and hit-testing use the same scene.",
+        "order": 5,
+        "relationships": [
+          {
+            "id": "38",
+            "vertices": [
+              {
+                "x": 385,
+                "y": 63
+              },
+              {
+                "x": 540,
+                "y": 63
+              }
+            ]
+          },
+          {
+            "id": "39",
+            "vertices": [
+              {
+                "x": 950,
+                "y": 63
+              },
+              {
+                "x": 1120,
+                "y": 63
+              }
+            ]
+          },
+          {
+            "id": "40",
+            "vertices": [
+              {
+                "x": 1120,
+                "y": 131
+              },
+              {
+                "x": 950,
+                "y": 131
+              }
+            ]
+          },
+          {
+            "id": "41",
+            "vertices": [
+              {
+                "x": 540,
+                "y": 131
+              },
+              {
+                "x": 385,
+                "y": 131
+              }
+            ]
+          },
+          {
+            "id": "42"
+          },
+          {
+            "id": "43"
+          }
+        ],
+        "title": "Drawing and hit-testing use the same scene.",
+        "dimensions": {
+          "width": 1524,
+          "height": 520
+        }
+      }
+    ],
+    "dynamicViews": [
+      {
+        "description": "A click on e4 with e2 selected.",
+        "elementId": "2",
+        "elements": [
+          {
+            "id": "4",
+            "x": 56,
+            "y": 50
+          },
+          {
+            "id": "5",
+            "x": 800,
+            "y": 50
+          },
+          {
+            "id": "6",
+            "x": 800,
+            "y": 400
+          },
+          {
+            "id": "7",
+            "x": 56,
+            "y": 400
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "BoardMove",
+        "name": "Dynamic View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 2,
+        "relationships": [
+          {
+            "id": "16",
+            "order": "1",
+            "response": false,
+            "vertices": [
+              {
+                "x": 450,
+                "y": 77
+              },
+              {
+                "x": 712,
+                "y": 77
+              }
+            ]
+          },
+          {
+            "id": "17",
+            "order": "2",
+            "response": false,
+            "vertices": [
+              {
+                "x": 835,
+                "y": 230
+              },
+              {
+                "x": 835,
+                "y": 345
+              }
+            ]
+          },
+          {
+            "id": "18",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 710,
+                "y": 427
+              },
+              {
+                "x": 445,
+                "y": 427
+              }
+            ]
+          },
+          {
+            "id": "19",
+            "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 445,
+                "y": 495
+              },
+              {
+                "x": 710,
+                "y": 495
+              }
+            ]
+          },
+          {
+            "id": "20",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1085,
+                "y": 345
+              },
+              {
+                "x": 1085,
+                "y": 230
+              }
+            ]
+          },
+          {
+            "id": "21",
+            "order": "6",
+            "response": false,
+            "vertices": [
+              {
+                "x": 712,
+                "y": 145
+              },
+              {
+                "x": 450,
+                "y": 145
+              }
+            ]
+          }
+        ],
+        "dimensions": {
+          "width": 1210,
+          "height": 574
+        }
+      },
+      {
+        "description": "Adding an arrow between two squares.",
+        "elementId": "2",
+        "elements": [
+          {
+            "id": "4",
+            "x": 56,
+            "y": 50
+          },
+          {
+            "id": "5",
+            "x": 800,
+            "y": 50
+          },
+          {
+            "id": "6",
+            "x": 800,
+            "y": 400
+          },
+          {
+            "id": "7",
+            "x": 56,
+            "y": 400
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "BoardArrows",
+        "name": "Dynamic View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 4,
+        "relationships": [
+          {
+            "id": "22",
+            "order": "1",
+            "response": false,
+            "vertices": [
+              {
+                "x": 450,
+                "y": 77
+              },
+              {
+                "x": 712,
+                "y": 77
+              }
+            ]
+          },
+          {
+            "id": "23",
+            "order": "2",
+            "response": false,
+            "vertices": [
+              {
+                "x": 835,
+                "y": 230
+              },
+              {
+                "x": 835,
+                "y": 345
+              }
+            ]
+          },
+          {
+            "id": "24",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 710,
+                "y": 427
+              },
+              {
+                "x": 445,
+                "y": 427
+              }
+            ]
+          },
+          {
+            "id": "25",
+            "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 445,
+                "y": 495
+              },
+              {
+                "x": 710,
+                "y": 495
+              }
+            ]
+          },
+          {
+            "id": "26",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1085,
+                "y": 345
+              },
+              {
+                "x": 1085,
+                "y": 230
+              }
+            ]
+          },
+          {
+            "id": "21",
+            "order": "6",
+            "response": false,
+            "vertices": [
+              {
+                "x": 712,
+                "y": 145
+              },
+              {
+                "x": 450,
+                "y": 145
+              }
+            ]
+          }
+        ],
+        "dimensions": {
+          "width": 1210,
+          "height": 574
+        }
+      }
+    ]
+  }
+}
