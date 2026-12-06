@@ -43,6 +43,22 @@ create_test(test_play_on_board
     SOURCES unit/app/test_play_on_board.cpp unit/app/test_play_on_board.h
     LIBS csrt_app
 )
+create_test(test_board_viewmodel
+    SOURCES unit/presentation/test_board_viewmodel.cpp unit/presentation/test_board_viewmodel.h
+    LIBS csrt_presentation csrt_app
+)
+create_test(test_square_layout
+    SOURCES unit/ui/test_square_layout.cpp unit/ui/test_square_layout.h
+    LIBS csrt_ui
+)
+create_test(test_board_graphics_view
+    SOURCES unit/ui/test_board_graphics_view.cpp unit/ui/test_board_graphics_view.h
+    LIBS csrt_ui
+)
+create_test(test_board_style
+    SOURCES unit/ui/test_board_style.cpp unit/ui/test_board_style.h
+    LIBS csrt_ui
+)
 # DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer
 # class (ADR-0001 debt).
 # The test builds a RepertoirePersistence for the view model, so it names data types directly.

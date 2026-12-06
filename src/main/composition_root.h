@@ -11,7 +11,8 @@
 #include "repertoire/repertoire.h"
 #include "session/session.h"
 #include "usecases/explore_position.h"
-#include "viewmodels/board_table_viewmodel.h"
+#include "usecases/play_on_board.h"
+#include "viewmodels/board_viewmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
@@ -41,10 +42,11 @@ namespace csrt::root {
 
         application::Session m_session;
         application::ExplorePosition m_explorePosition;
+        application::PlayOnBoard m_playOnBoard;
 
         presentation::ExplorerViewModel m_explorerVM;
         presentation::RepertoireViewModel m_repertoireVM;
-        presentation::BoardTableViewModel m_boardVM;
+        presentation::BoardViewModel m_boardVM;
 
         ui::MainWindow m_mainWindow;
     };

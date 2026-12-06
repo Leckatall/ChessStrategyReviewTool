@@ -192,7 +192,7 @@ Nonconforming debt under [ADR-0003](../adr/0003-one-source-of-truth-for-every-pi
 
 Nonconforming debt under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md):
 
-- `BoardTableViewModel` calls `Session::playMove` directly, and `ExplorerViewModel` subscribes directly to `Session::positionChanged`.
+- `ExplorerViewModel` and `RepertoireViewModel` still call `Session` directly. The board view model reaches it through the `PlayOnBoard` use case.
 
 Differences that will become nonconforming debt once the matching ADR is accepted:
 

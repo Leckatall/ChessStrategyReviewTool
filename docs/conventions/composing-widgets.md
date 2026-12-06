@@ -4,6 +4,10 @@ These conventions describe the target design for the UI layer. The examples use 
 class names where they help show the responsibilities. Some existing widgets still need to
 be split or renamed to follow the design.
 
+Writing new code in `src/ui/components/` and `src/ui/compound_widgets/` is deprecated. Put it
+in a folder for its feature, such as `src/ui/board/`, or in `src/ui/common/` if several
+features share it.
+
 ## One widget, one role
 
 Give each widget one role. A view presents one part of the interface and handles input for
@@ -14,9 +18,10 @@ Split a widget when its responsibilities can change independently. Changing how 
 chessboard handles square clicks should be local to the board view. Moving the Flip and
 Undo buttons should be local to the widget that arranges them.
 
-The board already illustrates this split. `BoardTblView` displays the squares through a
-delegate and emits `squareClicked`. `ChessboardTable` creates the board view and the
-controls, arranges them, and connects their signals to the board view model.
+The board already illustrates this split. `BoardGraphicsView` is a `QGraphicsView` that
+displays the board and emits `squareClicked` and `arrowDrawn`. `BoardComponent` creates
+the view and the controls, arranges them, and connects their signals to the board view
+model.
 
 ## Components
 
@@ -25,16 +30,15 @@ children into a component when they form a unit that the parent lays out as a wh
 `MainWindow` can place the board, explorer and repertoire areas without needing to know
 the layout inside each one.
 
-Use the `Component` suffix for that kind of host. Under this convention, `ChessboardComponent`
-would be the name for the host currently called `ChessboardTable`. A subclass of a
-specialised Qt widget keeps a name that reflects its Qt role. `BoardTblView` is a
-`QTableView`, and `MainWindow` is a `QMainWindow` even though it also hosts widgets.
+Use the `Component` suffix for that kind of host, as `BoardComponent` does. A subclass of
+a specialised Qt widget keeps a name that reflects its Qt role. `BoardGraphicsView` is
+a `QGraphicsView`, and `MainWindow` is a `QMainWindow` even though it also hosts widgets.
 
 ## How widgets communicate
 
 The host supplies children with the models and settings they need and listens for the
 signals they emit. A child reports an interaction through a signal. The host can connect
-that signal directly to the view model that handles it, as `ChessboardTable` does with
+that signal directly to the view model that handles it, as `BoardComponent` does with
 `squareClicked`. Keep a child independent of the parent and sibling classes that use it.
 
 For state shared across features, wire each view to the presentation interface for the

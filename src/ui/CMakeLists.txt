@@ -1,10 +1,16 @@
 # UI Layer Library
-set(CHESSBOARD_COMPONENTS
-        components/chessboard/square_delegate.cpp
-        components/chessboard/square_delegate.h
-        components/chessboard/board_tblview.cpp
-        components/chessboard/board_tblview.h
-)
+# New code goes in a folder per feature (board/) or in common/.
+set(BOARD
+        board/board_component.cpp
+        board/board_component.h
+        board/board_graphics_view.cpp
+        board/board_graphics_view.h
+        board/board_style.h)
+set(COMMON
+        common/layouts/square_layout.cpp
+        common/layouts/square_layout.h)
+
+# DEPRECATED: components/ and compound_widgets/ take no new code; see docs/conventions/composing-widgets.md.
 set(EXPLORER_COMPONENTS
         components/explorer/explorer_tblview.cpp
         components/explorer/explorer_tblview.h
@@ -24,13 +30,10 @@ set(COMMON_COMPONENTS
         components/common/stats_painter.h)
 
 set(COMPONENTS
-        ${CHESSBOARD_COMPONENTS}
         ${EXPLORER_COMPONENTS}
         ${OTHER_COMPONENTS}
         ${COMMON_COMPONENTS})
 set(WIDGETS
-        compound_widgets/chessboard_table.cpp
-        compound_widgets/chessboard_table.h
         compound_widgets/explorer_table.cpp
         compound_widgets/explorer_table.h
         compound_widgets/repertoire_manager_widget.cpp
@@ -43,6 +46,8 @@ set(MAIN_WINDOW
         mainwindow/menu_bar.h)
 
 add_library(csrt_ui STATIC
+        ${BOARD}
+        ${COMMON}
         ${COMPONENTS}
         ${WIDGETS}
         ${MAIN_WINDOW})
@@ -74,6 +79,7 @@ target_link_libraries(csrt_ui
             csrt_legacy_models
         PRIVATE
             Qt6::Svg
+            Qt6::SvgWidgets
 )
 
 target_include_directories(csrt_ui PUBLIC

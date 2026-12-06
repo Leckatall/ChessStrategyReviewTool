@@ -20,6 +20,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Widgets
     Network
     Svg
+    SvgWidgets
     Test  # Add for testing
 )
 

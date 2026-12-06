@@ -7,10 +7,10 @@
 #include <QFrame>
 #include <QMainWindow>
 
-#include "compound_widgets/chessboard_table.h"
+#include "board/board_component.h"
 #include "compound_widgets/explorer_table.h"
 #include "compound_widgets/repertoire_manager_widget.h"
-#include "viewmodels/board_table_viewmodel.h"
+#include "viewmodels/board_viewmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
@@ -20,7 +20,7 @@ namespace csrt::ui {
 
     public:
         MainWindow(
-            presentation::BoardTableViewModel *boardVM,
+            presentation::BoardViewModel *boardVM,
             presentation::ExplorerViewModel *explorerVM,
             presentation::RepertoireViewModel *repertoireVM,
             QWidget *parent = nullptr);
@@ -34,7 +34,7 @@ namespace csrt::ui {
 
         presentation::RepertoireViewModel *m_repertoireVM;
         QFrame *m_container;
-        ChessboardTable *m_boardTable;
+        BoardComponent *m_boardComponent;
         ExplorerTable *m_explorerView;
         RepertoireManagerWidget *m_repertoireManagerWidget;
     };

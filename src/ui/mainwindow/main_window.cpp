@@ -11,14 +11,14 @@
 
 namespace csrt::ui {
     MainWindow::MainWindow(
-        presentation::BoardTableViewModel *boardVM,
+        presentation::BoardViewModel *boardVM,
         presentation::ExplorerViewModel *explorerVM,
         presentation::RepertoireViewModel *repertoireVM,
         QWidget *parent)
         : QMainWindow(parent),
           m_repertoireVM(repertoireVM),
           m_container(new QFrame(this)),
-          m_boardTable(new ChessboardTable(boardVM, m_container)),
+          m_boardComponent(new BoardComponent(boardVM, m_container)),
           m_explorerView(new ExplorerTable(explorerVM, m_container)),
           m_repertoireManagerWidget(new RepertoireManagerWidget(repertoireVM, m_container)) {
         setWindowTitle(tr("Chess Strategy Review Tool"));
@@ -32,8 +32,9 @@ namespace csrt::ui {
 
     void MainWindow::initLayout() {
         const auto layout = new QGridLayout(m_container);
-        m_boardTable->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
-        layout->addWidget(m_boardTable, 0, 0, 2, 1);
+        m_boardComponent
+            ->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
+        layout->addWidget(m_boardComponent, 0, 0, 2, 1);
         m_repertoireManagerWidget
             ->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
         layout->addWidget(m_repertoireManagerWidget, 0, 1);

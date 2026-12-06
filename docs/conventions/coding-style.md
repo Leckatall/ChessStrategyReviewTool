@@ -40,7 +40,7 @@ clang-tidy cannot check these, so they rest on review:
 - An accessor has no `get` prefix. It is named after what it returns: `history()`, not `getHistory()`. Calls into third-party APIs keep their own names (`chess::Board::getFen()`).
 - A setter is `setX`.
 - A boolean accessor whose name is an adjective takes `is` or `has`: `isEmpty()`, `hasMoves()`.
-- A file name is `snake_case` with its words separated: `board_table_viewmodel.h`, not `boardtableviewmodel.h`.
+- A file name is `snake_case` with its words separated: `explorer_viewmodel.h`, not `explorerviewmodel.h`.
 
 ## Formatting
 
