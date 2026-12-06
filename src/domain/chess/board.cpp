@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 19/09/2025.
-//
+/**
+ * @file
+ * The chess board's moves, legal-move lookup and position loading.
+ */
 
 #include "board.h"
 
@@ -8,15 +9,30 @@
 
 namespace csrt::domain {
     bool Board::playMove(const chess::Move &move) {
-        const auto prevState = getFen();
-        makeMove(move);
-        if (getFen() != prevState) {
+        const auto prevState = m_board.getFen();
+        m_board.makeMove(move);
+        if (m_board.getFen() != prevState) {
             m_moveStack.push(move);
             updateLegalMoves();
             return true;
         }
         return false;
     }
+
+    // [docs: load-fen]
+    bool Board::setFen(const FEN &fen) {
+        // The library may change the board part-way through a FEN it rejects, and it clears its
+        // own undo history on every call, so keep a whole copy to restore on failure.
+        const chess::Board saved = m_board;
+        if (!m_board.setFen(fen)) {
+            m_board = saved;
+            return false;
+        }
+        m_moveStack = {};
+        updateLegalMoves();
+        return true;
+    }
+    // [/docs: load-fen]
 
     std::unordered_set<Square> Board::legalTargetsFrom(const Square &square) const {
         if (!isEnabledSquare(square))
@@ -28,11 +44,11 @@ namespace csrt::domain {
         return m_legalMoves.contains(square);
     }
 
-    std::vector<PieceData> Board::allPieces() {
+    std::vector<PieceData> Board::allPieces() const {
         std::vector<PieceData> pieces = {};
-        for (int i = 0; i < 64; i++) {
+        for (int i = 0; i < SQUARE_COUNT; i++) {
             const auto square = chess::Square(i);
-            const auto piece = at(square);
+            const auto piece = m_board.at(square);
             if (piece != chess::Piece::NONE) {
                 pieces.push_back({pieceTypeFactory(std::string(piece)), {square}});
             }
@@ -41,9 +57,9 @@ namespace csrt::domain {
     }
 
     bool Board::undoMove(const chess::Move &m) {
-        const auto prevState = getFen();
-        unmakeMove(m);
-        if (getFen() != prevState) {
+        const auto prevState = m_board.getFen();
+        m_board.unmakeMove(m);
+        if (m_board.getFen() != prevState) {
             updateLegalMoves();
             return true;
         }
@@ -53,7 +69,7 @@ namespace csrt::domain {
     void Board::updateLegalMoves() {
         m_legalMoves.clear();
         chess::Movelist moves;
-        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(moves, *this);
+        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(moves, m_board);
         for (auto move : moves) {
             m_legalMoves[{move.from()}].insert({move.to()});
         }

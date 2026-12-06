@@ -1,11 +1,14 @@
-//
-// Created by Lecka on 19/09/2025.
-//
+/**
+ * @file
+ * The chess board: a position, the moves played to reach it and its legal moves.
+ */
 
 #ifndef CHESSREPO_BOARD_H
 #define CHESSREPO_BOARD_H
 #include <stack>
+#include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include "chess.hpp"
 #include "piece.h"
@@ -14,34 +17,67 @@
 #include "types/uci_move.h"
 
 namespace csrt::domain {
-    class Board : chess::Board {
+    /**
+     * A chess position that moves can be played on and taken back.
+     *
+     * It starts at the standard starting position and keeps the moves played since then (or since
+     * the last setFen()), so that undoLastMove() can take them back one at a time.
+     */
+    class Board {
     public:
-        Board() {
-            m_legalMoves = {};
-            updateLegalMoves();
+        /** Creates a board at the starting position. */
+        Board() { updateLegalMoves(); }
+
+        /**
+         * Plays @p move, given in UCI notation.
+         *
+         * The move is not checked for legality.
+         *
+         * @returns false if playing the move leaves the position unchanged.
+         */
+        bool playMove(const UCIMove &move) {
+            return playMove(chess::uci::uciToMove(m_board, move));
         }
 
-        // explicit Board(const chess::Board &new_board) : chess::Board(new_board) {
-        // }
-
-        bool playMove(const chess::Move &move);
-        bool playMove(const UCIMove &move) { return playMove(chess::uci::uciToMove(*this, move)); }
+        /** Plays @p move. The same as playMove(const UCIMove &). */
         bool playMove(const Move &move) { return playMove(move.toChessLib()); }
+
+        /** Plays the move from @p from to @p to. The same as playMove(const UCIMove &). */
         bool playMove(const Square &from, const Square &to) { return playMove({from, to}); }
 
-        FEN fen() const { return getFen(); }
-        void setFen(const FEN &fen) { setFen(fen); }
+        /** The current position. */
+        [[nodiscard]] FEN fen() const { return {m_board.getFen()}; }
 
+        /**
+         * Replaces the position with @p fen and forgets the moves played so far.
+         *
+         * @returns false, leaving the position, its history and its legal moves unchanged, if the
+         *          chess library rejects @p fen.
+         */
+        bool setFen(const FEN &fen);
+
+        /** The squares the piece on @p square can move to; none if it can't move. */
         [[nodiscard]] std::unordered_set<Square> legalTargetsFrom(const Square &square) const;
-        PieceType pieceAt(const Square &square) const {
-            return pieceTypeFactory(std::string(at(square.toChessLib())));
+
+        /** The piece on @p square, or PieceType::None if it is empty. */
+        [[nodiscard]] PieceType pieceAt(const Square &square) const {
+            return pieceTypeFactory(std::string(m_board.at(square.toChessLib())));
         }
+
+        /** Whether the piece on @p square has a legal move. */
         [[nodiscard]] bool isEnabledSquare(const Square &square) const;
-        std::vector<PieceData> allPieces();
 
-        // New Functionality
-        std::stack<chess::Move> history() { return m_moveStack; }
+        /** Every piece on the board, with the square it stands on. */
+        [[nodiscard]] std::vector<PieceData> allPieces() const;
 
+        /** The moves played since the starting position or the last setFen(), latest on top. */
+        [[nodiscard]] const std::stack<chess::Move> &history() const { return m_moveStack; }
+
+        /**
+         * Takes back the last move played.
+         *
+         * @returns false if no move has been played or the position doesn't change.
+         */
         bool undoLastMove() {
             if (m_moveStack.empty()) {
                 return false;
@@ -54,13 +90,16 @@ namespace csrt::domain {
         }
 
     private:
+        /** Plays @p move and records it; false if the position doesn't change. */
+        bool playMove(const chess::Move &move);
+
         // Move history must be stored in chess lib format,
         // as the same Move object can only undo itself
         bool undoMove(const chess::Move &m);
         void updateLegalMoves();
 
+        chess::Board m_board;
         std::stack<chess::Move> m_moveStack{};
-        //std::unordered_map<FEN, std::vector<PieceData>> m_position_cache{};
         std::unordered_map<Square, std::unordered_set<Square>> m_legalMoves{};
     };
 } // namespace csrt::domain

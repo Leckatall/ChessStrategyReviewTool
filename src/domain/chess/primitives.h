@@ -9,17 +9,26 @@
 #include "chess.hpp"
 
 namespace csrt::domain {
+    /** The number of files (columns) on the board. */
+    inline constexpr int FILE_COUNT = 8;
+
+    /** The number of ranks (rows) on the board. */
+    inline constexpr int RANK_COUNT = 8;
+
+    /** The number of squares on the board, which is also the id of the null square. */
+    inline constexpr int SQUARE_COUNT = FILE_COUNT * RANK_COUNT;
+
     struct Square {
-        int mId = 64; // NULL SQUARE
+        int mId = SQUARE_COUNT; // NULL SQUARE
 
-        int rank() const { return (mId / 8) + 1; }
+        int rank() const { return (mId / FILE_COUNT) + 1; }
 
-        int file() const { return (mId % 8) + 1; }
+        int file() const { return (mId % FILE_COUNT) + 1; }
 
         Square() = default;
 
         Square(const int file, const int rank)
-            : mId(((rank - 1) * 8) + (file - 1)) {}
+            : mId(((rank - 1) * FILE_COUNT) + (file - 1)) {}
 
         Square(const chess::Square square) { mId = square.index(); }
 
