@@ -75,6 +75,7 @@ adr/*
 conventions/architecture-decision-records
 conventions/coding-style
 conventions/comments
+conventions/composing-widgets
 ```
 
 ```{toctree}
