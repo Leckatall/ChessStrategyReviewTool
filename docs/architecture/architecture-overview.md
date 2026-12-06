@@ -147,7 +147,7 @@ CSRT implements the hexagon as layers, each a static library.
 
 - [Layering design](layering-design.md): the detailed design of the layers that implement the hexagon.
 - [Composing widgets](../conventions/composing-widgets.md) describes how to give widgets clear roles, group them and connect them.
-- [Opening Explorer](opening-explorer.md): how move statistics for the current position travel from the Lichess opening explorer to the table, through the layers.
+- [Software design](../design/software-design.md) explains how individual parts of CSRT work or are intended to work, such as how the Opening Explorer gets its statistics.
 - [Architecture conformance roadmap](architecture-conformance-roadmap.md): a checklist that tracks the code's migration to the layered architecture.
 - The architecture decisions, starting with [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
 - Alistair Cockburn, "Hexagonal Architecture" (alistair.cockburn.us): the original description of ports and adapters.
@@ -156,6 +156,5 @@ CSRT implements the hexagon as layers, each a static library.
 :hidden:
 
 layering-design
-opening-explorer
 architecture-conformance-roadmap
 ```

@@ -49,6 +49,7 @@ Win rate and engine evaluation
 
 - [Architecture overview](architecture/architecture-overview.md): the broad shape of CSRT as a hexagonal (ports and adapters) architecture.
 - [Layering design](architecture/layering-design.md): how the code is divided into layers and where each kind of code belongs.
+- [Software design](design/software-design.md) explains how individual parts of CSRT work or are intended to work, with the code and tests behind them.
 - Architecture decisions: the decisions behind that design, recorded as ADRs, starting with [ADR-0001](adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
 
 ```{toctree}
@@ -56,6 +57,13 @@ Win rate and engine evaluation
 :hidden:
 
 Architecture <architecture/architecture-overview>
+```
+
+```{toctree}
+:maxdepth: 2
+:hidden:
+
+Software design <design/software-design>
 ```
 
 ```{toctree}
