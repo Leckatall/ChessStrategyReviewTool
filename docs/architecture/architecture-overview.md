@@ -7,6 +7,20 @@ This topic gives the broad shape of ChessStrategyReviewTool (CSRT): a hexagonal 
 
 :::
 
+## System overview
+
+```{image} architecture-overview/ArchitectureOverview.svg
+:alt: The player uses the desktop interface to reach the application core. The core applies chess and repertoire rules and calls data adapters through app-owned ports. The adapters connect to Lichess Opening Explorer and local files.
+:class: only-light
+```
+
+```{image} architecture-overview/ArchitectureOverview-dark.svg
+:alt: The player uses the desktop interface to reach the application core. The core applies chess and repertoire rules and calls data adapters through app-owned ports. The adapters connect to Lichess Opening Explorer and local files.
+:class: only-dark
+```
+
+The arrows show interactions at runtime. The desktop interface invokes use cases, and those use cases request opening statistics or storage through app-owned ports.
+
 ## Why a hexagonal architecture
 
 CSRT's core is chess and repertoire logic. Everything around it is a detail that may change: where move statistics come from, how repertoires are stored, which engine analyses a position, and how the whole thing is shown on screen. A hexagonal architecture keeps those details at the edge, so that:
@@ -17,44 +31,19 @@ CSRT's core is chess and repertoire logic. Everything around it is a detail that
 
 ## The hexagon
 
-```mermaid
-flowchart LR
-    subgraph driving["Driving side"]
-        ui["UI<br/>widgets, main window"]
-        presentation["Presentation<br/>view models, item models"]
-        tests_in["Tests"]
-    end
-
-    subgraph core["Core"]
-        app["Application<br/>use cases, session, ports"]
-        domain["Domain<br/>chess and repertoire rules"]
-    end
-
-    subgraph driven["Driven side"]
-        lichess["Lichess explorer client"]
-        storage["Repertoire storage"]
-        settings["Settings"]
-        engine["Chess engine (planned)"]
-        fakes["Test fakes"]
-    end
-
-    ui --> presentation
-    presentation -- "use-case ports" --> app
-    tests_in -- "driving ports" --> app
-    app --> domain
-    lichess -. "implements driven ports" .-> app
-    storage -.-> app
-    settings -.-> app
-    engine -.-> app
-    fakes -.-> app
+```{image} architecture-overview/ArchitectureLayers.svg
+:alt: Concentric layers place the chess domain at the center, the app layer around it, and adapters at the edge. UI depends on presentation. Presentation reaches the session only through use cases. Data adapters implement driven ports owned by the app.
+:class: only-light
 ```
 
-A solid arrow is a call through an interface that the core declares. A dashed arrow means the adapter implements an interface that the core declares. Every arrow points into the core: the core never names anything outside it.
+```{image} architecture-overview/ArchitectureLayers-dark.svg
+:alt: Concentric layers place the chess domain at the center, the app layer around it, and adapters at the edge. UI depends on presentation. Presentation reaches the session only through use cases. Data adapters implement driven ports owned by the app.
+:class: only-dark
+```
 
-- **Inside the hexagon** is the core: the domain and the application. It decides what CSRT does.
-- **Outside the hexagon** are the adapters. They connect the core to people, services and storage, and decide only *how* that connection works.
-- **On the left** are the driving adapters, which ask the core to do things.
-- **On the right** are the driven adapters, which the core asks for things.
+The arrows point inward along source-code dependencies. Presentation enters the app layer through use cases for commands, state reads and change subscriptions. The session stays inside the app layer and owns the working state. On the other side, data adapters depend on the app-owned ports they implement. [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) · [Layering design](layering-design.md#dependency-rules)
+
+[Structurizr DSL for both views](architecture-overview/workspace.dsl)
 
 ## The core
 

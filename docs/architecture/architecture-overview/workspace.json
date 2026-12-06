@@ -1,0 +1,620 @@
+{
+  "configuration": {},
+  "description": "The intended runtime structure and source-code dependencies of ChessStrategyReviewTool.",
+  "documentation": {},
+  "id": 0,
+  "model": {
+    "customElements": [
+      {
+        "description": "Chess and repertoire rules",
+        "id": "28",
+        "name": "Domain",
+        "properties": {
+          "structurizr.dsl.identifier": "chessRules"
+        },
+        "tags": "Element,Layer node,Core,Domain center"
+      },
+      {
+        "description": "Network and file I/O",
+        "id": "27",
+        "name": "Data adapters",
+        "properties": {
+          "structurizr.dsl.identifier": "data"
+        },
+        "relationships": [
+          {
+            "destinationId": "26",
+            "id": "34",
+            "sourceId": "27",
+            "tags": "Relationship,Source dependency"
+          }
+        ],
+        "tags": "Element,Layer node,Adapters,Data node"
+      },
+      {
+        "description": "Explorer, storage, settings",
+        "id": "26",
+        "name": "Driven ports",
+        "properties": {
+          "structurizr.dsl.identifier": "drivenPorts"
+        },
+        "tags": "Element,Layer node,Core,Driven port boundary"
+      },
+      {
+        "description": "Owns working state",
+        "id": "25",
+        "name": "Session",
+        "properties": {
+          "structurizr.dsl.identifier": "session"
+        },
+        "relationships": [
+          {
+            "destinationId": "28",
+            "id": "33",
+            "sourceId": "25",
+            "tags": "Relationship,Source dependency"
+          }
+        ],
+        "tags": "Element,Layer node,Core"
+      },
+      {
+        "description": "Commands, reads and notifications",
+        "id": "24",
+        "name": "Use cases",
+        "properties": {
+          "structurizr.dsl.identifier": "drivingPorts"
+        },
+        "relationships": [
+          {
+            "destinationId": "25",
+            "id": "31",
+            "sourceId": "24",
+            "tags": "Relationship,Source dependency"
+          },
+          {
+            "destinationId": "28",
+            "id": "32",
+            "sourceId": "24",
+            "tags": "Relationship,Source dependency"
+          }
+        ],
+        "tags": "Element,Layer node,Core,Use case boundary"
+      },
+      {
+        "description": "View and item models",
+        "id": "23",
+        "name": "Presentation",
+        "properties": {
+          "structurizr.dsl.identifier": "presentation"
+        },
+        "relationships": [
+          {
+            "destinationId": "24",
+            "id": "30",
+            "sourceId": "23",
+            "tags": "Relationship,Use-case access"
+          }
+        ],
+        "tags": "Element,Layer node,Interface,Presentation node"
+      },
+      {
+        "description": "Qt widgets",
+        "id": "22",
+        "name": "UI",
+        "properties": {
+          "structurizr.dsl.identifier": "widgets"
+        },
+        "relationships": [
+          {
+            "destinationId": "23",
+            "id": "29",
+            "sourceId": "22",
+            "tags": "Relationship,Source dependency"
+          }
+        ],
+        "tags": "Element,Layer node,Interface"
+      }
+    ],
+    "people": [
+      {
+        "description": "Studies openings and builds a repertoire.",
+        "id": "1",
+        "name": "Chess player",
+        "properties": {
+          "structurizr.dsl.identifier": "player"
+        },
+        "relationships": [
+          {
+            "description": "Explores and edits lines",
+            "destinationId": "6",
+            "id": "10",
+            "sourceId": "1",
+            "tags": "Relationship,Player interaction"
+          },
+          {
+            "description": "Explores and edits lines",
+            "destinationId": "5",
+            "id": "11",
+            "linkedRelationshipId": "10",
+            "sourceId": "1"
+          },
+          {
+            "description": "Explores and edits lines",
+            "destinationId": "4",
+            "id": "12",
+            "linkedRelationshipId": "10",
+            "sourceId": "1"
+          }
+        ],
+        "tags": "Element,Person"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "description": "Opening Explorer API",
+        "documentation": {},
+        "id": "2",
+        "name": "Lichess",
+        "properties": {
+          "structurizr.dsl.identifier": "lichess"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Saved repertoires and user settings.",
+        "documentation": {},
+        "id": "3",
+        "name": "Local filesystem",
+        "properties": {
+          "structurizr.dsl.identifier": "files"
+        },
+        "tags": "Element,Software System,Local storage"
+      },
+      {
+        "containers": [
+          {
+            "components": [
+              {
+                "description": "Board, opening statistics and repertoire editor.",
+                "documentation": {},
+                "id": "6",
+                "name": "Desktop interface",
+                "properties": {
+                  "structurizr.dsl.identifier": "interface"
+                },
+                "relationships": [
+                  {
+                    "description": "Invokes use cases",
+                    "destinationId": "8",
+                    "id": "13",
+                    "sourceId": "6",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component,Interface",
+                "technology": "Qt Widgets and presentation models"
+              },
+              {
+                "description": "Handle network and file operations.",
+                "documentation": {},
+                "id": "7",
+                "name": "Data adapters",
+                "properties": {
+                  "structurizr.dsl.identifier": "adapters"
+                },
+                "relationships": [
+                  {
+                    "description": "Fetch stats",
+                    "destinationId": "2",
+                    "id": "16",
+                    "sourceId": "7",
+                    "tags": "Relationship,External call",
+                    "technology": "HTTPS"
+                  },
+                  {
+                    "description": "Read and write",
+                    "destinationId": "3",
+                    "id": "19",
+                    "sourceId": "7",
+                    "tags": "Relationship,External call"
+                  }
+                ],
+                "tags": "Element,Component,Adapters",
+                "technology": "C++ and Qt"
+              },
+              {
+                "description": "Run workflows and own the working state.",
+                "documentation": {},
+                "group": "Application core",
+                "id": "8",
+                "name": "Use cases and session",
+                "properties": {
+                  "structurizr.dsl.identifier": "useCases"
+                },
+                "relationships": [
+                  {
+                    "description": "Uses rules",
+                    "destinationId": "9",
+                    "id": "14",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Uses app ports",
+                    "destinationId": "7",
+                    "id": "15",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component,Core",
+                "technology": "C++ and Qt Core"
+              },
+              {
+                "description": "Rules for positions, moves and repertoire lines.",
+                "documentation": {},
+                "group": "Application core",
+                "id": "9",
+                "name": "Chess domain",
+                "properties": {
+                  "structurizr.dsl.identifier": "domain"
+                },
+                "tags": "Element,Component,Core",
+                "technology": "C++"
+              }
+            ],
+            "description": "Runs the chess study interface and application logic.",
+            "documentation": {},
+            "id": "5",
+            "name": "CSRT desktop app",
+            "properties": {
+              "structurizr.dsl.identifier": "desktop"
+            },
+            "relationships": [
+              {
+                "description": "Fetch stats",
+                "destinationId": "2",
+                "id": "17",
+                "linkedRelationshipId": "16",
+                "sourceId": "5",
+                "technology": "HTTPS"
+              },
+              {
+                "description": "Read and write",
+                "destinationId": "3",
+                "id": "20",
+                "linkedRelationshipId": "19",
+                "sourceId": "5"
+              }
+            ],
+            "tags": "Element,Container",
+            "technology": "C++ and Qt"
+          }
+        ],
+        "description": "A desktop tool for studying chess openings and maintaining repertoires.",
+        "documentation": {},
+        "id": "4",
+        "name": "ChessStrategyReviewTool",
+        "properties": {
+          "structurizr.dsl.identifier": "csrt"
+        },
+        "relationships": [
+          {
+            "description": "Fetch stats",
+            "destinationId": "2",
+            "id": "18",
+            "linkedRelationshipId": "16",
+            "sourceId": "4",
+            "technology": "HTTPS"
+          },
+          {
+            "description": "Read and write",
+            "destinationId": "3",
+            "id": "21",
+            "linkedRelationshipId": "19",
+            "sourceId": "4"
+          }
+        ],
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "CSRT architecture overview",
+  "properties": {
+    "structurizr.inspection.error": "27",
+    "structurizr.dsl": "d29ya3NwYWNlICJDU1JUIGFyY2hpdGVjdHVyZSBvdmVydmlldyIgIlRoZSBpbnRlbmRlZCBydW50aW1lIHN0cnVjdHVyZSBhbmQgc291cmNlLWNvZGUgZGVwZW5kZW5jaWVzIG9mIENoZXNzU3RyYXRlZ3lSZXZpZXdUb29sLiIgew0KICAgIG1vZGVsIHsNCiAgICAgICAgcGxheWVyID0gcGVyc29uICJDaGVzcyBwbGF5ZXIiICJTdHVkaWVzIG9wZW5pbmdzIGFuZCBidWlsZHMgYSByZXBlcnRvaXJlLiINCiAgICAgICAgbGljaGVzcyA9IHNvZnR3YXJlU3lzdGVtICJMaWNoZXNzIiAiT3BlbmluZyBFeHBsb3JlciBBUEkiIHsNCiAgICAgICAgICAgIHRhZ3MgIkV4dGVybmFsIg0KICAgICAgICB9DQogICAgICAgIGZpbGVzID0gc29mdHdhcmVTeXN0ZW0gIkxvY2FsIGZpbGVzeXN0ZW0iICJTYXZlZCByZXBlcnRvaXJlcyBhbmQgdXNlciBzZXR0aW5ncy4iIHsNCiAgICAgICAgICAgIHRhZ3MgIkxvY2FsIHN0b3JhZ2UiDQogICAgICAgIH0NCg0KICAgICAgICBjc3J0ID0gc29mdHdhcmVTeXN0ZW0gIkNoZXNzU3RyYXRlZ3lSZXZpZXdUb29sIiAiQSBkZXNrdG9wIHRvb2wgZm9yIHN0dWR5aW5nIGNoZXNzIG9wZW5pbmdzIGFuZCBtYWludGFpbmluZyByZXBlcnRvaXJlcy4iIHsNCiAgICAgICAgICAgIGRlc2t0b3AgPSBjb250YWluZXIgIkNTUlQgZGVza3RvcCBhcHAiICJSdW5zIHRoZSBjaGVzcyBzdHVkeSBpbnRlcmZhY2UgYW5kIGFwcGxpY2F0aW9uIGxvZ2ljLiIgIkMrKyBhbmQgUXQiIHsNCiAgICAgICAgICAgICAgICBpbnRlcmZhY2UgPSBjb21wb25lbnQgIkRlc2t0b3AgaW50ZXJmYWNlIiAiQm9hcmQsIG9wZW5pbmcgc3RhdGlzdGljcyBhbmQgcmVwZXJ0b2lyZSBlZGl0b3IuIiAiUXQgV2lkZ2V0cyBhbmQgcHJlc2VudGF0aW9uIG1vZGVscyIgIkludGVyZmFjZSINCiAgICAgICAgICAgICAgICBhZGFwdGVycyA9IGNvbXBvbmVudCAiRGF0YSBhZGFwdGVycyIgIkhhbmRsZSBuZXR3b3JrIGFuZCBmaWxlIG9wZXJhdGlvbnMuIiAiQysrIGFuZCBRdCIgIkFkYXB0ZXJzIg0KDQogICAgICAgICAgICAgICAgZ3JvdXAgIkFwcGxpY2F0aW9uIGNvcmUiIHsNCiAgICAgICAgICAgICAgICAgICAgdXNlQ2FzZXMgPSBjb21wb25lbnQgIlVzZSBjYXNlcyBhbmQgc2Vzc2lvbiIgIlJ1biB3b3JrZmxvd3MgYW5kIG93biB0aGUgd29ya2luZyBzdGF0ZS4iICJDKysgYW5kIFF0IENvcmUiICJDb3JlIg0KICAgICAgICAgICAgICAgICAgICBkb21haW4gPSBjb21wb25lbnQgIkNoZXNzIGRvbWFpbiIgIlJ1bGVzIGZvciBwb3NpdGlvbnMsIG1vdmVzIGFuZCByZXBlcnRvaXJlIGxpbmVzLiIgIkMrKyIgIkNvcmUiDQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQoNCiAgICAgICAgcGxheWVyIC0+IGludGVyZmFjZSAiRXhwbG9yZXMgYW5kIGVkaXRzIGxpbmVzIiAiIiAiUGxheWVyIGludGVyYWN0aW9uIg0KICAgICAgICBpbnRlcmZhY2UgLT4gdXNlQ2FzZXMgIkludm9rZXMgdXNlIGNhc2VzIg0KICAgICAgICB1c2VDYXNlcyAtPiBkb21haW4gIlVzZXMgcnVsZXMiDQogICAgICAgIHVzZUNhc2VzIC0+IGFkYXB0ZXJzICJVc2VzIGFwcCBwb3J0cyINCiAgICAgICAgYWRhcHRlcnMgLT4gbGljaGVzcyAiRmV0Y2ggc3RhdHMiICJIVFRQUyIgIkV4dGVybmFsIGNhbGwiDQogICAgICAgIGFkYXB0ZXJzIC0+IGZpbGVzICJSZWFkIGFuZCB3cml0ZSIgIiIgIkV4dGVybmFsIGNhbGwiDQoNCiAgICAgICAgd2lkZ2V0cyA9IGVsZW1lbnQgIlVJIiAiIiAiUXQgd2lkZ2V0cyIgIkxheWVyIG5vZGUsSW50ZXJmYWNlIg0KICAgICAgICBwcmVzZW50YXRpb24gPSBlbGVtZW50ICJQcmVzZW50YXRpb24iICIiICJWaWV3IGFuZCBpdGVtIG1vZGVscyIgIkxheWVyIG5vZGUsSW50ZXJmYWNlLFByZXNlbnRhdGlvbiBub2RlIg0KICAgICAgICBkcml2aW5nUG9ydHMgPSBlbGVtZW50ICJVc2UgY2FzZXMiICIiICJDb21tYW5kcywgcmVhZHMgYW5kIG5vdGlmaWNhdGlvbnMiICJMYXllciBub2RlLENvcmUsVXNlIGNhc2UgYm91bmRhcnkiDQogICAgICAgIHNlc3Npb24gPSBlbGVtZW50ICJTZXNzaW9uIiAiIiAiT3ducyB3b3JraW5nIHN0YXRlIiAiTGF5ZXIgbm9kZSxDb3JlIg0KICAgICAgICBkcml2ZW5Qb3J0cyA9IGVsZW1lbnQgIkRyaXZlbiBwb3J0cyIgIiIgIkV4cGxvcmVyLCBzdG9yYWdlLCBzZXR0aW5ncyIgIkxheWVyIG5vZGUsQ29yZSxEcml2ZW4gcG9ydCBib3VuZGFyeSINCiAgICAgICAgZGF0YSA9IGVsZW1lbnQgIkRhdGEgYWRhcHRlcnMiICIiICJOZXR3b3JrIGFuZCBmaWxlIEkvTyIgIkxheWVyIG5vZGUsQWRhcHRlcnMsRGF0YSBub2RlIg0KICAgICAgICBjaGVzc1J1bGVzID0gZWxlbWVudCAiRG9tYWluIiAiIiAiQ2hlc3MgYW5kIHJlcGVydG9pcmUgcnVsZXMiICJMYXllciBub2RlLENvcmUsRG9tYWluIGNlbnRlciINCg0KICAgICAgICB3aWRnZXRzIC0+IHByZXNlbnRhdGlvbiAiIiAiIiAiU291cmNlIGRlcGVuZGVuY3kiDQogICAgICAgIHByZXNlbnRhdGlvbiAtPiBkcml2aW5nUG9ydHMgIiIgIiIgIlVzZS1jYXNlIGFjY2VzcyINCiAgICAgICAgZHJpdmluZ1BvcnRzIC0+IHNlc3Npb24gIiIgIiIgIlNvdXJjZSBkZXBlbmRlbmN5Ig0KICAgICAgICBkcml2aW5nUG9ydHMgLT4gY2hlc3NSdWxlcyAiIiAiIiAiU291cmNlIGRlcGVuZGVuY3kiDQogICAgICAgIHNlc3Npb24gLT4gY2hlc3NSdWxlcyAiIiAiIiAiU291cmNlIGRlcGVuZGVuY3kiDQogICAgICAgIGRhdGEgLT4gZHJpdmVuUG9ydHMgIiIgIiIgIlNvdXJjZSBkZXBlbmRlbmN5Ig0KICAgIH0NCg0KICAgIHZpZXdzIHsNCiAgICAgICAgY29tcG9uZW50IGRlc2t0b3AgIkFyY2hpdGVjdHVyZU92ZXJ2aWV3IiAiVGhlIGRlc2t0b3AgYXBwbGljYXRpb24ncyBjb21wb25lbnRzIGFuZCB0aGVpciBydW50aW1lIGNvbGxhYm9yYXRvcnMuIiB7DQogICAgICAgICAgICBpbmNsdWRlIHBsYXllciBpbnRlcmZhY2UgdXNlQ2FzZXMgZG9tYWluIGFkYXB0ZXJzIGxpY2hlc3MgZmlsZXMNCiAgICAgICAgICAgIHRpdGxlICJDU1JUIGRlc2t0b3AgYXJjaGl0ZWN0dXJlIg0KICAgICAgICAgICAgcHJvcGVydGllcyB7DQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLnRpdGxlIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmRlc2NyaXB0aW9uIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiDQogICAgICAgICAgICB9DQogICAgICAgIH0NCg0KICAgICAgICBjdXN0b20gIkFyY2hpdGVjdHVyZUxheWVycyIgew0KICAgICAgICAgICAgaW5jbHVkZSB3aWRnZXRzIHByZXNlbnRhdGlvbiBkcml2aW5nUG9ydHMgc2Vzc2lvbiBkcml2ZW5Qb3J0cyBkYXRhIGNoZXNzUnVsZXMNCiAgICAgICAgICAgIHRpdGxlICJDU1JUIHBvcnRzIGFuZCBhZGFwdGVycyINCiAgICAgICAgICAgIGRlc2NyaXB0aW9uICJTb3VyY2UtY29kZSBkZXBlbmRlbmNpZXMgYWNyb3NzIHRoZSBhcHBsaWNhdGlvbiBib3VuZGFyeS4iDQogICAgICAgICAgICBwcm9wZXJ0aWVzIHsNCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIudGl0bGUiICJmYWxzZSINCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuZGVzY3JpcHRpb24iICJmYWxzZSINCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIubWV0YWRhdGEiICJmYWxzZSINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KDQogICAgICAgIHN0eWxlcyB7DQogICAgICAgICAgICBlbGVtZW50ICJFbGVtZW50IiB7DQogICAgICAgICAgICAgICAgc2hhcGUgUm91bmRlZEJveA0KICAgICAgICAgICAgICAgIHdpZHRoIDMyMA0KICAgICAgICAgICAgICAgIGhlaWdodCAxNzANCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyNA0KICAgICAgICAgICAgICAgIG1ldGFkYXRhIGZhbHNlDQogICAgICAgICAgICAgICAgc3Ryb2tlV2lkdGggMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7DQogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uDQogICAgICAgICAgICAgICAgd2lkdGggMjIwDQogICAgICAgICAgICAgICAgaGVpZ2h0IDE4MA0KICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uIGZhbHNlDQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZWFmMGY3DQogICAgICAgICAgICAgICAgc3Ryb2tlICM3MjkwYWUNCiAgICAgICAgICAgICAgICBjb2xvciAjMTczNDRlDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJJbnRlcmZhY2UiIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlN2YwZmMNCiAgICAgICAgICAgICAgICBzdHJva2UgIzUyN2RiMw0KICAgICAgICAgICAgICAgIGNvbG9yICMxNDMzNTUNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkNvcmUiIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlNWY0ZWYNCiAgICAgICAgICAgICAgICBzdHJva2UgIzQ4ODQ3Mg0KICAgICAgICAgICAgICAgIGNvbG9yICMxNDNlMzINCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkFkYXB0ZXJzIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZmJlZmRjDQogICAgICAgICAgICAgICAgc3Ryb2tlICNhOTc5NDENCiAgICAgICAgICAgICAgICBjb2xvciAjNTEzNDFiDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2YwZjJmNg0KICAgICAgICAgICAgICAgIHN0cm9rZSAjN2M4Nzk3DQogICAgICAgICAgICAgICAgY29sb3IgIzI1MzI0NA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiTG9jYWwgc3RvcmFnZSIgew0KICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyDQogICAgICAgICAgICAgICAgaGVpZ2h0IDE4OA0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2YwZjJmNg0KICAgICAgICAgICAgICAgIHN0cm9rZSAjN2M4Nzk3DQogICAgICAgICAgICAgICAgY29sb3IgIzI1MzI0NA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiQm91bmRhcnkiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjNDE1NTZkDQogICAgICAgICAgICAgICAgc3Ryb2tlICM4NDk2YWENCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyNQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiQm91bmRhcnk6U29mdHdhcmVTeXN0ZW0iIHsNCiAgICAgICAgICAgICAgICBzdHJva2UgI2E5YjVjMw0KICAgICAgICAgICAgICAgIGZvbnRTaXplIDIwDQogICAgICAgICAgICAgICAgYm9yZGVyIERhc2hlZA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiR3JvdXAiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjMjg1ZTUxDQogICAgICAgICAgICAgICAgc3Ryb2tlICM1ODk3ODYNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiTGF5ZXIgbm9kZSIgew0KICAgICAgICAgICAgICAgIHdpZHRoIDE5NA0KICAgICAgICAgICAgICAgIGhlaWdodCAxMzQNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiUHJlc2VudGF0aW9uIG5vZGUiIHsNCiAgICAgICAgICAgICAgICB3aWR0aCAyNDQNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkRyaXZlbiBwb3J0IGJvdW5kYXJ5IiB7DQogICAgICAgICAgICAgICAgd2lkdGggMjI3DQogICAgICAgICAgICAgICAgaGVpZ2h0IDE0OA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YSBub2RlIiB7DQogICAgICAgICAgICAgICAgd2lkdGggMjE0DQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJVc2UgY2FzZSBib3VuZGFyeSIgew0KICAgICAgICAgICAgICAgIHdpZHRoIDIwMA0KICAgICAgICAgICAgICAgIGhlaWdodCAxNDgNCiAgICAgICAgICAgICAgICBzdHJva2UgIzI4NzhhNQ0KICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDMNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkRvbWFpbiBjZW50ZXIiIHsNCiAgICAgICAgICAgICAgICBzaGFwZSBFbGxpcHNlDQogICAgICAgICAgICAgICAgd2lkdGggMzAwDQogICAgICAgICAgICAgICAgaGVpZ2h0IDIwNg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjMzA0NzVmDQogICAgICAgICAgICAgICAgc3R5bGUgU29saWQNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMg0KICAgICAgICAgICAgICAgIHdpZHRoIDEyOA0KICAgICAgICAgICAgICAgIHRoaWNrbmVzcyAzDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlBsYXllciBpbnRlcmFjdGlvbiIgew0KICAgICAgICAgICAgICAgIHBvc2l0aW9uIDcyDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIkV4dGVybmFsIGNhbGwiIHsNCiAgICAgICAgICAgICAgICBwb3NpdGlvbiAzNg0KICAgICAgICAgICAgICAgIHdpZHRoIDIyMA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJTb3VyY2UgZGVwZW5kZW5jeSIgew0KICAgICAgICAgICAgICAgIHRoaWNrbmVzcyAyDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlVzZS1jYXNlIGFjY2VzcyIgew0KICAgICAgICAgICAgICAgIGNvbG9yICMyODc4YTUNCiAgICAgICAgICAgICAgICB0aGlja25lc3MgNA0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgfQ0KfQ==",
+    "structurizr.inspection.info": "0",
+    "structurizr.inspection.ignore": "0",
+    "structurizr.inspection.warning": "0"
+  },
+  "views": {
+    "componentViews": [
+      {
+        "containerId": "5",
+        "description": "The desktop application's components and their runtime collaborators.",
+        "elements": [
+          {
+            "id": "1",
+            "x": 175,
+            "y": 42
+          },
+          {
+            "id": "2",
+            "x": 675,
+            "y": 48
+          },
+          {
+            "id": "3",
+            "x": 1065,
+            "y": 48
+          },
+          {
+            "id": "6",
+            "x": 125,
+            "y": 440
+          },
+          {
+            "id": "7",
+            "x": 1065,
+            "y": 440
+          },
+          {
+            "id": "8",
+            "x": 595,
+            "y": 440
+          },
+          {
+            "id": "9",
+            "x": 595,
+            "y": 690
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "ArchitectureOverview",
+        "name": "Component View: ChessStrategyReviewTool - CSRT desktop app",
+        "order": 1,
+        "properties": {
+          "structurizr.title": "false",
+          "structurizr.description": "false",
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "10"
+          },
+          {
+            "id": "13"
+          },
+          {
+            "id": "14"
+          },
+          {
+            "id": "15"
+          },
+          {
+            "id": "16"
+          },
+          {
+            "id": "19"
+          }
+        ],
+        "title": "CSRT desktop architecture",
+        "dimensions": {
+          "width": 1510,
+          "height": 1240
+        }
+      }
+    ],
+    "configuration": {
+      "styles": {
+        "elements": [
+          {
+            "background": "#fbefdc",
+            "color": "#51341b",
+            "stroke": "#a97941",
+            "tag": "Adapters"
+          },
+          {
+            "color": "#41556d",
+            "fontSize": 25,
+            "stroke": "#8496aa",
+            "tag": "Boundary"
+          },
+          {
+            "border": "Dashed",
+            "fontSize": 20,
+            "stroke": "#a9b5c3",
+            "tag": "Boundary:SoftwareSystem"
+          },
+          {
+            "background": "#e5f4ef",
+            "color": "#143e32",
+            "stroke": "#488472",
+            "tag": "Core"
+          },
+          {
+            "tag": "Data node",
+            "width": 214
+          },
+          {
+            "height": 206,
+            "shape": "Ellipse",
+            "tag": "Domain center",
+            "width": 300
+          },
+          {
+            "height": 148,
+            "tag": "Driven port boundary",
+            "width": 227
+          },
+          {
+            "fontSize": 24,
+            "height": 170,
+            "metadata": false,
+            "shape": "RoundedBox",
+            "strokeWidth": 2,
+            "tag": "Element",
+            "width": 320
+          },
+          {
+            "background": "#f0f2f6",
+            "color": "#253244",
+            "stroke": "#7c8797",
+            "tag": "External"
+          },
+          {
+            "color": "#285e51",
+            "fontSize": 22,
+            "stroke": "#589786",
+            "tag": "Group"
+          },
+          {
+            "background": "#e7f0fc",
+            "color": "#143355",
+            "stroke": "#527db3",
+            "tag": "Interface"
+          },
+          {
+            "fontSize": 22,
+            "height": 134,
+            "tag": "Layer node",
+            "width": 194
+          },
+          {
+            "background": "#f0f2f6",
+            "color": "#253244",
+            "height": 188,
+            "shape": "Cylinder",
+            "stroke": "#7c8797",
+            "tag": "Local storage"
+          },
+          {
+            "background": "#eaf0f7",
+            "color": "#17344e",
+            "description": false,
+            "height": 180,
+            "shape": "Person",
+            "stroke": "#7290ae",
+            "tag": "Person",
+            "width": 220
+          },
+          {
+            "tag": "Presentation node",
+            "width": 244
+          },
+          {
+            "height": 148,
+            "stroke": "#2878a5",
+            "strokeWidth": 3,
+            "tag": "Use case boundary",
+            "width": 200
+          }
+        ],
+        "relationships": [
+          {
+            "position": 36,
+            "tag": "External call",
+            "width": 220
+          },
+          {
+            "position": 72,
+            "tag": "Player interaction"
+          },
+          {
+            "color": "#30475f",
+            "fontSize": 22,
+            "style": "Solid",
+            "tag": "Relationship",
+            "thickness": 3,
+            "width": 128
+          },
+          {
+            "tag": "Source dependency",
+            "thickness": 2
+          },
+          {
+            "color": "#2878a5",
+            "tag": "Use-case access",
+            "thickness": 4
+          }
+        ]
+      },
+      "terminology": {}
+    },
+    "customViews": [
+      {
+        "description": "Source-code dependencies across the application boundary.",
+        "elements": [
+          {
+            "id": "22",
+            "x": 183,
+            "y": 507
+          },
+          {
+            "id": "23",
+            "x": 100,
+            "y": 348
+          },
+          {
+            "id": "24",
+            "x": 400,
+            "y": 340
+          },
+          {
+            "id": "25",
+            "x": 693,
+            "y": 553
+          },
+          {
+            "id": "26",
+            "x": 963,
+            "y": 341
+          },
+          {
+            "id": "27",
+            "x": 1305,
+            "y": 348
+          },
+          {
+            "id": "28",
+            "x": 640,
+            "y": 312
+          }
+        ],
+        "key": "ArchitectureLayers",
+        "name": "Custom View: CSRT ports and adapters",
+        "order": 2,
+        "properties": {
+          "structurizr.title": "false",
+          "structurizr.description": "false",
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "29"
+          },
+          {
+            "id": "30"
+          },
+          {
+            "id": "31"
+          },
+          {
+            "id": "32"
+          },
+          {
+            "id": "33"
+          },
+          {
+            "id": "34"
+          }
+        ],
+        "title": "CSRT ports and adapters",
+        "dimensions": {
+          "width": 1580,
+          "height": 830
+        }
+      }
+    ]
+  }
+}
