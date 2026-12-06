@@ -9,6 +9,8 @@ add_library(csrt_app STATIC
     # Use cases
     usecases/explore_position.cpp
     usecases/explore_position.h
+    usecases/play_on_board.cpp
+    usecases/play_on_board.h
 )
 
 target_link_libraries(csrt_app PUBLIC

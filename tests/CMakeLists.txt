@@ -39,6 +39,10 @@ create_test(test_board
     SOURCES unit/domain/test_board.cpp unit/domain/test_board.h
     LIBS csrt_domain
 )
+create_test(test_play_on_board
+    SOURCES unit/app/test_play_on_board.cpp unit/app/test_play_on_board.h
+    LIBS csrt_app
+)
 # DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer
 # class (ADR-0001 debt).
 # The test builds a RepertoirePersistence for the view model, so it names data types directly.

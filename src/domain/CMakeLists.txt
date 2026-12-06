@@ -21,6 +21,7 @@ add_library(csrt_domain STATIC
 
     # Chess
     chess/primitives.h
+    chess/arrow.h
     chess/piece.cpp
     chess/piece.h
     chess/board.cpp
