@@ -1,15 +1,51 @@
-"""Add layer and port annotations to a native Structurizr SVG.
+"""Add layer and port annotations and write light and dark SVGs.
 
-Export workspace.json to SVG with Structurizr, then run:
+Export workspace.json to SVG with Structurizr in light mode, then run:
     python annotate-svg.py OpeningExplorer.svg opening-explorer-request-flow.svg
+The dark SVG is written next to the light SVG with a -dark suffix.
 """
 
 import argparse
+import re
+from pathlib import Path
 from xml.etree import ElementTree as ET
 
 
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
+
+DARK_COLORS = {
+    # Breeze's dark page background and the matching arrow label backings.
+    "#ffffff": "#111217",
+    # Presentation nodes and frame.
+    "#e7f0fc": "#203650",
+    "#527db3": "#719ed0",
+    "#143355": "#dfedff",
+    "#9cb5d4": "#667f9e",
+    # App nodes, frame and port.
+    "#e5f4ef": "#193b36",
+    "#488472": "#68a695",
+    "#143e32": "#e0f2ed",
+    "#91b4a7": "#608c80",
+    "#eff8f4": "#1b2e2d",
+    "#355e52": "#a8d2c6",
+    # Data node and frame.
+    "#fbefdc": "#3c3022",
+    "#a97941": "#c59b61",
+    "#51341b": "#f6e7cc",
+    "#c9af8c": "#9b805e",
+    # Calls and notifications, including arrowheads.
+    "#294e6d": "#aed2f2",
+    "#596879": "#b2c3d9",
+}
+COLOR = re.compile(r"#[0-9a-f]{6}\b|rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)", re.I)
+
+
+def dark_color(match):
+    light_color = match[0].lower()
+    if match.group(1) is not None:
+        light_color = "#{:02x}{:02x}{:02x}".format(*map(int, match.groups()))
+    return DARK_COLORS.get(light_color, match[0])
 
 
 def add(parent, tag, text=None, **attributes):
@@ -86,10 +122,18 @@ def annotate(source, destination):
     root.insert(0, title)
     diagram.write(destination, encoding="utf-8", xml_declaration=True)
 
+    # Structurizr also sets inline colors, which take precedence over presentation attributes.
+    for element in root.iter():
+        for attribute in ("fill", "stroke", "color", "style"):
+            if attribute in element.attrib:
+                element.set(attribute, COLOR.sub(dark_color, element.attrib[attribute]))
+    dark_destination = destination.with_stem(f"{destination.stem}-dark")
+    diagram.write(dark_destination, encoding="utf-8", xml_declaration=True)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source")
-    parser.add_argument("destination")
+    parser.add_argument("destination", type=Path)
     arguments = parser.parse_args()
     annotate(arguments.source, arguments.destination)

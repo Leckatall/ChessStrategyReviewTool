@@ -15,7 +15,15 @@ When `Session` emits `positionChanged`, `ExplorerViewModel` reads the current FE
 
 Follow the numbered arrows for a successful lookup. Solid arrows are calls and dashed arrows are notifications. Steps 3 and 4 cross the App–Data boundary through the same `OpeningExplorer` port.
 
-![The app session notifies the presentation view model, which requests stats from the app use case. The lookup and result cross the OpeningExplorer port between App and Data. The use case forwards the matching result, and the view model updates the table.](opening-explorer/opening-explorer-request-flow.svg)
+```{image} opening-explorer/opening-explorer-request-flow.svg
+:alt: The app session notifies the presentation view model, which requests stats from the app use case. The lookup and result cross the OpeningExplorer port between App and Data. The use case forwards the matching result, and the view model updates the table.
+:class: only-light
+```
+
+```{image} opening-explorer/opening-explorer-request-flow-dark.svg
+:alt: The app session notifies the presentation view model, which requests stats from the app use case. The lookup and result cross the OpeningExplorer port between App and Data. The use case forwards the matching result, and the view model updates the table.
+:class: only-dark
+```
 
 `ExplorePosition` records the FEN before calling `OpeningExplorer::explore(fen)` so it can handle a reply during the call. It forwards a result or error only if the reply matches the most recently requested FEN.
 
