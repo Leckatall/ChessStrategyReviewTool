@@ -4,9 +4,8 @@ These conventions describe the target design for the UI layer. The examples use 
 class names where they help show the responsibilities. Some existing widgets still need to
 be split or renamed to follow the design.
 
-Writing new code in `src/ui/components/` and `src/ui/compound_widgets/` is deprecated. Put it
-in a folder for its feature, such as `src/ui/board/`, or in `src/ui/common/` if several
-features share it.
+Put new code in a folder for its feature, such as `src/ui/board/`, or in
+`src/ui/common/` if several features share it.
 
 ## One widget, one role
 
@@ -27,7 +26,7 @@ model.
 
 A **component** is a plain `QWidget` subclass whose role is to host child widgets. Group
 children into a component when they form a unit that the parent lays out as a whole.
-`MainWindow` can place the board, explorer and repertoire areas without needing to know
+`MainWindow` places the board and explorer side by side without needing to know
 the layout inside each one.
 
 Use the `Component` suffix for that kind of host, as `BoardComponent` does. A subclass of

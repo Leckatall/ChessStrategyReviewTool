@@ -8,17 +8,6 @@ add_library(csrt_data STATIC
     explorer/lichess_request_builder.cpp
     explorer/lichess_request_builder.h
 
-    # Persistence
-    persistence/qjson_parser.cpp
-    persistence/qjson_parser.h
-    # DEPRECATED: RepertoireService is a use case and belongs in app (ADR-0001 debt).
-    persistence/repertoire_service.cpp
-    persistence/repertoire_service.h
-    persistence/repertoire_persistence.cpp
-    persistence/repertoire_persistence.h
-    persistence/qt_serialization.cpp
-    persistence/qt_serialization.h
-
     # Utils
     utils/env_loader.h
 )

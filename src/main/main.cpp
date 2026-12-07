@@ -7,7 +7,6 @@
 #include "composition_root.h"
 
 int main(int argc, char *argv[]) {
-    csrt::root::registerMetatypes();
     QApplication app(argc, argv);
 
     csrt::root::CompositionRoot root;

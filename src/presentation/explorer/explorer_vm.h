@@ -7,8 +7,8 @@
 #include <QObject>
 #include <QString>
 
+#include "explorer/position_moves.h"
 #include "explorer_table_model.h"
-#include "types/position/position_moves.h"
 #include "usecases/explore_position.h"
 
 namespace csrt::presentation {

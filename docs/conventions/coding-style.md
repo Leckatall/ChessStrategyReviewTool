@@ -13,7 +13,7 @@ Qt-specific linting is a separate tool, clazy, and is not part of this conventio
 
 | Kind | Rule | Example |
 |---|---|---|
-| Types (class, struct, enum, alias) | `UpperCamel` | `PositionGraph` |
+| Types (class, struct, enum, alias) | `UpperCamel` | `PositionKey` |
 | Functions, methods, signals, slots | `lowerCamel` | `playMove` |
 | Locals, parameters, local `const` | `lowerCamel` | `prevState` |
 | Private and protected members | `m_lowerCamel` | `m_moveStack` |
@@ -29,7 +29,7 @@ Three rules depart from Qt Creator on purpose:
 - **Namespaces are `lower_case`.** These are the existing layer namespaces (`csrt::domain`, `csrt::presentation`).
 - **File names are `snake_case`**, with the words separated, rather than Qt Creator's run-together lowercase. They are easier to read, and Google's C++ style guide allows them.
 
-Std-style variable templates ending in `_v` (`is_qt_serializable_v`) are exempt from the constant rule. They follow the standard library's naming, and clang-tidy's automatic rename misses their uses in template arguments and macros, so renaming one breaks the build.
+Std-style variable templates ending in `_v` are exempt from the constant rule. They follow the standard library's naming, and clang-tidy's automatic rename misses their uses in template arguments and macros.
 
 Scope is not shown by case: a member and a local are both `lowerCamel` apart from the `m_` prefix. Turn on semantic highlighting in the editor to tell fields and locals apart.
 
@@ -55,13 +55,14 @@ clang-tidy cannot check these, so they rest on review:
 - When the arguments of a call or the parameters of a declaration don't fit on one line, each goes on its own line:
 
 ```cpp
-RepertoireViewModel::RepertoireViewModel(
-    domain::RepertoireData &repertoire,
-    application::Session &session,
-    QObject *parent)
-    : QObject(parent),
-      m_repertoire(repertoire),
-      m_session(session) {
+MainWindow::MainWindow(
+    presentation::BoardViewModel *boardVM,
+    presentation::ExplorerViewModel *explorerVM,
+    QWidget *parent)
+    : QMainWindow(parent),
+      m_container(new QFrame(this)),
+      m_boardComponent(new BoardComponent(boardVM, m_container)),
+      m_explorerComponent(new ExplorerComponent(explorerVM, m_container)) {
 ```
 
 ## Function complexity

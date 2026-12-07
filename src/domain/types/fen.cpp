@@ -62,9 +62,4 @@ namespace csrt::domain {
     int FEN::fullmoveNumber() const {
         return std::stoi(components()[5]);
     }
-
-    std::string FEN::aggregatedKey() const {
-        auto parts = components();
-        return parts[0] + " " + parts[1] + " " + parts[2] + " " + parts[3];
-    }
 } // namespace csrt::domain

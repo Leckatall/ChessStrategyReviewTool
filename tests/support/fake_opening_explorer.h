@@ -9,8 +9,8 @@
 #include <vector>
 #include <QString>
 
+#include "explorer/position_moves.h"
 #include "ports/opening_explorer.h"
-#include "types/position/position_moves.h"
 
 namespace csrt::test {
     /**

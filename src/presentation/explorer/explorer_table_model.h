@@ -7,7 +7,7 @@
 #define CHESSREPO_EXPLORER_TABLE_MODEL_H
 #include <QAbstractTableModel>
 
-#include "types/position/position_moves.h"
+#include "explorer/position_moves.h"
 
 namespace csrt::presentation {
     /**

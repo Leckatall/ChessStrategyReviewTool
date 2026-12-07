@@ -13,7 +13,7 @@ CSRT has five layers and one entry component.
 
 | Layer | Folder | CMake target | Responsibility |
 |---|---|---|---|
-| Domain | `src/domain/` | `csrt_domain` | Chess concepts and rules: positions, moves, FEN, the position graph, repertoire data, statistics. Plain C++ with no I/O. |
+| Domain | `src/domain/` | `csrt_domain` | Chess concepts and rules, including boards, moves, FEN, position identity and opening explorer statistics. Plain C++ with no I/O. |
 | App | `src/app/` | `csrt_app` | The application layer: use cases, the ports the application needs, the data that crosses its boundary, and the session. It coordinates the other layers but contains no business rules and no I/O mechanics. |
 | Data | `src/data/` | `csrt_data` | Adapters that implement the app's ports: the Lichess explorer client, the repertoire repository on disk, settings. All network, file and format code lives here. |
 | Presentation | `src/presentation/` | `csrt_presentation` | Presenters or view models and the Qt item models. Turns application state into something a view can show, and turns user intent into application calls. |
@@ -127,7 +127,7 @@ Main is the **composition root**: the one place where concrete objects are creat
 
 The composition root is a component, not a single function. `src/main/` may contain several files. Nothing in a layer includes them, and only executables link the library. It stays small because it has **one job: constructing objects and handing each one the collaborators it needs**.
 
-- **`main.cpp`** does process-level setup only. It creates the Qt application object, sets the organisation and application name (needed before settings or standard paths are used), registers metatypes by calling `registerMetatypes()` from the root library, creates the composition root, shows the main window and runs the event loop.
+- **`main.cpp`** creates the Qt application object and the composition root, shows the main window and runs the event loop.
 - **A composition-root class** owns the object graph as data members, declared from the outside of the system inwards:
   1. data-layer adapters;
   2. the session and use cases;
@@ -178,25 +178,11 @@ A rule that nothing checks drifts, so these rules are meant to be enforced by th
 
 ## Today's code compared with this design
 
-The current code differs from this design in the following ways.
+The board and explorer view models reach app through `PlayOnBoard` and `ExplorePosition`. The Lichess adapter implements the app-owned `OpeningExplorer` port. The `csrt_presentation` target links `csrt_app`, and only `csrt_root` links `csrt_data` in the application. The domain uses plain C++ and links only `chess_library`.
 
-Nonconforming debt under [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
+The session owns the current board position and its arrows. Repertoire editing, repertoire storage and the settings port are part of the target design.
 
-- Presentation publicly links `csrt_data`, so UI can see it too. The `RepertoireSelectionViewmodel` header includes `RepertoirePersistence` and `RepertoireService`, and the view model holds a reference to `RepertoireService`.
-- `RepertoireService`, a use case, lives in data.
-
-Nonconforming debt under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md):
-
-- `RepertoireViewModel` changes the open repertoire through a reference into `RepertoireService`, rather than through its owner.
-
-Nonconforming debt under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md):
-
-- `RepertoireViewModel` still calls `Session` directly. The board view model reaches it through the `PlayOnBoard` use case, and the explorer view model through the `ExplorePosition` use case.
-
-Differences that will become nonconforming debt once the matching ADR is accepted:
-
-- Domain headers include Qt only for `Q_DECLARE_METATYPE`.
-- The open repertoire is not owned by the app-layer session, which so far owns only the current position.
+The `loadEnv` helper in `src/data/utils/env_loader.h` still sits outside the `csrt::data` namespace.
 
 ## Related decisions
 

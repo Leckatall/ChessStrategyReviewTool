@@ -8,8 +8,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+#include "explorer/position_stats.h"
 #include "types/fen.h"
-#include "types/position/position_stats.h"
 
 using namespace csrt::data;
 using namespace csrt::domain;

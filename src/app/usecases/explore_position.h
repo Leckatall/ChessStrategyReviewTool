@@ -9,10 +9,10 @@
 #include <QObject>
 #include <QString>
 
+#include "explorer/position_moves.h"
 #include "ports/opening_explorer.h"
 #include "session/session.h"
 #include "types/fen.h"
-#include "types/position/position_moves.h"
 #include "types/uci_move.h"
 
 namespace csrt::application {

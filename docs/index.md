@@ -3,7 +3,7 @@
 ChessStrategyReviewTool (CSRT) is a desktop tool for building, reviewing and studying your chess opening repertoire.
 
 :::{note}
-**Status: early development.** Today you can play moves on the board and see win rates from the Lichess opening explorer for the current position. The rest of this topic describes what CSRT is for, not what is finished.
+**Status: early development.** Today you can play and undo moves on the board and see win rates from the Lichess opening explorer for the current position. Repertoire editing, storage and practice are planned.
 
 :::
 
@@ -11,7 +11,7 @@ ChessStrategyReviewTool (CSRT) is a desktop tool for building, reviewing and stu
 
 ### Build
 
-Create repertoires for White or Black. A repertoire records the moves you intend to play and the replies you expect to meet, as a tree of positions. Repertoires are saved so you can come back to them.
+Create and save repertoires for White or Black. A repertoire records the moves you intend to play and the replies you expect to meet.
 
 ### Review
 
@@ -31,7 +31,7 @@ Plug in a chess engine of your choice to look deeper than the statistics:
 ## Key concepts
 
 Repertoire
-: A named collection of opening lines for one side, stored as a tree of positions.
+: A named collection of opening lines for one side.
 
 Position
 : A board state in a repertoire, identified by its FEN. Different move orders can reach the same position.

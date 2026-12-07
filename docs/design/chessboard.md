@@ -42,9 +42,8 @@ code-refs:
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
   csrt::presentation::ExplorerViewModel: d57f7d6bcc4b
   csrt::presentation::ExplorerViewModel::initConnections: 11421638fb74
-  csrt::presentation::RepertoireViewModel: 6e08596a8c1b
-  csrt::root::CompositionRoot: 46c7000d5b7b
-  csrt::root::CompositionRoot::CompositionRoot: 308e97356d8e
+  csrt::root::CompositionRoot: abe81a6881de
+  csrt::root::CompositionRoot::CompositionRoot: 3aab3dfa8035
   csrt::test::TestBoard: 127f96709a5b
   csrt::test::TestBoardGraphicsView: 180ff637c51e
   csrt::test::TestBoardStyle: 1f18ed0d67cd
@@ -110,7 +109,7 @@ code-refs:
 # Chessboard
 
 :::{depends} CompositionRoot::CompositionRoot
-The chessboard shows the current position shared with the Opening Explorer and repertoire.
+The chessboard and the Opening Explorer share the current position.
 :::
 
 ## Using the board
@@ -120,7 +119,7 @@ The chessboard shows the current position shared with the Opening Explorer and r
 :::{depends} src/presentation/board/board_vm.cpp#handle-square-click BoardComponent::BoardComponent BoardComponent::initConnections Session::undoMove
 :::
 
-Click a piece that can move to highlight it and show dots on its targets. Click a dot to play the move immediately, or click the selected piece again to deselect it. **Undo** takes back the last move played from the board, the Opening Explorer or the repertoire. The label below the controls is a placeholder for move history.
+Click a piece that can move to highlight it and show dots on its targets. Click a dot to play the move immediately, or click the selected piece again to deselect it. **Undo** takes back the last move played from the board or the Opening Explorer. The label below the controls is a placeholder for move history.
 
 :::{depends} Board::updateLegalMoves Board::legalMovesBetween src/app/usecases/play_on_board.cpp#play-checked-move Board::setFen
 To castle, select the king and click the dot on the participating rook's square. When you move a pawn to the last rank, it promotes to a queen. [Loading a FEN](#how-the-domain-board-handles-moves-and-fen) is available through the domain API.
@@ -150,7 +149,7 @@ Under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state
 
 | State | Owner | Shared with |
 | --- | --- | --- |
-| The current position | {cref}`application::Session`, which holds a {cref}`domain::Board` | {cref}`PlayOnBoard`, {cref}`ExplorePosition` and {cref}`RepertoireViewModel` |
+| The current position | {cref}`application::Session`, which holds a {cref}`domain::Board` | {cref}`PlayOnBoard` and {cref}`ExplorePosition` |
 | The arrows drawn on the position | {cref}`application::Session` | Only the board, so far |
 | The moves played and the legal moves | {cref}`domain::Board` | Read through the session |
 | The selected square and its targets | {cref}`presentation::BoardViewModel` | Nothing |
@@ -160,16 +159,16 @@ Under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state
 The view model never sees the orientation. It works in squares, and only the view knows where each square is on screen.
 :::
 
-:::{depends} CompositionRoot CompositionRoot::CompositionRoot ExplorePosition::ExplorePosition RepertoireViewModel
-The composition root builds one {cref}`Session` and passes it to {cref}`PlayOnBoard`, {cref}`ExplorePosition` and {cref}`RepertoireViewModel`. It passes the two use cases to {cref}`BoardViewModel` and {cref}`ExplorerViewModel`, respectively. The session announces successful moves through {cref}`Session::positionChanged`. See {cref}`src/main/composition_root.h`.
+:::{depends} CompositionRoot CompositionRoot::CompositionRoot ExplorePosition::ExplorePosition
+The composition root builds one {cref}`Session` and passes it to {cref}`PlayOnBoard` and {cref}`ExplorePosition`. It passes the two use cases to {cref}`BoardViewModel` and {cref}`ExplorerViewModel`, respectively. The session announces successful moves through {cref}`Session::positionChanged`. See {cref}`src/main/composition_root.h`.
 :::
 
 :::{depends} PlayOnBoard
 Under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md), the board view model reaches the app layer through {cref}`PlayOnBoard`, listed in the [app layer's API reference](../api/app.md#use-cases). The use case supplies the reads and commands for the board and forwards {cref}`PlayOnBoard::positionChanged` and {cref}`PlayOnBoard::arrowsChanged` from the session.
 :::
 
-:::{depends} ExplorerViewModel::initConnections RepertoireViewModel
-{cref}`ExplorerViewModel` reaches the session the same way, through {cref}`ExplorePosition`. {cref}`RepertoireViewModel` still calls {cref}`Session` directly. The [Layering design](../architecture/layering-design.md#todays-code-compared-with-this-design) lists this as remaining debt.
+:::{depends} ExplorerViewModel::initConnections
+{cref}`ExplorerViewModel` reaches the session through {cref}`ExplorePosition`.
 :::
 
 ## How a click becomes a move
@@ -198,10 +197,10 @@ The third rule also moves the selection from one piece to another. A piece of th
 ```
 :::
 
-:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::legalTargetsFrom Board::legalMovesBetween Board::updateLegalMoves ExplorePosition::playMove RepertoireViewModel Session::playMove Board::playMove
+:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::legalTargetsFrom Board::legalMovesBetween Board::updateLegalMoves ExplorePosition::playMove Session::playMove Board::playMove
 The view model displays the targets from {cref}`PlayOnBoard::legalTargetsFrom`. When a target is clicked, {cref}`PlayOnBoard::playMove` asks {cref}`Board::legalMovesBetween(from, to)` for the UCI moves that join the selected squares. If the list is empty, the use case refuses the move. A single match is played as returned, including castling, which the lookup finds at the rook's square and returns as the king's two-square move. With multiple matches, the use case chooses the queen promotion. It passes the chosen move to {cref}`Session::playMove`, which delegates to the domain board.
 
-The explorer passes UCI moves from its list through {cref}`ExplorePosition::playMove`, and the repertoire passes them directly to {cref}`Session::playMove`. Whoever asks, {cref}`domain::Board::playMove` plays only a move that is legal in the current position.
+The explorer passes UCI moves from its list to the session through {cref}`ExplorePosition::playMove`. {cref}`domain::Board::playMove` checks moves from both features against the current position's legal moves.
 
 ```{literalinclude} ../../src/app/usecases/play_on_board.cpp
 :language: cpp
@@ -231,18 +230,18 @@ The view model clears the selection before asking for the move. A successful mov
 
 ## How the position is shared
 
-:::{depends} ExplorerViewModel::initConnections ExplorePosition::ExplorePosition ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics RepertoireViewModel BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
-The explorer and repertoire play moves through the same session, the explorer by way of {cref}`ExplorePosition`. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. All three routes converge on {cref}`Session::positionChanged`, so the board clears any selection, the explorer's use case requests statistics for the new position, and the repertoire updates its move list.
+:::{depends} ExplorerViewModel::initConnections ExplorePosition::ExplorePosition ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
+The board and the explorer play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. When the session emits {cref}`Session::positionChanged` after a move or undo, the board clears its selection and the explorer's use case looks up statistics for the new position.
 
 See [how an explorer click becomes a move](opening-explorer.md#how-a-click-becomes-a-move) for the wiring from the table to the session.
 
 ```{image} chessboard/BoardSharedPosition.svg
-:alt: The explorer view model sends moves through ExplorePosition, and the repertoire sends them to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition, the repertoire and, through PlayOnBoard, BoardViewModel.
+:alt: The explorer view model sends moves to Session through ExplorePosition. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition and PlayOnBoard, which relays the signal to BoardViewModel.
 :class: only-light
 ```
 
 ```{image} chessboard/BoardSharedPosition-dark.svg
-:alt: The explorer view model sends moves through ExplorePosition, and the repertoire sends them to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition, the repertoire and, through PlayOnBoard, BoardViewModel.
+:alt: The explorer view model sends moves to Session through ExplorePosition. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition and PlayOnBoard, which relays the signal to BoardViewModel.
 :class: only-dark
 ```
 :::

@@ -1,6 +1,6 @@
 # ChessStrategyReviewTool
 
-A Qt Widgets desktop app for building and reviewing chess opening repertoires, with move statistics from the Lichess opening explorer.
+A Qt Widgets desktop app for studying chess openings with move statistics from the Lichess opening explorer. The current app lets you play and undo moves and see statistics for the current position. Repertoire editing and storage are planned.
 
 ## Building
 

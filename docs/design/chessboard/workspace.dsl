@@ -10,7 +10,6 @@ workspace "Chessboard" {
                 board = component "domain::Board" "Domain · Owns move history and legal targets." "" "Domain"
                 explorer = component "ExplorerViewModel" "Presentation · Shows position statistics." "" "Presentation"
                 explorePosition = component "ExplorePosition" "App · Explorer commands and lookups." "" "App"
-                repertoire = component "RepertoireViewModel" "Presentation · Refreshes repertoire moves." "" "Presentation"
             }
         }
 
@@ -35,11 +34,9 @@ workspace "Chessboard" {
 
         explorer -> explorePosition "Play a listed move" "" "SharedPosition"
         explorePosition -> session "Play the move" "" "SharedPosition"
-        repertoire -> session "Play a move" "" "SharedPosition"
         boardVM -> play "Undo" "" "SharedPosition"
         play -> session "Undo the last move" "" "SharedPosition"
         session -> explorePosition "positionChanged" "" "Notification,SharedPosition"
-        session -> repertoire "positionChanged" "" "Notification,SharedPosition"
 
         viewport = element "Viewport pixels" "" "Mouse events arrive here." "Coordinates"
         scene = element "Scene coordinates" "" "64 square items store square IDs." "Coordinates"
@@ -71,7 +68,7 @@ workspace "Chessboard" {
         }
 
         component desktop "BoardSharedPosition" "How features change and observe the shared position." {
-            include explorer explorePosition session repertoire play boardVM
+            include explorer explorePosition session play boardVM
             exclude "relationship.tag!=SharedPosition"
         }
 

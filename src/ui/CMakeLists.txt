@@ -18,21 +18,6 @@ set(COMMON
         common/layouts/square_layout.h
         common/stats/stats_painter.cpp
         common/stats/stats_painter.h)
-
-# DEPRECATED: components/ and compound_widgets/ take no new code; see docs/conventions/composing-widgets.md.
-set(COMPONENTS
-        components/createrepomodal.cpp
-        components/createrepomodal.h
-        components/repertoire/move_card.cpp
-        components/repertoire/move_card.h
-        components/repertoire/moves_deck.cpp
-        components/repertoire/moves_deck.h
-)
-set(WIDGETS
-        compound_widgets/repertoire_manager_widget.cpp
-        compound_widgets/repertoire_manager_widget.h
-        compound_widgets/repertoire_selection_widget.cpp
-        compound_widgets/repertoire_selection_widget.h)
 set(MAIN_WINDOW
         mainwindow/main_window.cpp
         mainwindow/main_window.h
@@ -42,8 +27,6 @@ add_library(csrt_ui STATIC
         ${BOARD}
         ${EXPLORER}
         ${COMMON}
-        ${COMPONENTS}
-        ${WIDGETS}
         ${MAIN_WINDOW})
 
 # Chess piece images, served at :/chess/<piece>.svg

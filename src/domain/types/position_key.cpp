@@ -1,0 +1,17 @@
+#include "position_key.h"
+
+namespace csrt::domain {
+    namespace {
+        /// The number of FEN fields a key keeps: placement, side to move, castling, en passant.
+        constexpr int KEPT_FIELDS = 4;
+    } // namespace
+
+    PositionKey::PositionKey(const FEN &fen) {
+        // A valid FEN separates its fields with single spaces, so the key ends at the fourth.
+        std::size_t end = 0;
+        for (int field = 0; field < KEPT_FIELDS; ++field) {
+            end = fen.find(' ', end + (field == 0 ? 0 : 1));
+        }
+        m_value = fen.substr(0, end);
+    }
+} // namespace csrt::domain

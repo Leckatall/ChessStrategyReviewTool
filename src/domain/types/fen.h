@@ -6,7 +6,6 @@
 #define CHESSREPO_FEN_H
 #include <string>
 #include <vector>
-#include <qmetatype.h>
 
 namespace csrt::domain {
     class FEN : public std::string {
@@ -26,14 +25,10 @@ namespace csrt::domain {
         [[nodiscard]] int halfmoveClock() const;           // 50-move rule counter
         [[nodiscard]] int fullmoveNumber() const;          // Move number
 
-        // Convenience method for aggregated comparison key
-        [[nodiscard]] std::string aggregatedKey() const;
-
     private:
         // Helper to parse FEN components
         [[nodiscard]] std::vector<std::string> components() const;
     };
 } // namespace csrt::domain
-Q_DECLARE_METATYPE(csrt::domain::FEN);
 
 #endif //CHESSREPO_FEN_H

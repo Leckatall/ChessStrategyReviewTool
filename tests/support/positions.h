@@ -8,10 +8,11 @@
 #define CHESSREPO_POSITIONS_H
 #include <QString>
 
+#include "explorer/position_moves.h"
 #include "types/fen.h"
-#include "types/position/position_moves.h"
 #include "types/uci_move.h"
 
+/** The tests, one Qt Test class per file, and the support code they share. */
 namespace csrt::test {
     /// The statistics of 1. e4 in startPosition(): 60 of its 100 games.
     inline const domain::PositionStats E4_STATS{60, 25, 20, 15};

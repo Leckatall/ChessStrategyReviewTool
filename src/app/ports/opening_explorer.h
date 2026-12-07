@@ -8,8 +8,8 @@
 #include <QObject>
 #include <QString>
 
+#include "explorer/position_moves.h"
 #include "types/fen.h"
-#include "types/position/position_moves.h"
 
 namespace csrt::application {
     /**

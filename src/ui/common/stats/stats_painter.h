@@ -1,18 +1,14 @@
 /**
  * @file
- * Draws a position's results as a white/draw/black bar, and a widget that shows one.
+ * Draws a position's results as a white/draw/black bar.
  */
 
 #ifndef CHESSREPO_STATS_PAINTER_H
 #define CHESSREPO_STATS_PAINTER_H
 #include <tuple>
-#include <utility>
-#include <QMetaType>
 #include <QPainter>
-#include <QWidget>
 
-// After <QMetaType>: position_stats.h uses Q_DECLARE_METATYPE without including it.
-#include "types/position/position_stats.h"
+#include "explorer/position_stats.h"
 
 namespace csrt::ui {
     /** Draws a position's results as a bar of white wins, draws and black wins. */
@@ -60,32 +56,6 @@ namespace csrt::ui {
             const QRect &rect,
             const QString &text,
             const QColor &color);
-    };
-
-    /** Shows one position's results as a StatsPainter bar filling the widget. */
-    class StatsWidget : public QWidget {
-        Q_OBJECT
-
-    public:
-        /**
-         * Creates a widget showing @p stats.
-         *
-         * @param stats The results to show.
-         * @param parent The Qt parent, or none.
-         */
-        explicit StatsWidget(domain::PositionStats stats, QWidget *parent = nullptr)
-            : QWidget(parent),
-              m_stats(std::move(stats)) {}
-
-    protected:
-        /** Draws the bar over the whole widget. */
-        void paintEvent(QPaintEvent *) override {
-            QPainter painter(this);
-            StatsPainter::paint(&painter, rect(), m_stats);
-        }
-
-    private:
-        domain::PositionStats m_stats;
     };
 } // namespace csrt::ui
 

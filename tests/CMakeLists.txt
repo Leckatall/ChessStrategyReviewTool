@@ -13,7 +13,6 @@ endfunction()
 
 # Support code shared by several tests; a test that uses it adds it to its SOURCES.
 set(POSITIONS support/positions.cpp support/positions.h)
-set(REPERTOIRE_BUILDERS support/repertoire_builders.cpp support/repertoire_builders.h ${POSITIONS})
 set(FAKE_OPENING_EXPLORER support/fake_opening_explorer.h)
 set(SQUARES support/squares.h)
 
@@ -24,6 +23,10 @@ create_test(test_board
 )
 create_test(test_square_primitive
     SOURCES domain/test_square_primitive.cpp
+    LIBS csrt_domain
+)
+create_test(test_position_key
+    SOURCES domain/test_position_key.cpp
     LIBS csrt_domain
 )
 
@@ -42,10 +45,6 @@ create_test(test_lichess_explorer_parser
     SOURCES data/test_lichess_explorer_parser.cpp
     LIBS csrt_data
 )
-create_test(test_repertoire_persistence
-    SOURCES data/test_repertoire_persistence.cpp ${REPERTOIRE_BUILDERS}
-    LIBS csrt_data
-)
 
 # presentation
 create_test(test_board_vm
@@ -60,18 +59,6 @@ create_test(test_explorer_vm
     SOURCES presentation/test_explorer_vm.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_presentation csrt_app
 )
-# DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer
-# class (ADR-0001 debt).
-# The test builds a RepertoirePersistence for the view model, so it names data types directly.
-create_test(test_repertoire_selection_viewmodel
-    SOURCES presentation/test_repertoire_selection_viewmodel.cpp ${REPERTOIRE_BUILDERS}
-    LIBS csrt_presentation csrt_data
-)
-create_test(test_repertoire_viewmodel
-    SOURCES presentation/test_repertoire_viewmodel.cpp ${REPERTOIRE_BUILDERS}
-    LIBS csrt_presentation csrt_app
-)
-
 # ui
 create_test(test_board_graphics_view
     SOURCES ui/test_board_graphics_view.cpp ${SQUARES}
@@ -83,10 +70,6 @@ create_test(test_board_style
 )
 create_test(test_explorer_component
     SOURCES ui/test_explorer_component.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
-    LIBS csrt_ui
-)
-create_test(test_moves_deck_widget
-    SOURCES ui/test_moves_deck_widget.cpp
     LIBS csrt_ui
 )
 create_test(test_resources

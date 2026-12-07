@@ -6,7 +6,6 @@
 #define CHESSREPO_UCI_MOVE_H
 #include <stdexcept>
 #include <string>
-#include <qmetatype.h>
 
 namespace csrt::domain {
     class UCIMove : public std::string {
@@ -28,7 +27,6 @@ namespace csrt::domain {
         [[nodiscard]] char promotion() const;
     };
 } // namespace csrt::domain
-Q_DECLARE_METATYPE(csrt::domain::UCIMove)
 
 namespace std {
     template<>

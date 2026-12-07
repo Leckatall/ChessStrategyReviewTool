@@ -18,10 +18,9 @@ code-refs:
   csrt::data::LichessExplorerService::handleOpeningReply: 3c48dcc04e41
   csrt::data::LichessExplorerService::m_cache: 6b99159e65aa
   csrt::domain::Board::playMove: 9389522f9808
-  csrt::domain::FEN::aggregatedKey: 490c288b022e
-  csrt::domain::PositionKey: 968c6fae9e58
-  csrt::domain::PositionKey::PositionKey: 2fb069692eb8
-  csrt::domain::PositionKey::operator==: 525c1670a6c2
+  csrt::domain::PositionKey: 63b7677b306e
+  csrt::domain::PositionKey::PositionKey: ef54396e2d55
+  csrt::domain::PositionKey::operator==: e0125927cad9
   csrt::domain::PositionMoves: bdc6d29ade45
   csrt::domain::PositionStats: a8e107ad81b7
   csrt::presentation::ExplorerTableModel: 0dd907fa53c3
@@ -39,8 +38,8 @@ code-refs:
   csrt::presentation::ExplorerViewModel::positionSummaryChanged: eaf6d8863533
   csrt::presentation::ExplorerViewModel::tableModel: 1c337ff579b0
   csrt::presentation::ExplorerViewModel::updatePositionSummary: 777a0f647032
-  csrt::root::CompositionRoot: 46c7000d5b7b
-  csrt::root::CompositionRoot::CompositionRoot: 308e97356d8e
+  csrt::root::CompositionRoot: abe81a6881de
+  csrt::root::CompositionRoot::CompositionRoot: 3aab3dfa8035
   csrt::test::FakeOpeningExplorer: 16fc53de78b2
   csrt::test::TestExplorePosition: ae6c4102dc83
   csrt::test::TestExplorerComponent: 2c7615cf4a20
@@ -53,10 +52,7 @@ code-refs:
   csrt::ui::ExplorerComponent::updateSummaryLabel: fa315d026d88
   csrt::ui::ExplorerTableView: 4f91acabc23c
   csrt::ui::ExplorerTableView::ExplorerTableView: 7430f9773802
-  csrt::ui::MoveCard::MoveCard: 3bf1c9f4654b
   csrt::ui::StatsPainter::paint: 04bc649c3438
-  csrt::ui::StatsWidget: d3c51d3aaa0f
-  csrt::ui::StatsWidget::paintEvent: 333465b7d5c2
   csrt::ui::WinrateDelegate: 56263ba153ef
   csrt::ui::WinrateDelegate::paint: e0c9779bf6a7
   src/app/usecases/explore_position.cpp#match-explorer-replies: 7fc106abfc2c
@@ -104,8 +100,8 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 | Win Rates | The move's {cref}`PositionStats` under `Qt::UserRole`, which the delegate reads to draw the bar. |
 :::
 
-:::{depends} WinrateDelegate::paint StatsPainter::paint StatsWidget::paintEvent MoveCard::MoveCard
-{cref}`WinrateDelegate::paint` calls {cref}`StatsPainter::paint` to draw opaque white, grey and black segments for White wins, draws and Black wins. Repertoire move cards use the same painter through {cref}`StatsWidget`.
+:::{depends} WinrateDelegate::paint StatsPainter::paint
+{cref}`WinrateDelegate::paint` calls {cref}`StatsPainter::paint` to draw opaque white, grey and black segments for White wins, draws and Black wins.
 :::
 
 ## How statistics reach the table
@@ -183,11 +179,13 @@ signals:
 ## What the cache stores
 
 :::{depends} PositionMoves LichessExplorerService::handleOpeningReply LichessExplorerService::m_cache
-A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's FEN, its game statistics, and a list of immediate moves with their own statistics. The Lichess adapter stores each fetched result under that position's {cref}`PositionKey`. Playing a listed move leads to a new position with its own cache lookup. See {cref}`src/domain/types/position/position_moves.h`.
+A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's FEN, its game statistics, and a list of immediate moves with their own statistics. The Lichess adapter stores each fetched result under that position's {cref}`PositionKey`. Playing a listed move leads to a new position with its own cache lookup. See {cref}`src/domain/explorer/position_moves.h`.
 :::
 
-:::{depends} PositionKey::operator== PositionKey::PositionKey FEN::aggregatedKey src/data/explorer/lichess_explorer_service.cpp#reply-from-cache src/app/usecases/explore_position.cpp#match-explorer-replies
-The cache key ignores the halfmove and fullmove counters so equivalent positions can share a result. On a hit, the adapter fills in the exact FEN from the new request and emits {cref}`OpeningExplorer::explored` before {cref}`LichessExplorerService::explore()` returns. Using the exact FEN lets {cref}`ExplorePosition` match the reply to the current request. See {cref}`src/data/explorer/lichess_explorer_service.cpp` and {cref}`src/domain/types/position/position_key.h`.
+:::{depends} PositionKey::operator== PositionKey::PositionKey src/data/explorer/lichess_explorer_service.cpp#reply-from-cache src/app/usecases/explore_position.cpp#match-explorer-replies
+The cache key stores piece placement, side to move, castling rights and the en passant square together as one string. These are the first four fields of the FEN. Keys compare equal when that string matches, so positions with different halfmove and fullmove counters can share a result. See {cref}`src/domain/types/position_key.h`.
+
+On a cache hit, the adapter fills in the exact FEN from the new request and emits {cref}`OpeningExplorer::explored` before {cref}`LichessExplorerService::explore()` returns. Using the exact FEN lets {cref}`ExplorePosition` match the reply to the current request.
 
 ```{literalinclude} ../../src/data/explorer/lichess_explorer_service.cpp
 :language: cpp
@@ -222,5 +220,5 @@ From the repository root, build and run the focused suites.
 
 ```powershell
 cmake --build --preset debug -j 8 --target test_explore_position test_explorer_table_model test_explorer_vm test_explorer_component
-ctest --preset debug -R '^(test_explore_position|test_explorer_(table_model|viewmodel|component))$'
+ctest --preset debug -R '^(test_explore_position|test_explorer_(table_model|vm|component))$'
 ```

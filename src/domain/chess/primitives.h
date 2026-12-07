@@ -4,8 +4,6 @@
 
 #ifndef CHESSREPO_PRIMITIVES_H
 #define CHESSREPO_PRIMITIVES_H
-#include <qmetatype.h>
-
 #include "chess.hpp"
 
 namespace csrt::domain {
@@ -77,7 +75,5 @@ namespace std {
     };
 
 } // namespace std
-Q_DECLARE_METATYPE(csrt::domain::Square)
-Q_DECLARE_METATYPE(csrt::domain::Move)
 
 #endif //CHESSREPO_PRIMITIVES_H

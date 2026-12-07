@@ -14,12 +14,12 @@ A **doc comment** tells a caller what a declaration is and how to use it. Every 
 - tool markers: `NOLINT`, `[docs: …]` snippet markers;
 - commented-out code.
 
-A `DEPRECATED` note is not Doxygen's `@deprecated`, which tells callers to stop using something. When a declaration has both, the `//` note goes first and the doc comment sits directly above the declaration, so the editor's hover shows the doc comment. Simplified from `src/data/persistence/repertoire_service.h`, with a doc comment added:
+A `DEPRECATED` note is not Doxygen's `@deprecated`, which tells callers to stop using something. When a declaration has both, the `//` note goes first and the doc comment sits directly above the declaration, so the editor's hover shows the doc comment. This example adds a doc comment to the declaration in `src/data/utils/env_loader.h`.
 
 ```cpp
-// DEPRECATED: a use case that lives in data; it belongs in app (ADR-0001 debt).
-/** The open repertoire, and the list of saved ones to choose from. */
-class RepertoireService : public QObject {
+// DEPRECATED: declared outside namespace csrt::data.
+/** Reads environment settings from the given file. */
+inline QMap<QString, QString> loadEnv(const QString &filePath) {
 ```
 
 ## What gets a doc comment
@@ -106,7 +106,7 @@ void TestPlayOnBoard::rejectIllegalMove() {
 - **Support code** in `tests/support/`, shared by several tests: the rules for public members above, in the header, where its callers read it.
 - **Files:** every test source and support header starts with an `@file` comment. A test source's says which class it tests, plus anything about the setup that the whole file shares.
 
-The namespace `csrt::test` has its doc comment in `tests/support/repertoire_builders.h`. Without it, Doxygen wouldn't check the free functions of a header that lacks an `@file` comment.
+The namespace `csrt::test` has its doc comment in `tests/support/positions.h`. Without it, Doxygen wouldn't check the free functions of a header that lacks an `@file` comment.
 
 ## How it is checked
 

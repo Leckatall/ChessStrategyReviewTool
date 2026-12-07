@@ -9,10 +9,8 @@
 
 #include "board/board_component.h"
 #include "board/board_vm.h"
-#include "compound_widgets/repertoire_manager_widget.h"
 #include "explorer/explorer_component.h"
 #include "explorer/explorer_vm.h"
-#include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {
     class MainWindow : public QMainWindow {
@@ -22,21 +20,14 @@ namespace csrt::ui {
         MainWindow(
             presentation::BoardViewModel *boardVM,
             presentation::ExplorerViewModel *explorerVM,
-            presentation::RepertoireViewModel *repertoireVM,
             QWidget *parent = nullptr);
-
-    private slots:
-        void updateStatusBar();
 
     private:
         void initLayout();
-        void initConnections();
 
-        presentation::RepertoireViewModel *m_repertoireVM;
         QFrame *m_container;
         BoardComponent *m_boardComponent;
         ExplorerComponent *m_explorerComponent;
-        RepertoireManagerWidget *m_repertoireManagerWidget;
     };
 } // namespace csrt::ui
 
