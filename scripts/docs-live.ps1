@@ -3,7 +3,7 @@
 Serves the documentation site with live reload.
 
 .DESCRIPTION
-Runs sphinx-autobuild from the repo's .venv. It serves the site at http://127.0.0.1:8000, opens the
+Runs sphinx-autobuild through uv, from the repo's uv project (pyproject.toml, uv.lock). It serves the site at http://127.0.0.1:8000, opens the
 browser, and rebuilds and reloads the page when a file in docs/, src/ or tests/ changes (src/ and
 tests/ for the code inside [docs: ...] snippet regions). It runs until stopped with Ctrl+C.
 
@@ -33,14 +33,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-$autobuild = @(
-    (Join-Path $root '.venv/Scripts/sphinx-autobuild.exe'),
-    (Join-Path $root '.venv/bin/sphinx-autobuild')
-) | Where-Object { Test-Path $_ } | Select-Object -First 1
-
-if (-not $autobuild) {
-    Write-Error ("sphinx-autobuild not found in $root/.venv. Create it with:`n" +
-        "  uv venv .venv`n  uv pip install --python .venv -r docs/requirements.txt")
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    Write-Error 'uv is not on PATH. Install it: https://docs.astral.sh/uv/'
 }
 
 $autobuildArgs = @(
@@ -53,5 +47,5 @@ $autobuildArgs = @(
 if (-not $NoBrowser) { $autobuildArgs += '--open-browser' }
 if ($ExtraArgs) { $autobuildArgs += $ExtraArgs }
 
-& $autobuild @autobuildArgs
+& uv run --project $root --locked sphinx-autobuild @autobuildArgs
 exit $LASTEXITCODE

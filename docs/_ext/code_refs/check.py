@@ -120,7 +120,7 @@ def stale_problems(page, resolver):
         problems.append(
             Problem(page.rel, uses[0].first,
                     f"{key} {state}: review lines {ranges}, then ask the project owner to run "
-                    f"scripts/doc-refs.py stamp {page.rel} {key}")
+                    f"uv run scripts/doc-refs.py stamp {page.rel} {key}")
         )
     return problems
 

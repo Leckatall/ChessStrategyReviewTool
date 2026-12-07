@@ -1,0 +1,27 @@
+# The Python tooling for the documentation site in docs/: Sphinx and its extensions, and the
+# doc-to-code reference checker (docs/_ext/code_refs, scripts/doc-refs.py). It is not a package.
+# uv manages the environment from this file and uv.lock: run tools with `uv run`, e.g.
+#   uv run sphinx-build -b html docs build/docs-html
+# and uv creates or updates .venv to match the lockfile first.
+
+[project]
+name = "csrt-docs"
+version = "0.1.0"
+description = "Documentation tooling for ChessStrategyReviewTool"
+requires-python = ">=3.13"
+dependencies = [
+    "sphinx>=9.2",
+    "myst-parser>=4",
+    # Beta, and renames options between minor releases: move to the next minor release
+    # deliberately, after reading its changelog.
+    "sphinx-breeze-theme>=0.14,<0.15",
+    "sphinxcontrib-mermaid",
+    "sphinx-autobuild",
+    "breathe>=5.1,<6",
+    # Used directly by docs/_ext/code_refs, not only through Sphinx and MyST.
+    "pygments>=2.21",
+    "pyyaml>=6",
+]
+
+[tool.uv]
+package = false

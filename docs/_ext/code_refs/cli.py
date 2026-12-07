@@ -1,5 +1,7 @@
 """scripts/doc-refs.py: check pages' references, or stamp one target after reading it.
 
+Run through uv from the repo root: `uv run scripts/doc-refs.py …`.
+
     doc-refs.py check            unresolved references, bare inline code and expired stamps
     doc-refs.py check --staged   the same, on the staged tree (the pre-commit hook runs this)
     doc-refs.py stamp PAGE TARGET

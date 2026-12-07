@@ -75,7 +75,7 @@ A stamp is the first 12 hex digits of a SHA-256 of the target's code, with comme
 Stamps are approved by the project owner. To stamp one target on one page, run:
 
 ```powershell
-.venv/Scripts/python.exe scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
+uv run scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
 ```
 
 It prints the target's code and its file's changes since `HEAD`, then asks before writing the stamp. It stamps one target per run, so each stamp follows a reading of the code it covers. Never edit a stamp by hand.
@@ -85,7 +85,7 @@ It prints the target's code and its file's changes since `HEAD`, then asks befor
 | Check | Fails on |
 | --- | --- |
 | `docs` target and `docs_build` test | A reference that names nothing or is ambiguous, a missing path, a malformed `{depends}` or `literalinclude`, bare inline code naming code on a design page, and a stamp that no reference on its page uses |
-| `docs_refs` test (`scripts/doc-refs.py check`) | All of the above, and a target on a design page that is unstamped or whose stamp no longer matches its code. Each failure names the target and the page lines that rely on it. |
+| `docs_refs` test (`uv run scripts/doc-refs.py check`) | All of the above, and a target on a design page that is unstamped or whose stamp no longer matches its code. Each failure names the target and the page lines that rely on it. |
 | The pre-commit hook | The same as `docs_refs`, on the staged files, so no commit holds an expired stamp |
 | `docs_refs_selftest` test | The checker's own unit tests |
 
