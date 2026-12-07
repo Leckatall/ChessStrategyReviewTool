@@ -72,21 +72,21 @@ code-refs:
 
 A stamp is the first 12 hex digits of a SHA-256 of the target's code, with comments and whitespace removed. Reformatting code or rewording its comments keeps the stamp; any other change expires it. A symbol's code is its body, or its whole body for a class or enum. A symbol without a body, such as a signal, uses its declaration. An enum value uses its enum.
 
-A stamp records that the page was checked against the code it references, which is what keeps the docs and the code in sync. So a stamp is approved only after reviewing both the code change that expired it and the documentation that relies on the target: the `{depends}` passages, inline references and snippets that use it. Where they disagree, the prose is changed first. A change that only touches the code leaves its stamps expired, and `docs_refs` failing, until that review is done. To stamp one target on one page, run:
+A stamp records that the page was checked against the code it references, which is what keeps the docs and the code in sync. So a stamp is approved only after reviewing both the code change that expired it and the documentation that relies on the target: the `{depends}` passages, inline references and snippets that use it. Where they disagree, the prose is changed first. Whoever changes the code does that review and stamps, unless the page and the code can't be reconciled without the owner's decision; then the stamp stays expired, `docs_refs` keeps failing, and the change says why. Stamp only targets you have reviewed. To stamp one target on one page, run:
 
 ```powershell
 uv run scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
 ```
 
-It prints the target's code and its file's changes since `HEAD`, then asks before writing the stamp. Never edit a stamp by hand.
+It writes the stamp and prints the target, the page lines that rely on it and its old and new stamp. Never edit a stamp by hand.
 
-To stamp every missing or expired stamp at once, after reviewing the pages that `docs_refs` names, run:
+To stamp every missing or expired stamp at once, run:
 
 ```powershell
 uv run scripts/doc-refs.py stamp --all
 ```
 
-It lists each target with its page, the page lines that rely on it and its old and new stamp, and a summary of the changes since `HEAD` to the files they are in, then asks once before writing them all. Give a page after `--all` to stamp only that page's targets. It skips references that don't resolve; `check` reports those.
+It lists each target with its page, the page lines that rely on it and its old and new stamp, then writes them all. Run it only after reviewing every target `check` lists. Give a page after `--all` to stamp only that page's targets. It skips references that don't resolve; `check` reports those.
 
 ## How it is checked
 

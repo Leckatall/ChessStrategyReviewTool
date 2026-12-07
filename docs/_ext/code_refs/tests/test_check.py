@@ -1,9 +1,10 @@
 import contextlib
 import io
 import subprocess
+from unittest import mock
 
 from code_refs.check import Resolver, resolve_problems, stale_problems
-from code_refs.cli import run_check, run_stamp, run_stamp_all
+from code_refs.cli import main, run_check, run_stamp, run_stamp_all
 from code_refs.pages import scan_page
 
 from .fixture import RepoTestCase, needs_doxygen
@@ -55,10 +56,10 @@ class StampAndCheckTest(RepoTestCase):
             status = run_check(self.root, staged=staged)
         return status, output.getvalue()
 
-    def stamp(self, target, answer="y"):
+    def stamp(self, target):
         output = io.StringIO()
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            status = run_stamp(self.root, self.root / PAGE_PATH, target, confirm=lambda _: answer)
+            status = run_stamp(self.root, self.root / PAGE_PATH, target)
         return status, output.getvalue()
 
     def stamp_all(self):
@@ -75,19 +76,22 @@ class StampAndCheckTest(RepoTestCase):
         self.stamp_all()
         self.assertEqual(self.check(), (0, ""))
 
-    def test_stamp_shows_the_code_before_writing(self):
+    def test_stamp_prints_one_line_and_writes_the_stamp(self):
         status, output = self.stamp(REGION)
         self.assertEqual(status, 0)
-        self.assertIn("m_size = width < 0", output)
+        self.assertIn(f"{PAGE_PATH}: {REGION} is not stamped (lines ", output)
+        self.assertNotIn("m_size = width < 0", output)
         self.assertIn("Stamped.", output)
         page_text = (self.root / PAGE_PATH).read_text(encoding="utf-8")
         self.assertTrue(page_text.startswith("---\ncode-refs:\n"))
         self.assertIn("# Widget", page_text)
 
-    def test_declined_stamp_writes_nothing(self):
-        before = (self.root / PAGE_PATH).read_text(encoding="utf-8")
-        self.assertEqual(self.stamp(REGION, answer="n")[0], 1)
-        self.assertEqual(before, (self.root / PAGE_PATH).read_text(encoding="utf-8"))
+    def test_stamp_reads_no_input(self):
+        output = io.StringIO()
+        with mock.patch("sys.stdin", io.StringIO("")), contextlib.redirect_stdout(output):
+            status = main(["--root", str(self.root), "stamp", str(self.root / PAGE_PATH), REGION])
+        self.assertEqual(status, 0)
+        self.assertNotIn(REGION, self.check()[1])
 
     def test_code_edit_in_a_region_expires_its_stamp_and_lists_the_lines(self):
         self.stamp_all()
@@ -96,6 +100,7 @@ class StampAndCheckTest(RepoTestCase):
         self.assertEqual(status, 1)
         # The page's lines 5-7, moved down by the 6-line front matter the stamps added.
         self.assertIn(f"{REGION} changed since it was stamped: review lines 11-13", output)
+        self.assertIn("then run uv run scripts/doc-refs.py stamp", output)
         self.assertNotIn(SIZE, output)
 
     def test_comment_only_edit_keeps_the_stamp(self):
@@ -131,10 +136,10 @@ class StampAndCheckTest(RepoTestCase):
         self.assertEqual(status, 1)
         self.assertIn("in the staged tree", output)
 
-    def stamp_every(self, page=None, answer="y"):
+    def stamp_every(self, page=None):
         output = io.StringIO()
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            status = run_stamp_all(self.root, page, confirm=lambda _: answer)
+            status = run_stamp_all(self.root, page)
         return status, output.getvalue()
 
     def test_stamp_all_lists_and_stamps_every_pending_target(self):
@@ -154,15 +159,12 @@ class StampAndCheckTest(RepoTestCase):
         self.assertNotIn(SIZE, output)
         self.assertEqual(self.check(), (0, ""))
 
-    def test_stamp_all_with_nothing_pending_asks_nothing(self):
+    def test_stamp_all_with_nothing_pending_writes_nothing(self):
         self.stamp_all()
-        status, output = self.stamp_every(answer="n")
+        before = (self.root / PAGE_PATH).read_text(encoding="utf-8")
+        status, output = self.stamp_every()
         self.assertEqual(status, 0)
         self.assertIn("Every stamp is up to date.", output)
-
-    def test_declined_stamp_all_writes_nothing(self):
-        before = (self.root / PAGE_PATH).read_text(encoding="utf-8")
-        self.assertEqual(self.stamp_every(answer="n")[0], 1)
         self.assertEqual(before, (self.root / PAGE_PATH).read_text(encoding="utf-8"))
 
     def test_stamp_all_skips_pages_outside_design(self):

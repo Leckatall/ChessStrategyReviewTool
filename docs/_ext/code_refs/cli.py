@@ -5,13 +5,14 @@ Run through uv from the repo root: `uv run scripts/doc-refs.py …`.
     doc-refs.py check            unresolved references, bare inline code and expired stamps
     doc-refs.py check --staged   the same, on the staged tree (the pre-commit hook runs this)
     doc-refs.py stamp PAGE TARGET
-                                 show TARGET's code and its diff against HEAD, then, once
-                                 confirmed, write its hash into PAGE's front matter
+                                 write TARGET's hash into PAGE's front matter, printing the
+                                 page lines that rely on it and its old and new stamp
     doc-refs.py stamp --all [PAGE]
-                                 list every missing or expired stamp (on PAGE, or on every
-                                 design page), then, once confirmed, write them all
+                                 write every missing or expired stamp (on PAGE, or on every
+                                 design page), printing one line for each
 
-Stamping is the project owner's step: it records that the page was reviewed against the code.
+Stamp a target only after reviewing the page lines that rely on it against the code, and
+updating the page where they disagree.
 """
 
 import argparse
@@ -23,8 +24,8 @@ from pathlib import Path
 
 import yaml
 
-from .check import (Resolver, find_pages, hashed_targets, pending_stamps, resolve_problems,
-                    stale_problems)
+from .check import (PendingStamp, Resolver, find_pages, hashed_targets, pending_stamps,
+                    resolve_problems, stale_problems)
 from .index import IndexBuildError, build_index
 from .pages import STAMPS_KEY, scan_page
 from .targets import TargetError
@@ -92,8 +93,14 @@ def _page_path(root, page_arg):
     return page_path if page_path.is_file() else root / page_arg
 
 
-def run_stamp_all(root, page_arg=None, confirm=input):
-    """Lists every missing or expired stamp, and writes them all once confirmed.
+def _describe(page, pending):
+    """One line for a pending stamp: page, target, state, page lines, old and new hash."""
+    return (f"{page.rel}: {pending.key} {pending.state} (lines {pending.line_ranges}): "
+            f"{pending.stamp or '-'} -> {pending.resolved.hash}")
+
+
+def run_stamp_all(root, page_arg=None):
+    """Writes every missing or expired stamp, printing one line for each.
 
     Covers the one page given, or every design page. Unresolved references are left to `check`.
     """
@@ -112,25 +119,14 @@ def run_stamp_all(root, page_arg=None, confirm=input):
         print("Every stamp is up to date.")
         return 0
     for page, stamp in pending:
-        print(f"{page.rel}: {stamp.key} {stamp.state} (lines {stamp.line_ranges}): "
-              f"{stamp.stamp or '-'} -> {stamp.resolved.hash}")
-    files = sorted({file for _, stamp in pending for file in stamp.resolved.files})
-    diff = subprocess.run(["git", "diff", "--stat", "HEAD", "--", *files], cwd=root,
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("\n--- changes since HEAD ---")
-    print(diff.stdout.rstrip() or "(none)" if diff.returncode == 0 else diff.stderr.strip())
-    answer = confirm(f"\nStamp these {len(pending)} target(s)? [y/N] ")
-    if answer.strip().lower() not in ("y", "yes"):
-        print("Not stamped.")
-        return 1
-    for page, stamp in pending:
+        print(_describe(page, stamp))
         write_stamp(page.path, stamp.key, stamp.resolved.hash)
     print(f"Stamped {len(pending)} target(s).")
     return 0
 
 
-def run_stamp(root, page_arg, target, confirm=input):
-    """Shows one target's code and diff, and stamps it on the page once confirmed."""
+def run_stamp(root, page_arg, target):
+    """Stamps one target on the page, printing the page lines that rely on it."""
     page_path = _page_path(root, page_arg)
     with tempfile.TemporaryDirectory(prefix="doc-refs-") as temp:
         resolver = Resolver(root, build_index(root, Path(temp) / "index"))
@@ -143,21 +139,16 @@ def run_stamp(root, page_arg, target, confirm=input):
     if resolved.hash is None:
         print(f"doc-refs: {resolved.key} is a path; paths are never stamped", file=sys.stderr)
         return 1
-    if resolved.key not in hashed_targets(page, resolver):
+    targets = hashed_targets(page, resolver)
+    if resolved.key not in targets:
         print(f"doc-refs: no reference on {page.rel} uses {resolved.key}", file=sys.stderr)
         return 1
-    print(resolved.text)
-    diff = subprocess.run(["git", "diff", "HEAD", "--", *resolved.files], cwd=root,
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("\n--- changes since HEAD ---")
-    print(diff.stdout.strip() or "(none)" if diff.returncode == 0 else diff.stderr.strip())
     if page.stamps.get(resolved.key) == resolved.hash:
-        print(f"\n{resolved.key} is already stamped as {resolved.hash} on {page.rel}.")
+        print(f"{resolved.key} is already stamped as {resolved.hash} on {page.rel}.")
         return 0
-    answer = confirm(f"\nStamp {resolved.key} as {resolved.hash} on {page.rel}? [y/N] ")
-    if answer.strip().lower() not in ("y", "yes"):
-        print("Not stamped.")
-        return 1
+    uses = targets[resolved.key][1]
+    pending = PendingStamp(resolved.key, resolved, uses, page.stamps.get(resolved.key))
+    print(_describe(page, pending))
     write_stamp(page.path, resolved.key, resolved.hash)
     print("Stamped.")
     return 0

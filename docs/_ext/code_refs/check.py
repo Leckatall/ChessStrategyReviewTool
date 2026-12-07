@@ -140,9 +140,9 @@ def stale_problems(page, resolver):
     """Returns one problem per target whose stamp is missing or expired, naming its uses."""
     return [
         Problem(page.rel, pending.uses[0].first,
-                f"{pending.key} {pending.state}: review lines {pending.line_ranges}, then ask "
-                f"the project owner to run uv run scripts/doc-refs.py stamp {page.rel} "
-                f"{pending.key}")
+                f"{pending.key} {pending.state}: review lines {pending.line_ranges}, update the "
+                f"page if it no longer matches the code, then run uv run scripts/doc-refs.py "
+                f"stamp {page.rel} {pending.key}")
         for pending in pending_stamps(page, resolver)
     ]
 
