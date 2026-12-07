@@ -17,7 +17,7 @@ namespace csrt::domain {
         const auto prevState = m_board.getFen();
         m_board.makeMove(move);
         if (m_board.getFen() != prevState) {
-            m_moveStack.push(move);
+            m_history.push_back({UCIMove(chess::uci::moveToUci(move)), move});
             updateLegalMoves();
             return true;
         }
@@ -33,7 +33,7 @@ namespace csrt::domain {
             m_board = saved;
             return false;
         }
-        m_moveStack = {};
+        m_history.clear();
         updateLegalMoves();
         return true;
     }
@@ -51,6 +51,15 @@ namespace csrt::domain {
             if (move.from() == from.toChessLib() && move.to() == to.toChessLib()) {
                 moves.emplace_back(chess::uci::moveToUci(move));
             }
+        }
+        return moves;
+    }
+
+    std::vector<UCIMove> Board::history() const {
+        std::vector<UCIMove> moves;
+        moves.reserve(m_history.size());
+        for (const auto &played : m_history) {
+            moves.push_back(played.uci);
         }
         return moves;
     }

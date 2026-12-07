@@ -5,7 +5,6 @@
 
 #ifndef CHESSREPO_BOARD_H
 #define CHESSREPO_BOARD_H
-#include <stack>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -93,8 +92,11 @@ namespace csrt::domain {
         /** Every piece on the board, with the square it stands on. */
         [[nodiscard]] std::vector<PieceData> allPieces() const;
 
-        /** The moves played since the starting position or the last setFen(), latest on top. */
-        [[nodiscard]] const std::stack<chess::Move> &history() const { return m_moveStack; }
+        /**
+         * The moves played since the starting position or the last setFen(), oldest first, in UCI
+         * notation as legalMovesBetween() gives them.
+         */
+        [[nodiscard]] std::vector<UCIMove> history() const;
 
         /**
          * Takes back the last move played.
@@ -102,30 +104,45 @@ namespace csrt::domain {
          * @returns false if no move has been played or the position doesn't change.
          */
         bool undoLastMove() {
-            if (m_moveStack.empty()) {
+            if (m_history.empty()) {
                 return false;
             }
-            if (!undoMove(m_moveStack.top())) {
+            if (!undoMove(m_history.back().libraryMove)) {
                 return false;
             }
-            m_moveStack.pop();
+            m_history.pop_back();
             return true;
         }
 
     private:
+        /**
+         * A move played on the board, kept both ways it is needed.
+         *
+         * The library's unmakeMove() needs the move as the library encoded it in the position
+         * before the move: castling as the king moving onto its own rook, the promotion piece and
+         * the en passant flag. That encoding can't be rebuilt from UCI once the move is played,
+         * and the library keeps its own record private, so the board keeps the library's move.
+         */
+        struct PlayedMove {
+            UCIMove uci;             ///< The move in UCI notation, as history() gives it.
+            chess::Move libraryMove; ///< The move as the library played it, to undo it with.
+        };
+
         /**
          * Plays @p move and records it; false, changing nothing, if it isn't legal or the
          * position doesn't change.
          */
         bool playMove(const chess::Move &move);
 
-        // Move history must be stored in chess lib format,
-        // as the same Move object can only undo itself
+        /**
+         * Undoes @p m, which must be the last move played; false if the position doesn't change.
+         */
         bool undoMove(const chess::Move &m);
         void updateLegalMoves();
 
         chess::Board m_board;
-        std::stack<chess::Move> m_moveStack{};
+        /// The moves played since the starting position or the last setFen(), oldest first.
+        std::vector<PlayedMove> m_history{};
         std::unordered_map<Square, std::unordered_set<Square>> m_legalMoves{};
         /// Every legal move in the current position, as the chess library generates them.
         chess::Movelist m_legalMoveList{};

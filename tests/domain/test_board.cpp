@@ -67,6 +67,8 @@ namespace csrt::test {
         void castlingFoundByRookSquare();
         void promotionsFoundBetweenSquares();
         void noMovesBetweenUnrelatedSquares();
+        void historyListsMovesInOrder();
+        void historyRecordsSpecialMovesInUci();
     };
 
     /** The starting position has 32 pieces. */
@@ -102,7 +104,7 @@ namespace csrt::test {
         QCOMPARE(fenOf(board), start);
     }
 
-    /** Loading a FEN sets the position and its legal moves, and empties the move stack. */
+    /** Loading a FEN sets the position and its legal moves, and empties the move history. */
     void TestBoard::setFenLoadsPosition() {
         Board board;
 
@@ -114,7 +116,7 @@ namespace csrt::test {
     }
 
     /**
-     * A FEN that the library rejects leaves the position, move stack and legal moves unchanged,
+     * A FEN that the library rejects leaves the position, move history and legal moves unchanged,
      * and the earlier move can still be undone. The FEN has a rank of 16 squares, which passes
      * FEN::isValid() but not the library.
      */
@@ -220,6 +222,44 @@ namespace csrt::test {
 
         QVERIFY(board.legalMovesBetween(E3, E4).empty());
         QVERIFY(board.legalMovesBetween(E2, E5).empty());
+    }
+
+    /**
+     * The history lists the moves played in UCI, oldest first, and undoing a move removes the
+     * latest one.
+     */
+    void TestBoard::historyListsMovesInOrder() {
+        Board board;
+        QVERIFY(board.playMove(UCIMove("e2e4")));
+        QVERIFY(board.playMove(UCIMove("e7e5")));
+
+        QVERIFY(board.history() == (std::vector<UCIMove>{UCIMove("e2e4"), UCIMove("e7e5")}));
+
+        QVERIFY(board.undoLastMove());
+        QVERIFY(board.history() == std::vector<UCIMove>{UCIMove("e2e4")});
+    }
+
+    /**
+     * Castling is recorded as the king's two-square move (e1g1) and a promotion with its piece
+     * (e7e8q), and undoing either restores the position before it.
+     */
+    void TestBoard::historyRecordsSpecialMovesInUci() {
+        Board board;
+        QVERIFY(board.setFen(castlingPosition()));
+        const QString beforeCastling = fenOf(board);
+
+        QVERIFY(board.playMove(UCIMove("e1g1")));
+        QVERIFY(board.history() == std::vector<UCIMove>{UCIMove("e1g1")});
+        QVERIFY(board.undoLastMove());
+        QCOMPARE(fenOf(board), beforeCastling);
+
+        QVERIFY(board.setFen(promotionPosition()));
+        const QString beforePromotion = fenOf(board);
+
+        QVERIFY(board.playMove(UCIMove("e7e8q")));
+        QVERIFY(board.history() == std::vector<UCIMove>{UCIMove("e7e8q")});
+        QVERIFY(board.undoLastMove());
+        QCOMPARE(fenOf(board), beforePromotion);
     }
 } // namespace csrt::test
 

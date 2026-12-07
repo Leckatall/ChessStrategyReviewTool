@@ -20,12 +20,13 @@ code-refs:
   csrt::domain::Arrow: 75ac105835df
   csrt::domain::ArrowKind: a971d2b8d215
   csrt::domain::ArrowKind::Default: a971d2b8d215
-  csrt::domain::Board: 43be3bbe63a7
+  csrt::domain::Board: bb94afd5d919
+  csrt::domain::Board::history: 63086a1f7822
   csrt::domain::Board::legalMovesBetween: 543106b81df3
   csrt::domain::Board::legalTargetsFrom: 83f86a98d19b
-  csrt::domain::Board::playMove: 824d4f139147
-  csrt::domain::Board::setFen: bb97f28dd9aa
-  csrt::domain::Board::undoLastMove: 96010e3824ea
+  csrt::domain::Board::playMove: 9389522f9808
+  csrt::domain::Board::setFen: ea769f0ec824
+  csrt::domain::Board::undoLastMove: b78bd24bab70
   csrt::domain::Board::undoMove: 31f317ea62ac
   csrt::domain::Board::updateLegalMoves: c189d4348cb6
   csrt::domain::FILE_COUNT: ac87fa19dbeb
@@ -44,7 +45,7 @@ code-refs:
   csrt::presentation::RepertoireViewModel: 6e08596a8c1b
   csrt::root::CompositionRoot: 46c7000d5b7b
   csrt::root::CompositionRoot::CompositionRoot: 308e97356d8e
-  csrt::test::TestBoard: 7c5d87205720
+  csrt::test::TestBoard: 127f96709a5b
   csrt::test::TestBoardGraphicsView: 180ff637c51e
   csrt::test::TestBoardStyle: 1f18ed0d67cd
   csrt::test::TestBoardViewModel: 43c171ad8f16
@@ -96,7 +97,7 @@ code-refs:
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
   src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
   src/app/usecases/play_on_board.cpp#play-checked-move: 1767cbf1e56c
-  src/domain/chess/board.cpp#load-fen: bb97f28dd9aa
+  src/domain/chess/board.cpp#load-fen: ea769f0ec824
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
   src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
@@ -391,11 +392,13 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 {cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` as a private member instead of inheriting from it, so the library's names never clash with its own.
 :::
 
-:::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::undoMove src/domain/chess/board.cpp#load-fen
-- **Playing a move.** Each public {cref}`Board::playMove` overload passes a library move to a private overload. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board pushes it onto the move stack and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
+:::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::undoMove Board::history src/domain/chess/board.cpp#load-fen
+- **Playing a move.** Each public {cref}`Board::playMove` overload passes a library move to a private overload. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
 - **Legal moves.** The board keeps the library's list of legal moves, and a map from each square to the squares its piece can move to. It rebuilds both after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads the map, and {cref}`Board::legalMovesBetween` reads the list. The library describes castling as the king moving onto its own rook, so that rook's square is one of the king's targets.
-- **Undoing a move.** {cref}`undoLastMove` pops the stack and undoes the library's own move object. The stack holds library moves rather than UCI strings because the library undoes a move only with the move that played it.
-- **Loading a FEN.** On success, {cref}`setFen` replaces the position, clears the move stack and rebuilds the legal targets. A rejected load can partially change the library board and clear its undo history. The domain board restores a saved copy on rejection, preserving the previous position, legal targets and ability to undo.
+- **Undoing a move.** {cref}`undoLastMove` takes the last move off the history and undoes it with the library's own move. The history keeps each move twice:
+  - as UCI, for {cref}`Board::history`;
+  - as the library's move, because the library undoes a move only by being given it in its own encoding, which can't be rebuilt from UCI once the move is played.
+- **Loading a FEN.** On success, {cref}`setFen` replaces the position, clears the move history and rebuilds the legal targets. A rejected load can partially change the library board and clear its undo history. The domain board restores a saved copy on rejection, preserving the previous position, legal targets and ability to undo.
 
 ```{literalinclude} ../../src/domain/chess/board.cpp
 :language: cpp
