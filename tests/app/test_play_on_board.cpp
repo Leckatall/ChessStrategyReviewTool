@@ -3,6 +3,7 @@
  * Tests for application::PlayOnBoard.
  */
 
+#include <initializer_list>
 #include <unordered_set>
 #include <QtTest/QtTest>
 
@@ -13,7 +14,18 @@
 using csrt::application::PlayOnBoard;
 using csrt::application::Session;
 using csrt::domain::Arrow;
+using csrt::domain::PieceType;
 using csrt::domain::Square;
+using csrt::domain::UCIMove;
+
+namespace {
+    /** Plays each of @p moves, in UCI, on @p session, checking that every one is played. */
+    void playAll(Session &session, std::initializer_list<const char *> moves) {
+        for (const char *move : moves) {
+            QVERIFY2(session.playMove(UCIMove(move)), move);
+        }
+    }
+} // namespace
 
 namespace csrt::test {
     /**
@@ -27,6 +39,8 @@ namespace csrt::test {
         void legalTargetsAtStart();
         void playLegalMove();
         void rejectIllegalMove();
+        void castleByRookSquare();
+        void promoteToQueen();
         void undoAfterMove();
         void drawArrowAddsArrow();
         void drawDuplicateArrowIgnored();
@@ -73,6 +87,38 @@ namespace csrt::test {
 
         QCOMPARE(positionSpy.count(), 0);
         QCOMPARE(arrowsSpy.count(), 0);
+    }
+
+    /**
+     * Moving the king onto its own rook's square, the target the board shows for castling,
+     * castles: after 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6, e1 to h1 leaves the king on g1 and the rook
+     * on f1.
+     */
+    void TestPlayOnBoard::castleByRookSquare() {
+        Session session;
+        PlayOnBoard useCase(session);
+        playAll(session, {"e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6"});
+
+        QVERIFY(useCase.playMove(E1, H1));
+
+        QCOMPARE(session.board().pieceAt(G1), PieceType::WhiteKing);
+        QCOMPARE(session.board().pieceAt(F1), PieceType::WhiteRook);
+        QCOMPARE(session.board().pieceAt(H1), PieceType::None);
+    }
+
+    /**
+     * A pawn moved to the last rank becomes a queen: the white pawn that reaches h7 captures the
+     * knight on g8 and is a queen there.
+     */
+    void TestPlayOnBoard::promoteToQueen() {
+        Session session;
+        PlayOnBoard useCase(session);
+        playAll(session, {"h2h4", "g7g5", "h4g5", "h7h6", "g5h6", "a7a6", "h6h7", "a6a5"});
+
+        QVERIFY(useCase.playMove(H7, G8));
+
+        QCOMPARE(session.board().pieceAt(G8), PieceType::WhiteQueen);
+        QCOMPARE(session.board().pieceAt(H7), PieceType::None);
     }
 
     /**

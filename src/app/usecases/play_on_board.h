@@ -44,9 +44,10 @@ namespace csrt::application {
         /**
          * Plays the move from @p from to @p to and emits positionChanged().
          *
-         * A pawn reaching the last rank is not promoted.
+         * The squares are those legalTargetsFrom() gives: a king moved onto its own rook's square
+         * castles, and a pawn reaching the last rank becomes a queen.
          *
-         * @returns false, without emitting anything, if the move is not legal.
+         * @returns false, without emitting anything, if no legal move joins the two squares.
          */
         bool playMove(const domain::Square &from, const domain::Square &to);
 

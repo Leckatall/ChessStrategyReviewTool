@@ -3,18 +3,17 @@ workspace "Opening Explorer" {
         csrt = softwareSystem "ChessStrategyReviewTool" {
             desktop = container "CSRT desktop app" "Shows chess positions and analysis." "C++ and Qt" {
                 session = component "Session" "Tracks the board position." "Session state" "App"
-                view = component "ExplorerViewModel" "Requests stats for the current FEN." "View model" "Presentation"
+                view = component "ExplorerViewModel" "Shows the published stats." "View model" "Presentation"
                 table = component "ExplorerTableModel" "Provides rows for the move table." "Qt item model" "Presentation"
-                explore = component "ExplorePosition" "Filters replies by the current FEN." "Use case" "App"
+                explore = component "ExplorePosition" "Follows the position and matches replies by FEN." "Use case" "App"
                 adapter = component "LichessExplorerService" "Implements OpeningExplorer for cached or remote stats." "Data adapter" "Data"
             }
         }
 
-        positionChanged = session -> view "Announces position change" "" "Notification"
-        requestStats = view -> explore "Requests stats for FEN"
+        positionChanged = session -> explore "Announces position change" "" "Notification"
         queryAdapter = explore -> adapter "explore(fen)" "" "Port call"
         statsFound = adapter -> explore "explored(position)" "" "Notification,Port notification"
-        currentStats = explore -> view "Forwards matching result" "" "Notification"
+        currentStats = explore -> view "Publishes matching result" "" "Notification"
         updateTable = view -> table "Updates move table"
     }
 
@@ -28,7 +27,6 @@ workspace "Opening Explorer" {
             }
 
             positionChanged
-            requestStats
             queryAdapter
             statsFound
             currentStats

@@ -29,20 +29,28 @@ namespace csrt::domain {
         Board() { updateLegalMoves(); }
 
         /**
-         * Plays @p move, given in UCI notation.
+         * Plays @p move, given in UCI notation, if it is legal in the current position.
          *
-         * The move is not checked for legality.
+         * Castling is the king's two-square move (`e1g1`), and a promotion names its piece
+         * (`e7e8q`).
          *
-         * @returns false if playing the move leaves the position unchanged.
+         * @returns false, leaving the position and its history unchanged, if the move is not
+         *          legal.
          */
         bool playMove(const UCIMove &move) {
             return playMove(chess::uci::uciToMove(m_board, move));
         }
 
-        /** Plays @p move. The same as playMove(const UCIMove &). */
+        /**
+         * Plays the plain move @p move if it is legal. A plain move can't castle, capture en
+         * passant or promote, so those are refused; use playMove(const UCIMove &) for them.
+         *
+         * @returns false, leaving the position and its history unchanged, if the move is not
+         *          legal.
+         */
         bool playMove(const Move &move) { return playMove(move.toChessLib()); }
 
-        /** Plays the move from @p from to @p to. The same as playMove(const UCIMove &). */
+        /** Plays the plain move from @p from to @p to. The same as playMove(const Move &). */
         bool playMove(const Square &from, const Square &to) { return playMove({from, to}); }
 
         /** The current position. */
@@ -56,8 +64,23 @@ namespace csrt::domain {
          */
         bool setFen(const FEN &fen);
 
-        /** The squares the piece on @p square can move to; none if it can't move. */
+        /**
+         * The squares the piece on @p square can move to; none if it can't move.
+         *
+         * A king that can castle has its own rook's square as a target, because the chess library
+         * describes castling as the king moving onto that rook.
+         */
         [[nodiscard]] std::unordered_set<Square> legalTargetsFrom(const Square &square) const;
+
+        /**
+         * The legal moves from @p from to @p to, in UCI notation; none if there are none.
+         *
+         * The squares are those of legalTargetsFrom(), so castling is found by the king's own
+         * rook's square and comes back as the king's two-square move (`e1g1`). A pawn reaching
+         * the last rank gives one move for each promotion piece.
+         */
+        [[nodiscard]] std::vector<UCIMove> legalMovesBetween(const Square &from, const Square &to)
+            const;
 
         /** The piece on @p square, or PieceType::None if it is empty. */
         [[nodiscard]] PieceType pieceAt(const Square &square) const {
@@ -90,7 +113,10 @@ namespace csrt::domain {
         }
 
     private:
-        /** Plays @p move and records it; false if the position doesn't change. */
+        /**
+         * Plays @p move and records it; false, changing nothing, if it isn't legal or the
+         * position doesn't change.
+         */
         bool playMove(const chess::Move &move);
 
         // Move history must be stored in chess lib format,
@@ -101,6 +127,8 @@ namespace csrt::domain {
         chess::Board m_board;
         std::stack<chess::Move> m_moveStack{};
         std::unordered_map<Square, std::unordered_set<Square>> m_legalMoves{};
+        /// Every legal move in the current position, as the chess library generates them.
+        chess::Movelist m_legalMoveList{};
     };
 } // namespace csrt::domain
 

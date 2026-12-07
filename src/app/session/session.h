@@ -36,11 +36,11 @@ namespace csrt::application {
         /**
          * Plays @p move on the board and emits positionChanged().
          *
-         * The move is not checked for legality. Any arrows are cleared before positionChanged()
-         * is emitted, and arrowsChanged() follows it if there were any.
+         * Any arrows are cleared before positionChanged() is emitted, and arrowsChanged() follows
+         * it if there were any.
          *
-         * @returns false, without emitting positionChanged(), if playing the move leaves the
-         *          position unchanged.
+         * @returns false, without emitting anything, if the move is not legal in the current
+         *          position or leaves it unchanged.
          */
         bool playMove(const domain::UCIMove &move);
         // [/docs: comment-returns]

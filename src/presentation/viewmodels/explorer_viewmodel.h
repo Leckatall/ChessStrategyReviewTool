@@ -4,13 +4,10 @@
 
 #ifndef CHESSREPO_EXPLORER_VIEWMODEL_H
 #define CHESSREPO_EXPLORER_VIEWMODEL_H
-#include <QList>
 #include <QObject>
 #include <QString>
-#include <qtypes.h>
 
 #include "models/explorer_table_model.h"
-#include "session/session.h"
 #include "types/position/position_moves.h"
 #include "usecases/explore_position.h"
 
@@ -19,74 +16,36 @@ namespace csrt::presentation {
         Q_OBJECT
 
         Q_PROPERTY(ExplorerTableModel *tableModel READ tableModel CONSTANT)
-        Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
-        Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
         Q_PROPERTY(QString positionSummary READ positionSummary NOTIFY positionSummaryChanged)
-        //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
 
     public:
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
-        // (ADR-0005).
         explicit ExplorerViewModel(
             application::ExplorePosition &explorePosition,
-            application::Session &session,
             QObject *parent = nullptr);
 
         ExplorerTableModel *tableModel() { return &m_tableModel; }
 
-        [[nodiscard]] bool loading() const { return m_loading; }
-        [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
         [[nodiscard]] const QString &positionSummary() const { return m_positionSummary; }
 
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
-        // (ADR-0005).
-        [[nodiscard]] domain::FEN fen() const { return m_session.board().fen(); }
-
     public slots:
-        // Commands the view can trigger
-        void exploreCurrentFen();
-
-        void refresh();
-
         void indexClicked(const QModelIndex &index);
 
     signals:
         // Property change signals
-        void loadingChanged();
-
-        void errorMessageChanged();
-
         void positionSummaryChanged();
 
     private slots:
-        // Connected to the session
-        void onPositionChanged();
-
         // Connected to the explore-position use case
         void onExplored(const csrt::domain::PositionMoves &position);
-
-        void onNetworkError(const QString &message);
 
     private:
         void initConnections();
 
-        void setLoading(bool v);
-
-        void setErrorMessage(const QString &m);
-
         void updatePositionSummary(const domain::PositionStats &position);
 
         application::ExplorePosition &m_explorePosition;
-        // DEPRECATED: uses Session directly; presentation must reach app only through use cases
-        // (ADR-0005).
-        application::Session &m_session;
         ExplorerTableModel m_tableModel;
 
-        // Not the current position (that is the session's): the last position a fetch was
-        // requested for, so the same position is not fetched twice.
-        domain::FEN m_lastRequestedFen;
-        bool m_loading{false};
-        QString m_errorMessage;
         QString m_positionSummary = "Position summary will appear here.";
     };
 }; // namespace csrt::presentation

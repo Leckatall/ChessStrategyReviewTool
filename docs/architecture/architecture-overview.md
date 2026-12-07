@@ -109,8 +109,8 @@ When the user plays a move on the board:
 
 1. The UI reports the move, and the board view model calls the play-move use case.
 2. The use case asks the session to play the move. The session updates the current position and announces the change.
-3. The explorer view model receives the notification through the explore-position use case. It reads the current position and requests its statistics through that use case.
-4. The use case calls the opening-explorer port. At runtime this is the Lichess client, but the use case knows only the port.
+3. The explore-position use case receives the notification and reads the new position.
+4. If the FEN differs from the latest request, the use case requests statistics through the opening-explorer port. The Lichess client implements the port at runtime.
 5. The result comes back through the port. The use case publishes it, and the explorer view model updates the table.
 
 The core drives the whole workflow without naming a single adapter. The same flow, with the direction of each dependency, is worked through in [How app coordinates layers that depend on it](layering-design.md#how-app-coordinates-layers-that-depend-on-it).

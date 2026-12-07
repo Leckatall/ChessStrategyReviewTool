@@ -75,7 +75,7 @@ def annotate(source, destination):
     for boundary in boundaries:
         parents[boundary].remove(boundary)
 
-    label_offsets = {"2:": -30, "3:": -16, "4:": 35, "5:": 32}
+    label_offsets = {"1:": (-100, 0), "2:": (0, -16), "3:": (0, 35), "4:": (-8, 32)}
     for label in root.iter(f"{{{SVG}}}g"):
         if label.get("label-idx") != "0":
             continue
@@ -83,10 +83,10 @@ def annotate(source, destination):
         if first_span is not None and first_span.text:
             number = first_span.text.split(maxsplit=1)[0]
             if number in label_offsets:
-                offset = label_offsets.pop(number)
-                label.set("transform", f"translate(0,{offset}) {label.attrib['transform']}")
+                x, y = label_offsets.pop(number)
+                label.set("transform", f"translate({x},{y}) {label.attrib['transform']}")
                 background = label.find(f"{{{SVG}}}rect")
-                if background is not None and number in {"3:", "4:"}:
+                if background is not None and number in {"2:", "3:"}:
                     background.set("fill", "none")
     if label_offsets:
         raise ValueError("Could not find the layer-crossing labels in the Structurizr export.")

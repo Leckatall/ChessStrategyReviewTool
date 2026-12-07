@@ -30,11 +30,11 @@ using csrt::ui::ExplorerTableView;
 namespace {
     /** A shown component on a real session, view model and use case over a fake explorer. */
     struct Fixture {
-        Session session;                           ///< Owns the position the component explores.
-        FakeOpeningExplorer explorer;              ///< Records requests; answers when told to.
-        ExplorePosition explorePosition{explorer}; ///< The use case the view model asks through.
-        ExplorerViewModel viewModel{explorePosition, session}; ///< The view model shown.
-        ExplorerComponent component{&viewModel};               ///< The component under test.
+        Session session;              ///< Owns the position the component explores.
+        FakeOpeningExplorer explorer; ///< Records requests; answers when told to.
+        ExplorePosition explorePosition{session, explorer}; ///< The use case the view model uses.
+        ExplorerViewModel viewModel{explorePosition};       ///< The view model shown.
+        ExplorerComponent component{&viewModel};            ///< The component under test.
 
         /** Resizes the component to 400x300 and shows it. */
         Fixture() {
@@ -42,11 +42,8 @@ namespace {
             component.show();
         }
 
-        /** Asks for the current position and answers with startPosition(). */
-        void fillTable() {
-            viewModel.exploreCurrentFen();
-            explorer.reply(startPosition());
-        }
+        /** Answers the use case's request for the starting position with startPosition(). */
+        void fillTable() { explorer.reply(startPosition()); }
     };
 } // namespace
 

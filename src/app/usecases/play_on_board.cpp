@@ -1,6 +1,7 @@
 #include "play_on_board.h"
 
-#include "chess.hpp"
+#include <algorithm>
+
 #include "types/uci_move.h"
 
 namespace csrt::application {
@@ -22,11 +23,15 @@ namespace csrt::application {
 
     // [docs: play-checked-move]
     bool PlayOnBoard::playMove(const domain::Square &from, const domain::Square &to) {
-        if (!legalTargetsFrom(from).contains(to)) {
+        const std::vector<domain::UCIMove> moves = m_session.board().legalMovesBetween(from, to);
+        if (moves.empty()) {
             return false;
         }
-        const domain::UCIMove move(chess::uci::moveToUci(domain::Move(from, to).toChessLib()));
-        return m_session.playMove(move);
+        // Several moves join the same squares only when a pawn promotes: choose the queen.
+        const auto queen = std::ranges::find_if(moves, [](const domain::UCIMove &move) {
+            return move.back() == 'q';
+        });
+        return m_session.playMove(queen != moves.end() ? *queen : moves.front());
     }
     // [/docs: play-checked-move]
 

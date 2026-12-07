@@ -8,7 +8,8 @@ workspace "Chessboard" {
                 play = component "PlayOnBoard" "App · Board commands, reads and signals." "" "App"
                 session = component "Session" "App · Owns the shared position and arrows." "" "App"
                 board = component "domain::Board" "Domain · Owns move history and legal targets." "" "Domain"
-                explorer = component "ExplorerViewModel" "Presentation · Requests position statistics." "" "Presentation"
+                explorer = component "ExplorerViewModel" "Presentation · Shows position statistics." "" "Presentation"
+                explorePosition = component "ExplorePosition" "App · Explorer commands and lookups." "" "App"
                 repertoire = component "RepertoireViewModel" "Presentation · Refreshes repertoire moves." "" "Presentation"
             }
         }
@@ -32,11 +33,12 @@ workspace "Chessboard" {
         arrowsChanged = session -> play "arrowsChanged" "" "Notification,Flow"
         relayArrows = play -> boardVM "arrowsChanged" "" "Notification,Flow"
 
-        explorer -> session "Play a listed move" "" "SharedPosition"
-        repertoire -> session "Play a repertoire move" "" "SharedPosition"
+        explorer -> explorePosition "Play a listed move" "" "SharedPosition"
+        explorePosition -> session "Play the move" "" "SharedPosition"
+        repertoire -> session "Play a move" "" "SharedPosition"
         boardVM -> play "Undo" "" "SharedPosition"
         play -> session "Undo the last move" "" "SharedPosition"
-        session -> explorer "positionChanged" "" "Notification,SharedPosition"
+        session -> explorePosition "positionChanged" "" "Notification,SharedPosition"
         session -> repertoire "positionChanged" "" "Notification,SharedPosition"
 
         viewport = element "Viewport pixels" "" "Mouse events arrive here." "Coordinates"
@@ -69,7 +71,7 @@ workspace "Chessboard" {
         }
 
         component desktop "BoardSharedPosition" "How features change and observe the shared position." {
-            include explorer session repertoire play boardVM
+            include explorer explorePosition session repertoire play boardVM
             exclude "relationship.tag!=SharedPosition"
         }
 

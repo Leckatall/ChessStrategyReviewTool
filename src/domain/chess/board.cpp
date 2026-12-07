@@ -5,10 +5,15 @@
 
 #include "board.h"
 
+#include <algorithm>
 #include <unordered_set>
 
 namespace csrt::domain {
     bool Board::playMove(const chess::Move &move) {
+        // The library plays whatever it is given, so check the move against the legal ones.
+        if (std::ranges::find(m_legalMoveList, move) == m_legalMoveList.end()) {
+            return false;
+        }
         const auto prevState = m_board.getFen();
         m_board.makeMove(move);
         if (m_board.getFen() != prevState) {
@@ -40,6 +45,16 @@ namespace csrt::domain {
         return m_legalMoves.at(square);
     }
 
+    std::vector<UCIMove> Board::legalMovesBetween(const Square &from, const Square &to) const {
+        std::vector<UCIMove> moves;
+        for (const auto &move : m_legalMoveList) {
+            if (move.from() == from.toChessLib() && move.to() == to.toChessLib()) {
+                moves.emplace_back(chess::uci::moveToUci(move));
+            }
+        }
+        return moves;
+    }
+
     bool Board::isEnabledSquare(const Square &square) const {
         return m_legalMoves.contains(square);
     }
@@ -68,9 +83,9 @@ namespace csrt::domain {
 
     void Board::updateLegalMoves() {
         m_legalMoves.clear();
-        chess::Movelist moves;
-        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(moves, m_board);
-        for (auto move : moves) {
+        m_legalMoveList.clear();
+        chess::movegen::legalmoves<chess::movegen::MoveGenType::ALL>(m_legalMoveList, m_board);
+        for (const auto &move : m_legalMoveList) {
             m_legalMoves[{move.from()}].insert({move.to()});
         }
     }

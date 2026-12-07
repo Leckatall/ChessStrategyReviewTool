@@ -113,9 +113,9 @@ Data and presentation both depend on app, yet app runs workflows that involve bo
 ### Example: the user plays a move on the board
 
 1. The board widget reports the user's move. The board presenter calls the play-move use case, which asks the session to play it (presentation → app).
-2. The session updates the current line and announces that the position changed. The explorer presenter receives the notification through the explore-position use case (app → presentation, through observation).
-3. The explorer presenter reads the current position and requests its statistics through the explore-position use case (presentation → app).
-4. The use case calls the opening-explorer port (app → port). At runtime the port is the Lichess adapter in data, but the use case knows only the interface.
+2. The session updates the board and announces the new position to the explore-position use case (within app).
+3. The use case reads the FEN and compares it with the FEN of the latest request (within app).
+4. If the FEN has changed, the use case requests statistics through the opening-explorer port (app → port). The Lichess adapter in data implements the port at runtime.
 5. The adapter makes the request and delivers the result back through the port. The use case checks that the request is still the current one and publishes the result (app → presentation, through observation).
 6. The explorer presenter updates its item model, and the table repaints.
 
@@ -191,7 +191,7 @@ Nonconforming debt under [ADR-0003](../adr/0003-one-source-of-truth-for-every-pi
 
 Nonconforming debt under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md):
 
-- `ExplorerViewModel` and `RepertoireViewModel` still call `Session` directly. The board view model reaches it through the `PlayOnBoard` use case.
+- `RepertoireViewModel` still calls `Session` directly. The board view model reaches it through the `PlayOnBoard` use case, and the explorer view model through the `ExplorePosition` use case.
 
 Differences that will become nonconforming debt once the matching ADR is accepted:
 

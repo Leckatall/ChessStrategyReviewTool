@@ -1,11 +1,14 @@
 ---
 code-refs:
+  csrt::application::ExplorePosition: 96b759ab286c
+  csrt::application::ExplorePosition::ExplorePosition: 5fce9b44475b
+  csrt::application::ExplorePosition::playMove: bfbf083b16e8
   csrt::application::PlayOnBoard: d5741a2d5a52
   csrt::application::PlayOnBoard::PlayOnBoard: 2fa2bd511962
   csrt::application::PlayOnBoard::arrowsChanged: 99fa0a96ba08
   csrt::application::PlayOnBoard::drawArrow: 002a6b3ebe19
   csrt::application::PlayOnBoard::legalTargetsFrom: 4f39fce7799d
-  csrt::application::PlayOnBoard::playMove: ac79c51d490c
+  csrt::application::PlayOnBoard::playMove: 1767cbf1e56c
   csrt::application::PlayOnBoard::positionChanged: 39b6c0ef6365
   csrt::application::PlayOnBoard::undoMove: bed48b3c2fa9
   csrt::application::Session: 2973217b46b2
@@ -17,13 +20,14 @@ code-refs:
   csrt::domain::Arrow: 75ac105835df
   csrt::domain::ArrowKind: a971d2b8d215
   csrt::domain::ArrowKind::Default: a971d2b8d215
-  csrt::domain::Board: c823dcfd8115
+  csrt::domain::Board: 43be3bbe63a7
+  csrt::domain::Board::legalMovesBetween: 543106b81df3
   csrt::domain::Board::legalTargetsFrom: 83f86a98d19b
-  csrt::domain::Board::playMove: e94442a224ec
+  csrt::domain::Board::playMove: 824d4f139147
   csrt::domain::Board::setFen: bb97f28dd9aa
   csrt::domain::Board::undoLastMove: 96010e3824ea
   csrt::domain::Board::undoMove: 31f317ea62ac
-  csrt::domain::Board::updateLegalMoves: 3ea6206af4ae
+  csrt::domain::Board::updateLegalMoves: c189d4348cb6
   csrt::domain::FILE_COUNT: ac87fa19dbeb
   csrt::domain::RANK_COUNT: abf92fc44596
   csrt::domain::SQUARE_COUNT: ab72d2af94a5
@@ -35,17 +39,16 @@ code-refs:
   csrt::presentation::BoardViewModel::onPositionChanged: da6a170e00b5
   csrt::presentation::BoardViewModel::trySelect: 43b7ab88e994
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
-  csrt::presentation::ExplorerViewModel: afc0c19de8d0
-  csrt::presentation::ExplorerViewModel::initConnections: d05110ddfbde
-  csrt::presentation::ExplorerViewModel::onPositionChanged: b701fa37c321
+  csrt::presentation::ExplorerViewModel: d57f7d6bcc4b
+  csrt::presentation::ExplorerViewModel::initConnections: 11421638fb74
   csrt::presentation::RepertoireViewModel: 6e08596a8c1b
   csrt::root::CompositionRoot: 46c7000d5b7b
-  csrt::root::CompositionRoot::CompositionRoot: 603ecd107b5b
-  csrt::test::TestBoard: ced40b9188ae
+  csrt::root::CompositionRoot::CompositionRoot: 308e97356d8e
+  csrt::test::TestBoard: 7c5d87205720
   csrt::test::TestBoardGraphicsView: 180ff637c51e
   csrt::test::TestBoardStyle: 1f18ed0d67cd
   csrt::test::TestBoardViewModel: 43c171ad8f16
-  csrt::test::TestPlayOnBoard: 0e8735e42006
+  csrt::test::TestPlayOnBoard: 169cb812000c
   csrt::test::TestPlayOnBoard::moveClearsArrows: 90cba6b81c85
   csrt::test::TestSquareLayout: 596dade5bc18
   csrt::ui::BoardComponent: 8eff6ccce09c
@@ -91,7 +94,8 @@ code-refs:
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
-  src/app/usecases/play_on_board.cpp#play-checked-move: ac79c51d490c
+  src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
+  src/app/usecases/play_on_board.cpp#play-checked-move: 1767cbf1e56c
   src/domain/chess/board.cpp#load-fen: bb97f28dd9aa
   src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click: 337373dde077
   src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
@@ -117,18 +121,16 @@ The chessboard shows the current position shared with the Opening Explorer and r
 
 Click a piece that can move to highlight it and show dots on its targets. Click a dot to play the move immediately, or click the selected piece again to deselect it. **Undo** takes back the last move played from the board, the Opening Explorer or the repertoire. The label below the controls is a placeholder for move history.
 
+:::{depends} Board::updateLegalMoves Board::legalMovesBetween src/app/usecases/play_on_board.cpp#play-checked-move Board::setFen
+To castle, select the king and click the dot on the participating rook's square. When you move a pawn to the last rank, it promotes to a queen. [Loading a FEN](#how-the-domain-board-handles-moves-and-fen) is available through the domain API.
+:::
+
 ### Draw arrows and flip the board
 
 :::{depends} BoardGraphicsView::mouseReleaseEvent ArrowKind Session::addArrow BoardGraphicsView::m_flipped BoardGraphicsView::flip src/app/session/session.cpp#clear-arrows-on-new-position
 :::
 
 Right-drag between two squares to draw an arrow. Arrows share one style, and repeating a drag leaves the existing arrow in place. White starts at the bottom. **Flip** changes which side is at the bottom and keeps arrows attached to their squares. Playing or undoing a move clears the arrows.
-
-::::{depends} Board::updateLegalMoves src/app/usecases/play_on_board.cpp#play-checked-move Board::setFen
-:::{note}
-**Current move limitations.** For castling, the target dot appears on the rook's square, and clicking it moves only the king onto that square. A pawn that reaches the last rank stays a pawn. [Loading a FEN](#how-the-domain-board-handles-moves-and-fen) is available through the domain API.
-:::
-::::
 
 ## Who owns the board's state
 
@@ -147,7 +149,7 @@ Under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state
 
 | State | Owner | Shared with |
 | --- | --- | --- |
-| The current position | {cref}`application::Session`, which holds a {cref}`domain::Board` | The explorer and repertoire view models |
+| The current position | {cref}`application::Session`, which holds a {cref}`domain::Board` | {cref}`PlayOnBoard`, {cref}`ExplorePosition` and {cref}`RepertoireViewModel` |
 | The arrows drawn on the position | {cref}`application::Session` | Only the board, so far |
 | The moves played and the legal moves | {cref}`domain::Board` | Read through the session |
 | The selected square and its targets | {cref}`presentation::BoardViewModel` | Nothing |
@@ -157,8 +159,8 @@ Under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state
 The view model never sees the orientation. It works in squares, and only the view knows where each square is on screen.
 :::
 
-:::{depends} CompositionRoot ExplorerViewModel::initConnections RepertoireViewModel
-The composition root builds one {cref}`Session` and hands it to everything that uses the position. {cref}`PlayOnBoard` is built on the session, and {cref}`BoardViewModel` on {cref}`PlayOnBoard`. {cref}`ExplorerViewModel` and {cref}`RepertoireViewModel` take the same session. A move played from any of them reaches all of them through the session's {cref}`Session::positionChanged` signal. See {cref}`src/main/composition_root.h`.
+:::{depends} CompositionRoot CompositionRoot::CompositionRoot ExplorePosition::ExplorePosition RepertoireViewModel
+The composition root builds one {cref}`Session` and passes it to {cref}`PlayOnBoard`, {cref}`ExplorePosition` and {cref}`RepertoireViewModel`. It passes the two use cases to {cref}`BoardViewModel` and {cref}`ExplorerViewModel`, respectively. The session announces successful moves through {cref}`Session::positionChanged`. See {cref}`src/main/composition_root.h`.
 :::
 
 :::{depends} PlayOnBoard
@@ -166,7 +168,7 @@ Under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md), the
 :::
 
 :::{depends} ExplorerViewModel::initConnections RepertoireViewModel
-{cref}`ExplorerViewModel` and {cref}`RepertoireViewModel` still call {cref}`Session` directly. The [Layering design](../architecture/layering-design.md#todays-code-compared-with-this-design) lists this as remaining debt.
+{cref}`ExplorerViewModel` reaches the session the same way, through {cref}`ExplorePosition`. {cref}`RepertoireViewModel` still calls {cref}`Session` directly. The [Layering design](../architecture/layering-design.md#todays-code-compared-with-this-design) lists this as remaining debt.
 :::
 
 ## How a click becomes a move
@@ -195,8 +197,10 @@ The third rule also moves the selection from one piece to another. A piece of th
 ```
 :::
 
-:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move Board::updateLegalMoves ExplorerViewModel::initConnections Session::playMove
-{cref}`PlayOnBoard::playMove` checks whether the destination is in {cref}`PlayOnBoard::legalTargetsFrom(from)`. It then builds a UCI move from those two squares and passes it to the session. The lookup retains only the source and destination of each generated move, so it loses details such as the choice of promotion piece. The explorer and repertoire pass UCI moves from their own lists directly to {cref}`Session::playMove`, which delegates to the domain board.
+:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::legalTargetsFrom Board::legalMovesBetween Board::updateLegalMoves ExplorePosition::playMove RepertoireViewModel Session::playMove Board::playMove
+The view model displays the targets from {cref}`PlayOnBoard::legalTargetsFrom`. When a target is clicked, {cref}`PlayOnBoard::playMove` asks {cref}`Board::legalMovesBetween(from, to)` for the UCI moves that join the selected squares. If the list is empty, the use case refuses the move. A single match is played as returned, including castling, which the lookup finds at the rook's square and returns as the king's two-square move. With multiple matches, the use case chooses the queen promotion. It passes the chosen move to {cref}`Session::playMove`, which delegates to the domain board.
+
+The explorer passes UCI moves from its list through {cref}`ExplorePosition::playMove`, and the repertoire passes them directly to {cref}`Session::playMove`. Whoever asks, {cref}`domain::Board::playMove` plays only a move that is legal in the current position.
 
 ```{literalinclude} ../../src/app/usecases/play_on_board.cpp
 :language: cpp
@@ -226,18 +230,18 @@ The view model clears the selection before asking for the move. A successful mov
 
 ## How the position is shared
 
-:::{depends} ExplorerViewModel::initConnections ExplorerViewModel::onPositionChanged RepertoireViewModel BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
-The explorer and repertoire play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. All three routes converge on {cref}`Session::positionChanged`, so the board clears any selection, the explorer requests statistics for the new position, and the repertoire updates its move list.
+:::{depends} ExplorerViewModel::initConnections ExplorePosition::ExplorePosition ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics RepertoireViewModel BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
+The explorer and repertoire play moves through the same session, the explorer by way of {cref}`ExplorePosition`. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. All three routes converge on {cref}`Session::positionChanged`, so the board clears any selection, the explorer's use case requests statistics for the new position, and the repertoire updates its move list.
 
 See [how an explorer click becomes a move](opening-explorer.md#how-a-click-becomes-a-move) for the wiring from the table to the session.
 
 ```{image} chessboard/BoardSharedPosition.svg
-:alt: The explorer and repertoire send moves to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies the explorer and repertoire directly and notifies BoardViewModel through PlayOnBoard.
+:alt: The explorer view model sends moves through ExplorePosition, and the repertoire sends them to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition, the repertoire and, through PlayOnBoard, BoardViewModel.
 :class: only-light
 ```
 
 ```{image} chessboard/BoardSharedPosition-dark.svg
-:alt: The explorer and repertoire send moves to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies the explorer and repertoire directly and notifies BoardViewModel through PlayOnBoard.
+:alt: The explorer view model sends moves through ExplorePosition, and the repertoire sends them to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies ExplorePosition, the repertoire and, through PlayOnBoard, BoardViewModel.
 :class: only-dark
 ```
 :::
@@ -387,9 +391,9 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 {cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` as a private member instead of inheriting from it, so the library's names never clash with its own.
 :::
 
-:::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::undoLastMove Board::undoMove src/domain/chess/board.cpp#load-fen
-- **Playing a move.** Each public {cref}`Board::playMove` overload ends in a private one that plays a library move. If the FEN changed, it pushes the move onto the move stack and works out the legal moves again. The board relies on callers to supply a valid move.
-- **Legal moves.** The board keeps a map from each square to the squares its piece can move to. It rebuilds the map after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads it.
+:::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::undoMove src/domain/chess/board.cpp#load-fen
+- **Playing a move.** Each public {cref}`Board::playMove` overload passes a library move to a private overload. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board pushes it onto the move stack and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
+- **Legal moves.** The board keeps the library's list of legal moves, and a map from each square to the squares its piece can move to. It rebuilds both after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads the map, and {cref}`Board::legalMovesBetween` reads the list. The library describes castling as the king moving onto its own rook, so that rook's square is one of the king's targets.
 - **Undoing a move.** {cref}`undoLastMove` pops the stack and undoes the library's own move object. The stack holds library moves rather than UCI strings because the library undoes a move only with the move that played it.
 - **Loading a FEN.** On success, {cref}`setFen` replaces the position, clears the move stack and rebuilds the legal targets. A rejected load can partially change the library board and clear its undo history. The domain board restores a saved copy on rejection, preserving the previous position, legal targets and ability to undo.
 
@@ -408,13 +412,13 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 ## What the tests verify
 
 :::{depends} TestBoard TestPlayOnBoard TestBoardViewModel TestBoardGraphicsView TestBoardStyle TestSquareLayout
-The tests cover move and FEN handling, selection and arrow notifications, and the view's layout, hit-testing and style. Tests of the use case and view model use a real {cref}`Session`. The widget tests run offscreen.
+The tests cover move and FEN handling, selection and arrow notifications, and the view's layout, hit-testing and style. The domain tests check that illegal moves leave the position unchanged. The use-case tests cover castling by the rook's square and automatic queen promotion. Tests of the use case and view model use a real {cref}`Session`. The widget tests run offscreen.
 :::
 
 From the repository root, build and run the board's tests.
 
 ```powershell
-cmake --build --preset debug
+cmake --build --preset debug -j 8
 ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphics_view|board_style|square_layout)$'
 ```
 

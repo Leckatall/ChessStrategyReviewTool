@@ -23,22 +23,17 @@ using csrt::test::startPosition;
 namespace {
     /**
      * A session at the starting position, an explore-position use case over a fake explorer,
-     * and the view model under test, which asks for the starting position as it is built.
+     * which asks for the starting position as it is built, and the view model under test.
      */
     struct Fixture {
-        Session session;                           ///< Owns the position the view model explores.
-        FakeOpeningExplorer explorer;              ///< Records requests; answers when told to.
-        ExplorePosition explorePosition{explorer}; ///< The use case the view model asks through.
-        ExplorerViewModel viewModel{explorePosition, session}; ///< The view model under test.
+        Session session;              ///< Owns the position explored.
+        FakeOpeningExplorer explorer; ///< Records requests; answers when told to.
+        ExplorePosition explorePosition{session, explorer}; ///< The use case the view model uses.
+        ExplorerViewModel viewModel{explorePosition};       ///< The view model under test.
 
-        /** Asks for the current position and answers with startPosition(). */
-        void fillTable();
+        /** Answers the use case's request for the starting position with startPosition(). */
+        void fillTable() { explorer.reply(startPosition()); }
     };
-
-    void Fixture::fillTable() {
-        viewModel.exploreCurrentFen();
-        explorer.reply(startPosition());
-    }
 
     /** Returns the FEN of @p session's current position, as a QString. */
     QString fenOf(const Session &session) {
@@ -48,30 +43,19 @@ namespace {
 
 namespace csrt::test {
     /**
-     * Tests of presentation::ExplorerViewModel: which positions it requests, its summary, and
-     * the moves it plays. Each case uses a real application::Session and
-     * application::ExplorePosition over a FakeOpeningExplorer.
+     * Tests of presentation::ExplorerViewModel: the results it shows and the moves it plays. Each
+     * case uses a real application::Session and application::ExplorePosition over a
+     * FakeOpeningExplorer.
      */
     class TestExplorerViewModel : public QObject {
         Q_OBJECT
     private slots:
-        void startingPositionRequestedOnConstruction();
         void exploredPositionUpdatesSummary();
+        void showsResultPublishedBeforeConstruction();
         void indexClickedPlaysMove();
-        void positionChangeRequestsStatistics();
-        void samePositionNotRequestedTwice();
         void clickOutsideRowsPlaysNothing();
+        void clickOnRowOfEarlierPositionRefused();
     };
-
-    /** Building the view model requests the starting position, once. */
-    void TestExplorerViewModel::startingPositionRequestedOnConstruction() {
-        const Fixture f;
-
-        QCOMPARE(f.explorer.requests.size(), 1u);
-        QCOMPARE(
-            QString::fromStdString(f.explorer.requests.front()),
-            QString::fromStdString(FEN::startingPosition()));
-    }
 
     /**
      * A reply for the current position updates the summary text and emits
@@ -87,6 +71,22 @@ namespace csrt::test {
         QCOMPARE(summarySpy.count(), 1);
     }
 
+    /**
+     * A view model built after the use case has published a result shows that result, in the
+     * table and the summary, without waiting for another reply.
+     */
+    void TestExplorerViewModel::showsResultPublishedBeforeConstruction() {
+        Session session;
+        FakeOpeningExplorer explorer;
+        ExplorePosition explorePosition(session, explorer);
+        explorer.reply(startPosition());
+
+        ExplorerViewModel viewModel(explorePosition);
+
+        QCOMPARE(viewModel.tableModel()->rowCount(), 2);
+        QCOMPARE(viewModel.positionSummary(), startSummary());
+    }
+
     /** Clicking a row of the table plays that row's move in the session. */
     void TestExplorerViewModel::indexClickedPlaysMove() {
         Fixture f;
@@ -97,29 +97,6 @@ namespace csrt::test {
         QCOMPARE(fenOf(f.session), fenAfter(UCIMove("e2e4")));
     }
 
-    /** A change of the session's position requests statistics for the new FEN, once. */
-    void TestExplorerViewModel::positionChangeRequestsStatistics() {
-        Fixture f;
-
-        const auto before = f.explorer.requests.size();
-
-        f.session.playMove(UCIMove("e2e4"));
-
-        QCOMPARE(f.explorer.requests.size(), before + 1);
-        QCOMPARE(QString::fromStdString(f.explorer.requests.back()), fenOf(f.session));
-    }
-
-    /** A repeated Session::positionChanged() for the same FEN requests nothing more. */
-    void TestExplorerViewModel::samePositionNotRequestedTwice() {
-        Fixture f;
-        f.session.playMove(UCIMove("e2e4"));
-        const auto before = f.explorer.requests.size();
-
-        emit f.session.positionChanged();
-
-        QCOMPARE(f.explorer.requests.size(), before);
-    }
-
     /** Clicking an invalid index leaves the session's position as it was. */
     void TestExplorerViewModel::clickOutsideRowsPlaysNothing() {
         Fixture f;
@@ -128,6 +105,20 @@ namespace csrt::test {
         f.viewModel.indexClicked(QModelIndex());
 
         QCOMPARE(fenOf(f.session), QString::fromStdString(FEN::startingPosition()));
+    }
+
+    /**
+     * While the statistics of a new position are awaited, the table still lists the moves of the
+     * previous one. Clicking one of them plays nothing: here White's e2e4 after 1. e4.
+     */
+    void TestExplorerViewModel::clickOnRowOfEarlierPositionRefused() {
+        Fixture f;
+        f.fillTable();
+        QVERIFY(f.session.playMove(UCIMove("e2e4")));
+
+        f.viewModel.indexClicked(f.viewModel.tableModel()->index(0, ExplorerTableModel::MoveName));
+
+        QCOMPARE(fenOf(f.session), fenAfter(UCIMove("e2e4")));
     }
 } // namespace csrt::test
 
