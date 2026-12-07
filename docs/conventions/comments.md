@@ -89,7 +89,7 @@ A return value that signals failure gets `@returns`, saying when it fails and wh
 
 A test's doc comment is the record of what the test checks: it sits beside the test, so the two change together. Everything in `tests/` gets a doc comment, public or private: test classes, test cases, the Qt Test hook slots, fixture fields, helpers and constants. Where a design page also describes a test, the comment is the source of truth.
 
-- **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition in the `.cpp`, directly above the body, and the declaration in the header stays bare, so the header reads as a list of the cases.
+- **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition, directly above the body, and the declaration in the test class stays bare, so the class reads as a list of the cases.
 
 ```cpp
 /** An illegal move is refused, and no signal is emitted. */
@@ -99,12 +99,12 @@ void TestPlayOnBoard::rejectIllegalMove() {
 - **Test class:** the class or feature under test, and any setup its cases share, such as a real session or offscreen widgets.
 - **Qt Test hook slots** (`initTestCase()`, `init()`, `cleanup()`, `cleanupTestCase()`): what they set up or tear down, on their definitions.
 - **Fixture fields**, in a test class or a fixture struct: what each holds and who owns it, with `///<` on the field's line, or `///` above the field when the comment doesn't fit beside it.
-- **Helpers**, in an anonymous namespace or private to a test class: what they build or return. A private helper of a test class is commented on its definition in the `.cpp`, like the test cases.
+- **Helpers**, in an anonymous namespace or private to a test class: what they build or return. A private helper of a test class is commented on its definition, like the test cases.
 - **Constants:** each one separately, even when the comment can only be as plain as "The e2 square." Don't share one comment between several members with a Doxygen member group (`@{ … @}`): a comment per member shows when the same helper or constant is defined in several files.
-- **Support code** in `tests/support/` and `tests/test_utils.h`, shared by several tests: the rules for public members above, in the header, where its callers read it.
-- **Files:** every test header and source starts with an `@file` comment. A test header's says which class it tests. A source's says the same, plus anything about the setup that the whole file shares.
+- **Support code** in `tests/support/`, shared by several tests: the rules for public members above, in the header, where its callers read it.
+- **Files:** every test source and support header starts with an `@file` comment. A test source's says which class it tests, plus anything about the setup that the whole file shares.
 
-The namespace `csrt::test` has its doc comment in `tests/test_utils.h`. Without it, Doxygen wouldn't check the free functions of a header that lacks an `@file` comment.
+The namespace `csrt::test` has its doc comment in `tests/support/repertoire_builders.h`. Without it, Doxygen wouldn't check the free functions of a header that lacks an `@file` comment.
 
 ## How it is checked
 

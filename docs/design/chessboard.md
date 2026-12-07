@@ -143,7 +143,7 @@ code-refs:
   src/ui/board/board_graphics_view.cpp#no-scroll-bars-or-frame: 0bbd60613286
   src/ui/board/board_graphics_view.cpp#scale-to-viewport: c188dbd669dc
   src/ui/board/board_graphics_view.cpp#stack-by-role: 32fa0f2e9cb9
-  tests/unit/app/test_play_on_board.cpp#test-move-clears-arrows: 90cba6b81c85
+  tests/app/test_play_on_board.cpp#test-move-clears-arrows: 90cba6b81c85
 ---
 
 # Chessboard
@@ -465,10 +465,10 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 (arrow-clearing-test)=
 ### Arrow clearing before position notification
 
-:::{depends} tests/unit/app/test_play_on_board.cpp#test-move-clears-arrows
+:::{depends} tests/app/test_play_on_board.cpp#test-move-clears-arrows
 {cref}`moveClearsArrows` reads the arrows inside the {cref}`Session::positionChanged` handler and checks that the list is already empty. It also checks that the move emits {cref}`Session::arrowsChanged` once.
 
-```{literalinclude} ../../tests/unit/app/test_play_on_board.cpp
+```{literalinclude} ../../tests/app/test_play_on_board.cpp
 :language: cpp
 :start-after: "[docs: test-move-clears-arrows]"
 :end-before: "[/docs: test-move-clears-arrows]"
@@ -481,7 +481,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <details>
 <summary>Domain board</summary>
 
-{cref}`tests/unit/domain/test_board.cpp` tests {cref}`domain::Board`.
+{cref}`tests/domain/test_board.cpp` tests {cref}`domain::Board`.
 
 | Functionality tested | Test case |
 | --- | --- |
@@ -497,7 +497,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <details>
 <summary>PlayOnBoard use case</summary>
 
-{cref}`tests/unit/app/test_play_on_board.cpp` tests {cref}`PlayOnBoard` on a real {cref}`Session`.
+{cref}`tests/app/test_play_on_board.cpp` tests {cref}`PlayOnBoard` on a real {cref}`Session`.
 
 | Functionality tested | Test case |
 | --- | --- |
@@ -517,7 +517,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <details>
 <summary>Board view model</summary>
 
-{cref}`tests/unit/presentation/test_board_viewmodel.cpp` tests the click rules of {cref}`BoardViewModel`.
+{cref}`tests/presentation/test_board_viewmodel.cpp` tests the click rules of {cref}`BoardViewModel`.
 
 | Functionality tested | Test case |
 | --- | --- |
@@ -536,7 +536,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <summary>Board graphics view</summary>
 
 :::{depends} centreOf
-{cref}`tests/unit/ui/test_board_graphics_view.cpp` tests {cref}`BoardGraphicsView`, alone and inside {cref}`BoardComponent`. The tests work out where a square is with their own formula, so a mistake in {cref}`squareOrigin` fails them.
+{cref}`tests/ui/test_board_graphics_view.cpp` tests {cref}`BoardGraphicsView`, alone and inside {cref}`BoardComponent`. The tests work out where a square is with their own formula, so a mistake in {cref}`squareOrigin` fails them.
 :::
 
 | Functionality tested | Test case |
@@ -558,7 +558,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <details>
 <summary>Board style</summary>
 
-{cref}`tests/unit/ui/test_board_style.cpp` tests {cref}`BoardStyle`'s defaults.
+{cref}`tests/ui/test_board_style.cpp` tests {cref}`BoardStyle`'s defaults.
 
 | Functionality tested | Test case |
 | --- | --- |
@@ -572,7 +572,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 <details>
 <summary>Square layout</summary>
 
-{cref}`tests/unit/ui/test_square_layout.cpp` tests {cref}`SquareLayout`.
+{cref}`tests/ui/test_square_layout.cpp` tests {cref}`SquareLayout`.
 
 | Functionality tested | Test case |
 | --- | --- |

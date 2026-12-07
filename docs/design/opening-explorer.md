@@ -80,7 +80,7 @@ code-refs:
   src/data/explorer/lichess_explorer_service.cpp#reply-from-cache: 6abcefd4ef24
   src/presentation/viewmodels/explorer_viewmodel.cpp#request-position-statistics: b701fa37c321
   src/presentation/viewmodels/explorer_viewmodel.cpp#update-explorer-table: 93ba61b2989b
-  tests/unit/app/test_explore_position.cpp#test-reply-during-request: 2f93b1b95747
+  tests/app/test_explore_position.cpp#test-reply-during-request: 2f93b1b95747
 ---
 
 # Opening Explorer
@@ -211,7 +211,7 @@ The cache key ignores the halfmove and fullmove counters so equivalent positions
 ## What the tests verify
 
 :::{depends} TestExplorePosition FakeOpeningExplorer
-{cref}`tests/unit/app/test_explore_position.cpp` runs {cref}`ExplorePosition` with an in-memory {cref}`FakeOpeningExplorer`. The fake records requests and lets each test deliver replies and errors at controlled times.
+{cref}`tests/app/test_explore_position.cpp` runs {cref}`ExplorePosition` with an in-memory {cref}`FakeOpeningExplorer`. The fake records requests and lets each test deliver replies and errors at controlled times.
 :::
 
 | Functionality tested | Test case |
@@ -223,7 +223,7 @@ The cache key ignores the halfmove and fullmove counters so equivalent positions
 | Ignore an error for an earlier FEN. | {cref}`dropsFailureOfEarlierRequest` |
 | Publish a matching reply that the port emits before {cref}`OpeningExplorer::explore` returns. | {cref}`publishesReplyDeliveredDuringRequest` |
 
-```{literalinclude} ../../tests/unit/app/test_explore_position.cpp
+```{literalinclude} ../../tests/app/test_explore_position.cpp
 :language: cpp
 :start-after: "[docs: test-reply-during-request]"
 :end-before: "[/docs: test-reply-during-request]"
