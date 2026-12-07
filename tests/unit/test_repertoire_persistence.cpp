@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 20/09/2025.
-//
+/**
+ * @file
+ * Tests for data::RepertoirePersistence, saving createTestRepertoire() in a temporary folder.
+ */
 
 #include "test_repertoire_persistence.h"
 
@@ -8,21 +9,29 @@
 
 #include "test_utils.h"
 namespace csrt::test {
+    /** Runs once before the cases: creates the temporary folder and the persistence over it. */
     void TestRepertoirePersistence::initTestCase() {
         m_tempDir = new QTemporaryDir();
         QVERIFY(m_tempDir->isValid());
         m_persistence = new data::RepertoirePersistence(m_tempDir->path().toStdString() + "/");
     }
 
+    /** Runs once after the cases: deletes the persistence and the folder with its files. */
     void TestRepertoirePersistence::cleanupTestCase() {
         delete m_persistence;
         delete m_tempDir;
     }
 
+    /** Runs before each case. Does nothing. */
     void TestRepertoirePersistence::init() {}
 
+    /** Runs after each case. Does nothing. */
     void TestRepertoirePersistence::cleanup() {}
 
+    /**
+     * A saved repertoire, loaded by name through a second persistence over the same folder, so
+     * from its file rather than a cache, equals the original.
+     */
     void TestRepertoirePersistence::testSaveAndLoad() {
         // Arrange
         auto originalRepertoire = createTestRepertoire();
@@ -38,8 +47,8 @@ namespace csrt::test {
         QCOMPARE(originalRepertoire, loadedRepertoire);
     }
 
+    /** Saving caches the repertoire, so it still loads once its file is gone. */
     void TestRepertoirePersistence::testCaching() {
-        // Saving caches the repertoire, so it still loads once its file is gone.
         auto repertoire = createTestRepertoire();
 
         QVERIFY(m_persistence->saveRepertoire(repertoire));
@@ -51,6 +60,7 @@ namespace csrt::test {
         QCOMPARE(m_persistence->repertoire(repertoire.header.name), repertoire);
     }
 
+    /** Loading a name with no saved repertoire returns an empty domain::RepertoireData. */
     void TestRepertoirePersistence::testFileNotFound() {
         QString nonExistentFile = "does_not_exist";
 
@@ -58,6 +68,11 @@ namespace csrt::test {
             m_persistence->repertoire(nonExistentFile.toStdString()) == domain::RepertoireData{});
     }
 
+    /**
+     * A repertoire saved and loaded through the same persistence equals the original. The load
+     * can come from the cache, and the repertoire has none of the extra data the body's comment
+     * plans, so this checks less than testSaveAndLoad().
+     */
     void TestRepertoirePersistence::testRoundTripPreservation() {
         // Create complex test data
         auto original = createTestRepertoire();

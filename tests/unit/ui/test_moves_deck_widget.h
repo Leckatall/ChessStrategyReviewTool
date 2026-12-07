@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 20/09/2025.
-//
+/**
+ * @file
+ * Tests for ui::MovesDeck.
+ */
 
 #ifndef CHESSREPO_TEST_MOVES_DECK_WIDGET_H
 #define CHESSREPO_TEST_MOVES_DECK_WIDGET_H
@@ -13,14 +14,18 @@
 #include "types/position/position_stats.h"
 
 namespace csrt::test {
+    /**
+     * Tests of ui::MovesDeck: setting move cards, and the signal a clicked card emits. The cases
+     * share one deck in one shown window.
+     */
     class TestMovesDeckWidget : public QObject {
         Q_OBJECT
 
     private slots:
-        void initTestCase();    // Runs once before all tests
-        void cleanupTestCase(); // Runs once after all tests
-        void init();            // Runs before each test
-        void cleanup();         // Runs after each test
+        void initTestCase();
+        void cleanupTestCase();
+        void init();
+        void cleanup();
 
         void testEmptyDeck();
 
@@ -39,9 +44,9 @@ namespace csrt::test {
             const domain::UCIMove &move,
             const domain::PositionStats &stats = {3, 1, 1, 1});
 
-        QMainWindow *m_window;
-        ui::MovesDeck *m_moveDeck;
-        QList<domain::MoveData> m_cards;
+        QMainWindow *m_window;     ///< The shown window. Owned here; deleted in cleanupTestCase().
+        ui::MovesDeck *m_moveDeck; ///< The deck under test, the window's central widget.
+        QList<domain::MoveData> m_cards; ///< The moves a case last set on the deck.
     };
 } // namespace csrt::test
 

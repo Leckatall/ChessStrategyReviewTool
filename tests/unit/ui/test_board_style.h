@@ -9,6 +9,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /** Tests of the defaults of ui::BoardStyle: piece resources and colours. */
     class TestBoardStyle : public QObject {
         Q_OBJECT
     private slots:

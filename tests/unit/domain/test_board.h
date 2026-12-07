@@ -9,6 +9,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /** Tests of domain::Board: legal targets, playing and undoing moves, and loading a FEN. */
     class TestBoard : public QObject {
         Q_OBJECT
     private slots:

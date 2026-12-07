@@ -14,6 +14,7 @@ using csrt::domain::PieceType;
 using csrt::ui::BoardStyle;
 
 namespace csrt::test {
+    /** Every piece type, white pawn to black king, has an SVG resource that exists. */
     void TestBoardStyle::everyPieceHasAResource() {
         const BoardStyle style;
         for (int i = static_cast<int>(PieceType::WhitePawn);
@@ -24,6 +25,7 @@ namespace csrt::test {
         }
     }
 
+    /** Piece resources keep their paths, such as `:/chess/w_pawn.svg`. */
     void TestBoardStyle::pieceResourcesKeepTheirPaths() {
         const BoardStyle style;
 
@@ -31,12 +33,14 @@ namespace csrt::test {
         QCOMPARE(style.pieceResource(PieceType::BlackKing), QStringLiteral(":/chess/b_king.svg"));
     }
 
+    /** A domain::ArrowKind::Default arrow takes the drawn-arrow colour. */
     void TestBoardStyle::defaultArrowUsesDrawnColour() {
         const BoardStyle style;
 
         QCOMPARE(style.arrowColour(ArrowKind::Default), style.drawnArrowColour);
     }
 
+    /** A label on a light square takes the dark-square colour, and the reverse. */
     void TestBoardStyle::labelsTakeTheOtherSquareColour() {
         const BoardStyle style;
 

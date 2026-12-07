@@ -1,0 +1,32 @@
+# Doxygen settings for the doc-comment check over tests/, run by the test-comments target and the
+# docs_test_comments test (cmake/test-comments.cmake). Neither the API reference (Doxyfile) nor the
+# symbol index (Doxyfile.index): this run only checks that everything in the tests is documented.
+# See docs/conventions/comments.md.
+
+# Paths are relative to docs/, where the check runs. All of tests/ is checked, so a new test file
+# is checked from the start.
+INPUT                = ../tests
+FILE_PATTERNS        = *.h *.cpp
+RECURSIVE            = YES
+
+# Nothing reads the output, but with every format off Doxygen warns that none is selected, which
+# would fail the check. The caller sets the folder, in the build tree.
+GENERATE_HTML        = NO
+GENERATE_LATEX       = NO
+GENERATE_XML         = YES
+OUTPUT_DIRECTORY     = $(CSRT_TEST_COMMENTS_OUT)
+
+# Test cases are private slots and helpers live in anonymous namespaces, so private, static and
+# anonymous-namespace members are all extracted, and each undocumented one is a warning.
+EXTRACT_ALL          = NO
+EXTRACT_PRIVATE      = YES
+EXTRACT_STATIC       = YES
+EXTRACT_ANON_NSPACES = YES
+
+# The first sentence of a doc comment is its summary; no @brief.
+JAVADOC_AUTOBRIEF    = YES
+
+# Any warning fails the check, after all of them are printed.
+QUIET                = YES
+WARN_IF_UNDOCUMENTED = YES
+WARN_AS_ERROR        = FAIL_ON_WARNINGS

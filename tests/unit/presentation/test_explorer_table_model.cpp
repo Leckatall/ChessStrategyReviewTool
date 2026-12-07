@@ -17,10 +17,12 @@ using csrt::domain::UCIMove;
 using csrt::presentation::ExplorerTableModel;
 
 namespace {
+    /// The statistics of 1. e4 in startPosition(): 60 of its 100 games.
     const PositionStats E4_STATS{60, 25, 20, 15};
+    /// The statistics of 1. d4 in startPosition(): 40 of its 100 games.
     const PositionStats D4_STATS{40, 15, 10, 15};
 
-    // The starting position, with two moves.
+    /** Returns the starting position with 100 games and two moves, e2e4 then d2d4. */
     PositionMoves startPosition() {
         return {
             FEN::startingPosition(),
@@ -28,11 +30,16 @@ namespace {
             {MoveData{UCIMove("e2e4"), E4_STATS}, MoveData{UCIMove("d2d4"), D4_STATS}}};
     }
 
+    /** Returns the text @p model displays at @p row in @p column. */
     QString display(const ExplorerTableModel &model, int row, ExplorerTableModel::Column column) {
         return model.data(model.index(row, column)).toString();
     }
 
-    // Records each move the model emits, without needing a runtime metatype for UCIMove.
+    /**
+     * Appends each move @p model emits with ExplorerTableModel::moveClicked() to @p clicked,
+     * without needing a runtime metatype for UCIMove as a QSignalSpy would. @p clicked must
+     * outlive @p model.
+     */
     void recordClicks(ExplorerTableModel &model, std::vector<UCIMove> &clicked) {
         QObject::connect(
             &model,
@@ -43,6 +50,7 @@ namespace {
 } // namespace
 
 namespace csrt::test {
+    /** The model has three columns, headed Move, Popularity and Win Rates, in that order. */
     void TestExplorerTableModel::columnsAndHeaders() {
         const ExplorerTableModel model;
 
@@ -52,12 +60,17 @@ namespace csrt::test {
         QCOMPARE(model.headerData(2, Qt::Horizontal).toString(), QString("Win Rates"));
     }
 
+    /** The table has no rows before a position is set. */
     void TestExplorerTableModel::emptyBeforeAnyPosition() {
         const ExplorerTableModel model;
 
         QCOMPARE(model.rowCount(), 0);
     }
 
+    /**
+     * Setting a position gives one row per move, in the position's order, showing the move's
+     * SAN and its share of the position's games as a percentage with two decimals.
+     */
     void TestExplorerTableModel::rowsFollowPosition() {
         ExplorerTableModel model;
 
@@ -70,6 +83,10 @@ namespace csrt::test {
         QCOMPARE(display(model, 1, ExplorerTableModel::Popularity), QString("40.00%"));
     }
 
+    /**
+     * The win-rate cell holds the move's statistics under Qt::UserRole, for a delegate to draw,
+     * and has no display text.
+     */
     void TestExplorerTableModel::winRatesUnderUserRole() {
         ExplorerTableModel model;
         model.setPosition(startPosition());
@@ -79,6 +96,7 @@ namespace csrt::test {
         QVERIFY(!model.data(cell, Qt::DisplayRole).isValid());
     }
 
+    /** Setting a position emits one model reset and no dataChanged(). */
     void TestExplorerTableModel::setPositionResetsOnce() {
         ExplorerTableModel model;
         const QSignalSpy resetSpy(&model, &ExplorerTableModel::modelReset);
@@ -90,6 +108,7 @@ namespace csrt::test {
         QCOMPARE(dataChangedSpy.count(), 0);
     }
 
+    /** A click on a row emits that row's move once. */
     void TestExplorerTableModel::handleClickEmitsMoveForRow() {
         ExplorerTableModel model;
         model.setPosition(startPosition());
@@ -102,6 +121,7 @@ namespace csrt::test {
         QVERIFY(clicked.front() == UCIMove("d2d4"));
     }
 
+    /** A click on an invalid index, or on a row past the last, emits nothing. */
     void TestExplorerTableModel::handleClickOutsideRowsEmitsNothing() {
         ExplorerTableModel model;
         model.setPosition(startPosition());

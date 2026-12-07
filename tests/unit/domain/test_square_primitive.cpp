@@ -1,11 +1,16 @@
-//
-// Created by Lecka on 24/09/2025.
-//
+/**
+ * @file
+ * Tests for domain::Square, over all 64 squares.
+ */
 
 #include "test_square_primitive.h"
 
 #include "chess/primitives.h"
 namespace csrt::test {
+    /**
+     * A square made from its index, 8 * rank + file counting both from 0 (a1 = 0, h8 = 63), has
+     * the file and rank that the index encodes, counted from 1.
+     */
     void TestSqaurePrimitive::idToRankFile() {
         for (int rank = 0; rank < 8; rank++) {
             for (int file = 0; file < 8; file++) {
@@ -16,6 +21,10 @@ namespace csrt::test {
         }
     }
 
+    /**
+     * A square made from its file and rank, counted from 1, has the index 8 * rank + file, both
+     * counted from 0.
+     */
     void TestSqaurePrimitive::rankFileToId() {
         for (int rank = 0; rank < 8; rank++) {
             for (int file = 0; file < 8; file++) {

@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 04/12/2026.
-//
+/**
+ * @file
+ * Tests for application::ExplorePosition, on a FakeOpeningExplorer.
+ */
 
 #include "test_explore_position.h"
 
@@ -17,15 +18,20 @@ using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 
 namespace {
+    /** Returns the first position the tests ask for: the starting position. */
     FEN positionA() {
         return FEN::startingPosition();
     }
 
+    /** Returns the second position the tests ask for: the position after 1. e4. */
     FEN positionB() {
         return FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
     }
 
-    // A distinct answer for each position, so a test can tell which one was published.
+    /**
+     * Returns a reply for @p fen with statistics distinct for positionA() and for any other
+     * position, so a test can tell which one was published.
+     */
     PositionMoves positionFor(const FEN &fen) {
         if (fen == positionA()) {
             return {
@@ -39,11 +45,12 @@ namespace {
             {MoveData{UCIMove("e7e5"), PositionStats{30, 12, 10, 8}}}};
     }
 
-    // Records what the use case publishes.
+    /** Records what an ExplorePosition publishes, in order. */
     struct Recorder {
-        std::vector<PositionMoves> explored;
-        std::vector<QString> failed;
+        std::vector<PositionMoves> explored; ///< Every ExplorePosition::explored() position.
+        std::vector<QString> failed;         ///< Every ExplorePosition::failed() message.
 
+        /** Connects to @p useCase's signals; the connections end when @p useCase is destroyed. */
         explicit Recorder(ExplorePosition &useCase) {
             QObject::connect(
                 &useCase,
@@ -60,6 +67,7 @@ namespace {
 } // namespace
 
 namespace csrt::test {
+    /** The use case forwards the exact requested FEN to the port, once. */
     void TestExplorePosition::forwardsRequestToPort() {
         FakeOpeningExplorer fake;
         ExplorePosition useCase(fake);
@@ -72,6 +80,10 @@ namespace csrt::test {
             QString::fromStdString(positionA()));
     }
 
+    /**
+     * On success, the use case publishes the current FEN and its position and move statistics
+     * once, with no error.
+     */
     void TestExplorePosition::publishesReplyToLatestRequest() {
         FakeOpeningExplorer fake;
         ExplorePosition useCase(fake);
@@ -88,6 +100,10 @@ namespace csrt::test {
         QVERIFY(recorder.failed.empty());
     }
 
+    /**
+     * A successful reply for an earlier FEN is ignored, and the reply for the current FEN is
+     * published.
+     */
     void TestExplorePosition::dropsReplyToEarlierRequest() {
         FakeOpeningExplorer fake;
         ExplorePosition useCase(fake);
@@ -107,6 +123,7 @@ namespace csrt::test {
             QString::fromStdString(positionB()));
     }
 
+    /** An error for the current FEN publishes its message once, with no result. */
     void TestExplorePosition::publishesFailureOfLatestRequest() {
         FakeOpeningExplorer fake;
         ExplorePosition useCase(fake);
@@ -120,6 +137,7 @@ namespace csrt::test {
         QVERIFY(recorder.explored.empty());
     }
 
+    /** An error for an earlier FEN is ignored. */
     void TestExplorePosition::dropsFailureOfEarlierRequest() {
         FakeOpeningExplorer fake;
         ExplorePosition useCase(fake);
@@ -133,6 +151,10 @@ namespace csrt::test {
     }
 
     // [docs: test-reply-during-request]
+    /**
+     * A matching reply that the port emits before OpeningExplorer::explore() returns is
+     * published, the way an adapter answers from its cache.
+     */
     void TestExplorePosition::publishesReplyDeliveredDuringRequest() {
         FakeOpeningExplorer fake;
         fake.immediateReply = positionFor(positionA());

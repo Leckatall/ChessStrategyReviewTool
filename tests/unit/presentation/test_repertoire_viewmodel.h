@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 21/09/2025.
-//
+/**
+ * @file
+ * Tests for presentation::RepertoireViewModel.
+ */
 
 #ifndef CHESSREPO_TEST_REPERTOIRE_VIEWMODEL_H
 #define CHESSREPO_TEST_REPERTOIRE_VIEWMODEL_H
@@ -13,11 +14,16 @@
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::test {
+    /**
+     * Tests of presentation::RepertoireViewModel: setting the repertoire, and adding and removing
+     * moves. Each case gets a fresh view model on createTestRepertoire() and a real
+     * application::Session.
+     */
     class TestRepertoireViewmodel : public QObject {
         Q_OBJECT
     private slots:
-        void init();    // Runs before each test
-        void cleanup(); // Runs after each test
+        void init();
+        void cleanup();
 
         void testSetEmptyRepertoire();
         void testSetAndGetRepertoire();
@@ -30,8 +36,11 @@ namespace csrt::test {
     private:
         // Declared in this order so the view model is destroyed
         // before the repertoire and session it references.
+        /// The repertoire the view model edits.
         std::unique_ptr<domain::RepertoireData> m_repertoire;
+        /// The session whose position the view model follows.
         std::unique_ptr<application::Session> m_session;
+        /// The view model under test, referencing m_repertoire and m_session.
         std::unique_ptr<presentation::RepertoireViewModel> m_repViewmodel;
     };
 } // namespace csrt::test

@@ -34,7 +34,8 @@ class RepertoireService : public QObject {
 :dedent:
 ```
 
-- **Every header**, with an `@file` comment saying what the file is for, in place of the `// Created by …` banner. Source files get no file comment: Doxygen reads only headers.
+- **Every header**, with an `@file` comment saying what the file is for, in place of the `// Created by …` banner. Source files in `src/` get no file comment: the API reference reads only headers. Test sources do get one (see [Tests](#tests)).
+- **Everything in `tests/`**, public or private, as [Tests](#tests) describes.
 
 ```cpp
 /**
@@ -84,12 +85,34 @@ A return value that signals failure gets `@returns`, saying when it fails and wh
 :dedent:
 ```
 
+## Tests
+
+A test's doc comment is the record of what the test checks: it sits beside the test, so the two change together. Everything in `tests/` gets a doc comment, public or private: test classes, test cases, the Qt Test hook slots, fixture fields, helpers and constants. Where a design page also describes a test, the comment is the source of truth.
+
+- **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition in the `.cpp`, directly above the body, and the declaration in the header stays bare, so the header reads as a list of the cases.
+
+```cpp
+/** An illegal move is refused, and no signal is emitted. */
+void TestPlayOnBoard::rejectIllegalMove() {
+```
+
+- **Test class:** the class or feature under test, and any setup its cases share, such as a real session or offscreen widgets.
+- **Qt Test hook slots** (`initTestCase()`, `init()`, `cleanup()`, `cleanupTestCase()`): what they set up or tear down, on their definitions.
+- **Fixture fields**, in a test class or a fixture struct: what each holds and who owns it, with `///<` on the field's line, or `///` above the field when the comment doesn't fit beside it.
+- **Helpers**, in an anonymous namespace or private to a test class: what they build or return. A private helper of a test class is commented on its definition in the `.cpp`, like the test cases.
+- **Constants:** each one separately, even when the comment can only be as plain as "The e2 square." Don't share one comment between several members with a Doxygen member group (`@{ … @}`): a comment per member shows when the same helper or constant is defined in several files.
+- **Support code** in `tests/support/` and `tests/test_utils.h`, shared by several tests: the rules for public members above, in the header, where its callers read it.
+- **Files:** every test header and source starts with an `@file` comment. A test header's says which class it tests. A source's says the same, plus anything about the setup that the whole file shares.
+
+The namespace `csrt::test` has its doc comment in `tests/test_utils.h`. Without it, Doxygen wouldn't check the free functions of a header that lacks an `@file` comment.
+
 ## How it is checked
 
 | Check | Catches | Where |
 |---|---|---|
 | Doxygen | A public member without a doc comment, or a function whose parameters are only partly documented with `@param` | The `docs` target and the `docs_build` test fail. The live preview (`scripts/docs-live.ps1`) still builds and lists the warnings. |
 | clang `-Wdocumentation` | A `@param` naming a parameter the function doesn't have, and similar mistakes in doc comments | The `lint` target fails, and clangd shows the warning in the editor. |
+| Doxygen, over `tests/` | Anything in `tests/` without a doc comment: a class, test case, hook slot, field, helper or constant, private or in an anonymous namespace | The `test-comments` target and the `docs_test_comments` test fail. They run Doxygen with `docs/Doxyfile.tests`, and are not defined when Doxygen isn't on `PATH`. |
 | Line length | A line over 100 columns, comments included | `format-check` lists it as a warning, without failing. |
 
-Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/app`. To bring a new layer under the check, write its doc comments, add its folder to `INPUT`, and add a reference page for it under `docs/api/`, listed in the API reference toctree in `docs/index.md`. Private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review.
+Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/app`. To bring a new layer under the check, write its doc comments, add its folder to `INPUT`, and add a reference page for it under `docs/api/`, listed in the API reference toctree in `docs/index.md`. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.

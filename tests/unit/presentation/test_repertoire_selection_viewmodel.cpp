@@ -1,10 +1,16 @@
-//
-// Created by Lecka on 24/09/2025.
-//
+/**
+ * @file
+ * Tests for presentation::RepertoireSelectionViewmodel, over a real repertoire service and
+ * persistence in a temporary folder. One view model serves every case.
+ */
 
 #include "test_repertoire_selection_viewmodel.h"
 
 namespace csrt::test {
+    /**
+     * Runs once before the cases: creates the temporary folder, the persistence, service and view
+     * model over it, and saves createTestRepertoire() there.
+     */
     void TestRepertoireSelectionViewmodel::initTestCase() {
         m_testRepertoireData = createTestRepertoire();
         m_tempDir = new QTemporaryDir();
@@ -16,6 +22,7 @@ namespace csrt::test {
         m_repertoirePersistence->saveRepertoire(m_testRepertoireData, false);
     }
 
+    /** Runs once after the cases: deletes the folder and everything built over it. */
     void TestRepertoireSelectionViewmodel::cleanupTestCase() {
         delete m_tempDir;
         delete m_repertoirePersistence;
@@ -23,6 +30,7 @@ namespace csrt::test {
         delete m_viewmodel;
     }
 
+    /** The list of repertoires comes to hold the one saved repertoire, by its name. */
     void TestRepertoireSelectionViewmodel::testRepertoireListLoading() {
         // The service refreshes its list when the file watcher reports the save,
         // through the event loop.
@@ -31,6 +39,7 @@ namespace csrt::test {
         QCOMPARE(repList.first(), QString::fromStdString(m_testRepertoireData.header.name));
     }
 
+    /** Selecting a repertoire by name makes it the view model's repertoire. */
     void TestRepertoireSelectionViewmodel::testRepertoireSelectionUpdates() {
         m_viewmodel->selectRepertoire(QString::fromStdString(m_testRepertoireData.header.name));
         auto repData = m_viewmodel->repertoireData();
@@ -52,6 +61,10 @@ namespace csrt::test {
     //     QVERIFY(rep_list.contains("New Rep"));
     // }
 
+    /**
+     * Editing the selected repertoire's header changes it in the view model's repertoire. The
+     * case first creates and selects a new repertoire.
+     */
     void TestRepertoireSelectionViewmodel::testEditRepertoire() {
         // Setup that testNewRepertoireCreation did while it ran.
         m_viewmodel->createNewRepertoire(

@@ -66,3 +66,6 @@ include(cmake/lint.cmake)
 
 # Documentation site: docs target and docs_build test
 include(cmake/docs.cmake)
+
+# Doc-comment check over tests/: test-comments target and docs_test_comments test
+include(cmake/test-comments.cmake)

@@ -33,7 +33,7 @@ using csrt::ui::ExplorerComponent;
 using csrt::ui::ExplorerTableView;
 
 namespace {
-    // The starting position, with two moves.
+    /** Returns the starting position with 100 games and two moves, e2e4 then d2d4. */
     PositionMoves startPosition() {
         return {
             FEN::startingPosition(),
@@ -42,38 +42,42 @@ namespace {
              MoveData{UCIMove("d2d4"), PositionStats{40, 15, 10, 15}}}};
     }
 
-    // A shown component on a real session, view model and use case over a fake explorer.
+    /** A shown component on a real session, view model and use case over a fake explorer. */
     struct Fixture {
-        Session session;
-        FakeOpeningExplorer explorer;
-        ExplorePosition explorePosition{explorer};
-        ExplorerViewModel viewModel{explorePosition, session};
-        ExplorerComponent component{&viewModel};
+        Session session;                           ///< Owns the position the component explores.
+        FakeOpeningExplorer explorer;              ///< Records requests; answers when told to.
+        ExplorePosition explorePosition{explorer}; ///< The use case the view model asks through.
+        ExplorerViewModel viewModel{explorePosition, session}; ///< The view model shown.
+        ExplorerComponent component{&viewModel};               ///< The component under test.
 
+        /** Resizes the component to 400x300 and shows it. */
         Fixture() {
             component.resize(400, 300);
             component.show();
         }
 
-        // Asks for the current position and answers with startPosition().
+        /** Asks for the current position and answers with startPosition(). */
         void fillTable() {
             viewModel.exploreCurrentFen();
             explorer.reply(startPosition());
         }
     };
 
+    /** Returns the FEN after @p move is played from the starting position, as a QString. */
     QString fenAfter(const UCIMove &move) {
         Board board;
         board.playMove(move);
         return QString::fromStdString(board.fen());
     }
 
+    /** Returns the summary text shown for startPosition(). */
     QString startSummary() {
         return QStringLiteral("Games: 100\nWhite Wins: 40\nDraws: 30\nBlack Wins: 30");
     }
 } // namespace
 
 namespace csrt::test {
+    /** Clicking a row of the table with the mouse plays that row's move. */
     void TestExplorerComponent::clickOnRowPlaysMove() {
         Fixture f;
         QVERIFY(QTest::qWaitForWindowExposed(&f.component));
@@ -87,6 +91,7 @@ namespace csrt::test {
         QCOMPARE(QString::fromStdString(f.session.board().fen()), fenAfter(UCIMove("e2e4")));
     }
 
+    /** A reply for the current position shows the view model's summary in the label. */
     void TestExplorerComponent::summaryLabelShowsExploredPosition() {
         Fixture f;
         QVERIFY(QTest::qWaitForWindowExposed(&f.component));
@@ -99,6 +104,10 @@ namespace csrt::test {
         QCOMPARE(label->text(), startSummary());
     }
 
+    /**
+     * A reply to the request made at construction fills the table and the summary label, before
+     * any move is played.
+     */
     void TestExplorerComponent::startingPositionShownWithoutAMove() {
         Fixture f;
         QVERIFY(QTest::qWaitForWindowExposed(&f.component));
@@ -111,6 +120,10 @@ namespace csrt::test {
         QCOMPARE(label->text(), startSummary());
     }
 
+    /**
+     * The header fills the viewport before and after resizing, with no horizontal scroll bar, and
+     * the Win Rates column, taking the remaining width, is wider than the Move column.
+     */
     void TestExplorerComponent::winRatesColumnFillsWidth() {
         Fixture f;
         QVERIFY(QTest::qWaitForWindowExposed(&f.component));
@@ -131,6 +144,7 @@ namespace csrt::test {
         QVERIFY(!view->horizontalScrollBar()->isVisible());
     }
 
+    /** No column's width can be changed by dragging its header edge. */
     void TestExplorerComponent::columnsNotResizableByDragging() {
         Fixture f;
         QVERIFY(QTest::qWaitForWindowExposed(&f.component));

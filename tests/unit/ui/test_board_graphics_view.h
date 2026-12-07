@@ -9,6 +9,11 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /**
+     * Tests of ui::BoardGraphicsView, alone and inside ui::BoardComponent: clicks and arrows,
+     * scene items, and sizing. Each view runs offscreen on a real application::Session,
+     * application::PlayOnBoard and presentation::BoardViewModel.
+     */
     class TestBoardGraphicsView : public QObject {
         Q_OBJECT
     private slots:
@@ -18,10 +23,6 @@ namespace csrt::test {
         void rightClickSameSquareReportsNothing();
         void showsStartingPieces();
         void arrowAppearsAfterDraw();
-        /**
-         * ItemRole is listed bottom to top, as the scene stacks its items. Retire this test if an
-         * item's Z value stops being its role's position in ItemRole.
-         */
         void itemRolesListedBottomToTop();
         void noScrollbarsAfterResize();
         void sizeHintIgnoresScene();

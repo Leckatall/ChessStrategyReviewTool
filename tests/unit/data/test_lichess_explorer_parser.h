@@ -9,6 +9,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /** Tests of data::LichessExplorerParser on explorer responses written in the test. */
     class TestLichessExplorerParser : public QObject {
         Q_OBJECT
     private slots:

@@ -9,6 +9,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /** Tests of presentation::ExplorerTableModel: its columns, rows, roles, resets and clicks. */
     class TestExplorerTableModel : public QObject {
         Q_OBJECT
     private slots:

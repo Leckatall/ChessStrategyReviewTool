@@ -9,6 +9,10 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /**
+     * Tests of the click and arrow rules of presentation::BoardViewModel. Each case builds the
+     * view model on a real application::Session and application::PlayOnBoard.
+     */
     class TestBoardViewModel : public QObject {
         Q_OBJECT
     private slots:

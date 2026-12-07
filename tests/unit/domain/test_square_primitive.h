@@ -1,6 +1,7 @@
-//
-// Created by Lecka on 24/09/2025.
-//
+/**
+ * @file
+ * Tests for domain::Square.
+ */
 
 #ifndef CHESSREPO_TEST_SQUARE_PRIMITIVE_H
 #define CHESSREPO_TEST_SQUARE_PRIMITIVE_H
@@ -8,6 +9,7 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /** Tests of domain::Square: converting between a square's index and its file and rank. */
     class TestSqaurePrimitive : public QObject {
         Q_OBJECT
     private slots:

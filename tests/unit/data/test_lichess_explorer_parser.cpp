@@ -13,6 +13,10 @@ using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 
 namespace {
+    /**
+     * Compares each count of @p actual with @p expected, so a failure names the count that
+     * differs. Fails the calling test through QCOMPARE.
+     */
     void compareStats(const PositionStats &actual, const PositionStats &expected) {
         QCOMPARE(actual.games, expected.games);
         QCOMPARE(actual.whiteWins, expected.whiteWins);
@@ -22,6 +26,10 @@ namespace {
 } // namespace
 
 namespace csrt::test {
+    /**
+     * A response gives the requested FEN, the position's statistics and each move's UCI and
+     * statistics, in the response's order, with games counted as white wins + draws + black wins.
+     */
     void TestLichessExplorerParser::parsesPositionAndMoves() {
         const QByteArray response = R"({
             "white": 40, "draws": 30, "black": 30,
@@ -43,7 +51,10 @@ namespace csrt::test {
         compareStats(position.moves[1].stats, PositionStats{40, 15, 10, 15});
     }
 
-    // The starting position on Lichess has more white and black wins than an int holds.
+    /**
+     * Counts too large for an int are read in full, for the position and for its moves. The
+     * starting position on Lichess has more white and black wins than an int holds.
+     */
     void TestLichessExplorerParser::countsAboveIntRange() {
         const QByteArray response = R"({
             "white": 2800000000, "draws": 229310553, "black": 2600000000,

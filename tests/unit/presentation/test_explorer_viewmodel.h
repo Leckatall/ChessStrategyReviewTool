@@ -9,6 +9,11 @@
 #include <QtTest/QtTest>
 
 namespace csrt::test {
+    /**
+     * Tests of presentation::ExplorerViewModel: which positions it requests, its summary, and
+     * the moves it plays. Each case uses a real application::Session and
+     * application::ExplorePosition over a FakeOpeningExplorer.
+     */
     class TestExplorerViewModel : public QObject {
         Q_OBJECT
     private slots:
