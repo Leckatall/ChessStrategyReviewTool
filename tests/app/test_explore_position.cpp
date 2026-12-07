@@ -51,7 +51,7 @@ namespace {
 
     /** Returns @p fen as a QString, for QCOMPARE. */
     QString text(const FEN &fen) {
-        return QString::fromStdString(fen);
+        return QString::fromStdString(fen.value());
     }
 
     /** Records what an ExplorePosition publishes, in order. */

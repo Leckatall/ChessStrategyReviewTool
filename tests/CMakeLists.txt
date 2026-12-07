@@ -29,6 +29,14 @@ create_test(test_position_key
     SOURCES domain/test_position_key.cpp
     LIBS csrt_domain
 )
+create_test(test_fen
+    SOURCES domain/test_fen.cpp
+    LIBS csrt_domain
+)
+create_test(test_uci_move
+    SOURCES domain/test_uci_move.cpp
+    LIBS csrt_domain
+)
 
 # app
 create_test(test_explore_position

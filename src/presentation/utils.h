@@ -27,9 +27,9 @@ namespace csrt::presentation {
         return formatPercentage(numerator / denominator);
     }
     inline QString uciToSan(const domain::FEN &fen, const domain::UCIMove &move) {
-        const chess::Board board(fen);
+        const chess::Board board(fen.value());
         return QString::fromStdString(
-            chess::uci::moveToSan(board, chess::uci::uciToMove(board, move)));
+            chess::uci::moveToSan(board, chess::uci::uciToMove(board, move.value())));
     }
 } // namespace csrt::presentation
 #endif //CHESSREPO_UITLS_H

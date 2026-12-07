@@ -37,7 +37,7 @@ namespace csrt::domain {
          *          legal.
          */
         bool playMove(const UCIMove &move) {
-            return playMove(chess::uci::uciToMove(m_board, move));
+            return playMove(chess::uci::uciToMove(m_board, move.value()));
         }
 
         /**
@@ -53,7 +53,7 @@ namespace csrt::domain {
         bool playMove(const Square &from, const Square &to) { return playMove({from, to}); }
 
         /** The current position. */
-        [[nodiscard]] FEN fen() const { return {m_board.getFen()}; }
+        [[nodiscard]] FEN fen() const { return FEN(m_board.getFen()); }
 
         /**
          * Replaces the position with @p fen and forgets the moves played so far.

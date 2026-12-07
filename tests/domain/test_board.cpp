@@ -19,7 +19,7 @@ using csrt::domain::UCIMove;
 namespace {
     /** Returns the FEN of @p board's position, as a QString for QCOMPARE. */
     QString fenOf(const Board &board) {
-        return QString::fromStdString(board.fen());
+        return QString::fromStdString(board.fen().value());
     }
 
     /** Returns a position with a white pawn on e7 that can promote on the empty e8. */
@@ -39,7 +39,7 @@ namespace {
         const QString before = fenOf(board);
         const auto historySize = board.history().size();
 
-        QVERIFY2(!board.playMove(move), move.c_str());
+        QVERIFY2(!board.playMove(move), move.value().c_str());
 
         QCOMPARE(fenOf(board), before);
         QCOMPARE(board.history().size(), historySize);
@@ -110,7 +110,7 @@ namespace csrt::test {
 
         QVERIFY(board.setFen(afterE4()));
 
-        QCOMPARE(fenOf(board), QString::fromStdString(afterE4()));
+        QCOMPARE(fenOf(board), QString::fromStdString(afterE4().value()));
         QVERIFY(board.legalTargetsFrom(E7) == (std::unordered_set<Square>{E6, E5}));
         QVERIFY(board.history().empty());
     }
@@ -135,7 +135,7 @@ namespace csrt::test {
         QVERIFY(board.legalTargetsFrom(E7) == (std::unordered_set<Square>{E6, E5}));
         // The move played before the failed call can still be taken back.
         QVERIFY(board.undoLastMove());
-        QCOMPARE(fenOf(board), QString::fromStdString(FEN::startingPosition()));
+        QCOMPARE(fenOf(board), QString::fromStdString(FEN::startingPosition().value()));
     }
 
     /**

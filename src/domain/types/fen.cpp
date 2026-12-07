@@ -1,17 +1,20 @@
-//
-// Created by Lecka on 17/09/2025.
-//
+/**
+ * @file
+ * FEN validation and field access.
+ */
 
 #include "fen.h"
 #include <regex>
+#include <sstream>
 #include <stdexcept>
+#include <utility>
 
 namespace csrt::domain {
-    FEN::FEN(const std::string &fen)
-        : std::string(fen) {
+    FEN::FEN(std::string fen) {
         if (!isValid(fen)) {
             throw std::invalid_argument("Invalid FEN string");
         }
+        m_value = std::move(fen);
     }
 
     bool FEN::isValid(const std::string &fen) {
@@ -32,13 +35,14 @@ namespace csrt::domain {
 
     std::vector<std::string> FEN::components() const {
         std::vector<std::string> parts;
-        std::istringstream iss(*this);
+        std::istringstream iss(m_value);
         std::string part;
         while (iss >> part) {
             parts.push_back(part);
         }
         return parts;
     }
+
     std::string FEN::boardState() const {
         return components()[0];
     }

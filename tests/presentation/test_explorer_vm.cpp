@@ -37,7 +37,7 @@ namespace {
 
     /** Returns the FEN of @p session's current position, as a QString. */
     QString fenOf(const Session &session) {
-        return QString::fromStdString(session.board().fen());
+        return QString::fromStdString(session.board().fen().value());
     }
 } // namespace
 
@@ -104,7 +104,7 @@ namespace csrt::test {
 
         f.viewModel.indexClicked(QModelIndex());
 
-        QCOMPARE(fenOf(f.session), QString::fromStdString(FEN::startingPosition()));
+        QCOMPARE(fenOf(f.session), QString::fromStdString(FEN::startingPosition().value()));
     }
 
     /**

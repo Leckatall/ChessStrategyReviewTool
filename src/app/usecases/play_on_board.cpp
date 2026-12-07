@@ -29,7 +29,7 @@ namespace csrt::application {
         }
         // Several moves join the same squares only when a pawn promotes: choose the queen.
         const auto queen = std::ranges::find_if(moves, [](const domain::UCIMove &move) {
-            return move.back() == 'q';
+            return move.promotion() == 'q';
         });
         return m_session.playMove(queen != moves.end() ? *queen : moves.front());
     }

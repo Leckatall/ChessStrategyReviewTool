@@ -8,7 +8,7 @@ code-refs:
   csrt::application::PlayOnBoard::arrowsChanged: 99fa0a96ba08
   csrt::application::PlayOnBoard::drawArrow: 002a6b3ebe19
   csrt::application::PlayOnBoard::legalTargetsFrom: 4f39fce7799d
-  csrt::application::PlayOnBoard::playMove: 1767cbf1e56c
+  csrt::application::PlayOnBoard::playMove: b502873a4783
   csrt::application::PlayOnBoard::positionChanged: 39b6c0ef6365
   csrt::application::PlayOnBoard::undoMove: bed48b3c2fa9
   csrt::application::Session: 2973217b46b2
@@ -20,19 +20,23 @@ code-refs:
   csrt::domain::Arrow: 75ac105835df
   csrt::domain::ArrowKind: a971d2b8d215
   csrt::domain::ArrowKind::Default: a971d2b8d215
-  csrt::domain::Board: bb94afd5d919
+  csrt::domain::Board: 030ed62b470e
   csrt::domain::Board::history: 63086a1f7822
   csrt::domain::Board::legalMovesBetween: 543106b81df3
   csrt::domain::Board::legalTargetsFrom: 83f86a98d19b
-  csrt::domain::Board::playMove: 9389522f9808
-  csrt::domain::Board::setFen: ea769f0ec824
+  csrt::domain::Board::playMove: 3161acea5093
+  csrt::domain::Board::setFen: 5e5df26fed09
   csrt::domain::Board::undoLastMove: b78bd24bab70
   csrt::domain::Board::undoMove: 31f317ea62ac
   csrt::domain::Board::updateLegalMoves: c189d4348cb6
+  csrt::domain::FEN: 62e866644290
+  csrt::domain::FEN::value: a1c2e1404c71
   csrt::domain::FILE_COUNT: ac87fa19dbeb
   csrt::domain::RANK_COUNT: abf92fc44596
   csrt::domain::SQUARE_COUNT: ab72d2af94a5
   csrt::domain::Square: bf71e9d51db3
+  csrt::domain::UCIMove: a40cceff70fe
+  csrt::domain::UCIMove::value: a1c2e1404c71
   csrt::presentation::BoardViewModel: 3a45fa58d10c
   csrt::presentation::BoardViewModel::BoardViewModel: e73c9433d358
   csrt::presentation::BoardViewModel::changed: 704ad4bc1205
@@ -95,8 +99,8 @@ code-refs:
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
   src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
-  src/app/usecases/play_on_board.cpp#play-checked-move: 1767cbf1e56c
-  src/domain/chess/board.cpp#load-fen: ea769f0ec824
+  src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
+  src/domain/chess/board.cpp#load-fen: 5e5df26fed09
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
   src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
@@ -389,6 +393,10 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 
 :::{depends} Board
 {cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` as a private member instead of inheriting from it, so the library's names never clash with its own.
+:::
+
+:::{depends} domain::FEN domain::UCIMove
+{cref}`domain::FEN` and {cref}`domain::UCIMove`, in {cref}`src/domain/types/`, likewise keep their text as a private `std::string` instead of inheriting from it. Each constructor rejects text in the wrong format with `std::invalid_argument`, and nothing can change the text afterwards, so every FEN and move that the board, the session and the explorer pass around is well-formed. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
 :::
 
 :::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::undoMove Board::history src/domain/chess/board.cpp#load-fen

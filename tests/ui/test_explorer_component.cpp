@@ -74,7 +74,9 @@ namespace csrt::test {
 
         QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->visualRect(e4).center());
 
-        QCOMPARE(QString::fromStdString(f.session.board().fen()), fenAfter(UCIMove("e2e4")));
+        QCOMPARE(
+            QString::fromStdString(f.session.board().fen().value()),
+            fenAfter(UCIMove("e2e4")));
     }
 
     /** A reply for the current position shows the view model's summary in the label. */

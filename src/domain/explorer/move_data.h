@@ -15,9 +15,6 @@ namespace csrt::domain {
         UCIMove uci;         ///< The move, in UCI notation.
         PositionStats stats; ///< The results of the games in which the move was played.
 
-        /** Creates an empty move with no games. */
-        MoveData() = default;
-
         /** Creates the move @p uci with the results @p stats. */
         MoveData(const UCIMove &uci, const PositionStats &stats)
             : uci(uci),

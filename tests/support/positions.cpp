@@ -15,7 +15,7 @@ namespace csrt::test {
     QString fenAfter(const domain::UCIMove &move) {
         domain::Board board;
         board.playMove(move);
-        return QString::fromStdString(board.fen());
+        return QString::fromStdString(board.fen().value());
     }
 
     domain::PositionMoves startPosition() {

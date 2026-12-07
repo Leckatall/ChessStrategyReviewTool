@@ -29,7 +29,7 @@ namespace csrt::domain {
         // The library may change the board part-way through a FEN it rejects, and it clears its
         // own undo history on every call, so keep a whole copy to restore on failure.
         const chess::Board saved = m_board;
-        if (!m_board.setFen(fen)) {
+        if (!m_board.setFen(fen.value())) {
             m_board = saved;
             return false;
         }

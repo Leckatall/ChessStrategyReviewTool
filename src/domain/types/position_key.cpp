@@ -8,10 +8,11 @@ namespace csrt::domain {
 
     PositionKey::PositionKey(const FEN &fen) {
         // A valid FEN separates its fields with single spaces, so the key ends at the fourth.
+        const std::string &text = fen.value();
         std::size_t end = 0;
         for (int field = 0; field < KEPT_FIELDS; ++field) {
-            end = fen.find(' ', end + (field == 0 ? 0 : 1));
+            end = text.find(' ', end + (field == 0 ? 0 : 1));
         }
-        m_value = fen.substr(0, end);
+        m_value = text.substr(0, end);
     }
 } // namespace csrt::domain
