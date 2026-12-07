@@ -1,6 +1,5 @@
 ---
 code-refs:
-  anonymous_namespace{test_board_graphics_view.cpp}::Fixture::centreOf: 0ee648e3577f
   csrt::application::PlayOnBoard: d5741a2d5a52
   csrt::application::PlayOnBoard::PlayOnBoard: 2fa2bd511962
   csrt::application::PlayOnBoard::arrowsChanged: 99fa0a96ba08
@@ -43,55 +42,12 @@ code-refs:
   csrt::root::CompositionRoot: 46c7000d5b7b
   csrt::root::CompositionRoot::CompositionRoot: 603ecd107b5b
   csrt::test::TestBoard: ced40b9188ae
-  csrt::test::TestBoard::legalTargetsFromE2: 8d15b4886f7a
-  csrt::test::TestBoard::noTargetsForOpponentPiece: 14370f60280c
-  csrt::test::TestBoard::playAndUndoRestoresPosition: 81ecb98880df
-  csrt::test::TestBoard::setFenFailureKeepsPosition: e3e76087316f
-  csrt::test::TestBoard::setFenLoadsPosition: 7344b49359a4
-  csrt::test::TestBoard::startingPositionHas32Pieces: 6fd223de33f6
   csrt::test::TestBoardGraphicsView: 180ff637c51e
-  csrt::test::TestBoardGraphicsView::arrowAppearsAfterDraw: 1396e32d97ef
-  csrt::test::TestBoardGraphicsView::boardFillsViewportWithoutMargin: 924cdca3bf55
-  csrt::test::TestBoardGraphicsView::componentKeepsBoardSquare: b396abd20bbb
-  csrt::test::TestBoardGraphicsView::flippedLeftClickReportsSquare: f1a811976689
-  csrt::test::TestBoardGraphicsView::itemRolesListedBottomToTop: 5f43894c0105
-  csrt::test::TestBoardGraphicsView::leftClickReportsSquare: e57e95e62159
-  csrt::test::TestBoardGraphicsView::noScrollbarsAfterResize: d75c6a102358
-  csrt::test::TestBoardGraphicsView::rightClickSameSquareReportsNothing: 873884ea375c
-  csrt::test::TestBoardGraphicsView::rightDragReportsArrow: 42155dbee98e
-  csrt::test::TestBoardGraphicsView::showsStartingPieces: 6d1acd790155
-  csrt::test::TestBoardGraphicsView::sizeHintIgnoresScene: 57444b709eb3
   csrt::test::TestBoardStyle: 1f18ed0d67cd
-  csrt::test::TestBoardStyle::defaultArrowUsesDrawnColour: 1fbc44af80b3
-  csrt::test::TestBoardStyle::everyPieceHasAResource: 035707c57d64
-  csrt::test::TestBoardStyle::labelsTakeTheOtherSquareColour: b3898ed754ec
-  csrt::test::TestBoardStyle::pieceResourcesKeepTheirPaths: 33d650beee47
   csrt::test::TestBoardViewModel: 43c171ad8f16
-  csrt::test::TestBoardViewModel::arrowDrawnIsStored: 1aeab2e31978
-  csrt::test::TestBoardViewModel::clickEmptySquareClears: 81f46a13537d
-  csrt::test::TestBoardViewModel::clickOpponentPieceDoesNotSelect: 2ae6ee7d2ccd
-  csrt::test::TestBoardViewModel::clickOtherOwnPieceReselects: e338b2f107e7
-  csrt::test::TestBoardViewModel::clickOwnPieceSelects: 2b81943f2fed
-  csrt::test::TestBoardViewModel::clickSelectedDeselects: a1bdbf971e0b
-  csrt::test::TestBoardViewModel::clickTargetPlaysMove: 361a1d6075e0
-  csrt::test::TestBoardViewModel::undoClearsSelection: bef46f8d8030
   csrt::test::TestPlayOnBoard: 0e8735e42006
-  csrt::test::TestPlayOnBoard::drawArrowAddsArrow: 83f4ffb8ab6f
-  csrt::test::TestPlayOnBoard::drawDuplicateArrowIgnored: c85fc3f81f48
-  csrt::test::TestPlayOnBoard::drawSameSquareArrowIgnored: e65ce72f8585
-  csrt::test::TestPlayOnBoard::legalTargetsAtStart: f71d8c62fc31
   csrt::test::TestPlayOnBoard::moveClearsArrows: 90cba6b81c85
-  csrt::test::TestPlayOnBoard::moveWithoutArrowsEmitsNoArrowsChanged: de8f7edbaa61
-  csrt::test::TestPlayOnBoard::piecesAtStart: c83cd47784b5
-  csrt::test::TestPlayOnBoard::playLegalMove: 68fb63e722de
-  csrt::test::TestPlayOnBoard::rejectIllegalMove: a38a3dbfe09f
-  csrt::test::TestPlayOnBoard::undoAfterMove: c6a5f78e5056
   csrt::test::TestSquareLayout: 596dade5bc18
-  csrt::test::TestSquareLayout::marginsAreKept: b37619441eb1
-  csrt::test::TestSquareLayout::secondItemReplacesFirst: 5854112da971
-  csrt::test::TestSquareLayout::sizeHintIsSquare: 0c2d36d4351d
-  csrt::test::TestSquareLayout::tallAreaCentresSquareVertically: 519028a61179
-  csrt::test::TestSquareLayout::wideAreaCentresSquareHorizontally: a5cc78a314fc
   csrt::ui::BoardComponent: 8eff6ccce09c
   csrt::ui::BoardComponent::BoardComponent: d758da099af1
   csrt::ui::BoardComponent::initConnections: deef767edd1c
@@ -476,110 +432,6 @@ ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphi
 ```
 :::
 
-### Test indexes
+### Test cases
 
-<details>
-<summary>Domain board</summary>
-
-{cref}`tests/domain/test_board.cpp` tests {cref}`domain::Board`.
-
-| Functionality tested | Test case |
-| --- | --- |
-| The starting position has 32 pieces. | {cref}`startingPositionHas32Pieces` |
-| The pawn on e2 can move to e3 and e4. | {cref}`legalTargetsFromE2` |
-| A piece of the side not to move has no targets. | {cref}`noTargetsForOpponentPiece` |
-| Playing a move and undoing it restores the FEN. | {cref}`playAndUndoRestoresPosition` |
-| Loading a FEN sets the position and its legal moves, and empties the move stack. | {cref}`setFenLoadsPosition` |
-| A FEN that the library rejects leaves the position, move stack and legal moves unchanged, and the earlier move can still be undone. | {cref}`setFenFailureKeepsPosition` |
-
-</details>
-
-<details>
-<summary>PlayOnBoard use case</summary>
-
-{cref}`tests/app/test_play_on_board.cpp` tests {cref}`PlayOnBoard` on a real {cref}`Session`.
-
-| Functionality tested | Test case |
-| --- | --- |
-| The starting position has 32 pieces. | {cref}`piecesAtStart` |
-| The knight on g1 can move to f3 and h3. | {cref}`legalTargetsAtStart` |
-| A legal move is played and emits {cref}`PlayOnBoard::positionChanged` once. | {cref}`playLegalMove` |
-| An illegal move is refused and emits nothing. | {cref}`rejectIllegalMove` |
-| Undo emits {cref}`PlayOnBoard::positionChanged`. With nothing left to undo, it returns false and emits nothing. | {cref}`undoAfterMove` |
-| Drawing an arrow adds it and emits {cref}`PlayOnBoard::arrowsChanged` once. | {cref}`drawArrowAddsArrow` |
-| Drawing the same arrow again is refused and emits nothing. | {cref}`drawDuplicateArrowIgnored` |
-| An arrow from a square to itself is refused and emits nothing. | {cref}`drawSameSquareArrowIgnored` |
-| A move clears the arrows before {cref}`PlayOnBoard::positionChanged` and emits {cref}`PlayOnBoard::arrowsChanged` once. | {cref}`moveClearsArrows` |
-| A move with no arrows emits no {cref}`PlayOnBoard::arrowsChanged`. | {cref}`moveWithoutArrowsEmitsNoArrowsChanged` |
-
-</details>
-
-<details>
-<summary>Board view model</summary>
-
-{cref}`tests/presentation/test_board_viewmodel.cpp` tests the click rules of {cref}`BoardViewModel`.
-
-| Functionality tested | Test case |
-| --- | --- |
-| Clicking a piece that can move selects it with its targets and emits {cref}`BoardViewModel::changed` once. | {cref}`clickOwnPieceSelects` |
-| Clicking a target plays the move and clears the selection. | {cref}`clickTargetPlaysMove` |
-| Clicking the selected square deselects it and emits {cref}`BoardViewModel::changed` once. | {cref}`clickSelectedDeselects` |
-| Clicking another piece that can move selects that piece instead. | {cref}`clickOtherOwnPieceReselects` |
-| Clicking a square that isn't a target clears the selection and plays nothing. | {cref}`clickEmptySquareClears` |
-| Clicking a piece of the side not to move selects nothing and emits nothing. | {cref}`clickOpponentPieceDoesNotSelect` |
-| A drawn arrow is stored as a {cref}`ArrowKind::Default` arrow and emits {cref}`BoardViewModel::changed` once. | {cref}`arrowDrawnIsStored` |
-| Undo clears the selection. | {cref}`undoClearsSelection` |
-
-</details>
-
-<details>
-<summary>Board graphics view</summary>
-
-:::{depends} centreOf
-{cref}`tests/ui/test_board_graphics_view.cpp` tests {cref}`BoardGraphicsView`, alone and inside {cref}`BoardComponent`. The tests work out where a square is with their own formula, so a mistake in {cref}`squareOrigin` fails them.
-:::
-
-| Functionality tested | Test case |
-| --- | --- |
-| A left click on the top-left square reports a8. | {cref}`leftClickReportsSquare` |
-| Flipped, the top-left square is h1, and a click on it reports h1. | {cref}`flippedLeftClickReportsSquare` |
-| A right-drag from e2 to e4 reports that arrow and no click. | {cref}`rightDragReportsArrow` |
-| A right click without a drag reports nothing. | {cref}`rightClickSameSquareReportsNothing` |
-| The starting position shows 32 piece items. | {cref}`showsStartingPieces` |
-| An arrow item appears once the view model draws an arrow. | {cref}`arrowAppearsAfterDraw` |
-| {cref}`ItemRole` is listed bottom to top. This checks the enum's order, not the stacking of a scene. | {cref}`itemRolesListedBottomToTop` |
-| Resized to 300 × 500, the view shows no scroll bars and the board fits and fills its width. | {cref}`noScrollbarsAfterResize` |
-| The size hint is {cref}`DEFAULT_SIZE`, whatever the scene's size. | {cref}`sizeHintIgnoresScene` |
-| At 400 × 400, the board's corners are the viewport's corners. | {cref}`boardFillsViewportWithoutMargin` |
-| Inside {cref}`BoardComponent`, the view stays square in wide and tall windows, and the component can shrink below the scene's size. | {cref}`componentKeepsBoardSquare` |
-
-</details>
-
-<details>
-<summary>Board style</summary>
-
-{cref}`tests/ui/test_board_style.cpp` tests {cref}`BoardStyle`'s defaults.
-
-| Functionality tested | Test case |
-| --- | --- |
-| Every piece type has an SVG resource. | {cref}`everyPieceHasAResource` |
-| Piece resources keep their paths, such as `:/chess/w_pawn.svg`. | {cref}`pieceResourcesKeepTheirPaths` |
-| A {cref}`ArrowKind::Default` arrow takes the drawn-arrow colour. | {cref}`defaultArrowUsesDrawnColour` |
-| Each label takes the other square's colour. | {cref}`labelsTakeTheOtherSquareColour` |
-
-</details>
-
-<details>
-<summary>Square layout</summary>
-
-{cref}`tests/ui/test_square_layout.cpp` tests {cref}`SquareLayout`.
-
-| Functionality tested | Test case |
-| --- | --- |
-| In a wide area, the square is centred horizontally. | {cref}`wideAreaCentresSquareHorizontally` |
-| In a tall area, the square is centred vertically. | {cref}`tallAreaCentresSquareVertically` |
-| The layout's margins are kept. | {cref}`marginsAreKept` |
-| The size hint is a square on the item's longer side, plus the margins. | {cref}`sizeHintIsSquare` |
-| Adding a second widget replaces the first. | {cref}`secondItemReplacesFirst` |
-
-</details>
+The [Test index](../tests.md) lists every case of the board's suites, with what it checks, its setup and its helpers: {ref}`TestBoard <test-index-testboard>`, {ref}`TestPlayOnBoard <test-index-testplayonboard>`, {ref}`TestBoardViewModel <test-index-testboardviewmodel>`, {ref}`TestBoardGraphicsView <test-index-testboardgraphicsview>`, {ref}`TestBoardStyle <test-index-testboardstyle>` and {ref}`TestSquareLayout <test-index-testsquarelayout>`.

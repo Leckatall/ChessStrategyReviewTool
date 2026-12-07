@@ -89,6 +89,8 @@ A return value that signals failure gets `@returns`, saying when it fails and wh
 
 A test's doc comment is the record of what the test checks: it sits beside the test, so the two change together. Everything in `tests/` gets a doc comment, public or private: test classes, test cases, the Qt Test hook slots, fixture fields, helpers and constants. Where a design page also describes a test, the comment is the source of truth.
 
+The [Test index](../tests.md) is generated from these comments. Each suite gets a table of its test cases and what each one checks. Its hooks and fields go under "Setup", and everything else in the file under "Helpers". Support code goes under "Test support". Each comment is shown whole in a table cell, away from the code, so write it to read well on its own. The page shows a name as code when it looks like code: a qualified name, a call such as `explore()`, an `m_` field, or a camel-case class name that Doxygen recognises. A plain word such as "FEN" stays text, even when it names a class.
+
 - **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition, directly above the body, and the declaration in the test class stays bare, so the class reads as a list of the cases.
 
 ```cpp
@@ -113,6 +115,7 @@ The namespace `csrt::test` has its doc comment in `tests/support/repertoire_buil
 | Doxygen | A public member without a doc comment, or a function whose parameters are only partly documented with `@param` | The `docs` target and the `docs_build` test fail. The live preview (`scripts/docs-live.ps1`) still builds and lists the warnings. |
 | clang `-Wdocumentation` | A `@param` naming a parameter the function doesn't have, and similar mistakes in doc comments | The `lint` target fails, and clangd shows the warning in the editor. |
 | Doxygen, over `tests/` | Anything in `tests/` without a doc comment: a class, test case, hook slot, field, helper or constant, private or in an anonymous namespace | The `test-comments` target and the `docs_test_comments` test fail. They run Doxygen with `docs/Doxyfile.tests`, and are not defined when Doxygen isn't on `PATH`. |
+| The test index | A test class, test case, hook, field or helper without a doc comment, a test source with no `create_test()` in `tests/CMakeLists.txt`, or a test outside a layer folder of `tests/` | The `docs` target and the `docs_build` test fail. The live preview still builds and lists the warnings. |
 | Line length | A line over 100 columns, comments included | `format-check` lists it as a warning, without failing. |
 
 Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/app`. To bring a new layer under the check, write its doc comments, add its folder to `INPUT`, and add a reference page for it under `docs/api/`, listed in the API reference toctree in `docs/index.md`. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.

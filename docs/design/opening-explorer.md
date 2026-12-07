@@ -36,33 +36,9 @@ code-refs:
   csrt::root::CompositionRoot: 46c7000d5b7b
   csrt::test::FakeOpeningExplorer: 16fc53de78b2
   csrt::test::TestExplorePosition: c3e1e00bd3d4
-  csrt::test::TestExplorePosition::dropsFailureOfEarlierRequest: cc07fce98712
-  csrt::test::TestExplorePosition::dropsReplyToEarlierRequest: f0b106e64acc
-  csrt::test::TestExplorePosition::forwardsRequestToPort: c0a5358ee598
-  csrt::test::TestExplorePosition::publishesFailureOfLatestRequest: 253bcef97d61
-  csrt::test::TestExplorePosition::publishesReplyDeliveredDuringRequest: 2f93b1b95747
-  csrt::test::TestExplorePosition::publishesReplyToLatestRequest: aaef32bf2cc0
   csrt::test::TestExplorerComponent: 2c7615cf4a20
-  csrt::test::TestExplorerComponent::clickOnRowPlaysMove: bf3531bd47f8
-  csrt::test::TestExplorerComponent::columnsNotResizableByDragging: 4145669864d5
-  csrt::test::TestExplorerComponent::startingPositionShownWithoutAMove: c341a3271221
-  csrt::test::TestExplorerComponent::summaryLabelShowsExploredPosition: e8aa76ed4852
-  csrt::test::TestExplorerComponent::winRatesColumnFillsWidth: fff6a1127493
   csrt::test::TestExplorerTableModel: caef41b00b38
-  csrt::test::TestExplorerTableModel::columnsAndHeaders: 6e3773f8edfd
-  csrt::test::TestExplorerTableModel::emptyBeforeAnyPosition: a8c91da8aaa1
-  csrt::test::TestExplorerTableModel::handleClickEmitsMoveForRow: f6a3bd937240
-  csrt::test::TestExplorerTableModel::handleClickOutsideRowsEmitsNothing: 728de53a1833
-  csrt::test::TestExplorerTableModel::rowsFollowPosition: 14f464ed6d7b
-  csrt::test::TestExplorerTableModel::setPositionResetsOnce: 3240953e11f8
-  csrt::test::TestExplorerTableModel::winRatesUnderUserRole: 0e51746149d4
   csrt::test::TestExplorerViewModel: b55d720b1a77
-  csrt::test::TestExplorerViewModel::clickOutsideRowsPlaysNothing: 74af4e99ee4b
-  csrt::test::TestExplorerViewModel::exploredPositionUpdatesSummary: edfcc4032a8a
-  csrt::test::TestExplorerViewModel::indexClickedPlaysMove: bbe975ecd726
-  csrt::test::TestExplorerViewModel::positionChangeRequestsStatistics: 9672cd84d40f
-  csrt::test::TestExplorerViewModel::samePositionNotRequestedTwice: 7bb8b1eada15
-  csrt::test::TestExplorerViewModel::startingPositionRequestedOnConstruction: 4b95b805dffc
   csrt::ui::ExplorerComponent: b0715d0eea3a
   csrt::ui::ExplorerComponent::ExplorerComponent: 782c0456a1c8
   csrt::ui::ExplorerComponent::initConnections: f1be79944a3b
@@ -214,14 +190,7 @@ The cache key ignores the halfmove and fullmove counters so equivalent positions
 {cref}`tests/app/test_explore_position.cpp` runs {cref}`ExplorePosition` with an in-memory {cref}`FakeOpeningExplorer`. The fake records requests and lets each test deliver replies and errors at controlled times.
 :::
 
-| Functionality tested | Test case |
-| --- | --- |
-| Forward the exact requested FEN to the port once. | {cref}`forwardsRequestToPort` |
-| On success, publish the current FEN and its position and move statistics once, with no error. | {cref}`publishesReplyToLatestRequest` |
-| Ignore a successful reply for an earlier FEN and publish the reply for the current FEN. | {cref}`dropsReplyToEarlierRequest` |
-| Publish the error message for the current FEN once, with no result. | {cref}`publishesFailureOfLatestRequest` |
-| Ignore an error for an earlier FEN. | {cref}`dropsFailureOfEarlierRequest` |
-| Publish a matching reply that the port emits before {cref}`OpeningExplorer::explore` returns. | {cref}`publishesReplyDeliveredDuringRequest` |
+The [Test index](../tests.md) lists each case and what it checks under {ref}`TestExplorePosition <test-index-testexploreposition>`. The case for a reply that arrives during the request:
 
 ```{literalinclude} ../../tests/app/test_explore_position.cpp
 :language: cpp
@@ -234,15 +203,7 @@ The cache key ignores the halfmove and fullmove counters so equivalent positions
 The presentation tests check the model and view model. The offscreen component tests deliver replies through the same fake explorer, then exercise the widget and inspect its label or header state.
 :::
 
-| Suite | Functionality tested | Test cases |
-| --- | --- | --- |
-| {cref}`TestExplorerTableModel` | Column order and headings, empty initial table, and SAN and popularity for each move. | {cref}`columnsAndHeaders`, {cref}`emptyBeforeAnyPosition`, {cref}`rowsFollowPosition` |
-| {cref}`TestExplorerTableModel` | Win rates come from `Qt::UserRole`. Replacing a position emits one model reset. | {cref}`winRatesUnderUserRole`, {cref}`setPositionResetsOnce` |
-| {cref}`TestExplorerTableModel` | A valid row click emits its move. An invalid index emits nothing. | {cref}`handleClickEmitsMoveForRow`, {cref}`handleClickOutsideRowsEmitsNothing` |
-| {cref}`TestExplorerViewModel` | Construction requests the starting position. A position change requests its FEN and a repeated notification for that FEN is skipped. | {cref}`startingPositionRequestedOnConstruction`, {cref}`positionChangeRequestsStatistics`, {cref}`samePositionNotRequestedTwice` |
-| {cref}`TestExplorerViewModel` | A matching reply updates the summary. A valid index plays the move and an invalid index leaves the board as it was. | {cref}`exploredPositionUpdatesSummary`, {cref}`indexClickedPlaysMove`, {cref}`clickOutsideRowsPlaysNothing` |
-| {cref}`TestExplorerComponent` | Clicking a row plays its move. A reply updates the summary label, including when it arrives before the first move. | {cref}`clickOnRowPlaysMove`, {cref}`summaryLabelShowsExploredPosition`, {cref}`startingPositionShownWithoutAMove` |
-| {cref}`TestExplorerComponent` | The header fills the viewport before and after resizing, with Win Rates taking the remaining width. Column widths cannot be dragged. | {cref}`winRatesColumnFillsWidth`, {cref}`columnsNotResizableByDragging` |
+The [Test index](../tests.md) lists each of their cases and what it checks, under {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`, {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>` and {ref}`TestExplorerComponent <test-index-testexplorercomponent>`.
 
 From the repository root, build and run the focused suites.
 
