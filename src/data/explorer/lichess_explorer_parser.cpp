@@ -15,9 +15,11 @@ using namespace csrt::data;
 using namespace csrt::domain;
 
 PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
-    const std::int64_t whiteWins = pos.value("white").toInt();
-    const std::int64_t draws = pos.value("draws").toInt();
-    const std::int64_t blackWins = pos.value("black").toInt();
+    // toInteger, not toInt: popular positions have more wins than an int holds, and toInt
+    // returns 0 for those.
+    const std::int64_t whiteWins = pos.value("white").toInteger();
+    const std::int64_t draws = pos.value("draws").toInteger();
+    const std::int64_t blackWins = pos.value("black").toInteger();
     const std::int64_t games = whiteWins + draws + blackWins;
 
     // TODO: Re-implement opening names and eco codes

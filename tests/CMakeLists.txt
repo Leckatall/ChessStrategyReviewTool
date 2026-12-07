@@ -15,6 +15,10 @@ create_test(test_persistence
     SOURCES unit/test_repertoire_persistence.cpp unit/test_repertoire_persistence.h
     LIBS csrt_data
 )
+create_test(test_lichess_explorer_parser
+    SOURCES unit/data/test_lichess_explorer_parser.cpp unit/data/test_lichess_explorer_parser.h
+    LIBS csrt_data
+)
 create_test(test_moves_deck_widget
     SOURCES unit/ui/test_moves_deck_widget.cpp unit/ui/test_moves_deck_widget.h
     LIBS csrt_ui
