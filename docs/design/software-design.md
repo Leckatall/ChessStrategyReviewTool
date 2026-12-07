@@ -2,6 +2,8 @@
 
 These pages describe how individual parts of ChessStrategyReviewTool (CSRT) work or are intended to work. They follow calls and notifications through the layers, identify which components own, store or cache data, and show the tests that verify the behaviour. Code excerpts let you read about a design alongside its implementation.
 
+Every page references the code it describes, down to the function or marked lines each passage relies on. When that code changes, the `docs_refs` test fails until the page has been reviewed against it. [Code references](../conventions/code-references.md) explains how to write the references and how a page is reviewed.
+
 The [Architecture overview](../architecture/architecture-overview.md) and [Layering design](../architecture/layering-design.md) set out the rules for layers, dependencies and ownership of shared state. Software design pages link to those rules where they apply.
 
 ## Status of a page

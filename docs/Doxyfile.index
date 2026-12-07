@@ -1,0 +1,24 @@
+# Symbol index for doc-to-code references (docs/_ext/code_refs), not the API reference (Doxyfile).
+# The caller appends INPUT (<root>/src <root>/tests), EXCLUDE (<root>/src/legacy), STRIP_FROM_PATH
+# (<root>) and OUTPUT_DIRECTORY, so one file serves the working tree and a staged export.
+
+# .cpp files give out-of-line functions their bodies; tests give the test cases.
+FILE_PATTERNS         = *.h *.cpp
+RECURSIVE             = YES
+
+# XML only: the index is read by code_refs/index.py, never rendered.
+GENERATE_HTML         = NO
+GENERATE_LATEX        = NO
+GENERATE_XML          = YES
+
+# Every symbol a page might name, documented or not, private and file-local included.
+EXTRACT_ALL           = YES
+EXTRACT_PRIVATE       = YES
+EXTRACT_STATIC        = YES
+EXTRACT_ANON_NSPACES  = YES
+EXTRACT_LOCAL_CLASSES = YES
+
+# Documentation quality is the API reference's job (Doxyfile); here a warning is only noise.
+WARNINGS              = NO
+WARN_IF_UNDOCUMENTED  = NO
+QUIET                 = YES

@@ -81,6 +81,7 @@ adr/*
 :hidden:
 
 conventions/architecture-decision-records
+conventions/code-references
 conventions/coding-style
 conventions/comments
 conventions/composing-widgets

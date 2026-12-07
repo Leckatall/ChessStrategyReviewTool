@@ -36,14 +36,18 @@ namespace csrt::ui {
           m_scene(new QGraphicsScene(this)) {
         m_scene->setSceneRect(QRectF(QPointF(0, 0), BOARD_SCENE_SIZE));
         setScene(m_scene);
+        // [docs: no-scroll-bars-or-frame]
         // The board always fits the view, so it never needs to scroll.
         setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setFrameShape(QFrame::NoFrame);
+        // [/docs: no-scroll-bars-or-frame]
         setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
         setDragMode(NoDrag);
+        // [docs: no-context-menu]
         // A context menu would interrupt a right-drag.
         setContextMenuPolicy(Qt::NoContextMenu);
+        // [/docs: no-context-menu]
 
         loadPieceRenderers();
         createSquares();

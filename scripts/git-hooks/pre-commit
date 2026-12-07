@@ -1,0 +1,19 @@
+#!/bin/sh
+# Refuses a commit whose staged docs reference code they haven't been reviewed against: an
+# unresolved reference, or a missing or expired stamp (docs/conventions/code-references.md).
+# Enable it once per clone: git config core.hooksPath scripts/git-hooks
+
+root=$(git rev-parse --show-toplevel) || exit 1
+
+if [ -x "$root/.venv/Scripts/python.exe" ]; then
+    python="$root/.venv/Scripts/python.exe"
+elif [ -x "$root/.venv/bin/python" ]; then
+    python="$root/.venv/bin/python"
+else
+    echo "pre-commit: the docs venv is missing, so references can't be checked. Create it with:" >&2
+    echo "  uv venv .venv" >&2
+    echo "  uv pip install --python .venv -r docs/requirements.txt" >&2
+    exit 1
+fi
+
+exec "$python" "$root/scripts/doc-refs.py" check --staged
