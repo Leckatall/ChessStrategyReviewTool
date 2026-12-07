@@ -12,6 +12,7 @@
 #include "board/board_component.h"
 #include "board/board_graphics_view.h"
 #include "session/session.h"
+#include "support/squares.h"
 #include "usecases/play_on_board.h"
 #include "viewmodels/board_viewmodel.h"
 
@@ -25,15 +26,6 @@ using csrt::ui::BoardComponent;
 using csrt::ui::BoardGraphicsView;
 
 namespace {
-    /// The a8 square, top left when the board is not flipped.
-    const Square A8(1, 8);
-    /// The h1 square, top left when the board is flipped.
-    const Square H1(8, 1);
-    /// The e2 square.
-    const Square E2(5, 2);
-    /// The e4 square.
-    const Square E4(5, 4);
-
     /** A shown 400x400 board on a real session, recording what the view reports. */
     struct Fixture {
         Session session;                       ///< Owns the position the board shows.

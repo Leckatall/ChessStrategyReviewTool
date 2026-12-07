@@ -5,23 +5,20 @@
 
 #include <QtTest/QtTest>
 
-#include "chess/board.h"
 #include "session/session.h"
 #include "support/fake_opening_explorer.h"
+#include "support/positions.h"
 #include "usecases/explore_position.h"
 #include "viewmodels/explorer_viewmodel.h"
 
 using csrt::application::ExplorePosition;
 using csrt::application::Session;
-using csrt::domain::Board;
 using csrt::domain::FEN;
-using csrt::domain::MoveData;
-using csrt::domain::PositionMoves;
-using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 using csrt::presentation::ExplorerTableModel;
 using csrt::presentation::ExplorerViewModel;
 using csrt::test::FakeOpeningExplorer;
+using csrt::test::startPosition;
 
 namespace {
     /**
@@ -38,35 +35,14 @@ namespace {
         void fillTable();
     };
 
-    /** Returns the starting position with 100 games and two moves, e2e4 then d2d4. */
-    PositionMoves startPosition() {
-        return {
-            FEN::startingPosition(),
-            PositionStats{100, 40, 30, 30},
-            {MoveData{UCIMove("e2e4"), PositionStats{60, 25, 20, 15}},
-             MoveData{UCIMove("d2d4"), PositionStats{40, 15, 10, 15}}}};
-    }
-
     void Fixture::fillTable() {
         viewModel.exploreCurrentFen();
         explorer.reply(startPosition());
     }
 
-    /** Returns the FEN after @p move is played from the starting position, as a QString. */
-    QString fenAfter(const UCIMove &move) {
-        Board board;
-        board.playMove(move);
-        return QString::fromStdString(board.fen());
-    }
-
     /** Returns the FEN of @p session's current position, as a QString. */
     QString fenOf(const Session &session) {
         return QString::fromStdString(session.board().fen());
-    }
-
-    /** Returns the summary text the view model shows for startPosition(). */
-    QString startSummary() {
-        return QStringLiteral("Games: 100\nWhite Wins: 40\nDraws: 30\nBlack Wins: 30");
     }
 } // namespace
 

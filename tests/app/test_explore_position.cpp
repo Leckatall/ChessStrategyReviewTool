@@ -7,6 +7,7 @@
 #include <QtTest/QtTest>
 
 #include "support/fake_opening_explorer.h"
+#include "support/positions.h"
 #include "usecases/explore_position.h"
 
 using csrt::application::ExplorePosition;
@@ -15,6 +16,7 @@ using csrt::domain::MoveData;
 using csrt::domain::PositionMoves;
 using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
+using csrt::test::afterE4;
 
 namespace {
     /** Returns the first position the tests ask for: the starting position. */
@@ -24,7 +26,7 @@ namespace {
 
     /** Returns the second position the tests ask for: the position after 1. e4. */
     FEN positionB() {
-        return FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
+        return afterE4();
     }
 
     /**

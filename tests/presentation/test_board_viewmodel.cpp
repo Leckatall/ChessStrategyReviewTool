@@ -8,6 +8,7 @@
 #include <QtTest/QtTest>
 
 #include "session/session.h"
+#include "support/squares.h"
 #include "usecases/play_on_board.h"
 #include "viewmodels/board_viewmodel.h"
 
@@ -20,23 +21,6 @@ using csrt::domain::Square;
 using csrt::presentation::BoardViewModel;
 
 namespace {
-    /// The e2 square.
-    const Square E2(5, 2);
-    /// The e3 square.
-    const Square E3(5, 3);
-    /// The e4 square.
-    const Square E4(5, 4);
-    /// The e5 square.
-    const Square E5(5, 5);
-    /// The e7 square.
-    const Square E7(5, 7);
-    /// The g1 square.
-    const Square G1(7, 1);
-    /// The f3 square.
-    const Square F3(6, 3);
-    /// The h3 square.
-    const Square H3(8, 3);
-
     /** A session at the starting position, its use case and the view model under test. */
     struct Fixture {
         Session session;                       ///< Owns the position the view model shows.

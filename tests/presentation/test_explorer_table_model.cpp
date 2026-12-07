@@ -7,28 +7,13 @@
 #include <QtTest/QtTest>
 
 #include "models/explorer_table_model.h"
+#include "support/positions.h"
 
-using csrt::domain::FEN;
-using csrt::domain::MoveData;
-using csrt::domain::PositionMoves;
 using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 using csrt::presentation::ExplorerTableModel;
 
 namespace {
-    /// The statistics of 1. e4 in startPosition(): 60 of its 100 games.
-    const PositionStats E4_STATS{60, 25, 20, 15};
-    /// The statistics of 1. d4 in startPosition(): 40 of its 100 games.
-    const PositionStats D4_STATS{40, 15, 10, 15};
-
-    /** Returns the starting position with 100 games and two moves, e2e4 then d2d4. */
-    PositionMoves startPosition() {
-        return {
-            FEN::startingPosition(),
-            PositionStats{100, 40, 30, 30},
-            {MoveData{UCIMove("e2e4"), E4_STATS}, MoveData{UCIMove("d2d4"), D4_STATS}}};
-    }
-
     /** Returns the text @p model displays at @p row in @p column. */
     QString display(const ExplorerTableModel &model, int row, ExplorerTableModel::Column column) {
         return model.data(model.index(row, column)).toString();

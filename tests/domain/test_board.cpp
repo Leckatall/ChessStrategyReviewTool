@@ -7,6 +7,8 @@
 #include <QtTest/QtTest>
 
 #include "chess/board.h"
+#include "support/positions.h"
+#include "support/squares.h"
 
 using csrt::domain::Board;
 using csrt::domain::FEN;
@@ -14,30 +16,9 @@ using csrt::domain::Square;
 using csrt::domain::UCIMove;
 
 namespace {
-    /// The e2 square.
-    const Square E2(5, 2);
-    /// The e3 square.
-    const Square E3(5, 3);
-    /// The e4 square.
-    const Square E4(5, 4);
-    /// The e5 square.
-    const Square E5(5, 5);
-    /// The e6 square.
-    const Square E6(5, 6);
-    /// The e7 square.
-    const Square E7(5, 7);
-
     /** Returns the FEN of @p board's position, as a QString for QCOMPARE. */
     QString fenOf(const Board &board) {
         return QString::fromStdString(board.fen());
-    }
-
-    /**
-     * Returns the FEN after 1. e4, as the library writes it: with no en passant square, because
-     * no capture is possible.
-     */
-    FEN afterE4() {
-        return FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
     }
 } // namespace
 

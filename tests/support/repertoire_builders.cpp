@@ -5,6 +5,8 @@
 
 #include "repertoire_builders.h"
 
+#include "positions.h"
+
 namespace csrt::test {
     domain::MoveData createTestMoveData() {
         return {{"a2a4"}, {10, 4, 2, 4}};
@@ -23,10 +25,7 @@ namespace csrt::test {
 
     domain::RepertoireData createTestRepertoire() {
         domain::RepertoireData repertoire(createHeaderOnlyRepertoire());
-        domain::PositionNode node{
-            domain::PositionKey(
-                domain::FEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1")),
-            {10, 4, 2, 4}};
+        domain::PositionNode node{domain::PositionKey(afterE4()), {10, 4, 2, 4}};
         repertoire.data.addEdge(repertoire.data.rootKey(), node, domain::UCIMove("e2e4"), "");
         return repertoire;
     }

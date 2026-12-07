@@ -7,27 +7,13 @@
 #include <QtTest/QtTest>
 
 #include "session/session.h"
+#include "support/squares.h"
 #include "usecases/play_on_board.h"
 
 using csrt::application::PlayOnBoard;
 using csrt::application::Session;
 using csrt::domain::Arrow;
 using csrt::domain::Square;
-
-namespace {
-    /// The e2 square.
-    const Square E2(5, 2);
-    /// The e4 square.
-    const Square E4(5, 4);
-    /// The e5 square.
-    const Square E5(5, 5);
-    /// The g1 square.
-    const Square G1(7, 1);
-    /// The f3 square.
-    const Square F3(6, 3);
-    /// The h3 square.
-    const Square H3(8, 3);
-} // namespace
 
 namespace csrt::test {
     /**

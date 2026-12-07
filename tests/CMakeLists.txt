@@ -12,12 +12,14 @@ function(create_test test_name)
 endfunction()
 
 # Support code shared by several tests; a test that uses it adds it to its SOURCES.
-set(REPERTOIRE_BUILDERS support/repertoire_builders.cpp support/repertoire_builders.h)
+set(POSITIONS support/positions.cpp support/positions.h)
+set(REPERTOIRE_BUILDERS support/repertoire_builders.cpp support/repertoire_builders.h ${POSITIONS})
 set(FAKE_OPENING_EXPLORER support/fake_opening_explorer.h)
+set(SQUARES support/squares.h)
 
 # domain
 create_test(test_board
-    SOURCES domain/test_board.cpp
+    SOURCES domain/test_board.cpp ${POSITIONS} ${SQUARES}
     LIBS csrt_domain
 )
 create_test(test_square_primitive
@@ -27,11 +29,11 @@ create_test(test_square_primitive
 
 # app
 create_test(test_explore_position
-    SOURCES app/test_explore_position.cpp ${FAKE_OPENING_EXPLORER}
+    SOURCES app/test_explore_position.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_app
 )
 create_test(test_play_on_board
-    SOURCES app/test_play_on_board.cpp
+    SOURCES app/test_play_on_board.cpp ${SQUARES}
     LIBS csrt_app
 )
 
@@ -47,15 +49,15 @@ create_test(test_repertoire_persistence
 
 # presentation
 create_test(test_board_viewmodel
-    SOURCES presentation/test_board_viewmodel.cpp
+    SOURCES presentation/test_board_viewmodel.cpp ${SQUARES}
     LIBS csrt_presentation csrt_app
 )
 create_test(test_explorer_table_model
-    SOURCES presentation/test_explorer_table_model.cpp
+    SOURCES presentation/test_explorer_table_model.cpp ${POSITIONS}
     LIBS csrt_presentation
 )
 create_test(test_explorer_viewmodel
-    SOURCES presentation/test_explorer_viewmodel.cpp ${FAKE_OPENING_EXPLORER}
+    SOURCES presentation/test_explorer_viewmodel.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_presentation csrt_app
 )
 # DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer
@@ -72,7 +74,7 @@ create_test(test_repertoire_viewmodel
 
 # ui
 create_test(test_board_graphics_view
-    SOURCES ui/test_board_graphics_view.cpp
+    SOURCES ui/test_board_graphics_view.cpp ${SQUARES}
     LIBS csrt_ui
 )
 create_test(test_board_style
@@ -80,7 +82,7 @@ create_test(test_board_style
     LIBS csrt_ui
 )
 create_test(test_explorer_component
-    SOURCES ui/test_explorer_component.cpp ${FAKE_OPENING_EXPLORER}
+    SOURCES ui/test_explorer_component.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_ui
 )
 create_test(test_moves_deck_widget
