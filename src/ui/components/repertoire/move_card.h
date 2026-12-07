@@ -9,7 +9,7 @@
 #include <QMouseEvent>
 #include <qboxlayout.h>
 
-#include "components/common/stats_painter.h"
+#include "common/stats/stats_painter.h"
 #include "types/collections.h"
 
 namespace csrt::ui {

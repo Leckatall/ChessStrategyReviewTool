@@ -12,7 +12,7 @@ A page without a status note describes code that is built. A proposed design ope
 
 ## Pages
 
-- [Opening Explorer](opening-explorer.md) follows move statistics for the current position from the Lichess opening explorer to the table, explains what the Lichess adapter caches, and shows what the tests verify.
+- [Opening Explorer](opening-explorer.md) explains how the table and summary display statistics from Lichess, how clicking a row plays a move, and how the lookup, cache and widgets are tested.
 - [Chessboard](chessboard.md) describes how users play moves and draw arrows, how the board shares the current position, and how the graphics view displays it.
 
 ```{toctree}

@@ -9,9 +9,7 @@
 #include <QString>
 #include <qtypes.h>
 
-// DEPRECATED: uses a concrete data-layer class; presentation must not depend on data (ADR-0001).
-#include "models/explorer_tblmodel.h"
-#include "persistence/repertoire_persistence.h"
+#include "models/explorer_table_model.h"
 #include "session/session.h"
 #include "types/position/position_moves.h"
 #include "usecases/explore_position.h"
@@ -20,24 +18,21 @@ namespace csrt::presentation {
     class ExplorerViewModel : public QObject {
         Q_OBJECT
 
-        Q_PROPERTY(TableModel *tableModel READ tableModel CONSTANT)
+        Q_PROPERTY(ExplorerTableModel *tableModel READ tableModel CONSTANT)
         Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
         Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
         Q_PROPERTY(QString positionSummary READ positionSummary NOTIFY positionSummaryChanged)
         //Q_PROPERTY(QString fen READ fen WRITE setFen NOTIFY fenChanged)
 
     public:
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data
-        // (ADR-0001).
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases
         // (ADR-0005).
         explicit ExplorerViewModel(
             application::ExplorePosition &explorePosition,
-            data::RepertoirePersistence &persistence,
             application::Session &session,
             QObject *parent = nullptr);
 
-        TableModel *tableModel() { return &m_tableModel; }
+        ExplorerTableModel *tableModel() { return &m_tableModel; }
 
         [[nodiscard]] bool loading() const { return m_loading; }
         [[nodiscard]] const QString &errorMessage() const { return m_errorMessage; }
@@ -82,13 +77,10 @@ namespace csrt::presentation {
         void updatePositionSummary(const domain::PositionStats &position);
 
         application::ExplorePosition &m_explorePosition;
-        // DEPRECATED: uses a concrete data-layer class; presentation must not depend on data
-        // (ADR-0001).
-        data::RepertoirePersistence &m_persistence;
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases
         // (ADR-0005).
         application::Session &m_session;
-        TableModel m_tableModel;
+        ExplorerTableModel m_tableModel;
 
         // Not the current position (that is the session's): the last position a fetch was
         // requested for, so the same position is not fetched twice.

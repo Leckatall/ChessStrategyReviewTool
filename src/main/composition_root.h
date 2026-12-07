@@ -7,7 +7,6 @@
 
 #include "explorer/lichess_explorer_service.h"
 #include "mainwindow/main_window.h"
-#include "persistence/repertoire_persistence.h"
 #include "repertoire/repertoire.h"
 #include "session/session.h"
 #include "usecases/explore_position.h"
@@ -35,7 +34,6 @@ namespace csrt::root {
         // Declared from the outside of the system inwards. Members are destroyed in reverse order,
         // so every object outlives everything that refers to it. None is given a Qt parent.
         data::LichessExplorerService m_lichessApi;
-        data::RepertoirePersistence m_repertoirePersistence;
         // DEPRECATED: the open repertoire is a bare value,
         // with no owning class to change and announce it (ADR-0003).
         domain::RepertoireData m_repertoire;

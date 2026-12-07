@@ -182,8 +182,7 @@ The current code differs from this design in the following ways.
 
 Nonconforming debt under [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md):
 
-- Presentation links data, so UI can see it too.
-- View models depend on the concrete persistence class.
+- Presentation publicly links `csrt_data`, so UI can see it too. The `RepertoireSelectionViewmodel` header includes `RepertoirePersistence` and `RepertoireService`, and the view model holds a reference to `RepertoireService`.
 - `RepertoireService`, a use case, lives in data.
 
 Nonconforming debt under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md):

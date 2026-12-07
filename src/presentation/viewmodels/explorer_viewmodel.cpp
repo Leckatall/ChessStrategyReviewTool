@@ -7,24 +7,26 @@
 namespace csrt::presentation {
     ExplorerViewModel::ExplorerViewModel(
         application::ExplorePosition &explorePosition,
-        data::RepertoirePersistence &persistence,
         application::Session &session,
         QObject *parent)
         : QObject(parent),
           m_explorePosition(explorePosition),
-          m_persistence(persistence),
           m_session(session),
           m_tableModel(this),
-          m_lastRequestedFen(domain::FEN::startingPosition()) {
+          m_lastRequestedFen(fen()) {
         initConnections();
+        // No positionChanged() announces the position the session starts in, so ask for it here.
+        m_explorePosition.explore(m_lastRequestedFen);
     }
 
     void ExplorerViewModel::initConnections() {
         // DEPRECATED: uses Session directly; presentation must reach app only through use cases
         // (ADR-0005).
-        connect(&m_tableModel, &TableModel::moveClicked, this, [this](const domain::UCIMove &uci) {
-            m_session.playMove(uci);
-        });
+        connect(
+            &m_tableModel,
+            &ExplorerTableModel::moveClicked,
+            this,
+            [this](const domain::UCIMove &uci) { m_session.playMove(uci); });
         connect(
             &m_session,
             &application::Session::positionChanged,
@@ -77,6 +79,7 @@ namespace csrt::presentation {
     // [docs: update-explorer-table]
     void ExplorerViewModel::onExplored(const domain::PositionMoves &position) {
         m_tableModel.setPosition(position);
+        updatePositionSummary(position.stats);
         setLoading(false);
     }
     // [/docs: update-explorer-table]

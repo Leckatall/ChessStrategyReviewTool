@@ -8,8 +8,8 @@
 #include <QMainWindow>
 
 #include "board/board_component.h"
-#include "compound_widgets/explorer_table.h"
 #include "compound_widgets/repertoire_manager_widget.h"
+#include "explorer/explorer_component.h"
 #include "viewmodels/board_viewmodel.h"
 #include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
@@ -35,7 +35,7 @@ namespace csrt::ui {
         presentation::RepertoireViewModel *m_repertoireVM;
         QFrame *m_container;
         BoardComponent *m_boardComponent;
-        ExplorerTable *m_explorerView;
+        ExplorerComponent *m_explorerComponent;
         RepertoireManagerWidget *m_repertoireManagerWidget;
     };
 } // namespace csrt::ui

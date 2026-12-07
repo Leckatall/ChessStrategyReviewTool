@@ -4,7 +4,7 @@ workspace "Opening Explorer" {
             desktop = container "CSRT desktop app" "Shows chess positions and analysis." "C++ and Qt" {
                 session = component "Session" "Tracks the board position." "Session state" "App"
                 view = component "ExplorerViewModel" "Requests stats for the current FEN." "View model" "Presentation"
-                table = component "TableModel" "Provides rows for the move table." "Qt item model" "Presentation"
+                table = component "ExplorerTableModel" "Provides rows for the move table." "Qt item model" "Presentation"
                 explore = component "ExplorePosition" "Filters replies by the current FEN." "Use case" "App"
                 adapter = component "LichessExplorerService" "Implements OpeningExplorer for cached or remote stats." "Data adapter" "Data"
             }

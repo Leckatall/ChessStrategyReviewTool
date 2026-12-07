@@ -6,18 +6,21 @@ set(BOARD
         board/board_graphics_view.cpp
         board/board_graphics_view.h
         board/board_style.h)
+set(EXPLORER
+        explorer/explorer_component.cpp
+        explorer/explorer_component.h
+        explorer/explorer_table_view.cpp
+        explorer/explorer_table_view.h
+        explorer/winrate_delegate.cpp
+        explorer/winrate_delegate.h)
 set(COMMON
         common/layouts/square_layout.cpp
-        common/layouts/square_layout.h)
+        common/layouts/square_layout.h
+        common/stats/stats_painter.cpp
+        common/stats/stats_painter.h)
 
 # DEPRECATED: components/ and compound_widgets/ take no new code; see docs/conventions/composing-widgets.md.
-set(EXPLORER_COMPONENTS
-        components/explorer/explorer_tblview.cpp
-        components/explorer/explorer_tblview.h
-        components/explorer/winrate_delegate.cpp
-        components/explorer/winrate_delegate.h
-)
-set(OTHER_COMPONENTS
+set(COMPONENTS
         components/createrepomodal.cpp
         components/createrepomodal.h
         components/repertoire/move_card.cpp
@@ -25,17 +28,7 @@ set(OTHER_COMPONENTS
         components/repertoire/moves_deck.cpp
         components/repertoire/moves_deck.h
 )
-set(COMMON_COMPONENTS
-        components/common/stats_painter.cpp
-        components/common/stats_painter.h)
-
-set(COMPONENTS
-        ${EXPLORER_COMPONENTS}
-        ${OTHER_COMPONENTS}
-        ${COMMON_COMPONENTS})
 set(WIDGETS
-        compound_widgets/explorer_table.cpp
-        compound_widgets/explorer_table.h
         compound_widgets/repertoire_manager_widget.cpp
         compound_widgets/repertoire_manager_widget.h
         compound_widgets/repertoire_selection_widget.cpp
@@ -47,6 +40,7 @@ set(MAIN_WINDOW
 
 add_library(csrt_ui STATIC
         ${BOARD}
+        ${EXPLORER}
         ${COMMON}
         ${COMPONENTS}
         ${WIDGETS}
@@ -75,8 +69,6 @@ target_link_libraries(csrt_ui
         PUBLIC
             Qt6::Widgets
             csrt_presentation
-            # DEPRECATED: stats_painter.h and explorer_tblview.h still include models/datatypes.h.
-            csrt_legacy_models
         PRIVATE
             Qt6::Svg
             Qt6::SvgWidgets

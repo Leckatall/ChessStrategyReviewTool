@@ -36,12 +36,12 @@ code-refs:
   csrt::presentation::BoardViewModel::onPositionChanged: da6a170e00b5
   csrt::presentation::BoardViewModel::trySelect: 43b7ab88e994
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
-  csrt::presentation::ExplorerViewModel: b11976c63ba3
-  csrt::presentation::ExplorerViewModel::initConnections: 3be8a05ea2f9
+  csrt::presentation::ExplorerViewModel: afc0c19de8d0
+  csrt::presentation::ExplorerViewModel::initConnections: d05110ddfbde
   csrt::presentation::ExplorerViewModel::onPositionChanged: b701fa37c321
   csrt::presentation::RepertoireViewModel: 6e08596a8c1b
-  csrt::root::CompositionRoot: bab16d4b69f3
-  csrt::root::CompositionRoot::CompositionRoot: 7b9753be09da
+  csrt::root::CompositionRoot: 46c7000d5b7b
+  csrt::root::CompositionRoot::CompositionRoot: 603ecd107b5b
   csrt::test::TestBoard: ced40b9188ae
   csrt::test::TestBoard::legalTargetsFromE2: 8d15b4886f7a
   csrt::test::TestBoard::noTargetsForOpponentPiece: 14370f60280c
@@ -272,6 +272,8 @@ The view model clears the selection before asking for the move. A successful mov
 
 :::{depends} ExplorerViewModel::initConnections ExplorerViewModel::onPositionChanged RepertoireViewModel BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
 The explorer and repertoire play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. All three routes converge on {cref}`Session::positionChanged`, so the board clears any selection, the explorer requests statistics for the new position, and the repertoire updates its move list.
+
+See [how an explorer click becomes a move](opening-explorer.md#how-a-click-becomes-a-move) for the wiring from the table to the session.
 
 ```{image} chessboard/BoardSharedPosition.svg
 :alt: The explorer and repertoire send moves to Session directly. BoardViewModel sends Undo through PlayOnBoard. Session notifies the explorer and repertoire directly and notifies BoardViewModel through PlayOnBoard.
