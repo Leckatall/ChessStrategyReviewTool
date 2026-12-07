@@ -78,7 +78,15 @@ Stamps are approved by the project owner. To stamp one target on one page, run:
 uv run scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
 ```
 
-It prints the target's code and its file's changes since `HEAD`, then asks before writing the stamp. It stamps one target per run, so each stamp follows a reading of the code it covers. Never edit a stamp by hand.
+It prints the target's code and its file's changes since `HEAD`, then asks before writing the stamp. Never edit a stamp by hand.
+
+To stamp every missing or expired stamp at once, after reviewing the pages that `docs_refs` names, run:
+
+```powershell
+uv run scripts/doc-refs.py stamp --all
+```
+
+It lists each target with its page, the page lines that rely on it and its old and new stamp, and a summary of the changes since `HEAD` to the files they are in, then asks once before writing them all. Give a page after `--all` to stamp only that page's targets. It skips references that don't resolve; `check` reports those.
 
 ## How it is checked
 

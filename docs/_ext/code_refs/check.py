@@ -103,26 +103,48 @@ def _bare_code_problems(page, resolver):
     return problems
 
 
-def stale_problems(page, resolver):
-    """Returns one problem per target whose stamp is missing or expired, naming its uses."""
+@dataclass(frozen=True)
+class PendingStamp:
+    """A target on a design page whose stamp is missing (`stamp` is None) or expired."""
+
+    key: str
+    resolved: object
+    uses: list
+    stamp: str | None
+
+    @property
+    def state(self):
+        return "is not stamped" if self.stamp is None else "changed since it was stamped"
+
+    @property
+    def line_ranges(self):
+        """The page lines that rely on the target, as `5, 9-12`."""
+        return ", ".join(
+            str(first) if first == last else f"{first}-{last}"
+            for first, last in sorted({(use.first, use.last) for use in self.uses})
+        )
+
+
+def pending_stamps(page, resolver):
+    """Returns the design page's targets whose stamp is missing or expired, in key order."""
     if not is_design_page(page):
         return []
-    problems = []
-    for key, (resolved, uses) in sorted(hashed_targets(page, resolver).items()):
-        stamp = page.stamps.get(key)
-        if stamp == resolved.hash:
-            continue
-        state = "is not stamped" if stamp is None else "changed since it was stamped"
-        ranges = ", ".join(
-            str(first) if first == last else f"{first}-{last}"
-            for first, last in sorted({(use.first, use.last) for use in uses})
-        )
-        problems.append(
-            Problem(page.rel, uses[0].first,
-                    f"{key} {state}: review lines {ranges}, then ask the project owner to run "
-                    f"uv run scripts/doc-refs.py stamp {page.rel} {key}")
-        )
-    return problems
+    return [
+        PendingStamp(key, resolved, uses, page.stamps.get(key))
+        for key, (resolved, uses) in sorted(hashed_targets(page, resolver).items())
+        if page.stamps.get(key) != resolved.hash
+    ]
+
+
+def stale_problems(page, resolver):
+    """Returns one problem per target whose stamp is missing or expired, naming its uses."""
+    return [
+        Problem(page.rel, pending.uses[0].first,
+                f"{pending.key} {pending.state}: review lines {pending.line_ranges}, then ask "
+                f"the project owner to run uv run scripts/doc-refs.py stamp {page.rel} "
+                f"{pending.key}")
+        for pending in pending_stamps(page, resolver)
+    ]
 
 
 def find_pages(root):

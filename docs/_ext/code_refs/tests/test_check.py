@@ -3,7 +3,7 @@ import io
 import subprocess
 
 from code_refs.check import Resolver, resolve_problems, stale_problems
-from code_refs.cli import run_check, run_stamp
+from code_refs.cli import run_check, run_stamp, run_stamp_all
 from code_refs.pages import scan_page
 
 from .fixture import RepoTestCase, needs_doxygen
@@ -130,6 +130,46 @@ class StampAndCheckTest(RepoTestCase):
         status, output = self.check(staged=True)
         self.assertEqual(status, 1)
         self.assertIn("in the staged tree", output)
+
+    def stamp_every(self, page=None, answer="y"):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            status = run_stamp_all(self.root, page, confirm=lambda _: answer)
+        return status, output.getvalue()
+
+    def test_stamp_all_lists_and_stamps_every_pending_target(self):
+        status, output = self.stamp_every()
+        self.assertEqual(status, 0)
+        self.assertIn(f"{PAGE_PATH}: {SIZE} is not stamped", output)
+        self.assertIn(f"{PAGE_PATH}: {REGION} is not stamped", output)
+        self.assertIn("Stamped 2 target(s).", output)
+        self.assertEqual(self.check(), (0, ""))
+
+    def test_stamp_all_restamps_only_expired_targets(self):
+        self.stamp_all()
+        self.replace("src/demo/widget.cpp", "width < 0 ? 0", "width < 1 ? 1")
+        status, output = self.stamp_every(page=self.root / PAGE_PATH)
+        self.assertEqual(status, 0)
+        self.assertIn(f"{REGION} changed since it was stamped", output)
+        self.assertNotIn(SIZE, output)
+        self.assertEqual(self.check(), (0, ""))
+
+    def test_stamp_all_with_nothing_pending_asks_nothing(self):
+        self.stamp_all()
+        status, output = self.stamp_every(answer="n")
+        self.assertEqual(status, 0)
+        self.assertIn("Every stamp is up to date.", output)
+
+    def test_declined_stamp_all_writes_nothing(self):
+        before = (self.root / PAGE_PATH).read_text(encoding="utf-8")
+        self.assertEqual(self.stamp_every(answer="n")[0], 1)
+        self.assertEqual(before, (self.root / PAGE_PATH).read_text(encoding="utf-8"))
+
+    def test_stamp_all_skips_pages_outside_design(self):
+        other = self.write("docs/other/page.md", "# Page\n\nSee {cref}`Widget::size`.\n")
+        before = other.read_text(encoding="utf-8")
+        self.assertEqual(self.stamp_every()[0], 0)
+        self.assertEqual(before, other.read_text(encoding="utf-8"))
 
     def test_stale_problems_ignore_pages_outside_design(self):
         path = self.write("docs/other/page.md", "# Page\n\nSee {cref}`Widget::size`.\n")
