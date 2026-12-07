@@ -7,7 +7,7 @@
 
 #include <QHeaderView>
 
-#include "models/explorer_table_model.h"
+#include "explorer/explorer_table_model.h"
 #include "winrate_delegate.h"
 
 namespace csrt::ui {

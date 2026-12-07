@@ -6,7 +6,7 @@
 #include <vector>
 #include <QtTest/QtTest>
 
-#include "models/explorer_table_model.h"
+#include "explorer/explorer_table_model.h"
 #include "support/positions.h"
 
 using csrt::domain::PositionStats;

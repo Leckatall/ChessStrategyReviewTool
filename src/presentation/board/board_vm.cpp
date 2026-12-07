@@ -3,7 +3,7 @@
  * The chessboard view model's click handling.
  */
 
-#include "board_viewmodel.h"
+#include "board_vm.h"
 
 #include <utility>
 

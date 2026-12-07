@@ -7,10 +7,10 @@
 #include <unordered_set>
 #include <QtTest/QtTest>
 
+#include "board/board_vm.h"
 #include "session/session.h"
 #include "support/squares.h"
 #include "usecases/play_on_board.h"
-#include "viewmodels/board_viewmodel.h"
 
 using csrt::application::PlayOnBoard;
 using csrt::application::Session;
@@ -168,4 +168,4 @@ namespace csrt::test {
 } // namespace csrt::test
 
 QTEST_MAIN(csrt::test::TestBoardViewModel)
-#include "test_board_viewmodel.moc"
+#include "test_board_vm.moc"

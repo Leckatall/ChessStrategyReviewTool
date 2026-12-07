@@ -5,14 +5,14 @@
 #ifndef CHESSREPO_MAIN_COMPOSITION_ROOT_H
 #define CHESSREPO_MAIN_COMPOSITION_ROOT_H
 
+#include "board/board_vm.h"
+#include "explorer/explorer_vm.h"
 #include "explorer/lichess_explorer_service.h"
 #include "mainwindow/main_window.h"
 #include "repertoire/repertoire.h"
 #include "session/session.h"
 #include "usecases/explore_position.h"
 #include "usecases/play_on_board.h"
-#include "viewmodels/board_viewmodel.h"
-#include "viewmodels/explorer_viewmodel.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::root {

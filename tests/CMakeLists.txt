@@ -48,16 +48,16 @@ create_test(test_repertoire_persistence
 )
 
 # presentation
-create_test(test_board_viewmodel
-    SOURCES presentation/test_board_viewmodel.cpp ${SQUARES}
+create_test(test_board_vm
+    SOURCES presentation/test_board_vm.cpp ${SQUARES}
     LIBS csrt_presentation csrt_app
 )
 create_test(test_explorer_table_model
     SOURCES presentation/test_explorer_table_model.cpp ${POSITIONS}
     LIBS csrt_presentation
 )
-create_test(test_explorer_viewmodel
-    SOURCES presentation/test_explorer_viewmodel.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
+create_test(test_explorer_vm
+    SOURCES presentation/test_explorer_vm.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_presentation csrt_app
 )
 # DEPRECATED: a presentation test links data because RepertoireSelectionViewmodel takes a concrete data-layer

@@ -97,7 +97,7 @@ code-refs:
   src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
   src/app/usecases/play_on_board.cpp#play-checked-move: 1767cbf1e56c
   src/domain/chess/board.cpp#load-fen: bb97f28dd9aa
-  src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click: 337373dde077
+  src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
   src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
   src/ui/board/board_graphics_view.cpp#no-scroll-bars-or-frame: 0bbd60613286
@@ -116,7 +116,7 @@ The chessboard shows the current position shared with the Opening Explorer and r
 
 ### Play and undo moves
 
-:::{depends} src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click BoardComponent::BoardComponent BoardComponent::initConnections Session::undoMove
+:::{depends} src/presentation/board/board_vm.cpp#handle-square-click BoardComponent::BoardComponent BoardComponent::initConnections Session::undoMove
 :::
 
 Click a piece that can move to highlight it and show dots on its targets. Click a dot to play the move immediately, or click the selected piece again to deselect it. **Undo** takes back the last move played from the board, the Opening Explorer or the repertoire. The label below the controls is a placeholder for move history.
@@ -177,7 +177,7 @@ Under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md), the
 {cref}`BoardComponent`, in {cref}`src/ui/board/`, hosts the board view, the Flip and Undo buttons and the move-history label. It connects the view's {cref}`squareClicked` and {cref}`arrowDrawn` signals and the Undo button to the view model, and the Flip button to the view.
 :::
 
-:::{depends} BoardGraphicsView::mousePressEvent src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click BoardViewModel::trySelect BoardViewModel::onPositionChanged
+:::{depends} BoardGraphicsView::mousePressEvent src/presentation/board/board_vm.cpp#handle-square-click BoardViewModel::trySelect BoardViewModel::onPositionChanged
 The view reports a left-button press on a square as {cref}`squareClicked(square)`. The view model decides what the click means:
 
 | The clicked square is | The view model |
@@ -189,7 +189,7 @@ The view reports a left-button press on a square as {cref}`squareClicked(square)
 
 The third rule also moves the selection from one piece to another. A piece of the side not to move has no legal moves, so it can't be selected.
 
-```{literalinclude} ../../src/presentation/viewmodels/board_viewmodel.cpp
+```{literalinclude} ../../src/presentation/board/board_vm.cpp
 :language: cpp
 :start-after: "[docs: handle-square-click]"
 :end-before: "[/docs: handle-square-click]"
@@ -210,7 +210,7 @@ The explorer passes UCI moves from its list through {cref}`ExplorePosition::play
 ```
 :::
 
-:::{depends} BoardGraphicsView::mousePressEvent src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::PlayOnBoard BoardViewModel::onPositionChanged BoardGraphicsView::rebuild
+:::{depends} BoardGraphicsView::mousePressEvent src/presentation/board/board_vm.cpp#handle-square-click src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::PlayOnBoard BoardViewModel::onPositionChanged BoardGraphicsView::rebuild
 With e2 selected, a click on e4 starts the flow below. Solid arrows are calls, and dashed arrows are signals.
 
 ```{image} chessboard/BoardMove.svg
@@ -224,7 +224,7 @@ With e2 selected, a click on e4 starts the flow below. Solid arrows are calls, a
 ```
 :::
 
-:::{depends} src/presentation/viewmodels/board_viewmodel.cpp#handle-square-click src/app/session/session.cpp#clear-arrows-on-new-position BoardViewModel::BoardViewModel BoardViewModel::onPositionChanged BoardGraphicsView::BoardGraphicsView BoardGraphicsView::rebuild
+:::{depends} src/presentation/board/board_vm.cpp#handle-square-click src/app/session/session.cpp#clear-arrows-on-new-position BoardViewModel::BoardViewModel BoardViewModel::onPositionChanged BoardGraphicsView::BoardGraphicsView BoardGraphicsView::rebuild
 The view model clears the selection before asking for the move. A successful move changes the position and clears any arrows in the session. When {cref}`Session::positionChanged` reaches the view model, it clears selection and emits {cref}`BoardViewModel::changed`. The view then rebuilds its dynamic scene items. If the session had arrows, it emits {cref}`Session::arrowsChanged` after {cref}`Session::positionChanged`, which triggers a second rebuild. The [arrow-clearing test](#arrow-clearing-test) checks what listeners see during the first notification.
 :::
 
@@ -419,7 +419,7 @@ From the repository root, build and run the board's tests.
 
 ```powershell
 cmake --build --preset debug -j 8
-ctest --preset debug -R '^test_(board|play_on_board|board_viewmodel|board_graphics_view|board_style|square_layout)$'
+ctest --preset debug -R '^test_(board|play_on_board|board_vm|board_graphics_view|board_style|square_layout)$'
 ```
 
 (arrow-clearing-test)=

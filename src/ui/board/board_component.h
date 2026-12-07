@@ -9,8 +9,8 @@
 #include <QPushButton>
 #include <QWidget>
 
+#include "board/board_vm.h"
 #include "board_graphics_view.h"
-#include "viewmodels/board_viewmodel.h"
 
 namespace csrt::ui {
     /**

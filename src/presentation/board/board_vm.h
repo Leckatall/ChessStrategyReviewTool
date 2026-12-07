@@ -3,8 +3,8 @@
  * The view model behind the chessboard: what it shows and what clicking it does.
  */
 
-#ifndef CHESSREPO_BOARD_VIEWMODEL_H
-#define CHESSREPO_BOARD_VIEWMODEL_H
+#ifndef CHESSREPO_BOARD_VM_H
+#define CHESSREPO_BOARD_VM_H
 #include <optional>
 #include <unordered_set>
 #include <vector>
@@ -80,4 +80,4 @@ namespace csrt::presentation {
     };
 } // namespace csrt::presentation
 
-#endif //CHESSREPO_BOARD_VIEWMODEL_H
+#endif //CHESSREPO_BOARD_VM_H

@@ -2,7 +2,7 @@
 // Created by Lecka on 18/09/2025.
 //
 
-#include "explorer_viewmodel.h"
+#include "explorer_vm.h"
 
 namespace csrt::presentation {
     ExplorerViewModel::ExplorerViewModel(

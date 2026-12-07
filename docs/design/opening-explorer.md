@@ -62,7 +62,7 @@ code-refs:
   src/app/usecases/explore_position.cpp#match-explorer-replies: 7fc106abfc2c
   src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
   src/data/explorer/lichess_explorer_service.cpp#reply-from-cache: 6abcefd4ef24
-  src/presentation/viewmodels/explorer_viewmodel.cpp#update-explorer-table: df1c444651df
+  src/presentation/explorer/explorer_vm.cpp#update-explorer-table: df1c444651df
   tests/app/test_explore_position.cpp#test-reply-during-request: ee04aa0a3082
 ---
 
@@ -72,7 +72,7 @@ The Opening Explorer shows which moves were played from the current board positi
 
 ## Using the explorer
 
-:::{depends} ExplorePosition::ExplorePosition ExplorePosition::playMove Board::playMove ExplorerViewModel::ExplorerViewModel ExplorerViewModel::m_positionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition ExplorerTableModel::handleClick ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary WinrateDelegate::paint StatsPainter::paint src/presentation/viewmodels/explorer_viewmodel.cpp#update-explorer-table
+:::{depends} ExplorePosition::ExplorePosition ExplorePosition::playMove Board::playMove ExplorerViewModel::ExplorerViewModel ExplorerViewModel::m_positionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition ExplorerTableModel::handleClick ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary WinrateDelegate::paint StatsPainter::paint src/presentation/explorer/explorer_vm.cpp#update-explorer-table
 The explorer loads the starting position when the app opens. Each row shows a **Move**, its **Popularity** among games from that position, and a **Win Rates** bar showing how those games ended. The bar reads **No games** when there are no recorded games for the move.
 
 Click a move's row to play it on the board and look up the resulting position. The label below the table shows the total games, White wins, draws and Black wins for the whole position. It starts with a placeholder until the first result arrives. The table and label keep showing the latest successful result while the next request is in progress. A listed move must still be legal on the current board to be played.
@@ -125,7 +125,7 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 {cref}`ExplorerViewModel` displays results from the use case. The use case requests the starting position during construction, and the port can answer before the request returns. To show a result published before it exists, the view model subscribes to {cref}`ExplorePosition::explored` and then reads {cref}`ExplorePosition::latestResult` during construction. Both paths update the same table and summary.
 :::
 
-:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies OpeningExplorer LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/presentation/viewmodels/explorer_viewmodel.cpp#update-explorer-table ExplorerTableModel::setPosition
+:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies OpeningExplorer LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerTableModel::setPosition
 Follow the numbered arrows for a successful lookup after a position change. Solid arrows are calls and dashed arrows are notifications. Steps 2 and 3 cross the App–Data boundary through the same {cref}`OpeningExplorer` port.
 
 ```{image} opening-explorer/opening-explorer-request-flow.svg
@@ -150,10 +150,10 @@ Follow the numbered arrows for a successful lookup after a position change. Soli
 ```
 :::
 
-:::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/presentation/viewmodels/explorer_viewmodel.cpp#update-explorer-table ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerComponent::updateSummaryLabel
+:::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerComponent::updateSummaryLabel
 On success, {cref}`ExplorePosition` forwards {cref}`ExplorePosition::explored(position)` to the view model. It fills the table through {cref}`ExplorerTableModel::setPosition` and formats the position's total games and result counts from the same reply. The component reads {cref}`ExplorerViewModel::positionSummary` on construction and again whenever {cref}`ExplorerViewModel::positionSummaryChanged` fires.
 
-```{literalinclude} ../../src/presentation/viewmodels/explorer_viewmodel.cpp
+```{literalinclude} ../../src/presentation/explorer/explorer_vm.cpp
 :language: cpp
 :start-after: "[docs: update-explorer-table]"
 :end-before: "[/docs: update-explorer-table]"
@@ -221,6 +221,6 @@ The [Test index](../tests.md) lists each of their cases and what it checks, unde
 From the repository root, build and run the focused suites.
 
 ```powershell
-cmake --build --preset debug -j 8 --target test_explore_position test_explorer_table_model test_explorer_viewmodel test_explorer_component
+cmake --build --preset debug -j 8 --target test_explore_position test_explorer_table_model test_explorer_vm test_explorer_component
 ctest --preset debug -R '^(test_explore_position|test_explorer_(table_model|viewmodel|component))$'
 ```

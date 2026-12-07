@@ -8,8 +8,8 @@
 #include <QLabel>
 #include <QWidget>
 
+#include "explorer/explorer_vm.h"
 #include "explorer_table_view.h"
-#include "viewmodels/explorer_viewmodel.h"
 
 namespace csrt::ui {
     /**

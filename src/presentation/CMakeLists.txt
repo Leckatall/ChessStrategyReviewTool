@@ -3,17 +3,19 @@ add_library(csrt_presentation STATIC
     # Utils
     utils.h
 
-    # Models
-    models/explorer_table_model.cpp
-    models/explorer_table_model.h
+    # Board
+    board/board_vm.cpp
+    board/board_vm.h
+
+    # Explorer
+    explorer/explorer_table_model.cpp
+    explorer/explorer_table_model.h
+    explorer/explorer_vm.cpp
+    explorer/explorer_vm.h
 
     # ViewModels
-    viewmodels/explorer_viewmodel.cpp
-    viewmodels/explorer_viewmodel.h
     viewmodels/repertoire_viewmodel.cpp
     viewmodels/repertoire_viewmodel.h
-    viewmodels/board_viewmodel.cpp
-    viewmodels/board_viewmodel.h
     viewmodels/repertoire_selection_viewmodel.cpp
     viewmodels/repertoire_selection_viewmodel.h
 )

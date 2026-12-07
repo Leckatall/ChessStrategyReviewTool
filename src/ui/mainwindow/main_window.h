@@ -8,10 +8,10 @@
 #include <QMainWindow>
 
 #include "board/board_component.h"
+#include "board/board_vm.h"
 #include "compound_widgets/repertoire_manager_widget.h"
 #include "explorer/explorer_component.h"
-#include "viewmodels/board_viewmodel.h"
-#include "viewmodels/explorer_viewmodel.h"
+#include "explorer/explorer_vm.h"
 #include "viewmodels/repertoire_viewmodel.h"
 
 namespace csrt::ui {

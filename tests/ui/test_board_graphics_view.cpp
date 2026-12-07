@@ -11,10 +11,10 @@
 
 #include "board/board_component.h"
 #include "board/board_graphics_view.h"
+#include "board/board_vm.h"
 #include "session/session.h"
 #include "support/squares.h"
 #include "usecases/play_on_board.h"
-#include "viewmodels/board_viewmodel.h"
 
 using csrt::application::PlayOnBoard;
 using csrt::application::Session;

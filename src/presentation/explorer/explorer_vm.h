@@ -2,12 +2,12 @@
 // Created by Lecka on 18/09/2025.
 //
 
-#ifndef CHESSREPO_EXPLORER_VIEWMODEL_H
-#define CHESSREPO_EXPLORER_VIEWMODEL_H
+#ifndef CHESSREPO_EXPLORER_VM_H
+#define CHESSREPO_EXPLORER_VM_H
 #include <QObject>
 #include <QString>
 
-#include "models/explorer_table_model.h"
+#include "explorer_table_model.h"
 #include "types/position/position_moves.h"
 #include "usecases/explore_position.h"
 
@@ -50,4 +50,4 @@ namespace csrt::presentation {
     };
 }; // namespace csrt::presentation
 
-#endif //CHESSREPO_EXPLORER_VIEWMODEL_H
+#endif //CHESSREPO_EXPLORER_VM_H

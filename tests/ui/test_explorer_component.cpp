@@ -11,11 +11,11 @@
 
 #include "explorer/explorer_component.h"
 #include "explorer/explorer_table_view.h"
+#include "explorer/explorer_vm.h"
 #include "session/session.h"
 #include "support/fake_opening_explorer.h"
 #include "support/positions.h"
 #include "usecases/explore_position.h"
-#include "viewmodels/explorer_viewmodel.h"
 
 using csrt::application::ExplorePosition;
 using csrt::application::Session;

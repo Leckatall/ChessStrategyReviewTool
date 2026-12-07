@@ -14,10 +14,10 @@
 #include <QSize>
 #include <QSizeF>
 
+#include "board/board_vm.h"
 #include "board_style.h"
 #include "chess/arrow.h"
 #include "chess/primitives.h"
-#include "viewmodels/board_viewmodel.h"
 
 class QGraphicsItem;
 class QGraphicsRectItem;
