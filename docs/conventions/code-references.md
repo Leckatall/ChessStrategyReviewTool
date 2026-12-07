@@ -72,7 +72,7 @@ code-refs:
 
 A stamp is the first 12 hex digits of a SHA-256 of the target's code, with comments and whitespace removed. Reformatting code or rewording its comments keeps the stamp; any other change expires it. A symbol's code is its body, or its whole body for a class or enum. A symbol without a body, such as a signal, uses its declaration. An enum value uses its enum.
 
-Stamps are approved by the project owner. To stamp one target on one page, run:
+A stamp records that the page was checked against the code it references, which is what keeps the docs and the code in sync. So a stamp is approved only after reviewing both the code change that expired it and the documentation that relies on the target: the `{depends}` passages, inline references and snippets that use it. Where they disagree, the prose is changed first. A change that only touches the code leaves its stamps expired, and `docs_refs` failing, until that review is done. To stamp one target on one page, run:
 
 ```powershell
 uv run scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
