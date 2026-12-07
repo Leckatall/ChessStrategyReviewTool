@@ -48,7 +48,6 @@ endfunction()
 
 # Add subdirectories for modular libraries
 add_subdirectory(src/domain)
-add_subdirectory(src/legacy)
 add_subdirectory(src/app)
 add_subdirectory(src/data)
 add_subdirectory(src/presentation)

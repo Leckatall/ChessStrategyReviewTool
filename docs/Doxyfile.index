@@ -1,6 +1,6 @@
 # Symbol index for doc-to-code references (docs/_ext/code_refs), not the API reference (Doxyfile).
-# The caller appends INPUT (<root>/src <root>/tests), EXCLUDE (<root>/src/legacy), STRIP_FROM_PATH
-# (<root>) and OUTPUT_DIRECTORY, so one file serves the working tree and a staged export.
+# The caller appends INPUT (<root>/src <root>/tests), STRIP_FROM_PATH (<root>) and
+# OUTPUT_DIRECTORY, so one file serves the working tree and a staged export.
 
 # .cpp files give out-of-line functions their bodies; tests give the test cases.
 FILE_PATTERNS         = *.h *.cpp

@@ -154,7 +154,6 @@ def build_index(root, out_dir):
     root_path = root.as_posix()
     doxyfile += (
         f'\nINPUT = "{root_path}/src" "{root_path}/tests"\n'
-        f'EXCLUDE = "{root_path}/src/legacy"\n'
         f'STRIP_FROM_PATH = "{root_path}"\n'
         f'OUTPUT_DIRECTORY = "{out_dir.as_posix()}"\n'
     )

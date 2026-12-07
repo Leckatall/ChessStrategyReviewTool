@@ -22,13 +22,8 @@ PositionStats LichessExplorerParser::parseStats(const QJsonObject &pos) {
     const std::int64_t blackWins = pos.value("black").toInteger();
     const std::int64_t games = whiteWins + draws + blackWins;
 
-    // TODO: Re-implement opening names and eco codes
-    // csrt::models::Opening opener;
-    // if (auto openingVal = json.value("opening"); !openingVal.isNull()) {
-    //     auto opening = openingVal.toObject();
-    //     opener.name = opening.value("name").toString();
-    //     opener.eco = opening.value("eco").toString();
-    // }
+    // TODO: Re-implement opening names and ECO codes: the response's "opening" object, when not
+    // null, holds them as "name" and "eco".
 
     return PositionStats{games, whiteWins, draws, blackWins};
 }
