@@ -41,6 +41,7 @@ namespace csrt::test {
         void columnsAndHeaders();
         void emptyBeforeAnyPosition();
         void rowsFollowPosition();
+        void illegalMoveShowsUci();
         void winRatesUnderUserRole();
         void setPositionResetsOnce();
         void handleClickEmitsMoveForRow();
@@ -78,6 +79,17 @@ namespace csrt::test {
         QCOMPARE(display(model, 0, ExplorerTableModel::Popularity), QString("60.00%"));
         QCOMPARE(display(model, 1, ExplorerTableModel::MoveName), QString("d4"));
         QCOMPARE(display(model, 1, ExplorerTableModel::Popularity), QString("40.00%"));
+    }
+
+    /** A move that isn't legal in the position, which has no SAN, shows its UCI text instead. */
+    void TestExplorerTableModel::illegalMoveShowsUci() {
+        ExplorerTableModel model;
+        auto position = startPosition();
+        position.moves = {domain::MoveData{UCIMove("e2e5"), E4_STATS}};
+
+        model.setPosition(position);
+
+        QCOMPARE(display(model, 0, ExplorerTableModel::MoveName), QString("e2e5"));
     }
 
     /**

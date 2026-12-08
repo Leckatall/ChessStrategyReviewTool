@@ -4,6 +4,9 @@
 
 #ifndef CHESSREPO_PIECE_H
 #define CHESSREPO_PIECE_H
+#include <string>
+#include <unordered_map>
+
 #include "primitives.h"
 
 namespace csrt::domain {

@@ -4,9 +4,7 @@
 
 #ifndef CHESSREPO_UITLS_H
 #define CHESSREPO_UITLS_H
-#include "types/fen.h"
-#include "types/uci_move.h"
-#include <chess.hpp>
+#include <cstdint>
 #include <QString>
 
 namespace csrt::presentation {
@@ -25,11 +23,6 @@ namespace csrt::presentation {
 
     inline QString toPercentage(const double numerator, const double denominator) {
         return formatPercentage(numerator / denominator);
-    }
-    inline QString uciToSan(const domain::FEN &fen, const domain::UCIMove &move) {
-        const chess::Board board(fen.value());
-        return QString::fromStdString(
-            chess::uci::moveToSan(board, chess::uci::uciToMove(board, move.value())));
     }
 } // namespace csrt::presentation
 #endif //CHESSREPO_UITLS_H

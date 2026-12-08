@@ -5,6 +5,7 @@
 
 #include "explorer_table_model.h"
 
+#include "chess/notation.h"
 #include "utils.h"
 
 namespace csrt::presentation {
@@ -53,7 +54,9 @@ namespace csrt::presentation {
         if (role == Qt::DisplayRole || role == Qt::EditRole) {
             switch (static_cast<Column>(index.column())) {
             case MoveName:
-                return uciToSan(m_rootFen, uciMove);
+                // A move with no SAN in the explored position shows as its UCI text.
+                return QString::fromStdString(
+                    domain::san(m_rootFen, uciMove).value_or(uciMove.value()));
             case Popularity:
                 return toPercentage(stats.games, m_rootStats.games);
             case Winrates:

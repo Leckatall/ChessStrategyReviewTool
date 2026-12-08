@@ -5,11 +5,10 @@
 
 #ifndef CHESSREPO_BOARD_H
 #define CHESSREPO_BOARD_H
-#include <unordered_map>
+#include <memory>
 #include <unordered_set>
 #include <vector>
 
-#include "chess.hpp"
 #include "piece.h"
 #include "primitives.h"
 #include "types/fen.h"
@@ -21,11 +20,19 @@ namespace csrt::domain {
      *
      * It starts at the standard starting position and keeps the moves played since then (or since
      * the last setFen()), so that undoLastMove() can take them back one at a time.
+     *
+     * A board can be moved but not copied. A board that has been moved from can only be assigned
+     * to or destroyed.
      */
     class Board {
     public:
         /** Creates a board at the starting position. */
-        Board() { updateLegalMoves(); }
+        Board();
+        ~Board();
+        /** Takes over @p other's position and history. */
+        Board(Board &&other) noexcept;
+        /** Takes over @p other's position and history. */
+        Board &operator=(Board &&other) noexcept;
 
         /**
          * Plays @p move, given in UCI notation, if it is legal in the current position.
@@ -36,9 +43,7 @@ namespace csrt::domain {
          * @returns false, leaving the position and its history unchanged, if the move is not
          *          legal.
          */
-        bool playMove(const UCIMove &move) {
-            return playMove(chess::uci::uciToMove(m_board, move.value()));
-        }
+        bool playMove(const UCIMove &move);
 
         /**
          * Plays the plain move @p move if it is legal. A plain move can't castle, capture en
@@ -47,13 +52,13 @@ namespace csrt::domain {
          * @returns false, leaving the position and its history unchanged, if the move is not
          *          legal.
          */
-        bool playMove(const Move &move) { return playMove(move.toChessLib()); }
+        bool playMove(const Move &move);
 
         /** Plays the plain move from @p from to @p to. The same as playMove(const Move &). */
-        bool playMove(const Square &from, const Square &to) { return playMove({from, to}); }
+        bool playMove(const Square &from, const Square &to) { return playMove(Move{from, to}); }
 
         /** The current position. */
-        [[nodiscard]] FEN fen() const { return FEN(m_board.getFen()); }
+        [[nodiscard]] FEN fen() const;
 
         /**
          * Replaces the position with @p fen and forgets the moves played so far.
@@ -82,9 +87,7 @@ namespace csrt::domain {
             const;
 
         /** The piece on @p square, or PieceType::None if it is empty. */
-        [[nodiscard]] PieceType pieceAt(const Square &square) const {
-            return pieceTypeFactory(std::string(m_board.at(square.toChessLib())));
-        }
+        [[nodiscard]] PieceType pieceAt(const Square &square) const;
 
         /** Whether the piece on @p square has a legal move. */
         [[nodiscard]] bool isEnabledSquare(const Square &square) const;
@@ -103,49 +106,15 @@ namespace csrt::domain {
          *
          * @returns false if no move has been played or the position doesn't change.
          */
-        bool undoLastMove() {
-            if (m_history.empty()) {
-                return false;
-            }
-            if (!undoMove(m_history.back().libraryMove)) {
-                return false;
-            }
-            m_history.pop_back();
-            return true;
-        }
+        bool undoLastMove();
 
     private:
         /**
-         * A move played on the board, kept both ways it is needed.
-         *
-         * The library's unmakeMove() needs the move as the library encoded it in the position
-         * before the move: castling as the king moving onto its own rook, the promotion piece and
-         * the en passant flag. That encoding can't be rebuilt from UCI once the move is played,
-         * and the library keeps its own record private, so the board keeps the library's move.
+         * The board's state, held by the chess library and defined in board.cpp, so that the
+         * library's header and names stay inside the domain.
          */
-        struct PlayedMove {
-            UCIMove uci;             ///< The move in UCI notation, as history() gives it.
-            chess::Move libraryMove; ///< The move as the library played it, to undo it with.
-        };
-
-        /**
-         * Plays @p move and records it; false, changing nothing, if it isn't legal or the
-         * position doesn't change.
-         */
-        bool playMove(const chess::Move &move);
-
-        /**
-         * Undoes @p m, which must be the last move played; false if the position doesn't change.
-         */
-        bool undoMove(const chess::Move &m);
-        void updateLegalMoves();
-
-        chess::Board m_board;
-        /// The moves played since the starting position or the last setFen(), oldest first.
-        std::vector<PlayedMove> m_history{};
-        std::unordered_map<Square, std::unordered_set<Square>> m_legalMoves{};
-        /// Every legal move in the current position, as the chess library generates them.
-        chess::Movelist m_legalMoveList{};
+        struct Impl;
+        std::unique_ptr<Impl> m_impl; ///< Never null, except in a board that was moved from.
     };
 } // namespace csrt::domain
 

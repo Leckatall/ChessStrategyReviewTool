@@ -37,6 +37,10 @@ create_test(test_uci_move
     SOURCES domain/test_uci_move.cpp
     LIBS csrt_domain
 )
+create_test(test_notation
+    SOURCES domain/test_notation.cpp
+    LIBS csrt_domain
+)
 
 # app
 create_test(test_explore_position

@@ -53,3 +53,4 @@ This decision governs which layers exist and which way dependencies between them
 
 - 2026-12-02: The composition root has moved from `src/app/` to `src/main/`, so that item of nonconforming debt now conforms.
 - 2026-12-02: The chess helpers have moved from `src/utils/` into the domain, at `src/domain/utils/`, so that item of nonconforming debt now conforms.
+- 2026-12-07: Amended by [ADR-0007](0007-keep-the-chess-library-inside-the-domain.md), which excludes the domain's chess library from what other layers may use.

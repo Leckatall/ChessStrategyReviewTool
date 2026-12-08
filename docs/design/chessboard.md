@@ -20,21 +20,23 @@ code-refs:
   csrt::domain::Arrow: 75ac105835df
   csrt::domain::ArrowKind: a971d2b8d215
   csrt::domain::ArrowKind::Default: a971d2b8d215
-  csrt::domain::Board: 030ed62b470e
-  csrt::domain::Board::history: 63086a1f7822
-  csrt::domain::Board::legalMovesBetween: 543106b81df3
-  csrt::domain::Board::legalTargetsFrom: 83f86a98d19b
-  csrt::domain::Board::playMove: 3161acea5093
-  csrt::domain::Board::setFen: 5e5df26fed09
-  csrt::domain::Board::undoLastMove: b78bd24bab70
-  csrt::domain::Board::undoMove: 31f317ea62ac
-  csrt::domain::Board::updateLegalMoves: c189d4348cb6
+  csrt::domain::Board: 5e04d6688683
+  csrt::domain::Board::Impl: 87db5700677a
+  csrt::domain::Board::Impl::playMove: 9236e467b10d
+  csrt::domain::Board::Impl::undoMove: e7cdbf9bd2e5
+  csrt::domain::Board::Impl::updateLegalMoves: d61a97367aae
+  csrt::domain::Board::history: 3168e9e5385d
+  csrt::domain::Board::legalMovesBetween: 897c468ec32c
+  csrt::domain::Board::legalTargetsFrom: 5542438dd9be
+  csrt::domain::Board::playMove: f06ee4f7fd4c
+  csrt::domain::Board::setFen: cace7bd4bad0
+  csrt::domain::Board::undoLastMove: 7a096ec0ec54
   csrt::domain::FEN: 62e866644290
   csrt::domain::FEN::value: a1c2e1404c71
   csrt::domain::FILE_COUNT: ac87fa19dbeb
   csrt::domain::RANK_COUNT: abf92fc44596
   csrt::domain::SQUARE_COUNT: ab72d2af94a5
-  csrt::domain::Square: bf71e9d51db3
+  csrt::domain::Square: d3e206e69bab
   csrt::domain::UCIMove: a40cceff70fe
   csrt::domain::UCIMove::value: a1c2e1404c71
   csrt::presentation::BoardViewModel: 3a45fa58d10c
@@ -100,7 +102,7 @@ code-refs:
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
   src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
-  src/domain/chess/board.cpp#load-fen: 5e5df26fed09
+  src/domain/chess/board.cpp#load-fen: cace7bd4bad0
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
   src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
@@ -125,7 +127,7 @@ The chessboard and the Opening Explorer share the current position.
 
 Click a piece that can move to highlight it and show dots on its targets. Click a dot to play the move immediately, or click the selected piece again to deselect it. **Undo** takes back the last move played from the board or the Opening Explorer. The label below the controls is a placeholder for move history.
 
-:::{depends} Board::updateLegalMoves Board::legalMovesBetween src/app/usecases/play_on_board.cpp#play-checked-move Board::setFen
+:::{depends} Board::Impl::updateLegalMoves Board::legalMovesBetween src/app/usecases/play_on_board.cpp#play-checked-move Board::setFen
 To castle, select the king and click the dot on the participating rook's square. When you move a pawn to the last rank, it promotes to a queen. [Loading a FEN](#how-the-domain-board-handles-moves-and-fen) is available through the domain API.
 :::
 
@@ -201,7 +203,7 @@ The third rule also moves the selection from one piece to another. A piece of th
 ```
 :::
 
-:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::legalTargetsFrom Board::legalMovesBetween Board::updateLegalMoves ExplorePosition::playMove Session::playMove Board::playMove
+:::{depends} src/app/usecases/play_on_board.cpp#play-checked-move PlayOnBoard::legalTargetsFrom Board::legalMovesBetween Board::Impl::updateLegalMoves ExplorePosition::playMove Session::playMove Board::playMove
 The view model displays the targets from {cref}`PlayOnBoard::legalTargetsFrom`. When a target is clicked, {cref}`PlayOnBoard::playMove` asks {cref}`Board::legalMovesBetween(from, to)` for the UCI moves that join the selected squares. If the list is empty, the use case refuses the move. A single match is played as returned, including castling, which the lookup finds at the rook's square and returns as the king's two-square move. With multiple matches, the use case chooses the queen promotion. It passes the chosen move to {cref}`Session::playMove`, which delegates to the domain board.
 
 The explorer passes UCI moves from its list to the session through {cref}`ExplorePosition::playMove`. {cref}`domain::Board::playMove` checks moves from both features against the current position's legal moves.
@@ -392,15 +394,15 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 ## How the domain board handles moves and FEN
 
 :::{depends} Board
-{cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` as a private member instead of inheriting from it, so the library's names never clash with its own.
+{cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` in a private implementation object, {cref}`Board::Impl`, defined in {cref}`src/domain/chess/board.cpp`, instead of inheriting from it. Neither the library's names nor its header reach code that uses the board, as [ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md) requires. A board can be moved but not copied.
 :::
 
 :::{depends} domain::FEN domain::UCIMove
 {cref}`domain::FEN` and {cref}`domain::UCIMove`, in {cref}`src/domain/types/`, likewise keep their text as a private `std::string` instead of inheriting from it. Each constructor rejects text in the wrong format with `std::invalid_argument`, and nothing can change the text afterwards, so every FEN and move that the board, the session and the explorer pass around is well-formed. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
 :::
 
-:::{depends} Board::playMove Board::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::undoMove Board::history src/domain/chess/board.cpp#load-fen
-- **Playing a move.** Each public {cref}`Board::playMove` overload passes a library move to a private overload. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
+:::{depends} Board::playMove Board::Impl::playMove Board::Impl::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::Impl::undoMove Board::history src/domain/chess/board.cpp#load-fen
+- **Playing a move.** Each public {cref}`Board::playMove` overload turns its move into a library move and passes it to {cref}`Board::Impl::playMove`. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
 - **Legal moves.** The board keeps the library's list of legal moves, and a map from each square to the squares its piece can move to. It rebuilds both after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads the map, and {cref}`Board::legalMovesBetween` reads the list. The library describes castling as the king moving onto its own rook, so that rook's square is one of the king's targets.
 - **Undoing a move.** {cref}`undoLastMove` takes the last move off the history and undoes it with the library's own move. The history keeps each move twice:
   - as UCI, for {cref}`Board::history`;
@@ -416,7 +418,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 :::
 
 :::{depends} FILE_COUNT RANK_COUNT SQUARE_COUNT BoardGraphicsView::BOARD_SCENE_SIZE domain::Square
-{cref}`src/domain/chess/primitives.h` names the board's dimensions: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size, and {cref}`SQUARE_COUNT` is also the id of the null square.
+{cref}`src/domain/chess/primitives.h` names the board's dimensions: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size, and {cref}`SQUARE_COUNT` is also the id of the null square, the only {cref}`domain::Square` that converts to false.
 :::
 
 ## What the tests verify

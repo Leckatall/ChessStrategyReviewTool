@@ -21,10 +21,13 @@ add_library(csrt_domain STATIC
     chess/piece.h
     chess/board.cpp
     chess/board.h
+    chess/notation.cpp
+    chess/notation.h
 )
 
-# PUBLIC: domain headers include chess.hpp. The domain uses no Qt.
-target_link_libraries(csrt_domain PUBLIC
+# PRIVATE: the chess library stays inside the domain (ADR-0007). No domain header may include
+# chess.hpp, and no other target can find it. The domain uses no Qt.
+target_link_libraries(csrt_domain PRIVATE
     chess_library
 )
 

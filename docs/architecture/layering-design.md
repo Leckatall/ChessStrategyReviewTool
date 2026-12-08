@@ -36,7 +36,7 @@ flowchart BT
     main --> data
 ```
 
-An arrow means "depends on": the layer at the tail may include headers from, and link against, the layer at the head. A layer may also use anything its dependencies depend on, so every layer can use domain types.
+An arrow means "depends on": the layer at the tail may include headers from, and link against, the layer at the head. A layer may also use anything its dependencies depend on, so every layer can use domain types. The domain's chess library is the exception: only the domain uses it, and no domain header exposes it ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)).
 
 1. **Dependencies point inward, towards the domain.** No layer depends on a layer further out.
 2. **Data and presentation are siblings.** Neither may depend on the other. Presentation never sees the Lichess client or the repository, and data never sees a presenter.
@@ -178,7 +178,7 @@ A rule that nothing checks drifts, so these rules are meant to be enforced by th
 
 ## Today's code compared with this design
 
-The board and explorer view models reach app through `PlayOnBoard` and `ExplorePosition`. The Lichess adapter implements the app-owned `OpeningExplorer` port. The `csrt_presentation` target links `csrt_app`, and only `csrt_root` links `csrt_data` in the application. The domain uses plain C++ and links only `chess_library`.
+The board and explorer view models reach app through `PlayOnBoard` and `ExplorePosition`. The Lichess adapter implements the app-owned `OpeningExplorer` port. The `csrt_presentation` target links `csrt_app`, and only `csrt_root` links `csrt_data` in the application. The domain uses plain C++ and links only `chess_library`, privately.
 
 The session owns the current board position and its arrows. Repertoire editing, repertoire storage and the settings port are part of the target design.
 

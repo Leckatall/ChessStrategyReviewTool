@@ -17,14 +17,15 @@ code-refs:
   csrt::data::LichessExplorerService::explore: 13963fc86cba
   csrt::data::LichessExplorerService::handleOpeningReply: 3c48dcc04e41
   csrt::data::LichessExplorerService::m_cache: 6b99159e65aa
-  csrt::domain::Board::playMove: 3161acea5093
+  csrt::domain::Board::playMove: f06ee4f7fd4c
   csrt::domain::PositionKey: 63b7677b306e
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionKey::operator==: e0125927cad9
   csrt::domain::PositionMoves: bdc6d29ade45
   csrt::domain::PositionStats: a8e107ad81b7
+  csrt::domain::san: bd6218eef3e6
   csrt::presentation::ExplorerTableModel: 0dd907fa53c3
-  csrt::presentation::ExplorerTableModel::data: d67402c7c6e7
+  csrt::presentation::ExplorerTableModel::data: e1b68f0063a1
   csrt::presentation::ExplorerTableModel::handleClick: f845d8bffd56
   csrt::presentation::ExplorerTableModel::headerData: 914466d54454
   csrt::presentation::ExplorerTableModel::moveClicked: e6c290c508f3
@@ -43,7 +44,7 @@ code-refs:
   csrt::test::FakeOpeningExplorer: 16fc53de78b2
   csrt::test::TestExplorePosition: ae6c4102dc83
   csrt::test::TestExplorerComponent: 2c7615cf4a20
-  csrt::test::TestExplorerTableModel: caef41b00b38
+  csrt::test::TestExplorerTableModel: e0e80594baa5
   csrt::test::TestExplorerViewModel: a955980c90d1
   csrt::ui::ExplorerComponent: b0715d0eea3a
   csrt::ui::ExplorerComponent::ExplorerComponent: 782c0456a1c8
@@ -90,12 +91,12 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 {cref}`ExplorerComponent` hosts the {cref}`ExplorerTableView` and the summary label below it. The view model owns the {cref}`ExplorerTableModel` and the component installs it on the view. The table is read-only and selects one row at a time. The view installs the {cref}`WinrateDelegate` for the last column. Move and Popularity fit their contents, and Win Rates takes the remaining width. The view sets the widths across model resets and window resizes.
 :::
 
-:::{depends} ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition WinrateDelegate::paint
+:::{depends} ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition WinrateDelegate::paint domain::san
 {cref}`ExplorerTableModel::setPosition` replaces all the rows with one model reset. Each row represents a move from the explored position.
 
 | Column | Data from the model |
 | --- | --- |
-| Move | The move in standard algebraic notation (SAN) for the explored FEN, under `Qt::DisplayRole` and `Qt::EditRole`. |
+| Move | The move in standard algebraic notation (SAN) for the explored FEN, from {cref}`domain::san`, under `Qt::DisplayRole` and `Qt::EditRole`. A move that isn't legal in that FEN has no SAN and shows its UCI text instead. |
 | Popularity | The percentage of the position's games that were played with this move, under `Qt::DisplayRole` and `Qt::EditRole`. |
 | Win Rates | The move's {cref}`PositionStats` under `Qt::UserRole`, which the delegate reads to draw the bar. |
 :::
@@ -211,7 +212,7 @@ The [Test index](../tests.md) lists each case and what it checks under {ref}`Tes
 ```
 
 :::{depends} TestExplorerTableModel TestExplorerViewModel TestExplorerComponent FakeOpeningExplorer
-The presentation tests check the model and view model, including a result published before the view model was built and a row whose move has since become illegal. The offscreen component tests deliver replies through the same fake explorer, then exercise the widget and inspect its label or header state.
+The presentation tests check the model and view model, including a result published before the view model was built, a row whose move has since become illegal, and a row whose move isn't legal in its own position, which shows its UCI text. The offscreen component tests deliver replies through the same fake explorer, then exercise the widget and inspect its label or header state.
 :::
 
 The [Test index](../tests.md) lists each of their cases and what it checks, under {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`, {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>` and {ref}`TestExplorerComponent <test-index-testexplorercomponent>`.
