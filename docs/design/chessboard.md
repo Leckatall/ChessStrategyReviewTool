@@ -17,9 +17,9 @@ code-refs:
   csrt::application::Session::playMove: 6e130ec55ee5
   csrt::application::Session::positionChanged: 678d942fbde4
   csrt::application::Session::undoMove: 17ee3b9c0b9d
-  csrt::domain::Arrow: 75ac105835df
-  csrt::domain::ArrowKind: a971d2b8d215
-  csrt::domain::ArrowKind::Default: a971d2b8d215
+  csrt::domain::Arrow: 22bdc426ec08
+  csrt::domain::Arrow::Kind: 46b0d08928f5
+  csrt::domain::Arrow::Kind::Default: 46b0d08928f5
   csrt::domain::Board: fbd3d03e06a9
   csrt::domain::Board::Impl: 87db5700677a
   csrt::domain::Board::Impl::playMove: 9236e467b10d
@@ -96,8 +96,8 @@ code-refs:
   csrt::ui::BoardGraphicsView::sizeHint: a0cdd612d437
   csrt::ui::BoardGraphicsView::squareClicked: 73b126bd2c7c
   csrt::ui::BoardGraphicsView::squareOrigin: 7a5740614e73
-  csrt::ui::BoardStyle: b241dd8d8294
-  csrt::ui::BoardStyle::arrowColour: 35707dc56f1e
+  csrt::ui::BoardStyle: 1a98b081b63a
+  csrt::ui::BoardStyle::arrowColour: fab7fc962902
   csrt::ui::BoardStyle::pieceResource: 27195c3ebd85
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
@@ -135,7 +135,7 @@ To castle, select the king and click the dot on the participating rook's square.
 
 ### Draw arrows and flip the board
 
-:::{depends} BoardGraphicsView::mouseReleaseEvent ArrowKind Session::addArrow BoardGraphicsView::m_flipped BoardGraphicsView::flip src/app/session/session.cpp#clear-arrows-on-new-position
+:::{depends} BoardGraphicsView::mouseReleaseEvent Arrow::Kind Session::addArrow BoardGraphicsView::m_flipped BoardGraphicsView::flip src/app/session/session.cpp#clear-arrows-on-new-position
 :::
 
 Right-drag between two squares to draw an arrow. Arrows share one style, and repeating a drag leaves the existing arrow in place. White starts at the bottom. **Flip** changes which side is at the bottom and keeps arrows attached to their squares. Playing or undoing a move clears the arrows.
@@ -293,8 +293,8 @@ The session clears the arrows whenever the position changes. It clears them befo
 ```
 :::
 
-:::{depends} domain::Arrow ArrowKind BoardStyle::arrowColour
-An arrow is a {cref}`domain::Arrow`: a start square, an end square and an {cref}`ArrowKind`, in {cref}`src/domain/chess/arrow.h`. The kind says what the arrow is for, and the only kind so far is {cref}`ArrowKind::Default`. The domain holds nothing about appearance: {cref}`BoardStyle::arrowColour` chooses each kind's colour.
+:::{depends} domain::Arrow Arrow::Kind BoardStyle::arrowColour
+An {cref}`domain::Arrow` holds a start square, an end square and an {cref}`Arrow::Kind`, in {cref}`src/domain/chess/arrow.h`. The kind says what the arrow is for. The only kind so far is {cref}`Arrow::Kind::Default`, for arrows the user draws. {cref}`BoardStyle::arrowColour` chooses each kind's colour.
 :::
 
 ## How the scene is built
@@ -389,7 +389,7 @@ The view has no scroll bars or frame. On its own it can take any shape, which wo
 - The target dot's radius and the arrow's shaft width, head width and head length. Their names end in `InSquares`, because they are fractions of a square's width.
 - The labels' font, weight, size and padding. Names containing `Scene` are in scene units, so the labels shrink with the board.
 - The piece set's resource folder. {cref}`pieceResource(type)` builds each piece's file name from it, such as `:/chess/w_pawn.svg`.
-- {cref}`arrowColour(kind)`, which gives each {cref}`ArrowKind` its colour.
+- {cref}`arrowColour(kind)`, which gives each {cref}`Arrow::Kind` its colour.
 
 The view holds a default-constructed style, and nothing sets another one yet. To change the board's look, change the defaults.
 

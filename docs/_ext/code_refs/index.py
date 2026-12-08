@@ -240,8 +240,8 @@ def _fold_duplicates(entries):
     from the out-of-line definitions, as `X::m`; a free function appears under its namespace and
     its file. Entries for the same kind, place and last name component are one declaration.
 
-    A using-declaration (`using csrt::domain::ArrowKind;` in a test) appears as a member of its
-    file named `ArrowKind`, at the place of the `using`. An entry whose whole name is the tail of
+    A using-declaration (`using csrt::domain::PieceType;` in a test) appears as a member of its
+    file named `PieceType`, at the place of the `using`. An entry whose whole name is the tail of
     a more qualified entry of the same kind is such a copy, and is dropped.
     """
     best = {}

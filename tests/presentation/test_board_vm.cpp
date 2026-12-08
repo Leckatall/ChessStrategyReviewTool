@@ -14,7 +14,7 @@
 
 using csrt::application::PlayOnBoard;
 using csrt::application::Session;
-using csrt::domain::ArrowKind;
+using csrt::domain::Arrow;
 using csrt::domain::PieceData;
 using csrt::domain::PieceType;
 using csrt::domain::Square;
@@ -134,7 +134,7 @@ namespace csrt::test {
     }
 
     /**
-     * A drawn arrow is stored as a domain::ArrowKind::Default arrow and emits
+     * A drawn arrow is stored as a domain::Arrow::Kind::Default arrow and emits
      * BoardViewModel::changed() once.
      */
     void TestBoardViewModel::arrowDrawnIsStored() {
@@ -147,7 +147,7 @@ namespace csrt::test {
         const auto &arrow = f.viewModel.arrows().front();
         QVERIFY(arrow.from == E2);
         QVERIFY(arrow.to == E4);
-        QVERIFY(arrow.kind == ArrowKind::Default);
+        QVERIFY(arrow.kind == Arrow::Kind::Default);
         QCOMPARE(changedSpy.count(), 1);
     }
 

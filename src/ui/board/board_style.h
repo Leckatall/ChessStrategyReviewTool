@@ -47,15 +47,15 @@ namespace csrt::ui {
         QString pieceSetFolder = QStringLiteral(":/chess");
 
         /** The colour of an arrow of @p kind. */
-        [[nodiscard]] QColor arrowColour(domain::ArrowKind kind) const;
+        [[nodiscard]] QColor arrowColour(domain::Arrow::Kind kind) const;
 
         /** The SVG resource for @p type, which must not be PieceType::None. */
         [[nodiscard]] QString pieceResource(domain::PieceType type) const;
     };
 
-    inline QColor BoardStyle::arrowColour(const domain::ArrowKind kind) const {
+    inline QColor BoardStyle::arrowColour(const domain::Arrow::Kind kind) const {
         switch (kind) {
-        case domain::ArrowKind::Default:
+        case domain::Arrow::Kind::Default:
             return drawnArrowColour;
         }
         return drawnArrowColour;

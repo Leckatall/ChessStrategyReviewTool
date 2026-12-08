@@ -15,9 +15,6 @@ This page is generated from the doc comments in the layer's headers. The [commen
 ```{doxygenstruct} csrt::domain::PieceData
 ```
 
-```{doxygenenum} csrt::domain::ArrowKind
-```
-
 ```{doxygenstruct} csrt::domain::Arrow
 ```
 

@@ -8,7 +8,7 @@
 
 #include "board/board_style.h"
 
-using csrt::domain::ArrowKind;
+using csrt::domain::Arrow;
 using csrt::domain::PieceType;
 using csrt::ui::BoardStyle;
 
@@ -42,11 +42,11 @@ namespace csrt::test {
         QCOMPARE(style.pieceResource(PieceType::BlackKing), QStringLiteral(":/chess/b_king.svg"));
     }
 
-    /** A domain::ArrowKind::Default arrow takes the drawn-arrow colour. */
+    /** A domain::Arrow::Kind::Default arrow takes the drawn-arrow colour. */
     void TestBoardStyle::defaultArrowUsesDrawnColour() {
         const BoardStyle style;
 
-        QCOMPARE(style.arrowColour(ArrowKind::Default), style.drawnArrowColour);
+        QCOMPARE(style.arrowColour(Arrow::Kind::Default), style.drawnArrowColour);
     }
 
     /** A label on a light square takes the dark-square colour, and the reverse. */
