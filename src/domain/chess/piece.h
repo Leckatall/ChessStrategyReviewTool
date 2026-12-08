@@ -7,7 +7,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "primitives.h"
+#include "types/square.h"
 
 namespace csrt::domain {
     enum class PieceType {
@@ -46,7 +46,7 @@ namespace csrt::domain {
 
     struct PieceData {
         PieceType type{};
-        Square square{};
+        Square square;
     };
 } // namespace csrt::domain
 

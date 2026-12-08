@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <string>
 
+#include "square.h"
+
 namespace csrt::domain {
     /**
      * A move in the long algebraic notation of the Universal Chess Interface (UCI): the origin
@@ -36,10 +38,10 @@ namespace csrt::domain {
         [[nodiscard]] const std::string &value() const noexcept { return m_value; }
 
         /** The origin square, such as `e2`. */
-        [[nodiscard]] std::string from() const;
+        [[nodiscard]] Square from() const;
 
         /** The target square, such as `e4`. */
-        [[nodiscard]] std::string to() const;
+        [[nodiscard]] Square to() const;
 
         /** The promotion piece (`q`, `r`, `b` or `n`), or `'\0'` if the move doesn't promote. */
         [[nodiscard]] char promotion() const;

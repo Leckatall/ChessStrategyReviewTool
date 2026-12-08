@@ -15,17 +15,12 @@ namespace csrt::domain {
     namespace {
         /** The library's square for @p square. */
         chess::Square toLibrary(const Square &square) {
-            return {chess::File(square.file() - 1), chess::Rank(square.rank() - 1)};
-        }
-
-        /** The library's plain move for @p move: no castling, en passant or promotion. */
-        chess::Move toLibrary(const Move &move) {
-            return chess::Move::make(toLibrary(move.from), toLibrary(move.to));
+            return chess::Square(square.index());
         }
 
         /** The domain's square for the library's @p square. */
         Square fromLibrary(const chess::Square square) {
-            return Square(square.index());
+            return Square::fromIndex(square.index());
         }
     } // namespace
 
@@ -78,10 +73,6 @@ namespace csrt::domain {
 
     bool Board::playMove(const UCIMove &move) {
         return m_impl->playMove(chess::uci::uciToMove(m_impl->board, move.value()));
-    }
-
-    bool Board::playMove(const Move &move) {
-        return m_impl->playMove(toLibrary(move));
     }
 
     FEN Board::fen() const {

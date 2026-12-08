@@ -8,8 +8,10 @@
 #include <string>
 #include <QtTest/QtTest>
 
+#include "types/square.h"
 #include "types/uci_move.h"
 
+using csrt::domain::Square;
 using csrt::domain::UCIMove;
 
 namespace {
@@ -59,18 +61,18 @@ namespace csrt::test {
     }
 
     /**
-     * from() and to() give the two squares, and promotion() the promotion piece, or `'\0'` for a
-     * move that doesn't promote.
+     * from() and to() give the two squares as domain::Square, and promotion() the promotion
+     * piece, or `'\0'` for a move that doesn't promote.
      */
     void TestUciMove::squaresAndPromotionRead() {
         const UCIMove push("e2e4");
-        QCOMPARE(push.from(), std::string("e2"));
-        QCOMPARE(push.to(), std::string("e4"));
+        QVERIFY(push.from() == Square("e2"));
+        QVERIFY(push.to() == Square("e4"));
         QCOMPARE(push.promotion(), '\0');
 
         const UCIMove promotion("e7e8q");
-        QCOMPARE(promotion.from(), std::string("e7"));
-        QCOMPARE(promotion.to(), std::string("e8"));
+        QVERIFY(promotion.from() == Square("e7"));
+        QVERIFY(promotion.to() == Square("e8"));
         QCOMPARE(promotion.promotion(), 'q');
     }
 

@@ -2,6 +2,7 @@ add_library(csrt_domain STATIC
     # Types
     types/fen.cpp
     types/fen.h
+    types/square.h
     types/uci_move.cpp
     types/uci_move.h
 
@@ -15,7 +16,6 @@ add_library(csrt_domain STATIC
     explorer/position_stats.h
 
     # Chess
-    chess/primitives.h
     chess/arrow.h
     chess/piece.cpp
     chess/piece.h

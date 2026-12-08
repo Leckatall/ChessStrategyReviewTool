@@ -23,7 +23,7 @@
 namespace csrt::ui {
     namespace {
         bool isDark(const domain::Square &square) {
-            // a1 (1 + 1) is dark.
+            // a1 (0 + 0) is dark.
             return (square.file() + square.rank()) % 2 == 0;
         }
     } // namespace
@@ -117,7 +117,7 @@ namespace csrt::ui {
 
     void BoardGraphicsView::createSquares() {
         for (int id = 0; id < domain::SQUARE_COUNT; ++id) {
-            const domain::Square square(id);
+            const auto square = domain::Square::fromIndex(id);
             auto *item = new QGraphicsRectItem(0, 0, SQUARE_SCENE_SIZE, SQUARE_SCENE_SIZE);
             item->setPen(Qt::NoPen);
             item->setBrush(isDark(square) ? m_style.darkSquareColour : m_style.lightSquareColour);
@@ -131,20 +131,20 @@ namespace csrt::ui {
         qDeleteAll(m_labelItems);
         m_labelItems.clear();
 
-        const int bottomRank = m_flipped ? domain::RANK_COUNT : 1;
-        const int leftFile = m_flipped ? domain::FILE_COUNT : 1;
+        const int bottomRank = m_flipped ? domain::RANK_COUNT - 1 : 0;
+        const int leftFile = m_flipped ? domain::FILE_COUNT - 1 : 0;
         for (int id = 0; id < domain::SQUARE_COUNT; ++id) {
-            const domain::Square square(id);
+            const auto square = domain::Square::fromIndex(id);
             const QPointF origin = squareOrigin(square);
             m_squareItems.at(id)->setPos(origin);
 
             const QColor colour = isDark(square) ? m_style.labelOnDarkSquareColour :
                                                    m_style.labelOnLightSquareColour;
             if (square.rank() == bottomRank) {
-                addLabel(QString(QChar('A' + square.file() - 1)), colour, false, origin);
+                addLabel(QString(QChar('A' + square.file())), colour, false, origin);
             }
             if (square.file() == leftFile) {
-                addLabel(QString::number(square.rank()), colour, true, origin);
+                addLabel(QString::number(square.rank() + 1), colour, true, origin);
             }
         }
     }
@@ -242,12 +242,12 @@ namespace csrt::ui {
     QPointF BoardGraphicsView::squareOrigin(const domain::Square &square) const {
         if (m_flipped) {
             return {
-                (domain::FILE_COUNT - square.file()) * SQUARE_SCENE_SIZE,
-                (square.rank() - 1) * SQUARE_SCENE_SIZE};
+                (domain::FILE_COUNT - 1 - square.file()) * SQUARE_SCENE_SIZE,
+                square.rank() * SQUARE_SCENE_SIZE};
         }
         return {
-            (square.file() - 1) * SQUARE_SCENE_SIZE,
-            (domain::RANK_COUNT - square.rank()) * SQUARE_SCENE_SIZE};
+            square.file() * SQUARE_SCENE_SIZE,
+            (domain::RANK_COUNT - 1 - square.rank()) * SQUARE_SCENE_SIZE};
     }
 
     QPointF BoardGraphicsView::squareCentre(const domain::Square &square) const {
@@ -290,7 +290,7 @@ namespace csrt::ui {
         const QList<QGraphicsItem *> items = m_scene->items(scenePos);
         for (const QGraphicsItem *item : items) {
             if (item->data(ITEM_ROLE_KEY).toInt() == static_cast<int>(ItemRole::Square)) {
-                return domain::Square(item->data(SQUARE_ID_KEY).toInt());
+                return domain::Square::fromIndex(item->data(SQUARE_ID_KEY).toInt());
             }
         }
         return std::nullopt;

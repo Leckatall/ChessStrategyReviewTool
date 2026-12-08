@@ -11,8 +11,8 @@
 
 #include "chess/arrow.h"
 #include "chess/piece.h"
-#include "chess/primitives.h"
 #include "session/session.h"
+#include "types/square.h"
 
 namespace csrt::application {
     /**

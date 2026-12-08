@@ -5,41 +5,41 @@
 
 #ifndef CHESSREPO_SQUARES_H
 #define CHESSREPO_SQUARES_H
-#include "chess/primitives.h"
+#include "types/square.h"
 
 namespace csrt::test {
     /// The a8 square, top left when the board is not flipped.
-    inline const domain::Square A8(1, 8);
+    inline constexpr domain::Square A8{"a8"};
     /// The h1 square, top left when the board is flipped.
-    inline const domain::Square H1(8, 1);
+    inline constexpr domain::Square H1{"h1"};
     /// The e1 square.
-    inline const domain::Square E1(5, 1);
+    inline constexpr domain::Square E1{"e1"};
     /// The e2 square.
-    inline const domain::Square E2(5, 2);
+    inline constexpr domain::Square E2{"e2"};
     /// The e3 square.
-    inline const domain::Square E3(5, 3);
+    inline constexpr domain::Square E3{"e3"};
     /// The e4 square.
-    inline const domain::Square E4(5, 4);
+    inline constexpr domain::Square E4{"e4"};
     /// The e5 square.
-    inline const domain::Square E5(5, 5);
+    inline constexpr domain::Square E5{"e5"};
     /// The e6 square.
-    inline const domain::Square E6(5, 6);
+    inline constexpr domain::Square E6{"e6"};
     /// The e7 square.
-    inline const domain::Square E7(5, 7);
+    inline constexpr domain::Square E7{"e7"};
     /// The e8 square.
-    inline const domain::Square E8(5, 8);
+    inline constexpr domain::Square E8{"e8"};
     /// The f1 square.
-    inline const domain::Square F1(6, 1);
+    inline constexpr domain::Square F1{"f1"};
     /// The f3 square.
-    inline const domain::Square F3(6, 3);
+    inline constexpr domain::Square F3{"f3"};
     /// The g1 square.
-    inline const domain::Square G1(7, 1);
+    inline constexpr domain::Square G1{"g1"};
     /// The g8 square.
-    inline const domain::Square G8(7, 8);
+    inline constexpr domain::Square G8{"g8"};
     /// The h3 square.
-    inline const domain::Square H3(8, 3);
+    inline constexpr domain::Square H3{"h3"};
     /// The h7 square.
-    inline const domain::Square H7(8, 7);
+    inline constexpr domain::Square H7{"h7"};
 } // namespace csrt::test
 
 #endif //CHESSREPO_SQUARES_H

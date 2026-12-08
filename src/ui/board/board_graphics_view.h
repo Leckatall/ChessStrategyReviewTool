@@ -17,7 +17,7 @@
 #include "board/board_vm.h"
 #include "board_style.h"
 #include "chess/arrow.h"
-#include "chess/primitives.h"
+#include "types/square.h"
 
 class QGraphicsItem;
 class QGraphicsRectItem;

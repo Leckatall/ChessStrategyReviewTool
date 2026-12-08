@@ -6,7 +6,7 @@
 #ifndef CHESSREPO_ARROW_H
 #define CHESSREPO_ARROW_H
 
-#include "primitives.h"
+#include "types/square.h"
 
 namespace csrt::domain {
     /** What an arrow on the board is for. The board's style chooses how each kind looks. */

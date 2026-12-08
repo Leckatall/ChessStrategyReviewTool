@@ -20,7 +20,7 @@ code-refs:
   csrt::domain::Arrow: 75ac105835df
   csrt::domain::ArrowKind: a971d2b8d215
   csrt::domain::ArrowKind::Default: a971d2b8d215
-  csrt::domain::Board: 5e04d6688683
+  csrt::domain::Board: fbd3d03e06a9
   csrt::domain::Board::Impl: 87db5700677a
   csrt::domain::Board::Impl::playMove: 9236e467b10d
   csrt::domain::Board::Impl::undoMove: e7cdbf9bd2e5
@@ -28,7 +28,7 @@ code-refs:
   csrt::domain::Board::history: 3168e9e5385d
   csrt::domain::Board::legalMovesBetween: 897c468ec32c
   csrt::domain::Board::legalTargetsFrom: 5542438dd9be
-  csrt::domain::Board::playMove: f06ee4f7fd4c
+  csrt::domain::Board::playMove: dc541a6fc25c
   csrt::domain::Board::setFen: cace7bd4bad0
   csrt::domain::Board::undoLastMove: 7a096ec0ec54
   csrt::domain::FEN: 62e866644290
@@ -36,8 +36,10 @@ code-refs:
   csrt::domain::FILE_COUNT: ac87fa19dbeb
   csrt::domain::RANK_COUNT: abf92fc44596
   csrt::domain::SQUARE_COUNT: ab72d2af94a5
-  csrt::domain::Square: d3e206e69bab
-  csrt::domain::UCIMove: a40cceff70fe
+  csrt::domain::Square: 8406789a7d67
+  csrt::domain::UCIMove: 5db2684d6b92
+  csrt::domain::UCIMove::from: 860d9bf235e6
+  csrt::domain::UCIMove::to: 630c2fde7c78
   csrt::domain::UCIMove::value: a1c2e1404c71
   csrt::presentation::BoardViewModel: 3a45fa58d10c
   csrt::presentation::BoardViewModel::BoardViewModel: e73c9433d358
@@ -81,9 +83,9 @@ code-refs:
   csrt::ui::BoardGraphicsView::addSelection: 813cdbe02215
   csrt::ui::BoardGraphicsView::arrowDrawn: 1bc92a2b4521
   csrt::ui::BoardGraphicsView::arrowPath: 75e56c057d0c
-  csrt::ui::BoardGraphicsView::createSquares: ceb19b7919d9
+  csrt::ui::BoardGraphicsView::createSquares: d503e1d734e2
   csrt::ui::BoardGraphicsView::flip: db84fd5c81a3
-  csrt::ui::BoardGraphicsView::layoutSquares: cc516fa7602f
+  csrt::ui::BoardGraphicsView::layoutSquares: 369dcc4926c2
   csrt::ui::BoardGraphicsView::loadPieceRenderers: 3f2bd95b007c
   csrt::ui::BoardGraphicsView::m_flipped: 801b2956a6ea
   csrt::ui::BoardGraphicsView::m_style: 17fac9c7efa2
@@ -93,7 +95,7 @@ code-refs:
   csrt::ui::BoardGraphicsView::resizeEvent: c188dbd669dc
   csrt::ui::BoardGraphicsView::sizeHint: a0cdd612d437
   csrt::ui::BoardGraphicsView::squareClicked: 73b126bd2c7c
-  csrt::ui::BoardGraphicsView::squareOrigin: d7b75b83edf6
+  csrt::ui::BoardGraphicsView::squareOrigin: 7a5740614e73
   csrt::ui::BoardStyle: b241dd8d8294
   csrt::ui::BoardStyle::arrowColour: 35707dc56f1e
   csrt::ui::BoardStyle::pieceResource: 27195c3ebd85
@@ -104,7 +106,7 @@ code-refs:
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
   src/domain/chess/board.cpp#load-fen: cace7bd4bad0
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
-  src/ui/board/board_graphics_view.cpp#find-clicked-square: 6fdc9a93e54f
+  src/ui/board/board_graphics_view.cpp#find-clicked-square: af6a81cb9fc1
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
   src/ui/board/board_graphics_view.cpp#no-scroll-bars-or-frame: 0bbd60613286
   src/ui/board/board_graphics_view.cpp#scale-to-viewport: c188dbd669dc
@@ -326,7 +328,7 @@ Every item stores its role under {cref}`ITEM_ROLE_KEY`, and its role also sets h
 :::
 
 :::{depends} src/ui/board/board_graphics_view.cpp#find-clicked-square BoardGraphicsView::createSquares BoardGraphicsView::squareOrigin BoardGraphicsView::resizeEvent BoardGraphicsView::flip
-A click needs no second mapping. The view maps the cursor into the scene and looks for the square item under it. Each square item stores its square's id under {cref}`SQUARE_ID_KEY`.
+A click needs no second mapping. The view maps the cursor into the scene and looks for the square item under it. Each square item stores its square's index under {cref}`SQUARE_ID_KEY`.
 
 ```{image} chessboard/BoardCoordinates.svg
 :alt: For drawing, a chess square maps to a scene position, which the view transform scales to the viewport. For hit-testing, the view maps a mouse position to the scene and reads the square item's stored ID. Resize changes the view transform. Flip changes where squares are placed in the scene.
@@ -397,12 +399,12 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 {cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` in a private implementation object, {cref}`Board::Impl`, defined in {cref}`src/domain/chess/board.cpp`, instead of inheriting from it. Neither the library's names nor its header reach code that uses the board, as [ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md) requires. A board can be moved but not copied.
 :::
 
-:::{depends} domain::FEN domain::UCIMove
-{cref}`domain::FEN` and {cref}`domain::UCIMove`, in {cref}`src/domain/types/`, likewise keep their text as a private `std::string` instead of inheriting from it. Each constructor rejects text in the wrong format with `std::invalid_argument`, and nothing can change the text afterwards, so every FEN and move that the board, the session and the explorer pass around is well-formed. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
+:::{depends} domain::FEN domain::UCIMove domain::Square
+{cref}`domain::FEN`, {cref}`domain::UCIMove` and {cref}`domain::Square`, in {cref}`src/domain/types/`, are value types that are checked when they are created and can't be changed afterwards. {cref}`domain::FEN` and {cref}`domain::UCIMove` keep their text as a private `std::string` instead of inheriting from it. A {cref}`domain::Square` keeps its index as a private `int`, from 0 for a1 to 63 for h8, and counts its file and rank from 0. Every constructor rejects input in the wrong format or off the board with `std::invalid_argument`, so every FEN, move and square that the board, the session and the explorer pass around is well-formed. There is no empty square: where a square may be missing, the code holds a `std::optional`. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library, and {cref}`UCIMove::from` and {cref}`UCIMove::to` give the move's squares. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
 :::
 
 :::{depends} Board::playMove Board::Impl::playMove Board::Impl::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::Impl::undoMove Board::history src/domain/chess/board.cpp#load-fen
-- **Playing a move.** Each public {cref}`Board::playMove` overload turns its move into a library move and passes it to {cref}`Board::Impl::playMove`. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves. Use the UCI overload for castling, en passant and promotions so the board can identify the move type and promotion piece.
+- **Playing a move.** {cref}`Board::playMove` takes a move in UCI notation, turns it into a library move and passes it to {cref}`Board::Impl::playMove`. The library reads castling and en passant from the UCI move and the position, and the promotion piece from the move's last letter. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves.
 - **Legal moves.** The board keeps the library's list of legal moves, and a map from each square to the squares its piece can move to. It rebuilds both after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads the map, and {cref}`Board::legalMovesBetween` reads the list. The library describes castling as the king moving onto its own rook, so that rook's square is one of the king's targets.
 - **Undoing a move.** {cref}`undoLastMove` takes the last move off the history and undoes it with the library's own move. The history keeps each move twice:
   - as UCI, for {cref}`Board::history`;
@@ -417,8 +419,8 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 ```
 :::
 
-:::{depends} FILE_COUNT RANK_COUNT SQUARE_COUNT BoardGraphicsView::BOARD_SCENE_SIZE domain::Square
-{cref}`src/domain/chess/primitives.h` names the board's dimensions: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size, and {cref}`SQUARE_COUNT` is also the id of the null square, the only {cref}`domain::Square` that converts to false.
+:::{depends} FILE_COUNT RANK_COUNT SQUARE_COUNT BoardGraphicsView::BOARD_SCENE_SIZE BoardGraphicsView::createSquares
+{cref}`src/domain/types/square.h` names the board's dimensions, next to {cref}`domain::Square`: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size and to create one item for each square.
 :::
 
 ## What the tests verify

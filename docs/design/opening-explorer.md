@@ -17,7 +17,7 @@ code-refs:
   csrt::data::LichessExplorerService::explore: 13963fc86cba
   csrt::data::LichessExplorerService::handleOpeningReply: 3c48dcc04e41
   csrt::data::LichessExplorerService::m_cache: 6b99159e65aa
-  csrt::domain::Board::playMove: f06ee4f7fd4c
+  csrt::domain::Board::playMove: dc541a6fc25c
   csrt::domain::PositionKey: 63b7677b306e
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionKey::operator==: e0125927cad9

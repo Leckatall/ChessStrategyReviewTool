@@ -21,8 +21,8 @@ create_test(test_board
     SOURCES domain/test_board.cpp ${POSITIONS} ${SQUARES}
     LIBS csrt_domain
 )
-create_test(test_square_primitive
-    SOURCES domain/test_square_primitive.cpp
+create_test(test_square
+    SOURCES domain/test_square.cpp
     LIBS csrt_domain
 )
 create_test(test_position_key

@@ -7,6 +7,7 @@
 
 #include <regex>
 #include <stdexcept>
+#include <string_view>
 #include <utility>
 
 namespace csrt::domain {
@@ -22,12 +23,12 @@ namespace csrt::domain {
         return std::regex_match(move, UCI_REGEX);
     }
 
-    std::string UCIMove::from() const {
-        return m_value.substr(0, 2);
+    Square UCIMove::from() const {
+        return Square(std::string_view(m_value).substr(0, 2));
     }
 
-    std::string UCIMove::to() const {
-        return m_value.substr(2, 2);
+    Square UCIMove::to() const {
+        return Square(std::string_view(m_value).substr(2, 2));
     }
 
     char UCIMove::promotion() const {

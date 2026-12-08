@@ -12,7 +12,7 @@
 
 #include "chess/arrow.h"
 #include "chess/piece.h"
-#include "chess/primitives.h"
+#include "types/square.h"
 #include "usecases/play_on_board.h"
 
 namespace csrt::presentation {

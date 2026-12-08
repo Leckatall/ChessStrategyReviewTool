@@ -10,8 +10,8 @@
 #include <vector>
 
 #include "piece.h"
-#include "primitives.h"
 #include "types/fen.h"
+#include "types/square.h"
 #include "types/uci_move.h"
 
 namespace csrt::domain {
@@ -44,18 +44,6 @@ namespace csrt::domain {
          *          legal.
          */
         bool playMove(const UCIMove &move);
-
-        /**
-         * Plays the plain move @p move if it is legal. A plain move can't castle, capture en
-         * passant or promote, so those are refused; use playMove(const UCIMove &) for them.
-         *
-         * @returns false, leaving the position and its history unchanged, if the move is not
-         *          legal.
-         */
-        bool playMove(const Move &move);
-
-        /** Plays the plain move from @p from to @p to. The same as playMove(const Move &). */
-        bool playMove(const Square &from, const Square &to) { return playMove(Move{from, to}); }
 
         /** The current position. */
         [[nodiscard]] FEN fen() const;

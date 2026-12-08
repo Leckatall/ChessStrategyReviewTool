@@ -58,8 +58,8 @@ namespace {
          * view's own mapping, so an error in that mapping fails the test.
          */
         [[nodiscard]] QPoint centreOf(const Square &square) const {
-            const int column = view.isFlipped() ? FILE_COUNT - square.file() : square.file() - 1;
-            const int row = view.isFlipped() ? square.rank() - 1 : RANK_COUNT - square.rank();
+            const int column = view.isFlipped() ? FILE_COUNT - 1 - square.file() : square.file();
+            const int row = view.isFlipped() ? square.rank() : RANK_COUNT - 1 - square.rank();
             const qreal x = (column + 0.5) * BoardGraphicsView::SQUARE_SCENE_SIZE;
             const qreal y = (row + 0.5) * BoardGraphicsView::SQUARE_SCENE_SIZE;
             return view.mapFromScene(QPointF(x, y));
