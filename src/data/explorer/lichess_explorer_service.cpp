@@ -23,35 +23,34 @@ namespace csrt::data {
           m_netClient(this),
           m_requestBuiler(config) {}
 
-    void LichessExplorerService::explore(const domain::FEN &fen) {
+    void LichessExplorerService::explore(const domain::PositionKey &position) {
         // [docs: reply-from-cache]
-        if (const auto it = m_cache.find(domain::PositionKey(fen)); it != m_cache.end()) {
-            // The key ignores move counters, so answer with the exact FEN that was asked for.
-            auto position = it->second;
-            position.fen = fen;
-            emit explored(position);
+        if (const auto it = m_cache.find(position); it != m_cache.end()) {
+            emit explored(it->second);
             return;
         }
         // [/docs: reply-from-cache]
-        QNetworkRequest request(m_requestBuiler.buildApiUrl(fen));
+        QNetworkRequest request(m_requestBuiler.buildApiUrl(position));
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
         request.setRawHeader("Authorization", ("Bearer " + m_lichessToken).toUtf8());
         QNetworkReply *reply = m_netClient.get(request);
 
-        connect(reply, &QNetworkReply::finished, this, [this, reply, fen] {
-            handleOpeningReply(fen, reply);
+        connect(reply, &QNetworkReply::finished, this, [this, reply, position] {
+            handleOpeningReply(position, reply);
             reply->deleteLater();
         });
     }
 
-    void LichessExplorerService::handleOpeningReply(const domain::FEN &fen, QNetworkReply *reply) {
+    void LichessExplorerService::handleOpeningReply(
+        const domain::PositionKey &position,
+        QNetworkReply *reply) {
         if (reply->error() == QNetworkReply::NoError) {
-            const auto position = LichessExplorerParser::parseResponse(fen, reply->readAll());
-            m_cache.insert_or_assign(domain::PositionKey(fen), position);
-            emit explored(position);
+            const auto result = LichessExplorerParser::parseResponse(position, reply->readAll());
+            m_cache.insert_or_assign(position, result);
+            emit explored(result);
         } else {
             qWarning() << "Lichess explorer request failed:" << reply->errorString();
-            emit failed(fen, reply->errorString());
+            emit failed(position, reply->errorString());
         }
     }
 

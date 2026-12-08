@@ -9,7 +9,7 @@
 #include <QJsonObject>
 
 #include "explorer/position_stats.h"
-#include "types/fen.h"
+#include "types/position_key.h"
 
 using namespace csrt::data;
 using namespace csrt::domain;
@@ -32,15 +32,17 @@ MoveData LichessExplorerParser::parseMove(const QJsonObject &moveInfo) {
     return MoveData{UCIMove(moveInfo.value("uci").toString().toStdString()), parseStats(moveInfo)};
 }
 
-PositionMoves LichessExplorerParser::parseResponse(const FEN &fen, const QByteArray &response) {
+PositionMoves LichessExplorerParser::parseResponse(
+    const PositionKey &position,
+    const QByteArray &response) {
     const auto root = QJsonDocument::fromJson(response).object();
 
-    PositionMoves position{fen, parseStats(root), {}};
+    PositionMoves result{position, parseStats(root), {}};
     const auto moves = root.value("moves").toArray();
-    position.moves.reserve(moves.size());
+    result.moves.reserve(moves.size());
     for (const auto &move : moves) {
-        position.moves.push_back(parseMove(move.toObject()));
+        result.moves.push_back(parseMove(move.toObject()));
     }
 
-    return position;
+    return result;
 }

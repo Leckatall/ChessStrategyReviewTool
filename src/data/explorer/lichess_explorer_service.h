@@ -13,7 +13,6 @@
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
 #include "ports/opening_explorer.h"
-#include "types/fen.h"
 #include "types/position_key.h"
 
 namespace csrt::data {
@@ -29,10 +28,10 @@ namespace csrt::data {
             const LichessRequestBuilder::Configs &config,
             QObject *parent = nullptr);
 
-        void explore(const domain::FEN &fen) override;
+        void explore(const domain::PositionKey &position) override;
 
     private slots:
-        void handleOpeningReply(const csrt::domain::FEN &fen, QNetworkReply *reply);
+        void handleOpeningReply(const csrt::domain::PositionKey &position, QNetworkReply *reply);
 
     private:
         void setAPIKey();

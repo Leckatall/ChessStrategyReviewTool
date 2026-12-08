@@ -67,7 +67,7 @@
                 "technology": "Qt item model"
               },
               {
-                "description": "Follows the position and matches replies by FEN.",
+                "description": "Follows the position and matches replies by key.",
                 "documentation": {},
                 "id": "6",
                 "name": "ExplorePosition",
@@ -76,7 +76,7 @@
                 },
                 "relationships": [
                   {
-                    "description": "explore(fen)",
+                    "description": "explore(position)",
                     "destinationId": "7",
                     "id": "9",
                     "properties": {

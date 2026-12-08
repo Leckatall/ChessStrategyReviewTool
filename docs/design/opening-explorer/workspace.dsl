@@ -5,13 +5,13 @@ workspace "Opening Explorer" {
                 session = component "Session" "Tracks the board position." "Session state" "App"
                 view = component "ExplorerViewModel" "Shows the published stats." "View model" "Presentation"
                 table = component "ExplorerTableModel" "Provides rows for the move table." "Qt item model" "Presentation"
-                explore = component "ExplorePosition" "Follows the position and matches replies by FEN." "Use case" "App"
+                explore = component "ExplorePosition" "Follows the position and matches replies by key." "Use case" "App"
                 adapter = component "LichessExplorerService" "Implements OpeningExplorer for cached or remote stats." "Data adapter" "Data"
             }
         }
 
         positionChanged = session -> explore "Announces position change" "" "Notification"
-        queryAdapter = explore -> adapter "explore(fen)" "" "Port call"
+        queryAdapter = explore -> adapter "explore(position)" "" "Port call"
         statsFound = adapter -> explore "explored(position)" "" "Notification,Port notification"
         currentStats = explore -> view "Publishes matching result" "" "Notification"
         updateTable = view -> table "Updates move table"

@@ -5,7 +5,8 @@
 
 #include "explorer_table_model.h"
 
-#include "chess/notation.h"
+#include "chess/moves.h"
+#include "types/fen.h"
 #include "utils.h"
 
 namespace csrt::presentation {
@@ -15,7 +16,7 @@ namespace csrt::presentation {
     ExplorerTableModel::ExplorerTableModel(QObject *parent, const Qt::Orientation &orientation)
         : QAbstractTableModel(parent),
           m_orientation(orientation),
-          m_rootFen(domain::FEN::startingPosition()) {}
+          m_rootKey(domain::FEN::startingPosition()) {}
 
     QVariant ExplorerTableModel::headerData(
         int section,
@@ -56,7 +57,7 @@ namespace csrt::presentation {
             case MoveName:
                 // A move with no SAN in the explored position shows as its UCI text.
                 return QString::fromStdString(
-                    domain::san(m_rootFen, uciMove).value_or(uciMove.value()));
+                    domain::san(m_rootKey, uciMove).value_or(uciMove.value()));
             case Popularity:
                 return toPercentage(stats.games, m_rootStats.games);
             case Winrates:
@@ -75,7 +76,7 @@ namespace csrt::presentation {
 
     void ExplorerTableModel::setPosition(const domain::PositionMoves &position) {
         beginResetModel();
-        m_rootFen = position.fen;
+        m_rootKey = position.key;
         m_rootStats = position.stats;
         m_moves.clear();
         m_moves.reserve(static_cast<qsizetype>(position.moves.size()));

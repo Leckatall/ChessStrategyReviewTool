@@ -6,6 +6,7 @@
 #include "positions.h"
 
 #include "chess/board.h"
+#include "types/position_key.h"
 
 namespace csrt::test {
     domain::FEN afterE4() {
@@ -20,7 +21,7 @@ namespace csrt::test {
 
     domain::PositionMoves startPosition() {
         return {
-            domain::FEN::startingPosition(),
+            domain::PositionKey(domain::FEN::startingPosition()),
             domain::PositionStats{100, 40, 30, 30},
             {domain::MoveData{domain::UCIMove("e2e4"), E4_STATS},
              domain::MoveData{domain::UCIMove("d2d4"), D4_STATS}}};

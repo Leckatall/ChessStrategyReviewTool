@@ -21,8 +21,8 @@ add_library(csrt_domain STATIC
     chess/piece.h
     chess/board.cpp
     chess/board.h
-    chess/notation.cpp
-    chess/notation.h
+    chess/moves.cpp
+    chess/moves.h
 )
 
 # PRIVATE: the chess library stays inside the domain (ADR-0007). No domain header may include

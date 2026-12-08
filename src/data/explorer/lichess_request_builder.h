@@ -9,12 +9,8 @@
 #include <unordered_map>
 #include <qcoreapplication.h>
 
-#include "types/fen.h"
+#include "types/position_key.h"
 #include "utils/env_loader.h"
-
-namespace csrt::domain {
-    class FEN;
-}
 
 class QUrl;
 
@@ -77,9 +73,8 @@ namespace csrt::data {
             : config(conf) {}
 
         Configs config{};
-        // domain::FEN fen = domain::FEN::startingPosition();
 
-        [[nodiscard]] QUrl buildApiUrl(const domain::FEN &fen) const;
+        [[nodiscard]] QUrl buildApiUrl(const domain::PositionKey &position) const;
     };
 } // namespace csrt::data
 

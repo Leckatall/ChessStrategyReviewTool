@@ -37,8 +37,8 @@ create_test(test_uci_move
     SOURCES domain/test_uci_move.cpp
     LIBS csrt_domain
 )
-create_test(test_notation
-    SOURCES domain/test_notation.cpp
+create_test(test_moves
+    SOURCES domain/test_moves.cpp ${POSITIONS}
     LIBS csrt_domain
 )
 

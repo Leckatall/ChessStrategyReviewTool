@@ -21,6 +21,9 @@ This page is generated from the doc comments in the layer's headers. The [commen
 ```{doxygenfunction} csrt::domain::san
 ```
 
+```{doxygenfunction} csrt::domain::positionAfter
+```
+
 ## Types
 
 ```{doxygenclass} csrt::domain::Square

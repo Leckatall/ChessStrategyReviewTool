@@ -14,7 +14,7 @@ namespace csrt::application {
 
     // [docs: request-position-statistics]
     void ExplorePosition::onPositionChanged() {
-        if (m_latestRequest == m_session.board().fen()) {
+        if (m_latestRequest == domain::PositionKey(m_session.board().fen())) {
             return;
         }
         explore();
@@ -27,22 +27,22 @@ namespace csrt::application {
 
     // [docs: match-explorer-replies]
     void ExplorePosition::explore() {
-        const domain::FEN fen = m_session.board().fen();
+        const domain::PositionKey position(m_session.board().fen());
         // Set before asking: the explorer may answer during the call.
-        m_latestRequest = fen;
-        m_explorer.explore(fen);
+        m_latestRequest = position;
+        m_explorer.explore(position);
     }
 
     void ExplorePosition::onExplored(const domain::PositionMoves &position) {
-        if (m_latestRequest != position.fen) {
+        if (m_latestRequest != position.key) {
             return;
         }
         m_latestResult = position;
         emit explored(position);
     }
 
-    void ExplorePosition::onFailed(const domain::FEN &fen, const QString &message) {
-        if (m_latestRequest != fen) {
+    void ExplorePosition::onFailed(const domain::PositionKey &position, const QString &message) {
+        if (m_latestRequest != position) {
             return;
         }
         emit failed(message);

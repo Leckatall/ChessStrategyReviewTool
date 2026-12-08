@@ -11,6 +11,7 @@
 
 #include "explorer/position_moves.h"
 #include "ports/opening_explorer.h"
+#include "types/position_key.h"
 
 namespace csrt::test {
     /**
@@ -26,11 +27,11 @@ namespace csrt::test {
             : OpeningExplorer(parent) {}
 
         /**
-         * Appends @p fen to requests. If immediateReply is set, emits explored() with it before
-         * returning, whatever @p fen is; otherwise emits nothing.
+         * Appends @p position to requests. If immediateReply is set, emits explored() with it
+         * before returning, regardless of the position requested.
          */
-        void explore(const domain::FEN &fen) override {
-            requests.push_back(fen);
+        void explore(const domain::PositionKey &position) override {
+            requests.push_back(position);
             if (immediateReply) {
                 emit explored(*immediateReply);
             }
@@ -40,15 +41,17 @@ namespace csrt::test {
         void reply(const domain::PositionMoves &position) { emit explored(position); }
 
         /**
-         * Emits failed(), whether or not @p fen was requested.
+         * Emits failed(), whether or not @p position was requested.
          *
-         * @param fen The position whose request fails.
+         * @param position The position whose request fails.
          * @param message The error message the signal carries.
          */
-        void fail(const domain::FEN &fen, const QString &message) { emit failed(fen, message); }
+        void fail(const domain::PositionKey &position, const QString &message) {
+            emit failed(position, message);
+        }
 
-        /// Every FEN passed to explore(), oldest first. Tests may read and clear it.
-        std::vector<domain::FEN> requests;
+        /// Every position passed to explore(), oldest first. Tests may read and clear it.
+        std::vector<domain::PositionKey> requests;
         /// When set, explore() answers with it before returning, the way an adapter answers from
         /// its cache.
         std::optional<domain::PositionMoves> immediateReply;

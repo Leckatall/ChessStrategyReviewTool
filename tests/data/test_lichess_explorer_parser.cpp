@@ -9,6 +9,7 @@
 
 using csrt::data::LichessExplorerParser;
 using csrt::domain::FEN;
+using csrt::domain::PositionKey;
 using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
 
@@ -35,7 +36,7 @@ namespace csrt::test {
     };
 
     /**
-     * A response gives the requested FEN, the position's statistics and each move's UCI and
+     * A response gives the requested position, its statistics and each move's UCI and
      * statistics, in the response's order, with games counted as white wins + draws + black wins.
      */
     void TestLichessExplorerParser::parsesPositionAndMoves() {
@@ -47,10 +48,10 @@ namespace csrt::test {
             ]
         })";
 
-        const auto position =
-            LichessExplorerParser::parseResponse(FEN::startingPosition(), response);
+        const PositionKey start(FEN::startingPosition());
+        const auto position = LichessExplorerParser::parseResponse(start, response);
 
-        QVERIFY(position.fen == FEN::startingPosition());
+        QVERIFY(position.key == start);
         compareStats(position.stats, PositionStats{100, 40, 30, 30});
         QCOMPARE(position.moves.size(), 2u);
         QVERIFY(position.moves[0].uci == UCIMove("e2e4"));
@@ -73,7 +74,7 @@ namespace csrt::test {
         })";
 
         const auto position =
-            LichessExplorerParser::parseResponse(FEN::startingPosition(), response);
+            LichessExplorerParser::parseResponse(PositionKey(FEN::startingPosition()), response);
 
         compareStats(position.stats, PositionStats{5629310553, 2800000000, 229310553, 2600000000});
         QCOMPARE(position.moves.size(), 1u);

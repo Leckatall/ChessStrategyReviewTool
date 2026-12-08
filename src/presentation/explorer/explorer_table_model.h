@@ -8,6 +8,7 @@
 #include <QAbstractTableModel>
 
 #include "explorer/position_moves.h"
+#include "types/position_key.h"
 
 namespace csrt::presentation {
     /**
@@ -86,7 +87,7 @@ namespace csrt::presentation {
             domain::PositionStats stats;
         };
         domain::PositionStats m_rootStats;
-        domain::FEN m_rootFen;
+        domain::PositionKey m_rootKey;
         QList<RowEntry> m_moves;
     };
 } // namespace csrt::presentation

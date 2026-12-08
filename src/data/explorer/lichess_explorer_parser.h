@@ -12,14 +12,14 @@
 #include "explorer/position_stats.h"
 
 namespace csrt::domain {
-    class FEN;
+    class PositionKey;
 }
 
 namespace csrt::data {
     class LichessExplorerParser {
     public:
         static domain::PositionMoves parseResponse(
-            const domain::FEN &fen,
+            const domain::PositionKey &position,
             const QByteArray &response);
 
     private:

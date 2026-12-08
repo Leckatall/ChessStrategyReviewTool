@@ -1,35 +1,36 @@
 ---
 code-refs:
-  csrt::application::ExplorePosition: 96b759ab286c
+  csrt::application::ExplorePosition: 8519c18c4cfd
   csrt::application::ExplorePosition::ExplorePosition: 5fce9b44475b
-  csrt::application::ExplorePosition::explore: b2ee5c7c8f5f
+  csrt::application::ExplorePosition::explore: 8272576c1816
   csrt::application::ExplorePosition::explored: 3091c6140e5e
   csrt::application::ExplorePosition::failed: 6b173b2f4cb8
   csrt::application::ExplorePosition::latestResult: a47889abdc57
   csrt::application::ExplorePosition::playMove: bfbf083b16e8
-  csrt::application::OpeningExplorer: 178733c89a6d
-  csrt::application::OpeningExplorer::explore: 4e2a874908ea
+  csrt::application::OpeningExplorer: a92b115c459a
+  csrt::application::OpeningExplorer::explore: fa1b960b053c
   csrt::application::OpeningExplorer::explored: 365aff18964d
   csrt::application::Session: 2973217b46b2
   csrt::application::Session::playMove: 6e130ec55ee5
   csrt::application::Session::positionChanged: 678d942fbde4
-  csrt::data::LichessExplorerService: e5ab957a1a30
-  csrt::data::LichessExplorerService::explore: 13963fc86cba
-  csrt::data::LichessExplorerService::handleOpeningReply: 3c48dcc04e41
+  csrt::data::LichessExplorerService: 730ccc92eb15
+  csrt::data::LichessExplorerService::explore: 51a531a22271
+  csrt::data::LichessExplorerService::handleOpeningReply: 4bdd2801b61f
   csrt::data::LichessExplorerService::m_cache: 6b99159e65aa
+  csrt::data::LichessRequestBuilder::buildApiUrl: 44a50ffce52a
   csrt::domain::Board::playMove: dc541a6fc25c
   csrt::domain::PositionKey: 63b7677b306e
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionKey::operator==: e0125927cad9
-  csrt::domain::PositionMoves: bdc6d29ade45
+  csrt::domain::PositionMoves: 22a05abbea88
   csrt::domain::PositionStats: a8e107ad81b7
-  csrt::domain::san: bd6218eef3e6
-  csrt::presentation::ExplorerTableModel: 0dd907fa53c3
-  csrt::presentation::ExplorerTableModel::data: e1b68f0063a1
+  csrt::domain::san: '282060088266'
+  csrt::presentation::ExplorerTableModel: 569360cad667
+  csrt::presentation::ExplorerTableModel::data: 705d08ce68e6
   csrt::presentation::ExplorerTableModel::handleClick: f845d8bffd56
   csrt::presentation::ExplorerTableModel::headerData: 914466d54454
   csrt::presentation::ExplorerTableModel::moveClicked: e6c290c508f3
-  csrt::presentation::ExplorerTableModel::setPosition: 0b1b1fee7412
+  csrt::presentation::ExplorerTableModel::setPosition: c85ba1cc5f8f
   csrt::presentation::ExplorerViewModel: d57f7d6bcc4b
   csrt::presentation::ExplorerViewModel::ExplorerViewModel: 0ce726a42acb
   csrt::presentation::ExplorerViewModel::indexClicked: 74835a6f3877
@@ -41,8 +42,8 @@ code-refs:
   csrt::presentation::ExplorerViewModel::updatePositionSummary: 777a0f647032
   csrt::root::CompositionRoot: abe81a6881de
   csrt::root::CompositionRoot::CompositionRoot: 3aab3dfa8035
-  csrt::test::FakeOpeningExplorer: 16fc53de78b2
-  csrt::test::TestExplorePosition: ae6c4102dc83
+  csrt::test::FakeOpeningExplorer: 7dc8b7baa174
+  csrt::test::TestExplorePosition: 92b36d714347
   csrt::test::TestExplorerComponent: 2c7615cf4a20
   csrt::test::TestExplorerTableModel: e0e80594baa5
   csrt::test::TestExplorerViewModel: a955980c90d1
@@ -56,11 +57,11 @@ code-refs:
   csrt::ui::StatsPainter::paint: 04bc649c3438
   csrt::ui::WinrateDelegate: 56263ba153ef
   csrt::ui::WinrateDelegate::paint: e0c9779bf6a7
-  src/app/usecases/explore_position.cpp#match-explorer-replies: 7fc106abfc2c
-  src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
-  src/data/explorer/lichess_explorer_service.cpp#reply-from-cache: 6abcefd4ef24
+  src/app/usecases/explore_position.cpp#match-explorer-replies: 7e7c1be28109
+  src/app/usecases/explore_position.cpp#request-position-statistics: 74d1f4f7aa5c
+  src/data/explorer/lichess_explorer_service.cpp#reply-from-cache: 650e2d626f09
   src/presentation/explorer/explorer_vm.cpp#update-explorer-table: df1c444651df
-  tests/app/test_explore_position.cpp#test-reply-during-request: ee04aa0a3082
+  tests/app/test_explore_position.cpp#test-reply-during-request: 38548a675028
 ---
 
 # Opening Explorer
@@ -96,7 +97,7 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 
 | Column | Data from the model |
 | --- | --- |
-| Move | The move in standard algebraic notation (SAN) for the explored FEN, from {cref}`domain::san`, under `Qt::DisplayRole` and `Qt::EditRole`. A move that isn't legal in that FEN has no SAN and shows its UCI text instead. |
+| Move | The move in standard algebraic notation (SAN) for the explored position, from {cref}`domain::san`, under `Qt::DisplayRole` and `Qt::EditRole`. A move that isn't legal there shows its UCI text. |
 | Popularity | The percentage of the position's games that were played with this move, under `Qt::DisplayRole` and `Qt::EditRole`. |
 | Win Rates | The move's {cref}`PositionStats` under `Qt::UserRole`, which the delegate reads to draw the bar. |
 :::
@@ -108,7 +109,7 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 ## How statistics reach the table
 
 :::{depends} src/app/usecases/explore_position.cpp#request-position-statistics ExplorePosition::ExplorePosition ExplorePosition::explore
-{cref}`ExplorePosition`, the use case exposed to presentation, follows the session itself. When {cref}`Session` emits {cref}`Session::positionChanged`, the use case reads the current FEN and asks for its statistics, unless that FEN is the one it last asked for. The session announces no change for the position it starts in, so the use case asks for that position when it is constructed. {cref}`ExplorePosition::explore` asks for the current position every time, even one it has already asked for, so it also serves as a refresh.
+{cref}`ExplorePosition`, the use case exposed to presentation, follows the session itself. When {cref}`Session` emits {cref}`Session::positionChanged`, the use case reads the current position's key and asks for its statistics, unless it is the position it last asked for. The session announces no change for the position it starts in, so the use case asks for that position when it is constructed. {cref}`ExplorePosition::explore` asks for the current position every time, even one it has already asked for, so it also serves as a refresh.
 
 ```{literalinclude} ../../src/app/usecases/explore_position.cpp
 :language: cpp
@@ -137,7 +138,7 @@ Follow the numbered arrows for a successful lookup after a position change. Soli
 :::
 
 :::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies ExplorePosition::latestResult
-{cref}`ExplorePosition` records the current FEN before calling {cref}`OpeningExplorer::explore(fen)` so it can handle a reply during the call. It publishes a result or error only if the reply matches the most recently requested FEN, and stores the result for {cref}`ExplorePosition::latestResult` before publishing it. The view model subscribes to results. The use case exposes {cref}`ExplorePosition::failed` for reporting errors.
+{cref}`ExplorePosition` records the current position's key before calling {cref}`OpeningExplorer::explore(position)` so it can handle a reply during the call. It publishes a result or error only if the reply's key matches the latest request. It stores a successful result for {cref}`ExplorePosition::latestResult` before publishing it. The view model subscribes to results. The use case exposes {cref}`ExplorePosition::failed` for reporting errors.
 
 ```{literalinclude} ../../src/app/usecases/explore_position.cpp
 :language: cpp
@@ -158,8 +159,8 @@ On success, {cref}`ExplorePosition` forwards {cref}`ExplorePosition::explored(po
 ```
 :::
 
-:::{depends} OpeningExplorer CompositionRoot LichessExplorerService LichessExplorerService::explore LichessExplorerService::handleOpeningReply
-{cref}`OpeningExplorer` is the driven port owned by the app layer. The composition root supplies {cref}`LichessExplorerService` as its runtime implementation. The adapter serves a cached result or fetches and parses the statistics from Lichess. See {cref}`src/main/composition_root.cpp` and {cref}`src/app/ports/opening_explorer.h`.
+:::{depends} OpeningExplorer CompositionRoot LichessExplorerService LichessExplorerService::explore LichessExplorerService::handleOpeningReply LichessRequestBuilder::buildApiUrl
+{cref}`OpeningExplorer` is the driven port owned by the app layer. The composition root supplies {cref}`LichessExplorerService` as its runtime implementation. The adapter serves a cached result or fetches and parses the statistics from Lichess. For a remote lookup, it sends the four fields of the position key as the **fen** query parameter. See {cref}`src/main/composition_root.cpp` and {cref}`src/app/ports/opening_explorer.h`.
 
 The simplified port declaration shows the lookup method and both reply signals.
 
@@ -168,11 +169,11 @@ class OpeningExplorer : public QObject {
     Q_OBJECT
 
 public:
-    virtual void explore(const domain::FEN &fen) = 0;
+    virtual void explore(const domain::PositionKey &position) = 0;
 
 signals:
     void explored(const csrt::domain::PositionMoves &position);
-    void failed(const csrt::domain::FEN &fen, const QString &message);
+    void failed(const csrt::domain::PositionKey &position, const QString &message);
 };
 ```
 :::
@@ -180,13 +181,13 @@ signals:
 ## What the cache stores
 
 :::{depends} PositionMoves LichessExplorerService::handleOpeningReply LichessExplorerService::m_cache
-A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's FEN, its game statistics, and a list of immediate moves with their own statistics. The Lichess adapter stores each fetched result under that position's {cref}`PositionKey`. Playing a listed move leads to a new position with its own cache lookup. See {cref}`src/domain/explorer/position_moves.h`.
+A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's key, its game statistics, and a list of immediate moves with their own statistics. The Lichess adapter stores each fetched result under that position's {cref}`PositionKey`. Playing a listed move leads to a new position with its own cache lookup. See {cref}`src/domain/explorer/position_moves.h`.
 :::
 
 :::{depends} PositionKey::operator== PositionKey::PositionKey src/data/explorer/lichess_explorer_service.cpp#reply-from-cache src/app/usecases/explore_position.cpp#match-explorer-replies
 The cache key stores piece placement, side to move, castling rights and the en passant square together as one string. These are the first four fields of the FEN. Keys compare equal when that string matches, so positions with different halfmove and fullmove counters can share a result. See {cref}`src/domain/types/position_key.h`.
 
-On a cache hit, the adapter fills in the exact FEN from the new request and emits {cref}`OpeningExplorer::explored` before {cref}`LichessExplorerService::explore()` returns. Using the exact FEN lets {cref}`ExplorePosition` match the reply to the current request.
+On a cache hit, the adapter emits the stored result through {cref}`OpeningExplorer::explored` before {cref}`LichessExplorerService::explore()` returns. {cref}`ExplorePosition` matches replies by key, so a result fetched for the same position at another move number answers the current request.
 
 ```{literalinclude} ../../src/data/explorer/lichess_explorer_service.cpp
 :language: cpp

@@ -1,6 +1,6 @@
 ---
 code-refs:
-  csrt::application::ExplorePosition: 96b759ab286c
+  csrt::application::ExplorePosition: 8519c18c4cfd
   csrt::application::ExplorePosition::ExplorePosition: 5fce9b44475b
   csrt::application::ExplorePosition::playMove: bfbf083b16e8
   csrt::application::PlayOnBoard: d5741a2d5a52
@@ -22,7 +22,7 @@ code-refs:
   csrt::domain::Arrow::Kind::Default: 46b0d08928f5
   csrt::domain::Board: fbd3d03e06a9
   csrt::domain::Board::Impl: 87db5700677a
-  csrt::domain::Board::Impl::playMove: 9236e467b10d
+  csrt::domain::Board::Impl::playMove: d0ced0bbdab6
   csrt::domain::Board::Impl::undoMove: e7cdbf9bd2e5
   csrt::domain::Board::Impl::updateLegalMoves: d61a97367aae
   csrt::domain::Board::history: 3168e9e5385d
@@ -102,7 +102,7 @@ code-refs:
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
-  src/app/usecases/explore_position.cpp#request-position-statistics: f4c506c9fd81
+  src/app/usecases/explore_position.cpp#request-position-statistics: 74d1f4f7aa5c
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
   src/domain/chess/board.cpp#load-fen: cace7bd4bad0
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
@@ -239,7 +239,7 @@ The view model clears the selection before asking for the move. A successful mov
 ## How the position is shared
 
 :::{depends} ExplorerViewModel::initConnections ExplorePosition::ExplorePosition ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
-The board and the explorer play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. When the session emits {cref}`Session::positionChanged` after a move or undo, the board clears its selection and the explorer's use case looks up statistics for the new position.
+The board and the explorer play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. When the session emits {cref}`Session::positionChanged` after a move or undo, the board clears its selection. The explorer's use case looks up statistics if the position key differs from the one it last requested.
 
 See [how an explorer click becomes a move](opening-explorer.md#how-a-click-becomes-a-move) for the wiring from the table to the session.
 
@@ -404,7 +404,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 :::
 
 :::{depends} Board::playMove Board::Impl::playMove Board::Impl::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::Impl::undoMove Board::history src/domain/chess/board.cpp#load-fen
-- **Playing a move.** {cref}`Board::playMove` takes a move in UCI notation, turns it into a library move and passes it to {cref}`Board::Impl::playMove`. The library reads castling and en passant from the UCI move and the position, and the promotion piece from the move's last letter. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves.
+- **Playing a move.** {cref}`Board::playMove` takes a move in UCI notation, turns it into a library move and passes it to {cref}`Board::Impl::playMove`. The library reads castling and en passant from the UCI move and the position, and the promotion piece from the move's last letter. The board checks that the exact move is in its legal-move list before passing it to the library. An illegal move leaves the position and history unchanged. After a successful move, the board records it in the move history and rebuilds the legal moves. The resulting FEN includes an en passant square only when the side to move can legally capture there.
 - **Legal moves.** The board keeps the library's list of legal moves, and a map from each square to the squares its piece can move to. It rebuilds both after a successful move, undo or FEN load. {cref}`Board::legalTargetsFrom` reads the map, and {cref}`Board::legalMovesBetween` reads the list. The library describes castling as the king moving onto its own rook, so that rook's square is one of the king's targets.
 - **Undoing a move.** {cref}`undoLastMove` takes the last move off the history and undoes it with the library's own move. The history keeps each move twice:
   - as UCI, for {cref}`Board::history`;

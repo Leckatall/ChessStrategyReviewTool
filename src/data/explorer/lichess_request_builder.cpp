@@ -7,10 +7,10 @@
 #include <QUrlQuery>
 
 using namespace csrt::data;
-QUrl LichessRequestBuilder::buildApiUrl(const csrt::domain::FEN &fen) const {
+QUrl LichessRequestBuilder::buildApiUrl(const csrt::domain::PositionKey &position) const {
     QUrl url(QString::fromStdString(lichessUrl));
     QUrlQuery query;
-    query.addQueryItem("fen", QString::fromStdString(fen.value()));
+    query.addQueryItem("fen", QString::fromStdString(position.value()));
 
     // Add configuration parameters
     for (auto [key, value] : config.toMap()) {

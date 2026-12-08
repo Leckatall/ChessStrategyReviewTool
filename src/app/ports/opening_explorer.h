@@ -9,7 +9,7 @@
 #include <QString>
 
 #include "explorer/position_moves.h"
-#include "types/fen.h"
+#include "types/position_key.h"
 
 namespace csrt::application {
     /**
@@ -29,23 +29,23 @@ namespace csrt::application {
             : QObject(parent) {}
 
         /**
-         * Asks for the statistics of @p fen. The answer is an explored() or failed() signal for
-         * that FEN, which may be emitted before this call returns.
+         * Asks for the statistics of @p position. The answer is an explored() or failed() signal
+         * for that position, which may be emitted before this call returns.
          */
-        virtual void explore(const domain::FEN &fen) = 0;
+        virtual void explore(const domain::PositionKey &position) = 0;
 
     signals:
-        /** Answers a request with the moves played from @p position's FEN and their statistics. */
+        /** Answers a request with @p position's statistics and the moves played from it. */
         void explored(const csrt::domain::PositionMoves &position);
 
         // [docs: comment-params]
         /**
-         * Answers the request for @p fen with an error instead of statistics.
+         * Answers the request for @p position with an error instead of statistics.
          *
-         * @param fen The position whose request failed.
+         * @param position The position whose request failed.
          * @param message What went wrong, readable by a user (for example a network error).
          */
-        void failed(const csrt::domain::FEN &fen, const QString &message);
+        void failed(const csrt::domain::PositionKey &position, const QString &message);
         // [/docs: comment-params]
     };
 } // namespace csrt::application

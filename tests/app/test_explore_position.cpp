@@ -15,6 +15,7 @@ using csrt::application::ExplorePosition;
 using csrt::application::Session;
 using csrt::domain::FEN;
 using csrt::domain::MoveData;
+using csrt::domain::PositionKey;
 using csrt::domain::PositionMoves;
 using csrt::domain::PositionStats;
 using csrt::domain::UCIMove;
@@ -23,35 +24,35 @@ using csrt::test::FakeOpeningExplorer;
 
 namespace {
     /** Returns the first position the tests explore: the starting position. */
-    FEN positionA() {
-        return FEN::startingPosition();
+    PositionKey positionA() {
+        return PositionKey(FEN::startingPosition());
     }
 
     /** Returns the second position the tests explore: the position after 1. e4. */
-    FEN positionB() {
-        return afterE4();
+    PositionKey positionB() {
+        return PositionKey(afterE4());
     }
 
     /**
-     * Returns a reply for @p fen with statistics distinct for positionA() and for any other
+     * Returns a reply for @p position with statistics distinct for positionA() and for any other
      * position, so a test can tell which one was published.
      */
-    PositionMoves positionFor(const FEN &fen) {
-        if (fen == positionA()) {
+    PositionMoves positionFor(const PositionKey &position) {
+        if (position == positionA()) {
             return {
-                fen,
+                position,
                 PositionStats{100, 40, 30, 30},
                 {MoveData{UCIMove("e2e4"), PositionStats{60, 25, 20, 15}}}};
         }
         return {
-            fen,
+            position,
             PositionStats{60, 25, 20, 15},
             {MoveData{UCIMove("e7e5"), PositionStats{30, 12, 10, 8}}}};
     }
 
-    /** Returns @p fen as a QString, for QCOMPARE. */
-    QString text(const FEN &fen) {
-        return QString::fromStdString(fen.value());
+    /** Returns @p position as a QString, for QCOMPARE. */
+    QString text(const PositionKey &position) {
+        return QString::fromStdString(position.value());
     }
 
     /** Records what an ExplorePosition publishes, in order. */
@@ -104,6 +105,7 @@ namespace csrt::test {
         void repeatedPositionChangeRequestsNothing();
         void exploreAsksAgainForSamePosition();
         void publishesReplyToLatestRequest();
+        void publishesReplyForSamePositionAtAnotherMoveNumber();
         void dropsReplyToEarlierRequest();
         void publishesFailureOfLatestRequest();
         void dropsFailureOfEarlierRequest();
@@ -122,7 +124,7 @@ namespace csrt::test {
         QCOMPARE(text(f.explorer.requests.front()), text(positionA()));
     }
 
-    /** A change of the session's position asks the port for the new FEN, once. */
+    /** A change of the session's position asks the port for the new position, once. */
     void TestExplorePosition::positionChangeRequestsNewPosition() {
         Fixture f;
 
@@ -132,7 +134,7 @@ namespace csrt::test {
         QCOMPARE(text(f.explorer.requests.back()), text(positionB()));
     }
 
-    /** A repeated Session::positionChanged() for the FEN last asked for asks nothing more. */
+    /** A repeated Session::positionChanged() for the last requested position asks nothing more. */
     void TestExplorePosition::repeatedPositionChangeRequestsNothing() {
         Fixture f;
         f.moveToB();
@@ -154,7 +156,7 @@ namespace csrt::test {
     }
 
     /**
-     * On success, the use case publishes the current FEN and its position and move statistics
+     * On success, the use case publishes the position key and the position and move statistics
      * once, with no error.
      */
     void TestExplorePosition::publishesReplyToLatestRequest() {
@@ -164,10 +166,31 @@ namespace csrt::test {
 
         QCOMPARE(f.recorder.explored.size(), 1u);
         const auto &published = f.recorder.explored.front();
-        QCOMPARE(text(published.fen), text(positionA()));
+        QCOMPARE(text(published.key), text(positionA()));
         QVERIFY(published.stats == positionFor(positionA()).stats);
         QVERIFY(published.moves == positionFor(positionA()).moves);
         QVERIFY(f.recorder.failed.empty());
+    }
+
+    /**
+     * A reply for the starting position answers the request after 1.Nf3 Nf6 2.Ng1 Ng8 because
+     * the position key ignores the move counters.
+     */
+    void TestExplorePosition::publishesReplyForSamePositionAtAnotherMoveNumber() {
+        Fixture f;
+        QVERIFY(f.session.playMove(UCIMove("g1f3")));
+        QVERIFY(f.session.playMove(UCIMove("g8f6")));
+        QVERIFY(f.session.playMove(UCIMove("f3g1")));
+        QVERIFY(f.session.playMove(UCIMove("f6g8")));
+
+        QVERIFY(f.session.board().fen() != FEN::startingPosition());
+        QCOMPARE(f.explorer.requests.size(), 5u);
+        QCOMPARE(text(f.explorer.requests.back()), text(positionA()));
+
+        f.explorer.reply(positionFor(positionA()));
+
+        QCOMPARE(f.recorder.explored.size(), 1u);
+        QCOMPARE(text(f.recorder.explored.front().key), text(positionA()));
     }
 
     /**
@@ -185,7 +208,7 @@ namespace csrt::test {
         f.explorer.reply(positionFor(positionB()));
 
         QCOMPARE(f.recorder.explored.size(), 1u);
-        QCOMPARE(text(f.recorder.explored.front().fen), text(positionB()));
+        QCOMPARE(text(f.recorder.explored.front().key), text(positionB()));
     }
 
     /** An error for the current position publishes its message once, with no result. */
@@ -221,7 +244,7 @@ namespace csrt::test {
         f.useCase.explore();
 
         QCOMPARE(f.recorder.explored.size(), 1u);
-        QCOMPARE(text(f.recorder.explored.front().fen), text(positionA()));
+        QCOMPARE(text(f.recorder.explored.front().key), text(positionA()));
     }
     // [/docs: test-reply-during-request]
 
@@ -237,7 +260,7 @@ namespace csrt::test {
         const ExplorePosition useCase(session, explorer);
 
         QVERIFY(useCase.latestResult().has_value());
-        QCOMPARE(text(useCase.latestResult()->fen), text(positionA()));
+        QCOMPARE(text(useCase.latestResult()->key), text(positionA()));
     }
 
     /**
@@ -250,15 +273,15 @@ namespace csrt::test {
 
         f.explorer.reply(positionFor(positionA()));
         QVERIFY(f.useCase.latestResult().has_value());
-        QCOMPARE(text(f.useCase.latestResult()->fen), text(positionA()));
+        QCOMPARE(text(f.useCase.latestResult()->key), text(positionA()));
 
         f.moveToB();
         f.explorer.reply(positionFor(positionA()));
-        QCOMPARE(text(f.useCase.latestResult()->fen), text(positionA()));
+        QCOMPARE(text(f.useCase.latestResult()->key), text(positionA()));
         QVERIFY(f.useCase.latestResult()->stats == positionFor(positionA()).stats);
 
         f.explorer.reply(positionFor(positionB()));
-        QCOMPARE(text(f.useCase.latestResult()->fen), text(positionB()));
+        QCOMPARE(text(f.useCase.latestResult()->key), text(positionB()));
     }
 
     /** A legal move is played on the session, and the new position is asked for. */
@@ -267,7 +290,7 @@ namespace csrt::test {
 
         QVERIFY(f.useCase.playMove(UCIMove("e2e4")));
 
-        QCOMPARE(text(f.session.board().fen()), text(positionB()));
+        QVERIFY(f.session.board().fen() == afterE4());
         QCOMPARE(text(f.explorer.requests.back()), text(positionB()));
     }
 
@@ -282,7 +305,7 @@ namespace csrt::test {
 
         QVERIFY(!f.useCase.playMove(UCIMove("d2d4")));
 
-        QCOMPARE(text(f.session.board().fen()), text(positionB()));
+        QVERIFY(f.session.board().fen() == afterE4());
         QCOMPARE(f.explorer.requests.size(), before);
     }
 } // namespace csrt::test

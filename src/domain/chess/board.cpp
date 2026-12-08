@@ -107,7 +107,8 @@ namespace csrt::domain {
             return false;
         }
         const auto prevState = board.getFen();
-        board.makeMove(move);
+        // Keep an en passant target only when the other side can legally capture there.
+        board.makeMove<true>(move);
         if (board.getFen() != prevState) {
             history.push_back({UCIMove(chess::uci::moveToUci(move)), move});
             updateLegalMoves();

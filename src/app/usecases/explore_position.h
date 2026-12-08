@@ -12,7 +12,7 @@
 #include "explorer/position_moves.h"
 #include "ports/opening_explorer.h"
 #include "session/session.h"
-#include "types/fen.h"
+#include "types/position_key.h"
 #include "types/uci_move.h"
 
 namespace csrt::application {
@@ -21,12 +21,12 @@ namespace csrt::application {
      * moves chosen from its statistics.
      *
      * It follows the session: it asks for the position the session starts in when it is built,
-     * and for each new position the session announces. A position change that leaves the FEN it
-     * last asked for is not asked for again; explore() always asks.
+     * and for each new position the session announces. If the session stays on the position it
+     * last asked for, the use case skips the lookup. An explicit call to explore() always asks.
      *
-     * A new request can be made before an earlier one is answered, so answers to earlier requests
-     * are dropped: explored() and failed() only ever describe the latest request. The latest
-     * published result stays readable through latestResult().
+     * Replies can arrive out of order. explored() and failed() only publish replies matching
+     * the latest requested position. The latest published result stays readable through
+     * latestResult().
      */
     class ExplorePosition : public QObject {
         Q_OBJECT
@@ -68,7 +68,7 @@ namespace csrt::application {
         bool playMove(const domain::UCIMove &move);
 
     signals:
-        /** The statistics for the latest requested position, whose FEN is @p position's. */
+        /** The statistics for the latest requested position, whose key is @p position's. */
         void explored(const csrt::domain::PositionMoves &position);
 
         /**
@@ -85,14 +85,14 @@ namespace csrt::application {
         /** Publishes @p position if it answers the latest request; drops it otherwise. */
         void onExplored(const domain::PositionMoves &position);
 
-        /** Publishes the failure if @p fen is the latest request; drops it otherwise. */
-        void onFailed(const domain::FEN &fen, const QString &message);
+        /** Publishes the failure if @p position matches the latest request. */
+        void onFailed(const domain::PositionKey &position, const QString &message);
 
         Session &m_session;
         // [docs: comment-private]
         OpeningExplorer &m_explorer;
-        /// The FEN of the latest request; empty until explore() is first called.
-        std::optional<domain::FEN> m_latestRequest;
+        /// The position of the latest request. Empty until explore() is first called.
+        std::optional<domain::PositionKey> m_latestRequest;
         // [/docs: comment-private]
         /// The latest published result, returned by latestResult().
         std::optional<domain::PositionMoves> m_latestResult;
