@@ -3,7 +3,7 @@
 #include <algorithm>
 
 #include "chess/moves.h"
-#include "types/fen.h"
+#include "notation/fen.h"
 
 namespace csrt::domain {
     PositionGraph::PositionGraph()

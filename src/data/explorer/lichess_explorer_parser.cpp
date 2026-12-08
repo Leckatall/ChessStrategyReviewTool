@@ -9,7 +9,7 @@
 #include <QJsonObject>
 
 #include "explorer/position_stats.h"
-#include "types/position_key.h"
+#include "notation/position_key.h"
 
 using namespace csrt::data;
 using namespace csrt::domain;

@@ -6,7 +6,7 @@
 #include "explorer_table_model.h"
 
 #include "chess/moves.h"
-#include "types/fen.h"
+#include "notation/fen.h"
 #include "utils.h"
 
 namespace csrt::presentation {

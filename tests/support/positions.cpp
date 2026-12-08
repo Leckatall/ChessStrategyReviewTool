@@ -6,7 +6,7 @@
 #include "positions.h"
 
 #include "chess/board.h"
-#include "types/position_key.h"
+#include "notation/position_key.h"
 
 namespace csrt::test {
     domain::FEN afterE4() {

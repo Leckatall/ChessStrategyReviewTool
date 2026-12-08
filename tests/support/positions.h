@@ -9,8 +9,8 @@
 #include <QString>
 
 #include "explorer/position_moves.h"
-#include "types/fen.h"
-#include "types/uci_move.h"
+#include "notation/fen.h"
+#include "notation/uci_move.h"
 
 /** The tests, one Qt Test class per file, and the support code they share. */
 namespace csrt::test {

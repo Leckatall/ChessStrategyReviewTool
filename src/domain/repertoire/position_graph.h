@@ -12,8 +12,8 @@
 #include <vector>
 
 #include "explorer/position_moves.h"
-#include "types/position_key.h"
-#include "types/uci_move.h"
+#include "notation/position_key.h"
+#include "notation/uci_move.h"
 
 namespace csrt::domain {
     /**

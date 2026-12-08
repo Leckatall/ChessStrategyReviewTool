@@ -6,7 +6,7 @@
 #ifndef CHESSREPO_ARROW_H
 #define CHESSREPO_ARROW_H
 
-#include "types/square.h"
+#include "notation/square.h"
 
 namespace csrt::domain {
     /** An arrow drawn on the board from one square to another. */

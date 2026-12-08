@@ -6,7 +6,7 @@
 #include <functional>
 #include <QtTest/QtTest>
 
-#include "types/position_key.h"
+#include "notation/position_key.h"
 
 using csrt::domain::FEN;
 using csrt::domain::PositionKey;

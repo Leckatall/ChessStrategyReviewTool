@@ -15,16 +15,16 @@ This page is generated from the doc comments in the layer's headers. The [commen
 ```{doxygenstruct} csrt::domain::PieceData
 ```
 
-```{doxygenstruct} csrt::domain::Arrow
-```
-
 ```{doxygenfunction} csrt::domain::san
 ```
 
 ```{doxygenfunction} csrt::domain::positionAfter
 ```
 
-## Types
+## Notation
+
+```{doxygenstruct} csrt::domain::Arrow
+```
 
 ```{doxygenclass} csrt::domain::Square
 ```

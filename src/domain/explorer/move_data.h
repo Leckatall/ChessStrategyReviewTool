@@ -6,8 +6,8 @@
 
 #ifndef CHESSREPO_EXPLORER_MOVE_DATA_H
 #define CHESSREPO_EXPLORER_MOVE_DATA_H
+#include "notation/uci_move.h"
 #include "position_stats.h"
-#include "types/uci_move.h"
 
 namespace csrt::domain {
     /** A move played from a position, and the results of the games in which it was played. */

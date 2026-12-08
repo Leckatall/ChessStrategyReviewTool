@@ -9,10 +9,10 @@
 #include <unordered_set>
 #include <vector>
 
+#include "notation/fen.h"
+#include "notation/square.h"
+#include "notation/uci_move.h"
 #include "piece.h"
-#include "types/fen.h"
-#include "types/square.h"
-#include "types/uci_move.h"
 
 namespace csrt::domain {
     /**

@@ -7,7 +7,7 @@
 #include <string>
 #include <QtTest/QtTest>
 
-#include "types/fen.h"
+#include "notation/fen.h"
 
 using csrt::domain::FEN;
 

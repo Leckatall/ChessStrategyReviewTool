@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-#include "types/uci_move.h"
+#include "notation/uci_move.h"
 
 namespace csrt::application {
     PlayOnBoard::PlayOnBoard(Session &session, QObject *parent)

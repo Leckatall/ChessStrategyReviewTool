@@ -1,14 +1,15 @@
 add_library(csrt_domain STATIC
-    # Types
-    types/fen.cpp
-    types/fen.h
-    types/square.h
-    types/uci_move.cpp
-    types/uci_move.h
+    # Notation
+    notation/arrow.h
+    notation/fen.cpp
+    notation/fen.h
+    notation/square.h
+    notation/uci_move.cpp
+    notation/uci_move.h
 
     # Position
-    types/position_key.cpp
-    types/position_key.h
+    notation/position_key.cpp
+    notation/position_key.h
 
     # Explorer
     explorer/move_data.h
@@ -16,8 +17,6 @@ add_library(csrt_domain STATIC
     explorer/position_stats.h
 
     # Chess
-    chess/arrow.h
-    chess/piece.cpp
     chess/piece.h
     chess/board.cpp
     chess/board.h

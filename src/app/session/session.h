@@ -8,9 +8,9 @@
 #include <vector>
 #include <QObject>
 
-#include "chess/arrow.h"
 #include "chess/board.h"
-#include "types/uci_move.h"
+#include "notation/arrow.h"
+#include "notation/uci_move.h"
 
 namespace csrt::application {
     /**

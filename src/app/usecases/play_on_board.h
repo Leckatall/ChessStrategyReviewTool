@@ -9,10 +9,10 @@
 #include <vector>
 #include <QObject>
 
-#include "chess/arrow.h"
 #include "chess/piece.h"
+#include "notation/arrow.h"
+#include "notation/square.h"
 #include "session/session.h"
-#include "types/square.h"
 
 namespace csrt::application {
     /**

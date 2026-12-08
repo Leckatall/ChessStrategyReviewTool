@@ -5,7 +5,7 @@
 
 #ifndef CHESSREPO_SQUARES_H
 #define CHESSREPO_SQUARES_H
-#include "types/square.h"
+#include "notation/square.h"
 
 namespace csrt::test {
     /// The a8 square, top left when the board is not flipped.

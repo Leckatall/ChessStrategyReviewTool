@@ -16,8 +16,8 @@
 
 #include "board/board_vm.h"
 #include "board_style.h"
-#include "chess/arrow.h"
-#include "types/square.h"
+#include "notation/arrow.h"
+#include "notation/square.h"
 
 class QGraphicsItem;
 class QGraphicsRectItem;

@@ -10,8 +10,8 @@
 #include <QString>
 
 #include "explorer/position_moves.h"
+#include "notation/position_key.h"
 #include "ports/opening_explorer.h"
-#include "types/position_key.h"
 
 namespace csrt::test {
     /**

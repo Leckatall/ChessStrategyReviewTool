@@ -10,8 +10,8 @@
 #include <QLatin1String>
 #include <QString>
 
-#include "chess/arrow.h"
 #include "chess/piece.h"
+#include "notation/arrow.h"
 
 namespace csrt::ui {
     /**

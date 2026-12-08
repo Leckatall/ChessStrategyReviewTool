@@ -6,7 +6,7 @@
 #ifndef CHESSREPO_PIECE_H
 #define CHESSREPO_PIECE_H
 
-#include "types/square.h"
+#include "notation/square.h"
 
 namespace csrt::domain {
     /** A chess piece's colour and kind together, or None for no piece. */

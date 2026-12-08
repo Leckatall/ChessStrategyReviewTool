@@ -8,8 +8,8 @@
 #include <string>
 #include <QtTest/QtTest>
 
-#include "types/square.h"
-#include "types/uci_move.h"
+#include "notation/square.h"
+#include "notation/uci_move.h"
 
 using csrt::domain::Square;
 using csrt::domain::UCIMove;

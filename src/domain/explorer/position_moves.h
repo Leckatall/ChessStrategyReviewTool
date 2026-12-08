@@ -8,8 +8,8 @@
 #include <vector>
 
 #include "move_data.h"
+#include "notation/position_key.h"
 #include "position_stats.h"
-#include "types/position_key.h"
 
 namespace csrt::domain {
     /** A position's statistics, and the moves played from it with the statistics of each. */

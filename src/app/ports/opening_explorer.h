@@ -9,7 +9,7 @@
 #include <QString>
 
 #include "explorer/position_moves.h"
-#include "types/position_key.h"
+#include "notation/position_key.h"
 
 namespace csrt::application {
     /**

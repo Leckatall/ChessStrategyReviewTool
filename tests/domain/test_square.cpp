@@ -9,7 +9,7 @@
 #include <unordered_set>
 #include <QtTest/QtTest>
 
-#include "types/square.h"
+#include "notation/square.h"
 
 using csrt::domain::Square;
 

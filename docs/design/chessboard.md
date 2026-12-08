@@ -294,7 +294,7 @@ The session clears the arrows whenever the position changes. It clears them befo
 :::
 
 :::{depends} domain::Arrow Arrow::Kind BoardStyle::arrowColour
-An {cref}`domain::Arrow` holds a start square, an end square and an {cref}`Arrow::Kind`, in {cref}`src/domain/chess/arrow.h`. The kind says what the arrow is for. The only kind so far is {cref}`Arrow::Kind::Default`, for arrows the user draws. {cref}`BoardStyle::arrowColour` chooses each kind's colour.
+An {cref}`domain::Arrow` holds a start square, an end square and an {cref}`Arrow::Kind`, in {cref}`src/domain/notation/arrow.h`. The kind says what the arrow is for. The only kind so far is {cref}`Arrow::Kind::Default`, for arrows the user draws. {cref}`BoardStyle::arrowColour` chooses each kind's colour.
 :::
 
 ## How the scene is built
@@ -400,7 +400,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 :::
 
 :::{depends} domain::FEN domain::UCIMove domain::Square
-{cref}`domain::FEN`, {cref}`domain::UCIMove` and {cref}`domain::Square`, in {cref}`src/domain/types/`, are value types that are checked when they are created and can't be changed afterwards. {cref}`domain::FEN` and {cref}`domain::UCIMove` keep their text as a private `std::string` instead of inheriting from it. A {cref}`domain::Square` keeps its index as a private `int`, from 0 for a1 to 63 for h8, and counts its file and rank from 0. Every constructor rejects input in the wrong format or off the board with `std::invalid_argument`, so every FEN, move and square that the board, the session and the explorer pass around is well-formed. There is no empty square: where a square may be missing, the code holds a `std::optional`. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library, and {cref}`UCIMove::from` and {cref}`UCIMove::to` give the move's squares. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
+{cref}`domain::FEN`, {cref}`domain::UCIMove` and {cref}`domain::Square`, in {cref}`src/domain/notation/`, are value types that are checked when they are created and can't be changed afterwards. {cref}`domain::FEN` and {cref}`domain::UCIMove` keep their text as a private `std::string` instead of inheriting from it. A {cref}`domain::Square` keeps its index as a private `int`, from 0 for a1 to 63 for h8, and counts its file and rank from 0. Every constructor rejects input in the wrong format or off the board with `std::invalid_argument`, so every FEN, move and square that the board, the session and the explorer pass around is well-formed. There is no empty square: where a square may be missing, the code holds a `std::optional`. {cref}`FEN::value` and {cref}`UCIMove::value` read the text, for example to hand it to the chess library, and {cref}`UCIMove::from` and {cref}`UCIMove::to` give the move's squares. Well-formed is not the same as legal: the board still checks each move against the position, and the library can still reject a FEN, as described below.
 :::
 
 :::{depends} Board::playMove Board::Impl::playMove Board::Impl::updateLegalMoves Board::legalTargetsFrom Board::legalMovesBetween Board::undoLastMove Board::Impl::undoMove Board::history src/domain/chess/board.cpp#load-fen
@@ -420,7 +420,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 :::
 
 :::{depends} FILE_COUNT RANK_COUNT SQUARE_COUNT BoardGraphicsView::BOARD_SCENE_SIZE BoardGraphicsView::createSquares
-{cref}`src/domain/types/square.h` names the board's dimensions, next to {cref}`domain::Square`: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size and to create one item for each square.
+{cref}`src/domain/notation/square.h` names the board's dimensions, next to {cref}`domain::Square`: {cref}`FILE_COUNT`, {cref}`RANK_COUNT` and {cref}`SQUARE_COUNT`. The view uses them for the scene's size and to create one item for each square.
 :::
 
 ## What the tests verify

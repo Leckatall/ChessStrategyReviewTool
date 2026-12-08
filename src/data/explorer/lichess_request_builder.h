@@ -9,7 +9,7 @@
 #include <unordered_map>
 #include <qcoreapplication.h>
 
-#include "types/position_key.h"
+#include "notation/position_key.h"
 #include "utils/env_loader.h"
 
 class QUrl;

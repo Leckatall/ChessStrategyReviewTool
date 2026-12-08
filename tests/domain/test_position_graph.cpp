@@ -10,9 +10,9 @@
 #include <QtTest/QTest>
 
 #include "chess/moves.h"
+#include "notation/fen.h"
 #include "repertoire/position_graph.h"
 #include "support/positions.h"
-#include "types/fen.h"
 
 using csrt::domain::FEN;
 using csrt::domain::positionAfter;

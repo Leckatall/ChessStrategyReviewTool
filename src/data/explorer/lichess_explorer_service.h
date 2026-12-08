@@ -12,8 +12,8 @@
 #include "explorer/position_moves.h"
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
+#include "notation/position_key.h"
 #include "ports/opening_explorer.h"
-#include "types/position_key.h"
 
 namespace csrt::data {
     // Implements the app layer's opening-explorer port with the Lichess opening explorer API.

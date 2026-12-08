@@ -10,9 +10,9 @@
 #include <vector>
 #include <QObject>
 
-#include "chess/arrow.h"
 #include "chess/piece.h"
-#include "types/square.h"
+#include "notation/arrow.h"
+#include "notation/square.h"
 #include "usecases/play_on_board.h"
 
 namespace csrt::presentation {

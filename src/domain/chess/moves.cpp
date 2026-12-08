@@ -1,7 +1,7 @@
 #include "moves.h"
 
 #include "chess.hpp"
-#include "types/fen.h"
+#include "notation/fen.h"
 
 namespace csrt::domain {
     namespace {

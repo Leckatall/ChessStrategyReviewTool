@@ -185,7 +185,7 @@ A lookup asks for one position. Its {cref}`PositionMoves` result holds the posit
 :::
 
 :::{depends} PositionKey::operator== PositionKey::PositionKey src/data/explorer/lichess_explorer_service.cpp#reply-from-cache src/app/usecases/explore_position.cpp#match-explorer-replies
-The cache key stores piece placement, side to move, castling rights and the en passant square together as one string. These are the first four fields of the FEN. Keys compare equal when that string matches, so positions with different halfmove and fullmove counters can share a result. See {cref}`src/domain/types/position_key.h`.
+The cache key stores piece placement, side to move, castling rights and the en passant square together as one string. These are the first four fields of the FEN. Keys compare equal when that string matches, so positions with different halfmove and fullmove counters can share a result. See {cref}`src/domain/notation/position_key.h`.
 
 On a cache hit, the adapter emits the stored result through {cref}`OpeningExplorer::explored` before {cref}`LichessExplorerService::explore()` returns. {cref}`ExplorePosition` matches replies by key, so a result fetched for the same position at another move number answers the current request.
 
