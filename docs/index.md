@@ -100,5 +100,6 @@ conventions/composing-widgets
 :maxdepth: 1
 :hidden:
 
+api/domain
 api/app
 ```

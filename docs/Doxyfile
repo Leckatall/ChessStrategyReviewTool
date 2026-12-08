@@ -8,7 +8,7 @@ PROJECT_NAME      = CSRT
 # Paths are relative to docs/, where conf.py runs Doxygen. A layer's doc comments are checked once
 # its folder is listed here: every undocumented public member is then a warning that fails the
 # docs build.
-INPUT             = ../src/app
+INPUT             = ../src/domain ../src/app
 FILE_PATTERNS     = *.h
 RECURSIVE         = YES
 

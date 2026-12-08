@@ -1,52 +1,35 @@
-//
-// Created by Lecka on 23/09/2025.
-//
+/**
+ * @file
+ * The kinds of chess piece, and a piece standing on a square.
+ */
 
 #ifndef CHESSREPO_PIECE_H
 #define CHESSREPO_PIECE_H
-#include <string>
-#include <unordered_map>
 
 #include "types/square.h"
 
 namespace csrt::domain {
+    /** A chess piece's colour and kind together, or None for no piece. */
     enum class PieceType {
-        WhitePawn,
-        WhiteKnight,
-        WhiteBishop,
-        WhiteRook,
-        WhiteQueen,
-        WhiteKing,
-        BlackPawn,
-        BlackKnight,
-        BlackBishop,
-        BlackRook,
-        BlackQueen,
-        BlackKing,
-        None
+        WhitePawn,   ///< A white pawn.
+        WhiteKnight, ///< A white knight.
+        WhiteBishop, ///< A white bishop.
+        WhiteRook,   ///< A white rook.
+        WhiteQueen,  ///< A white queen.
+        WhiteKing,   ///< The white king.
+        BlackPawn,   ///< A black pawn.
+        BlackKnight, ///< A black knight.
+        BlackBishop, ///< A black bishop.
+        BlackRook,   ///< A black rook.
+        BlackQueen,  ///< A black queen.
+        BlackKing,   ///< The black king.
+        None         ///< No piece: the square is empty.
     };
 
-    inline PieceType pieceTypeFactory(const std::string &pieceStr) {
-        std::unordered_map<std::string, PieceType> libToDomain{
-            {"P", PieceType::WhitePawn},
-            {"N", PieceType::WhiteKnight},
-            {"B", PieceType::WhiteBishop},
-            {"R", PieceType::WhiteRook},
-            {"Q", PieceType::WhiteQueen},
-            {"K", PieceType::WhiteKing},
-            {"p", PieceType::BlackPawn},
-            {"n", PieceType::BlackKnight},
-            {"b", PieceType::BlackBishop},
-            {"r", PieceType::BlackRook},
-            {"q", PieceType::BlackQueen},
-            {"k", PieceType::BlackKing},
-            {".", PieceType::None}};
-        return libToDomain.at(pieceStr);
-    }
-
+    /** A piece and the square it stands on, as Board::allPieces() lists them. */
     struct PieceData {
-        PieceType type{};
-        Square square;
+        PieceType type{}; ///< The piece; never PieceType::None in Board::allPieces().
+        Square square;    ///< The square the piece stands on.
     };
 } // namespace csrt::domain
 

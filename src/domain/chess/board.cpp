@@ -6,6 +6,7 @@
 #include "board.h"
 
 #include <algorithm>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -21,6 +22,27 @@ namespace csrt::domain {
         /** The domain's square for the library's @p square. */
         Square fromLibrary(const chess::Square square) {
             return Square::fromIndex(square.index());
+        }
+
+        /**
+         * The domain's piece type for the library's @p piece; PieceType::None for an empty square.
+         */
+        PieceType fromLibrary(const chess::Piece piece) {
+            const std::unordered_map<std::string, PieceType> libraryLetters{
+                {"P", PieceType::WhitePawn},
+                {"N", PieceType::WhiteKnight},
+                {"B", PieceType::WhiteBishop},
+                {"R", PieceType::WhiteRook},
+                {"Q", PieceType::WhiteQueen},
+                {"K", PieceType::WhiteKing},
+                {"p", PieceType::BlackPawn},
+                {"n", PieceType::BlackKnight},
+                {"b", PieceType::BlackBishop},
+                {"r", PieceType::BlackRook},
+                {"q", PieceType::BlackQueen},
+                {"k", PieceType::BlackKing},
+                {".", PieceType::None}};
+            return libraryLetters.at(std::string(piece));
         }
     } // namespace
 
@@ -126,7 +148,7 @@ namespace csrt::domain {
     }
 
     PieceType Board::pieceAt(const Square &square) const {
-        return pieceTypeFactory(std::string(m_impl->board.at(toLibrary(square))));
+        return fromLibrary(m_impl->board.at(toLibrary(square)));
     }
 
     std::vector<UCIMove> Board::history() const {
@@ -159,7 +181,7 @@ namespace csrt::domain {
             const auto square = chess::Square(i);
             const auto piece = m_impl->board.at(square);
             if (piece != chess::Piece::NONE) {
-                pieces.push_back({pieceTypeFactory(std::string(piece)), fromLibrary(square)});
+                pieces.push_back({fromLibrary(piece), fromLibrary(square)});
             }
         }
         return pieces;
