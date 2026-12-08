@@ -41,6 +41,10 @@ create_test(test_moves
     SOURCES domain/test_moves.cpp ${POSITIONS}
     LIBS csrt_domain
 )
+create_test(test_position_graph
+    SOURCES domain/test_position_graph.cpp ${POSITIONS}
+    LIBS csrt_domain
+)
 
 # app
 create_test(test_explore_position

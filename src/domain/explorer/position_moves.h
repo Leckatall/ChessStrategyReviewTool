@@ -17,6 +17,9 @@ namespace csrt::domain {
         PositionKey key;             ///< The position.
         PositionStats stats;         ///< The results of every game that reached the position.
         std::vector<MoveData> moves; ///< The moves played from it, in the explorer's order.
+
+        /** Results are equal when the position, its statistics and every move are equal. */
+        bool operator==(const PositionMoves &other) const = default;
     };
 } // namespace csrt::domain
 

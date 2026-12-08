@@ -1,6 +1,6 @@
 # Domain layer
 
-The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the chess concepts the rest of the app is built on: the board, squares, FEN, UCI moves, position keys and opening explorer statistics. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
+The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the board, squares, FEN, UCI moves, position keys, opening explorer statistics and the position graph. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
 
 This page is generated from the doc comments in the layer's headers. The [comments convention](../conventions/comments.md) says how to write them.
 
@@ -56,4 +56,9 @@ This page is generated from the doc comments in the layer's headers. The [commen
 ```
 
 ```{doxygenstruct} csrt::domain::PositionMoves
+```
+
+## Repertoire
+
+```{doxygenclass} csrt::domain::PositionGraph
 ```
