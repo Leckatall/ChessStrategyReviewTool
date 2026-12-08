@@ -182,8 +182,6 @@ The board and explorer view models reach app through `PlayOnBoard` and `ExploreP
 
 The session owns the current board position and its arrows. Repertoire editing, repertoire storage and the settings port are part of the target design.
 
-The `loadEnv` helper in `src/data/utils/env_loader.h` still sits outside the `csrt::data` namespace.
-
 ## Related decisions
 
 This design depends on the following decisions. Each is recorded as an `ADRs/NNNN-*.md` topic in this documentation once accepted, following `docs/conventions/architecture-decision-records.md`.

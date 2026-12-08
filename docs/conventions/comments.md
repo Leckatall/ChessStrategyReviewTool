@@ -14,7 +14,7 @@ A **doc comment** tells a caller what a declaration is and how to use it. Every 
 - tool markers: `NOLINT`, `[docs: …]` snippet markers;
 - commented-out code.
 
-A `DEPRECATED` note is not Doxygen's `@deprecated`, which tells callers to stop using something. When a declaration has both, the `//` note goes first and the doc comment sits directly above the declaration, so the editor's hover shows the doc comment. This example adds a doc comment to the declaration in `src/data/utils/env_loader.h`.
+A `DEPRECATED` note is not Doxygen's `@deprecated`, which tells callers to stop using something. When a declaration has both, the `//` note goes first and the doc comment sits directly above the declaration, so the editor's hover shows the doc comment:
 
 ```cpp
 // DEPRECATED: declared outside namespace csrt::data.
