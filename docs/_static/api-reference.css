@@ -1,0 +1,95 @@
+/* Compact C++ declarations while keeping type headings more prominent than member details. */
+article dl.cpp > dt.sig {
+  border-top-width: 2px;
+  margin-block: 0.65rem 0.25rem;
+  padding: 0.2rem 0.45rem;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+
+article dl.cpp:is(.class, .struct, .enum, .enum-class, .enum-struct) > dt.sig {
+  border-top-width: 4px;
+  margin-block-start: 1rem;
+}
+
+article .breathe-sectiondef > dl.cpp {
+  margin-block: 0.45rem;
+  padding-inline-start: 0.35rem;
+}
+
+article dl.cpp > dd > p:not(.rubric) {
+  margin-block: 0.2rem 0.4rem;
+}
+
+article dl.cpp > dd > .field-list {
+  margin-block: 0.35rem 0.55rem;
+}
+
+article .breathe-sectiondef-title {
+  margin-block: 0.8rem 0.3rem;
+}
+
+article .api-member-index {
+  border-inline-start: 2px solid var(--bz-sig-border-color);
+  margin-block: 0.65rem 0.9rem;
+  padding-inline-start: 0.6rem;
+}
+
+article .api-member-index .api-index-group {
+  font-weight: 600;
+  margin-block: 0.55rem 0.15rem;
+}
+
+article .api-member-index ul {
+  margin-block: 0 0.35rem;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+article .api-member-index li + li {
+  margin-block-start: 0.15rem;
+}
+
+article .api-member-index li > p {
+  margin-block: 0;
+}
+
+article .api-member-index a {
+  color: var(--bz-link-color);
+  overflow-wrap: anywhere;
+}
+
+article .api-member-index a:hover {
+  color: var(--bz-link-color-hover);
+}
+
+article .api-member-index a > code {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+article .api-member-index a:focus-visible {
+  outline: 2px solid var(--bz-sig-accent-color);
+  outline-offset: 2px;
+}
+
+article table.api-enum-values {
+  width: 100%;
+}
+
+article table.api-enum-values :is(th, td) {
+  padding: 0.2rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+article table.api-enum-values :is(th, td):first-child {
+  width: 1%;
+  overflow-wrap: break-word;
+}
+
+article table.api-enum-values tr:has(:target) {
+  outline: 1px solid var(--bz-sig-accent-color);
+  outline-offset: -1px;
+}

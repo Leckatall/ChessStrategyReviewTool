@@ -18,6 +18,7 @@ extensions = [
     "myst_parser",
     "sphinxcontrib.mermaid",
     "breathe",
+    "api_reference",
     "code_refs.sphinx_ext",
 ]
 
@@ -31,6 +32,7 @@ exclude_patterns = ["_build"]
 
 html_theme = "breeze"
 html_title = "CSRT"
+html_static_path = ["_static"]
 
 # Breeze: header tabs off, so the sidebar shows the whole table of contents instead of each page
 # becoming a tab. A group is a root page whose own toctree nests the group's pages under it; a
