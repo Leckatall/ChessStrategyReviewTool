@@ -8,14 +8,21 @@ The ADR files are the authoritative decision log. Do not maintain a duplicate in
 
 ## Scope
 
-Record a decision when it materially affects at least one of:
+Record a decision when it is architecturally significant. It must affect at least one of:
 
-- major system structure, responsibilities, ownership, or relationships;
-- cross-layer or public interfaces;
-- persistent data, compatibility, migration, or recovery;
-- important quality attributes such as performance, reliability, security, or testability;
-- multiple features or implementation stages; or
-- a direction that would be costly or risky to reverse.
+- the system's structure: its layers and components, their responsibilities, ownership, and relationships;
+- non-functional characteristics, such as performance, reliability, security, or testability;
+- dependencies on libraries, frameworks, or external services;
+- interfaces: cross-layer and public interfaces, and published contracts such as a file format; or
+- construction techniques: the tools, processes, and methods used to build and test the system.
+
+It must also be costly or risky to reverse, or be visible beyond the code that carries it out.
+
+Do not record:
+
+- design detail that a design or architecture page describes, such as the keys of a file format or the classes behind a feature;
+- choices that are cheap to reverse and visible only in the code that makes them;
+- experiments, proofs of concept, and temporary workarounds.
 
 One file records one decision. Separate independently significant choices even when they were discussed
 or accepted together. Unresolved and merely recommended choices are not ADR files; a choice ready for the project owner's review is written as a `proposed` ADR (see [Proposed and rejected ADRs](#proposed-and-rejected-adrs)).
@@ -233,7 +240,3 @@ Deprecation applies only to an ADR that was accepted; a proposal turned down bef
 4. Leave the rest of the body unchanged.
 
 When the withdrawal is itself a significant decision, such as abandoning a rule the codebase was built around, record that decision as a new ADR and supersede instead.
-
-## Provenance
-
-Adapted from the ADR convention in KovaaksStatisticsViewer (`docs/conventions/architecture-decision-records.md`). The rules on scope, decision wording, supersession, amendment, rejection and deprecation are unchanged. The location, file names, metadata format, markup rules and site registration are specific to this project.

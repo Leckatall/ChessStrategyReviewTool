@@ -12,12 +12,16 @@ A page without a status note describes code that is built. A proposed design ope
 
 ## Pages
 
+- [Repertoire editor](repertoire/repertoire-editor.md) explains how a player records a line, keeps statistics and recovers from a failed save.
+- [Repertoire file format](repertoire/repertoire-format.md) outlines what a `.csrt` file contains, how its version changes and how a file of another version is read.
 - [Opening Explorer](opening-explorer.md) explains how the table and summary display statistics from Lichess, how clicking a row plays a move, and how the lookup, cache and widgets are tested.
 - [Chessboard](chessboard.md) describes how users play moves and draw arrows, how the board shares the current position, and how the graphics view displays it.
 
 ```{toctree}
 :hidden:
 
+repertoire/repertoire-editor
+repertoire/repertoire-format
 opening-explorer
 chessboard
 ```
