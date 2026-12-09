@@ -1,12 +1,13 @@
 # App layer
 
-The app layer, in `src/app/` (namespace `csrt::application`), holds the use cases, the ports through which they reach the outside world, and the session that owns the current board position and the arrows drawn on it. The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
+The app layer, in `src/app/` (namespace `csrt::application`), holds the use cases, the ports through which they reach the outside world, the session that owns the current board position and the arrows drawn on it, and the explorer session that owns the opening-explorer results. The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
 
 These pages are generated from the doc comments in the layer's headers, one page per header. The [comments convention](../conventions/comments.md) says how to write them.
 
 ## Session
 
 - [Session](app/session.md): the owner of the current board position and the arrows drawn on it.
+- [ExplorerSession](app/explorer-session.md): the owner of every opening-explorer result fetched while the application runs.
 
 ## Ports
 
@@ -22,6 +23,7 @@ These pages are generated from the doc comments in the layer's headers, one page
 :hidden:
 
 app/session
+app/explorer-session
 app/opening-explorer
 app/repertoire-repository
 app/explore-position

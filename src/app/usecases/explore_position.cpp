@@ -1,48 +1,50 @@
 #include "explore_position.h"
 
 namespace csrt::application {
-    ExplorePosition::ExplorePosition(Session &session, OpeningExplorer &explorer, QObject *parent)
+    ExplorePosition::ExplorePosition(Session &session, ExplorerSession &explorer, QObject *parent)
         : QObject(parent),
           m_session(session),
           m_explorer(explorer) {
-        connect(&m_explorer, &OpeningExplorer::explored, this, &ExplorePosition::onExplored);
-        connect(&m_explorer, &OpeningExplorer::failed, this, &ExplorePosition::onFailed);
         connect(&m_session, &Session::positionChanged, this, &ExplorePosition::onPositionChanged);
-        // No positionChanged() announces the position the session starts in, so ask for it here.
-        explore();
+        connect(&m_explorer, &ExplorerSession::resultReady, this, &ExplorePosition::onResultReady);
+        connect(&m_explorer, &ExplorerSession::failed, this, &ExplorePosition::onFailed);
+        // No positionChanged() announces the position the session starts in, so follow it here.
+        onPositionChanged();
     }
 
     // [docs: request-position-statistics]
     void ExplorePosition::onPositionChanged() {
-        if (m_latestRequest == domain::PositionKey(m_session.board().fen())) {
-            return;
-        }
-        explore();
+        m_explorer.explore(currentPosition());
     }
     // [/docs: request-position-statistics]
+
+    std::optional<domain::PositionMoves> ExplorePosition::currentResult() const {
+        return m_explorer.result(currentPosition());
+    }
 
     bool ExplorePosition::playMove(const domain::UCIMove &move) {
         return m_session.playMove(move);
     }
 
-    // [docs: match-explorer-replies]
-    void ExplorePosition::explore() {
-        const domain::PositionKey position(m_session.board().fen());
-        // Set before asking: the explorer may answer during the call.
-        m_latestRequest = position;
-        m_explorer.explore(position);
+    domain::PositionKey ExplorePosition::currentPosition() const {
+        return domain::PositionKey(m_session.board().fen());
     }
 
-    void ExplorePosition::onExplored(const domain::PositionMoves &position) {
-        if (m_latestRequest != position.key) {
+    // [docs: match-explorer-replies]
+    void ExplorePosition::explore() {
+        m_explorer.refresh(currentPosition());
+    }
+
+    void ExplorePosition::onResultReady(const domain::PositionMoves &position) {
+        // Read now, not when the request was made: the session may have moved on since.
+        if (position.key != currentPosition()) {
             return;
         }
-        m_latestResult = position;
         emit explored(position);
     }
 
     void ExplorePosition::onFailed(const domain::PositionKey &position, const QString &message) {
-        if (m_latestRequest != position) {
+        if (position != currentPosition()) {
             return;
         }
         emit failed(message);

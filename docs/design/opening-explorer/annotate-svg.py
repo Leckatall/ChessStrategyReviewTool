@@ -57,7 +57,7 @@ def add(parent, tag, text=None, **attributes):
 def annotate(source, destination):
     diagram = ET.parse(source)
     root = diagram.getroot()
-    if root.get("viewBox") != "0 0 1570 710":
+    if root.get("viewBox") != "0 0 1570 820":
         raise ValueError("The export does not match the saved Opening Explorer layout.")
 
     # Structurizr always includes the enclosing C4 boundaries in a dynamic view.
@@ -75,7 +75,7 @@ def annotate(source, destination):
     for boundary in boundaries:
         parents[boundary].remove(boundary)
 
-    label_offsets = {"1:": (-100, 0), "2:": (0, -16), "3:": (0, 35), "4:": (-8, 32)}
+    label_offsets = {"1:": (-100, 0), "3:": (0, -16), "4:": (0, 35), "6:": (-8, 32)}
     for label in root.iter(f"{{{SVG}}}g"):
         if label.get("label-idx") != "0":
             continue
@@ -86,7 +86,7 @@ def annotate(source, destination):
                 x, y = label_offsets.pop(number)
                 label.set("transform", f"translate({x},{y}) {label.attrib['transform']}")
                 background = label.find(f"{{{SVG}}}rect")
-                if background is not None and number in {"2:", "3:"}:
+                if background is not None and number in {"3:", "4:"}:
                     background.set("fill", "none")
     if label_offsets:
         raise ValueError("Could not find the layer-crossing labels in the Structurizr export.")
@@ -98,8 +98,8 @@ def annotate(source, destination):
 
     for name, x, y, width, height, title_x, title_y, colour, stroke in [
         ("Presentation", "18", "259", "382", "429", "38", "287", "#143355", "#9cb5d4"),
-        ("App", "552", "56", "600", "436", "580", "87", "#143e32", "#91b4a7"),
-        ("Data", "1168", "259", "386", "208", "1190", "287", "#51341b", "#c9af8c"),
+        ("App", "552", "56", "600", "734", "580", "87", "#143e32", "#91b4a7"),
+        ("Data", "1168", "557", "386", "208", "1190", "585", "#51341b", "#c9af8c"),
     ]:
         layer = add(layers, "g", id=f"layer-{name.lower()}")
         add(layer, "rect", x=x, y=y, width=width, height=height, rx="12",
@@ -108,13 +108,13 @@ def annotate(source, destination):
             **{"font-size": "27", "font-weight": "700"})
 
     port = add(layers, "g", id="opening-explorer-port")
-    add(port, "rect", x="941", y="227", width="199", height="246", rx="12",
+    add(port, "rect", x="941", y="525", width="199", height="246", rx="12",
         fill="#eff8f4", stroke="#488472", **{"stroke-width": "2"})
-    add(port, "text", "OpeningExplorer", x="1040.5", y="263", fill="#143e32",
+    add(port, "text", "OpeningExplorer", x="1040.5", y="561", fill="#143e32",
         **{"text-anchor": "middle", "font-size": "23", "font-weight": "700"})
-    add(port, "text", "App-owned port", x="1040.5", y="288", fill="#355e52",
+    add(port, "text", "App-owned port", x="1040.5", y="586", fill="#355e52",
         **{"text-anchor": "middle", "font-size": "19"})
-    add(port, "line", x1="955", x2="1126", y1="299", y2="299",
+    add(port, "line", x1="955", x2="1126", y1="597", y2="597",
         stroke="#91b4a7", **{"stroke-width": "1.5"})
 
     title = ET.Element(f"{{{SVG}}}title")

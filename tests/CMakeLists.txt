@@ -55,6 +55,10 @@ create_test(test_explore_position
     SOURCES app/test_explore_position.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_app
 )
+create_test(test_explorer_session
+    SOURCES app/test_explorer_session.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
+    LIBS csrt_app
+)
 create_test(test_play_on_board
     SOURCES app/test_play_on_board.cpp ${SQUARES}
     LIBS csrt_app

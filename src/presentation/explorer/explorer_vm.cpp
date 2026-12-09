@@ -12,9 +12,9 @@ namespace csrt::presentation {
           m_explorePosition(explorePosition),
           m_tableModel(this) {
         initConnections();
-        // The use case may have published a result before this view model existed.
-        if (const auto &latest = m_explorePosition.latestResult()) {
-            onExplored(*latest);
+        // The current position's result may have been stored before this view model existed.
+        if (const auto current = m_explorePosition.currentResult()) {
+            onExplored(*current);
         }
     }
 

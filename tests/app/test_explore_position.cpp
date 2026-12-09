@@ -1,17 +1,21 @@
 /**
  * @file
- * Tests for application::ExplorePosition, on a real session and a FakeOpeningExplorer.
+ * Tests for application::ExplorePosition, on a real session and explorer session over a
+ * FakeOpeningExplorer.
  */
 
+#include <algorithm>
 #include <vector>
 #include <QtTest/QtTest>
 
+#include "session/explorer_session.h"
 #include "session/session.h"
 #include "support/fake_opening_explorer.h"
 #include "support/positions.h"
 #include "usecases/explore_position.h"
 
 using csrt::application::ExplorePosition;
+using csrt::application::ExplorerSession;
 using csrt::application::Session;
 using csrt::domain::FEN;
 using csrt::domain::MoveData;
@@ -76,14 +80,16 @@ namespace {
     };
 
     /**
-     * A session at the starting position, a fake explorer, the use case under test, which asks
-     * for positionA() as it is built, and a recorder of what the use case publishes.
+     * A session at the starting position, a fake explorer under an explorer session, the use
+     * case under test, which asks for positionA() as it is built, and a recorder of what the use
+     * case publishes.
      */
     struct Fixture {
-        Session session;                            ///< Owns the position the use case explores.
-        FakeOpeningExplorer explorer;               ///< Records requests; answers when told to.
-        ExplorePosition useCase{session, explorer}; ///< The use case under test.
-        Recorder recorder{useCase};                 ///< What the use case has published.
+        Session session;                   ///< Owns the position the use case explores.
+        FakeOpeningExplorer explorer;      ///< Records requests; answers when told to.
+        ExplorerSession results{explorer}; ///< Keeps the replies; the only caller of the fake.
+        ExplorePosition useCase{session, results}; ///< The use case under test.
+        Recorder recorder{useCase};                ///< What the use case has published.
 
         /** Plays 1. e4 on the session, moving it to positionB(). */
         void moveToB() { QVERIFY(session.playMove(UCIMove("e2e4"))); }
@@ -92,10 +98,10 @@ namespace {
 
 namespace csrt::test {
     /**
-     * Tests of application::ExplorePosition: which positions it asks the port for as the
-     * session's position changes, which replies and errors it publishes and keeps, and the moves
-     * it plays. Each case runs the use case on a real application::Session and a
-     * FakeOpeningExplorer, which answers when the test says.
+     * Tests of application::ExplorePosition: which positions it asks for as the session's
+     * position changes, which stored results, replies and errors it publishes, and the moves it
+     * plays. Each case runs the use case on a real application::Session and
+     * application::ExplorerSession over a FakeOpeningExplorer, which answers when the test says.
      */
     class TestExplorePosition : public QObject {
         Q_OBJECT
@@ -104,14 +110,15 @@ namespace csrt::test {
         void positionChangeRequestsNewPosition();
         void repeatedPositionChangeRequestsNothing();
         void exploreAsksAgainForSamePosition();
-        void publishesReplyToLatestRequest();
+        void publishesReplyForCurrentPosition();
         void publishesReplyForSamePositionAtAnotherMoveNumber();
-        void dropsReplyToEarlierRequest();
-        void publishesFailureOfLatestRequest();
-        void dropsFailureOfEarlierRequest();
+        void storesButDropsReplyForEarlierPosition();
+        void publishesFailureOfCurrentPosition();
+        void dropsFailureOfEarlierPosition();
         void publishesReplyDeliveredDuringRequest();
         void keepsReplyDeliveredDuringConstruction();
-        void latestResultHoldsLastPublished();
+        void currentResultFollowsPosition();
+        void returningToStoredPositionPublishesWithoutRequest();
         void playMovePlaysLegalMove();
         void playMoveRefusesIllegalMove();
     };
@@ -134,7 +141,10 @@ namespace csrt::test {
         QCOMPARE(text(f.explorer.requests.back()), text(positionB()));
     }
 
-    /** A repeated Session::positionChanged() for the last requested position asks nothing more. */
+    /**
+     * A repeated Session::positionChanged() for a position whose request is pending asks nothing
+     * more.
+     */
     void TestExplorePosition::repeatedPositionChangeRequestsNothing() {
         Fixture f;
         f.moveToB();
@@ -145,7 +155,10 @@ namespace csrt::test {
         QCOMPARE(f.explorer.requests.size(), before);
     }
 
-    /** ExplorePosition::explore() asks again for the current position, though it was asked for. */
+    /**
+     * ExplorePosition::explore() asks again for the current position, though its request is
+     * pending.
+     */
     void TestExplorePosition::exploreAsksAgainForSamePosition() {
         Fixture f;
 
@@ -156,10 +169,10 @@ namespace csrt::test {
     }
 
     /**
-     * On success, the use case publishes the position key and the position and move statistics
-     * once, with no error.
+     * On success for the current position, the use case publishes the position key and the
+     * position and move statistics once, with no error.
      */
-    void TestExplorePosition::publishesReplyToLatestRequest() {
+    void TestExplorePosition::publishesReplyForCurrentPosition() {
         Fixture f;
 
         f.explorer.reply(positionFor(positionA()));
@@ -173,8 +186,9 @@ namespace csrt::test {
     }
 
     /**
-     * A reply for the starting position answers the request after 1.Nf3 Nf6 2.Ng1 Ng8 because
-     * the position key ignores the move counters.
+     * A reply for the starting position answers the position after 1.Nf3 Nf6 2.Ng1 Ng8 because
+     * the position key ignores the move counters. Returning there while the starting position's
+     * first request is still pending asks nothing more.
      */
     void TestExplorePosition::publishesReplyForSamePositionAtAnotherMoveNumber() {
         Fixture f;
@@ -184,8 +198,8 @@ namespace csrt::test {
         QVERIFY(f.session.playMove(UCIMove("f6g8")));
 
         QVERIFY(f.session.board().fen() != FEN::startingPosition());
-        QCOMPARE(f.explorer.requests.size(), 5u);
-        QCOMPARE(text(f.explorer.requests.back()), text(positionA()));
+        QCOMPARE(f.explorer.requests.size(), 4u);
+        QCOMPARE(std::ranges::count(f.explorer.requests, positionA()), 1);
 
         f.explorer.reply(positionFor(positionA()));
 
@@ -194,16 +208,17 @@ namespace csrt::test {
     }
 
     /**
-     * A successful reply for an earlier position is ignored, and the reply for the current one is
-     * published.
+     * A successful reply for an earlier position is not published but is stored for later, and
+     * the reply for the current one is published.
      */
-    void TestExplorePosition::dropsReplyToEarlierRequest() {
+    void TestExplorePosition::storesButDropsReplyForEarlierPosition() {
         Fixture f;
         f.moveToB();
 
         f.explorer.reply(positionFor(positionA()));
 
         QVERIFY(f.recorder.explored.empty());
+        QVERIFY(f.results.result(positionA()) == positionFor(positionA()));
 
         f.explorer.reply(positionFor(positionB()));
 
@@ -212,7 +227,7 @@ namespace csrt::test {
     }
 
     /** An error for the current position publishes its message once, with no result. */
-    void TestExplorePosition::publishesFailureOfLatestRequest() {
+    void TestExplorePosition::publishesFailureOfCurrentPosition() {
         Fixture f;
 
         f.explorer.fail(positionA(), QStringLiteral("msg"));
@@ -223,7 +238,7 @@ namespace csrt::test {
     }
 
     /** An error for an earlier position is ignored. */
-    void TestExplorePosition::dropsFailureOfEarlierRequest() {
+    void TestExplorePosition::dropsFailureOfEarlierPosition() {
         Fixture f;
         f.moveToB();
 
@@ -234,8 +249,8 @@ namespace csrt::test {
 
     // [docs: test-reply-during-request]
     /**
-     * A matching reply that the port emits before OpeningExplorer::explore() returns is
-     * published, the way an adapter answers from its cache.
+     * A reply for the current position that the port emits before OpeningExplorer::explore()
+     * returns, which the port's contract allows, is published.
      */
     void TestExplorePosition::publishesReplyDeliveredDuringRequest() {
         Fixture f;
@@ -250,38 +265,55 @@ namespace csrt::test {
 
     /**
      * A reply that the port emits while the use case is being built, before anything can listen,
-     * is kept in ExplorePosition::latestResult().
+     * is readable through ExplorePosition::currentResult().
      */
     void TestExplorePosition::keepsReplyDeliveredDuringConstruction() {
         Session session;
         FakeOpeningExplorer explorer;
+        ExplorerSession results(explorer);
         explorer.immediateReply = positionFor(positionA());
 
-        const ExplorePosition useCase(session, explorer);
+        const ExplorePosition useCase(session, results);
 
-        QVERIFY(useCase.latestResult().has_value());
-        QCOMPARE(text(useCase.latestResult()->key), text(positionA()));
+        const auto current = useCase.currentResult();
+        QVERIFY(current.has_value());
+        QCOMPARE(text(current->key), text(positionA()));
     }
 
     /**
-     * ExplorePosition::latestResult() is empty until a result is published, then holds it, and a
-     * dropped reply for an earlier position doesn't replace it.
+     * ExplorePosition::currentResult() is empty until the current position has a result, holds
+     * it once stored, is empty again on a position not yet fetched, and holds the stored result
+     * again on returning.
      */
-    void TestExplorePosition::latestResultHoldsLastPublished() {
+    void TestExplorePosition::currentResultFollowsPosition() {
         Fixture f;
-        QVERIFY(!f.useCase.latestResult().has_value());
+        QVERIFY(!f.useCase.currentResult().has_value());
 
         f.explorer.reply(positionFor(positionA()));
-        QVERIFY(f.useCase.latestResult().has_value());
-        QCOMPARE(text(f.useCase.latestResult()->key), text(positionA()));
+        QVERIFY(f.useCase.currentResult() == positionFor(positionA()));
 
         f.moveToB();
-        f.explorer.reply(positionFor(positionA()));
-        QCOMPARE(text(f.useCase.latestResult()->key), text(positionA()));
-        QVERIFY(f.useCase.latestResult()->stats == positionFor(positionA()).stats);
+        QVERIFY(!f.useCase.currentResult().has_value());
 
-        f.explorer.reply(positionFor(positionB()));
-        QCOMPARE(text(f.useCase.latestResult()->key), text(positionB()));
+        QVERIFY(f.session.undoMove());
+        QVERIFY(f.useCase.currentResult() == positionFor(positionA()));
+    }
+
+    /**
+     * Returning to a position whose result is stored publishes that result at once, without
+     * asking the port again.
+     */
+    void TestExplorePosition::returningToStoredPositionPublishesWithoutRequest() {
+        Fixture f;
+        f.explorer.reply(positionFor(positionA()));
+        f.moveToB();
+        const auto before = f.explorer.requests.size();
+
+        QVERIFY(f.session.undoMove());
+
+        QCOMPARE(f.explorer.requests.size(), before);
+        QCOMPARE(f.recorder.explored.size(), 2u);
+        QVERIFY(f.recorder.explored.back() == positionFor(positionA()));
     }
 
     /** A legal move is played on the session, and the new position is asked for. */

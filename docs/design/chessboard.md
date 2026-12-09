@@ -1,7 +1,7 @@
 ---
 code-refs:
-  csrt::application::ExplorePosition: 8519c18c4cfd
-  csrt::application::ExplorePosition::ExplorePosition: 5fce9b44475b
+  csrt::application::ExplorePosition: 5f403a4bf940
+  csrt::application::ExplorePosition::ExplorePosition: 1bf9c7e8d312
   csrt::application::ExplorePosition::playMove: bfbf083b16e8
   csrt::application::PlayOnBoard: d5741a2d5a52
   csrt::application::PlayOnBoard::PlayOnBoard: 2fa2bd511962
@@ -50,8 +50,8 @@ code-refs:
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
   csrt::presentation::ExplorerViewModel: d57f7d6bcc4b
   csrt::presentation::ExplorerViewModel::initConnections: 11421638fb74
-  csrt::root::CompositionRoot: abe81a6881de
-  csrt::root::CompositionRoot::CompositionRoot: 3aab3dfa8035
+  csrt::root::CompositionRoot: c141189bae22
+  csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
   csrt::test::TestBoard: 127f96709a5b
   csrt::test::TestBoardGraphicsView: 180ff637c51e
   csrt::test::TestBoardStyle: 1f18ed0d67cd
@@ -102,7 +102,7 @@ code-refs:
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
-  src/app/usecases/explore_position.cpp#request-position-statistics: 74d1f4f7aa5c
+  src/app/usecases/explore_position.cpp#request-position-statistics: 3cbafbb0d0ae
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
   src/domain/chess/board.cpp#load-fen: cace7bd4bad0
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
@@ -239,7 +239,7 @@ The view model clears the selection before asking for the move. A successful mov
 ## How the position is shared
 
 :::{depends} ExplorerViewModel::initConnections ExplorePosition::ExplorePosition ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics BoardViewModel::undoMove PlayOnBoard::undoMove Session::undoMove Board::undoLastMove BoardViewModel::onPositionChanged PlayOnBoard::PlayOnBoard
-The board and the explorer play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. When the session emits {cref}`Session::positionChanged` after a move or undo, the board clears its selection. The explorer's use case looks up statistics if the position key differs from the one it last requested.
+The board and the explorer play moves through the same session. Undo goes from the board view model through {cref}`PlayOnBoard::undoMove` to {cref}`Session::undoMove`, which takes back the last move on the domain board. When the session emits {cref}`Session::positionChanged` after a move or undo, the board clears its selection. The explorer's use case asks for the new position's statistics, which arrive at once if they were fetched before.
 
 See [how an explorer click becomes a move](opening-explorer.md#how-a-click-becomes-a-move) for the wiring from the table to the session.
 

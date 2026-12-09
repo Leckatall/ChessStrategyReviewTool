@@ -24,15 +24,11 @@ namespace csrt::data {
           m_requestBuiler(config) {}
 
     void LichessExplorerService::explore(const domain::PositionKey &position) {
-        // [docs: reply-from-cache]
-        if (const auto it = m_cache.find(position); it != m_cache.end()) {
-            emit explored(it->second);
-            return;
-        }
-        // [/docs: reply-from-cache]
         QNetworkRequest request(m_requestBuiler.buildApiUrl(position));
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
         request.setRawHeader("Authorization", ("Bearer " + m_lichessToken).toUtf8());
+        // Qt sets no timeout by default, so a stalled transfer would never answer.
+        request.setTransferTimeout();
         QNetworkReply *reply = m_netClient.get(request);
 
         connect(reply, &QNetworkReply::finished, this, [this, reply, position] {
@@ -45,9 +41,7 @@ namespace csrt::data {
         const domain::PositionKey &position,
         QNetworkReply *reply) {
         if (reply->error() == QNetworkReply::NoError) {
-            const auto result = LichessExplorerParser::parseResponse(position, reply->readAll());
-            m_cache.insert_or_assign(position, result);
-            emit explored(result);
+            emit explored(LichessExplorerParser::parseResponse(position, reply->readAll()));
         } else {
             qWarning() << "Lichess explorer request failed:" << reply->errorString();
             emit failed(position, reply->errorString());

@@ -4,12 +4,10 @@
 
 #ifndef LICHESSSERVICE_H
 #define LICHESSSERVICE_H
-#include <unordered_map>
 #include <utility>
 #include <QNetworkAccessManager>
 #include <QObject>
 
-#include "explorer/position_moves.h"
 #include "lichess_explorer_parser.h"
 #include "lichess_request_builder.h"
 #include "notation/position_key.h"
@@ -40,10 +38,6 @@ namespace csrt::data {
         QNetworkAccessManager m_netClient;
         LichessRequestBuilder m_requestBuiler;
         LichessExplorerParser m_parser;
-
-        // Only positions that were fetched. The key ignores move counters, so transpositions share
-        // an entry.
-        std::unordered_map<domain::PositionKey, domain::PositionMoves> m_cache{};
     };
 } // namespace csrt::data
 

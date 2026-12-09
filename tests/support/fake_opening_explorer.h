@@ -52,8 +52,8 @@ namespace csrt::test {
 
         /// Every position passed to explore(), oldest first. Tests may read and clear it.
         std::vector<domain::PositionKey> requests;
-        /// When set, explore() answers with it before returning, the way an adapter answers from
-        /// its cache.
+        /// When set, explore() answers with it before returning, which the port's contract
+        /// allows.
         std::optional<domain::PositionMoves> immediateReply;
     };
 } // namespace csrt::test

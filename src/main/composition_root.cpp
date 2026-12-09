@@ -6,7 +6,8 @@
 
 namespace csrt::root {
     CompositionRoot::CompositionRoot()
-        : m_explorePosition(m_session, m_lichessApi),
+        : m_explorerSession(m_lichessApi),
+          m_explorePosition(m_session, m_explorerSession),
           m_playOnBoard(m_session),
           m_explorerVM(m_explorePosition),
           m_boardVM(m_playOnBoard),

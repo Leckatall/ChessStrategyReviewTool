@@ -5,20 +5,23 @@ workspace "Opening Explorer" {
                 session = component "Session" "Tracks the board position." "Session state" "App"
                 view = component "ExplorerViewModel" "Shows the published stats." "View model" "Presentation"
                 table = component "ExplorerTableModel" "Provides rows for the move table." "Qt item model" "Presentation"
-                explore = component "ExplorePosition" "Follows the position and matches replies by key." "Use case" "App"
-                adapter = component "LichessExplorerService" "Implements OpeningExplorer for cached or remote stats." "Data adapter" "Data"
+                explore = component "ExplorePosition" "Follows the position and passes on its results." "Use case" "App"
+                results = component "ExplorerSession" "Stores every result and tracks pending requests." "Explorer results owner" "App"
+                adapter = component "LichessExplorerService" "Implements OpeningExplorer by fetching from Lichess." "Data adapter" "Data"
             }
         }
 
         positionChanged = session -> explore "Announces position change" "" "Notification"
-        queryAdapter = explore -> adapter "explore(position)" "" "Port call"
-        statsFound = adapter -> explore "explored(position)" "" "Notification,Port notification"
-        currentStats = explore -> view "Publishes matching result" "" "Notification"
+        askResults = explore -> results "explore(position)" "" "Wide label"
+        queryAdapter = results -> adapter "explore(position)" "" "Port call"
+        statsFound = adapter -> results "explored(position)" "" "Notification,Port notification"
+        resultReady = results -> explore "resultReady(position)" "" "Notification,Wide label"
+        currentStats = explore -> view "Publishes current result" "" "Notification"
         updateTable = view -> table "Updates move table"
     }
 
     views {
-        dynamic desktop "OpeningExplorer" "A successful lookup for the current board position." {
+        dynamic desktop "OpeningExplorer" "A successful lookup for a board position not yet fetched." {
             title "Opening Explorer request flow"
             properties {
                 "structurizr.title" "false"
@@ -27,8 +30,10 @@ workspace "Opening Explorer" {
             }
 
             positionChanged
+            askResults
             queryAdapter
             statsFound
+            resultReady
             currentStats
             updateTable
         }
@@ -73,6 +78,10 @@ workspace "Opening Explorer" {
             relationship "Port notification" {
                 position 55
                 width 238
+                fontSize 20
+            }
+            relationship "Wide label" {
+                width 260
                 fontSize 20
             }
         }

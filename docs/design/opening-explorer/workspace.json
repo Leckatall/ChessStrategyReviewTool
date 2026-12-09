@@ -21,7 +21,7 @@
                   {
                     "description": "Announces position change",
                     "destinationId": "6",
-                    "id": "8",
+                    "id": "9",
                     "properties": {
                       "structurizr.dsl.identifier": "positionChanged"
                     },
@@ -44,7 +44,7 @@
                   {
                     "description": "Updates move table",
                     "destinationId": "5",
-                    "id": "12",
+                    "id": "15",
                     "properties": {
                       "structurizr.dsl.identifier": "updateTable"
                     },
@@ -67,7 +67,7 @@
                 "technology": "Qt item model"
               },
               {
-                "description": "Follows the position and matches replies by key.",
+                "description": "Follows the position and passes on its results.",
                 "documentation": {},
                 "id": "6",
                 "name": "ExplorePosition",
@@ -78,17 +78,17 @@
                   {
                     "description": "explore(position)",
                     "destinationId": "7",
-                    "id": "9",
+                    "id": "10",
                     "properties": {
-                      "structurizr.dsl.identifier": "queryAdapter"
+                      "structurizr.dsl.identifier": "askResults"
                     },
                     "sourceId": "6",
-                    "tags": "Relationship,Port call"
+                    "tags": "Relationship,Wide label"
                   },
                   {
-                    "description": "Publishes matching result",
+                    "description": "Publishes current result",
                     "destinationId": "4",
-                    "id": "11",
+                    "id": "14",
                     "properties": {
                       "structurizr.dsl.identifier": "currentStats"
                     },
@@ -100,9 +100,42 @@
                 "technology": "Use case"
               },
               {
-                "description": "Implements OpeningExplorer for cached or remote stats.",
+                "description": "Stores every result and tracks pending requests.",
                 "documentation": {},
                 "id": "7",
+                "name": "ExplorerSession",
+                "properties": {
+                  "structurizr.dsl.identifier": "results"
+                },
+                "relationships": [
+                  {
+                    "description": "explore(position)",
+                    "destinationId": "8",
+                    "id": "11",
+                    "properties": {
+                      "structurizr.dsl.identifier": "queryAdapter"
+                    },
+                    "sourceId": "7",
+                    "tags": "Relationship,Port call"
+                  },
+                  {
+                    "description": "resultReady(position)",
+                    "destinationId": "6",
+                    "id": "13",
+                    "properties": {
+                      "structurizr.dsl.identifier": "resultReady"
+                    },
+                    "sourceId": "7",
+                    "tags": "Relationship,Notification,Wide label"
+                  }
+                ],
+                "tags": "Element,Component,App",
+                "technology": "Explorer results owner"
+              },
+              {
+                "description": "Implements OpeningExplorer by fetching from Lichess.",
+                "documentation": {},
+                "id": "8",
                 "name": "LichessExplorerService",
                 "properties": {
                   "structurizr.dsl.identifier": "adapter"
@@ -110,12 +143,12 @@
                 "relationships": [
                   {
                     "description": "explored(position)",
-                    "destinationId": "6",
-                    "id": "10",
+                    "destinationId": "7",
+                    "id": "12",
                     "properties": {
                       "structurizr.dsl.identifier": "statsFound"
                     },
-                    "sourceId": "7",
+                    "sourceId": "8",
                     "tags": "Relationship,Notification,Port notification"
                   }
                 ],
@@ -146,8 +179,8 @@
   },
   "name": "Opening Explorer",
   "properties": {
-    "structurizr.inspection.error": "13",
-    "structurizr.dsl": "d29ya3NwYWNlICJPcGVuaW5nIEV4cGxvcmVyIiB7DQogICAgbW9kZWwgew0KICAgICAgICBjc3J0ID0gc29mdHdhcmVTeXN0ZW0gIkNoZXNzU3RyYXRlZ3lSZXZpZXdUb29sIiB7DQogICAgICAgICAgICBkZXNrdG9wID0gY29udGFpbmVyICJDU1JUIGRlc2t0b3AgYXBwIiAiU2hvd3MgY2hlc3MgcG9zaXRpb25zIGFuZCBhbmFseXNpcy4iICJDKysgYW5kIFF0IiB7DQogICAgICAgICAgICAgICAgc2Vzc2lvbiA9IGNvbXBvbmVudCAiU2Vzc2lvbiIgIlRyYWNrcyB0aGUgYm9hcmQgcG9zaXRpb24uIiAiU2Vzc2lvbiBzdGF0ZSIgIkFwcCINCiAgICAgICAgICAgICAgICB2aWV3ID0gY29tcG9uZW50ICJFeHBsb3JlclZpZXdNb2RlbCIgIlNob3dzIHRoZSBwdWJsaXNoZWQgc3RhdHMuIiAiVmlldyBtb2RlbCIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICB0YWJsZSA9IGNvbXBvbmVudCAiRXhwbG9yZXJUYWJsZU1vZGVsIiAiUHJvdmlkZXMgcm93cyBmb3IgdGhlIG1vdmUgdGFibGUuIiAiUXQgaXRlbSBtb2RlbCIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICBleHBsb3JlID0gY29tcG9uZW50ICJFeHBsb3JlUG9zaXRpb24iICJGb2xsb3dzIHRoZSBwb3NpdGlvbiBhbmQgbWF0Y2hlcyByZXBsaWVzIGJ5IEZFTi4iICJVc2UgY2FzZSIgIkFwcCINCiAgICAgICAgICAgICAgICBhZGFwdGVyID0gY29tcG9uZW50ICJMaWNoZXNzRXhwbG9yZXJTZXJ2aWNlIiAiSW1wbGVtZW50cyBPcGVuaW5nRXhwbG9yZXIgZm9yIGNhY2hlZCBvciByZW1vdGUgc3RhdHMuIiAiRGF0YSBhZGFwdGVyIiAiRGF0YSINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KDQogICAgICAgIHBvc2l0aW9uQ2hhbmdlZCA9IHNlc3Npb24gLT4gZXhwbG9yZSAiQW5ub3VuY2VzIHBvc2l0aW9uIGNoYW5nZSIgIiIgIk5vdGlmaWNhdGlvbiINCiAgICAgICAgcXVlcnlBZGFwdGVyID0gZXhwbG9yZSAtPiBhZGFwdGVyICJleHBsb3JlKGZlbikiICIiICJQb3J0IGNhbGwiDQogICAgICAgIHN0YXRzRm91bmQgPSBhZGFwdGVyIC0+IGV4cGxvcmUgImV4cGxvcmVkKHBvc2l0aW9uKSIgIiIgIk5vdGlmaWNhdGlvbixQb3J0IG5vdGlmaWNhdGlvbiINCiAgICAgICAgY3VycmVudFN0YXRzID0gZXhwbG9yZSAtPiB2aWV3ICJQdWJsaXNoZXMgbWF0Y2hpbmcgcmVzdWx0IiAiIiAiTm90aWZpY2F0aW9uIg0KICAgICAgICB1cGRhdGVUYWJsZSA9IHZpZXcgLT4gdGFibGUgIlVwZGF0ZXMgbW92ZSB0YWJsZSINCiAgICB9DQoNCiAgICB2aWV3cyB7DQogICAgICAgIGR5bmFtaWMgZGVza3RvcCAiT3BlbmluZ0V4cGxvcmVyIiAiQSBzdWNjZXNzZnVsIGxvb2t1cCBmb3IgdGhlIGN1cnJlbnQgYm9hcmQgcG9zaXRpb24uIiB7DQogICAgICAgICAgICB0aXRsZSAiT3BlbmluZyBFeHBsb3JlciByZXF1ZXN0IGZsb3ciDQogICAgICAgICAgICBwcm9wZXJ0aWVzIHsNCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIudGl0bGUiICJmYWxzZSINCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuZGVzY3JpcHRpb24iICJmYWxzZSINCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIubWV0YWRhdGEiICJmYWxzZSINCiAgICAgICAgICAgIH0NCg0KICAgICAgICAgICAgcG9zaXRpb25DaGFuZ2VkDQogICAgICAgICAgICBxdWVyeUFkYXB0ZXINCiAgICAgICAgICAgIHN0YXRzRm91bmQNCiAgICAgICAgICAgIGN1cnJlbnRTdGF0cw0KICAgICAgICAgICAgdXBkYXRlVGFibGUNCiAgICAgICAgfQ0KDQogICAgICAgIHN0eWxlcyB7DQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsNCiAgICAgICAgICAgICAgICBzaGFwZSBSb3VuZGVkQm94DQogICAgICAgICAgICAgICAgd2lkdGggMzQyDQogICAgICAgICAgICAgICAgaGVpZ2h0IDE0Mg0KICAgICAgICAgICAgICAgIGZvbnRTaXplIDIwDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJQcmVzZW50YXRpb24iIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlN2YwZmMNCiAgICAgICAgICAgICAgICBzdHJva2UgIzUyN2RiMw0KICAgICAgICAgICAgICAgIGNvbG9yICMxNDMzNTUNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkFwcCIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U1ZjRlZg0KICAgICAgICAgICAgICAgIHN0cm9rZSAjNDg4NDcyDQogICAgICAgICAgICAgICAgY29sb3IgIzE0M2UzMg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YSIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2ZiZWZkYw0KICAgICAgICAgICAgICAgIHN0cm9rZSAjYTk3OTQxDQogICAgICAgICAgICAgICAgY29sb3IgIzUxMzQxYg0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsNCiAgICAgICAgICAgICAgICBjb2xvciAjMjk0ZTZkDQogICAgICAgICAgICAgICAgc3R5bGUgU29saWQNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMg0KICAgICAgICAgICAgICAgIHdpZHRoIDE4Mg0KICAgICAgICAgICAgICAgIHRoaWNrbmVzcyAzDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIk5vdGlmaWNhdGlvbiIgew0KICAgICAgICAgICAgICAgIGNvbG9yICM1OTY4NzkNCiAgICAgICAgICAgICAgICBzdHlsZSBEYXNoZWQNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUG9ydCBjYWxsIiB7DQogICAgICAgICAgICAgICAgcG9zaXRpb24gNDUNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJQb3J0IG5vdGlmaWNhdGlvbiIgew0KICAgICAgICAgICAgICAgIHBvc2l0aW9uIDU1DQogICAgICAgICAgICAgICAgd2lkdGggMjM4DQogICAgICAgICAgICAgICAgZm9udFNpemUgMjANCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0=",
+    "structurizr.inspection.error": "15",
+    "structurizr.dsl": "d29ya3NwYWNlICJPcGVuaW5nIEV4cGxvcmVyIiB7DQogICAgbW9kZWwgew0KICAgICAgICBjc3J0ID0gc29mdHdhcmVTeXN0ZW0gIkNoZXNzU3RyYXRlZ3lSZXZpZXdUb29sIiB7DQogICAgICAgICAgICBkZXNrdG9wID0gY29udGFpbmVyICJDU1JUIGRlc2t0b3AgYXBwIiAiU2hvd3MgY2hlc3MgcG9zaXRpb25zIGFuZCBhbmFseXNpcy4iICJDKysgYW5kIFF0IiB7DQogICAgICAgICAgICAgICAgc2Vzc2lvbiA9IGNvbXBvbmVudCAiU2Vzc2lvbiIgIlRyYWNrcyB0aGUgYm9hcmQgcG9zaXRpb24uIiAiU2Vzc2lvbiBzdGF0ZSIgIkFwcCINCiAgICAgICAgICAgICAgICB2aWV3ID0gY29tcG9uZW50ICJFeHBsb3JlclZpZXdNb2RlbCIgIlNob3dzIHRoZSBwdWJsaXNoZWQgc3RhdHMuIiAiVmlldyBtb2RlbCIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICB0YWJsZSA9IGNvbXBvbmVudCAiRXhwbG9yZXJUYWJsZU1vZGVsIiAiUHJvdmlkZXMgcm93cyBmb3IgdGhlIG1vdmUgdGFibGUuIiAiUXQgaXRlbSBtb2RlbCIgIlByZXNlbnRhdGlvbiINCiAgICAgICAgICAgICAgICBleHBsb3JlID0gY29tcG9uZW50ICJFeHBsb3JlUG9zaXRpb24iICJGb2xsb3dzIHRoZSBwb3NpdGlvbiBhbmQgcGFzc2VzIG9uIGl0cyByZXN1bHRzLiIgIlVzZSBjYXNlIiAiQXBwIg0KICAgICAgICAgICAgICAgIHJlc3VsdHMgPSBjb21wb25lbnQgIkV4cGxvcmVyU2Vzc2lvbiIgIlN0b3JlcyBldmVyeSByZXN1bHQgYW5kIHRyYWNrcyBwZW5kaW5nIHJlcXVlc3RzLiIgIkV4cGxvcmVyIHJlc3VsdHMgb3duZXIiICJBcHAiDQogICAgICAgICAgICAgICAgYWRhcHRlciA9IGNvbXBvbmVudCAiTGljaGVzc0V4cGxvcmVyU2VydmljZSIgIkltcGxlbWVudHMgT3BlbmluZ0V4cGxvcmVyIGJ5IGZldGNoaW5nIGZyb20gTGljaGVzcy4iICJEYXRhIGFkYXB0ZXIiICJEYXRhIg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQoNCiAgICAgICAgcG9zaXRpb25DaGFuZ2VkID0gc2Vzc2lvbiAtPiBleHBsb3JlICJBbm5vdW5jZXMgcG9zaXRpb24gY2hhbmdlIiAiIiAiTm90aWZpY2F0aW9uIg0KICAgICAgICBhc2tSZXN1bHRzID0gZXhwbG9yZSAtPiByZXN1bHRzICJleHBsb3JlKHBvc2l0aW9uKSIgIiIgIldpZGUgbGFiZWwiDQogICAgICAgIHF1ZXJ5QWRhcHRlciA9IHJlc3VsdHMgLT4gYWRhcHRlciAiZXhwbG9yZShwb3NpdGlvbikiICIiICJQb3J0IGNhbGwiDQogICAgICAgIHN0YXRzRm91bmQgPSBhZGFwdGVyIC0+IHJlc3VsdHMgImV4cGxvcmVkKHBvc2l0aW9uKSIgIiIgIk5vdGlmaWNhdGlvbixQb3J0IG5vdGlmaWNhdGlvbiINCiAgICAgICAgcmVzdWx0UmVhZHkgPSByZXN1bHRzIC0+IGV4cGxvcmUgInJlc3VsdFJlYWR5KHBvc2l0aW9uKSIgIiIgIk5vdGlmaWNhdGlvbixXaWRlIGxhYmVsIg0KICAgICAgICBjdXJyZW50U3RhdHMgPSBleHBsb3JlIC0+IHZpZXcgIlB1Ymxpc2hlcyBjdXJyZW50IHJlc3VsdCIgIiIgIk5vdGlmaWNhdGlvbiINCiAgICAgICAgdXBkYXRlVGFibGUgPSB2aWV3IC0+IHRhYmxlICJVcGRhdGVzIG1vdmUgdGFibGUiDQogICAgfQ0KDQogICAgdmlld3Mgew0KICAgICAgICBkeW5hbWljIGRlc2t0b3AgIk9wZW5pbmdFeHBsb3JlciIgIkEgc3VjY2Vzc2Z1bCBsb29rdXAgZm9yIGEgYm9hcmQgcG9zaXRpb24gbm90IHlldCBmZXRjaGVkLiIgew0KICAgICAgICAgICAgdGl0bGUgIk9wZW5pbmcgRXhwbG9yZXIgcmVxdWVzdCBmbG93Ig0KICAgICAgICAgICAgcHJvcGVydGllcyB7DQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLnRpdGxlIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmRlc2NyaXB0aW9uIiAiZmFsc2UiDQogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiDQogICAgICAgICAgICB9DQoNCiAgICAgICAgICAgIHBvc2l0aW9uQ2hhbmdlZA0KICAgICAgICAgICAgYXNrUmVzdWx0cw0KICAgICAgICAgICAgcXVlcnlBZGFwdGVyDQogICAgICAgICAgICBzdGF0c0ZvdW5kDQogICAgICAgICAgICByZXN1bHRSZWFkeQ0KICAgICAgICAgICAgY3VycmVudFN0YXRzDQogICAgICAgICAgICB1cGRhdGVUYWJsZQ0KICAgICAgICB9DQoNCiAgICAgICAgc3R5bGVzIHsNCiAgICAgICAgICAgIGVsZW1lbnQgIkNvbXBvbmVudCIgew0KICAgICAgICAgICAgICAgIHNoYXBlIFJvdW5kZWRCb3gNCiAgICAgICAgICAgICAgICB3aWR0aCAzNDINCiAgICAgICAgICAgICAgICBoZWlnaHQgMTQyDQogICAgICAgICAgICAgICAgZm9udFNpemUgMjANCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIlByZXNlbnRhdGlvbiIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U3ZjBmYw0KICAgICAgICAgICAgICAgIHN0cm9rZSAjNTI3ZGIzDQogICAgICAgICAgICAgICAgY29sb3IgIzE0MzM1NQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgZWxlbWVudCAiQXBwIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZTVmNGVmDQogICAgICAgICAgICAgICAgc3Ryb2tlICM0ODg0NzINCiAgICAgICAgICAgICAgICBjb2xvciAjMTQzZTMyDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJEYXRhIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZmJlZmRjDQogICAgICAgICAgICAgICAgc3Ryb2tlICNhOTc5NDENCiAgICAgICAgICAgICAgICBjb2xvciAjNTEzNDFiDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgew0KICAgICAgICAgICAgICAgIGNvbG9yICMyOTRlNmQNCiAgICAgICAgICAgICAgICBzdHlsZSBTb2xpZA0KICAgICAgICAgICAgICAgIGZvbnRTaXplIDIyDQogICAgICAgICAgICAgICAgd2lkdGggMTgyDQogICAgICAgICAgICAgICAgdGhpY2tuZXNzIDMNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiTm90aWZpY2F0aW9uIiB7DQogICAgICAgICAgICAgICAgY29sb3IgIzU5Njg3OQ0KICAgICAgICAgICAgICAgIHN0eWxlIERhc2hlZA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJQb3J0IGNhbGwiIHsNCiAgICAgICAgICAgICAgICBwb3NpdGlvbiA0NQ0KICAgICAgICAgICAgICAgIGZvbnRTaXplIDIwDQogICAgICAgICAgICB9DQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlBvcnQgbm90aWZpY2F0aW9uIiB7DQogICAgICAgICAgICAgICAgcG9zaXRpb24gNTUNCiAgICAgICAgICAgICAgICB3aWR0aCAyMzgNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMA0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJXaWRlIGxhYmVsIiB7DQogICAgICAgICAgICAgICAgd2lkdGggMjYwDQogICAgICAgICAgICAgICAgZm9udFNpemUgMjANCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0=",
     "structurizr.inspection.info": "0",
     "structurizr.inspection.ignore": "0",
     "structurizr.inspection.warning": "0"
@@ -206,6 +239,11 @@
             "tag": "Relationship",
             "thickness": 3,
             "width": 182
+          },
+          {
+            "fontSize": 20,
+            "tag": "Wide label",
+            "width": 260
           }
         ]
       },
@@ -213,7 +251,7 @@
     },
     "dynamicViews": [
       {
-        "description": "A successful lookup for the current board position.",
+        "description": "A successful lookup for a board position not yet fetched.",
         "elementId": "2",
         "elements": [
           {
@@ -238,8 +276,13 @@
           },
           {
             "id": "7",
+            "x": 580,
+            "y": 600
+          },
+          {
+            "id": "8",
             "x": 1190,
-            "y": 302
+            "y": 600
           }
         ],
         "externalBoundariesVisible": false,
@@ -253,43 +296,75 @@
         },
         "relationships": [
           {
-            "id": "8",
+            "id": "9",
             "order": "1",
             "response": false
           },
           {
-            "id": "9",
+            "id": "10",
             "order": "2",
             "response": false,
             "vertices": [
               {
-                "x": 955,
-                "y": 332
+                "x": 650,
+                "y": 452
               },
               {
-                "x": 1155,
-                "y": 332
+                "x": 650,
+                "y": 592
               }
-            ]
+            ],
+            "position": 65
           },
           {
-            "id": "10",
+            "id": "11",
             "order": "3",
             "response": false,
             "vertices": [
               {
-                "x": 1155,
-                "y": 413
+                "x": 955,
+                "y": 630
               },
               {
-                "x": 955,
-                "y": 413
+                "x": 1155,
+                "y": 630
               }
             ]
           },
           {
-            "id": "11",
+            "id": "12",
             "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1155,
+                "y": 711
+              },
+              {
+                "x": 955,
+                "y": 711
+              }
+            ]
+          },
+          {
+            "id": "13",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 852,
+                "y": 592
+              },
+              {
+                "x": 852,
+                "y": 452
+              }
+            ],
+            "position": 65
+          },
+          {
+            "id": "14",
+            "order": "6",
             "response": false,
             "vertices": [
               {
@@ -303,15 +378,15 @@
             ]
           },
           {
-            "id": "12",
-            "order": "5",
+            "id": "15",
+            "order": "7",
             "response": false
           }
         ],
         "title": "Opening Explorer request flow",
         "dimensions": {
           "width": 1570,
-          "height": 710
+          "height": 820
         }
       }
     ]

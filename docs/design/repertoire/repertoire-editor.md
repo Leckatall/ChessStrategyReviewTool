@@ -1,5 +1,6 @@
 ---
 code-refs:
+  csrt::application::ExplorerSession: 7540e5819024
   csrt::application::RepertoireRepository: c33d52254ad8
   csrt::application::Session: 2973217b46b2
   csrt::application::Session::playMove: 6e130ec55ee5
@@ -7,6 +8,7 @@ code-refs:
   csrt::data::FileRepertoireRepository: 6b3837f0d910
   csrt::data::FileRepertoireRepository::save: 8a97529ab03d
   csrt::data::LichessExplorerService::LichessExplorerService: 151a272d4cf9
+  csrt::data::LichessExplorerService::explore: 7dc918e8a27e
   csrt::data::LichessExplorerService::setAPIKey: f0cfdf7f9d20
   csrt::domain::Board::history: 3168e9e5385d
   csrt::domain::Colour: 4d449f12b6b6
@@ -27,8 +29,9 @@ code-refs:
   csrt::test::TestPositionGraph::removesDisconnectedCycle: 9a341ba2f550
   csrt::test::TestPositionGraph::storesExplorerDataByKey: ee1f8319140a
   csrt::test::TestPositionGraph::transpositionsShareNode: aa75171d5b82
-  src/app/usecases/explore_position.cpp#match-explorer-replies: 7e7c1be28109
-  src/data/explorer/lichess_explorer_service.cpp#reply-from-cache: 650e2d626f09
+  src/app/session/explorer_session.cpp#answer-or-ask: 0b61c4343549
+  src/app/session/explorer_session.cpp#store-explorer-replies: 366774733d0d
+  src/app/usecases/explore_position.cpp#match-explorer-replies: 04d5960b0508
 ---
 
 # Repertoire editor
@@ -36,12 +39,12 @@ code-refs:
 ::::{note}
 **Status: partly built**
 
-:::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData RepertoireRepository FileRepertoireRepository
+:::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData RepertoireRepository FileRepertoireRepository ExplorerSession
 The domain repertoire already holds its colour and its graph, which records moves, shares
 positions, prunes unreachable lines and holds statistics. {cref}`RepertoireRepository` and
 {cref}`FileRepertoireRepository` read and write repertoire files, but nothing in the app calls
-them yet. The editor commands, the session's working copy and integration with the explorer are
-proposed.
+them yet. {cref}`ExplorerSession` already keeps the explorer results in the app layer. The
+editor commands, the session's working copy and integration with the explorer are proposed.
 :::
 ::::
 
@@ -69,7 +72,7 @@ notifying readers. A view model can keep rows for display but cannot edit a node
 | --- | --- |
 | File use case | Takes a path and, for creation, a colour. Reports success, a file error or a need for discard confirmation. Also handles retry, close and the application exit guard. |
 | Editing use case | Reads the current path of moves, offers recorded continuations and saved evidence, and accepts add, remove and explicit snapshot commands. Sends each real change through the same autosave operation. |
-| Explorer results owner in app | Keeps the latest successful explorer result for each position fetched while the application runs, including positions the player has left, and announces each new result. Every successful reply updates it. |
+| Explorer results owner in app ({cref}`ExplorerSession`) | Keeps the latest successful explorer result for each position fetched while the application runs, including positions the player has left, and announces each new result. Every successful reply updates it. |
 | Explorer use case | Holds no state of its own. Passes the current position's result, new results and failures to presentation, asks for a refresh, and supplies the owner's results for initial capture and the current result eligible for explicit saving. |
 | Repository port in app ({cref}`RepertoireRepository`) | Loads a detached repertoire from a path or writes a complete value to a path. The data adapter handles JSON and filesystem failures. |
 | Presentation and widgets | View models expose command availability, rows, file name and save state. Widgets choose paths, display errors and return confirmation decisions. |
@@ -219,12 +222,13 @@ moves never removes it or its snapshot.
 separate. Without a snapshot the player can still use the ordinary explorer. A late reply
 can supply a future capture but cannot change a recorded node on arrival.
 
-:::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/data/explorer/lichess_explorer_service.cpp#reply-from-cache
-Today the [Opening Explorer](../opening-explorer.md) keeps fetched results in the Lichess
-adapter, out of the app layer's reach, and answers a cached position before the request
-returns. The use case remembers only its latest request and latest result, and matches replies
-by position. The design moves the results into the app-layer owner. The adapter then only
-fetches, keeps nothing and always answers after the request returns.
+:::{depends} ExplorerSession src/app/session/explorer_session.cpp#store-explorer-replies src/app/session/explorer_session.cpp#answer-or-ask src/app/usecases/explore_position.cpp#match-explorer-replies LichessExplorerService::explore
+The [Opening Explorer](../opening-explorer.md) already keeps its results in this owner,
+{cref}`ExplorerSession` in the app layer. It stores every successful reply under its position
+for the application's lifetime and announces each one, and answers a request for a stored
+position at once. The Lichess adapter only fetches and keeps nothing, so every refresh reaches
+Lichess. The explorer use case holds no results: it asks the owner for them and passes on only
+those for the current position.
 :::
 
 **Refresh and save.** **Refresh** asks the explorer port again for the displayed position.

@@ -9,6 +9,7 @@
 #include "explorer/explorer_vm.h"
 #include "explorer/lichess_explorer_service.h"
 #include "mainwindow/main_window.h"
+#include "session/explorer_session.h"
 #include "session/session.h"
 #include "usecases/explore_position.h"
 #include "usecases/play_on_board.h"
@@ -30,6 +31,7 @@ namespace csrt::root {
         data::LichessExplorerService m_lichessApi;
 
         application::Session m_session;
+        application::ExplorerSession m_explorerSession;
         application::ExplorePosition m_explorePosition;
         application::PlayOnBoard m_playOnBoard;
 

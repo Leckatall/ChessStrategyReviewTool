@@ -1,17 +1,20 @@
 /**
  * @file
- * Tests for presentation::ExplorerViewModel, on a real session and use case over a fake explorer.
+ * Tests for presentation::ExplorerViewModel, on a real session, explorer session and use case
+ * over a fake explorer.
  */
 
 #include <QtTest/QtTest>
 
 #include "explorer/explorer_vm.h"
+#include "session/explorer_session.h"
 #include "session/session.h"
 #include "support/fake_opening_explorer.h"
 #include "support/positions.h"
 #include "usecases/explore_position.h"
 
 using csrt::application::ExplorePosition;
+using csrt::application::ExplorerSession;
 using csrt::application::Session;
 using csrt::domain::FEN;
 using csrt::domain::UCIMove;
@@ -22,14 +25,16 @@ using csrt::test::startPosition;
 
 namespace {
     /**
-     * A session at the starting position, an explore-position use case over a fake explorer,
-     * which asks for the starting position as it is built, and the view model under test.
+     * A session at the starting position, an explore-position use case over an explorer session
+     * and a fake explorer, which asks for the starting position as it is built, and the view
+     * model under test.
      */
     struct Fixture {
-        Session session;              ///< Owns the position explored.
-        FakeOpeningExplorer explorer; ///< Records requests; answers when told to.
-        ExplorePosition explorePosition{session, explorer}; ///< The use case the view model uses.
-        ExplorerViewModel viewModel{explorePosition};       ///< The view model under test.
+        Session session;                   ///< Owns the position explored.
+        FakeOpeningExplorer explorer;      ///< Records requests; answers when told to.
+        ExplorerSession results{explorer}; ///< Keeps the replies.
+        ExplorePosition explorePosition{session, results}; ///< The use case the view model uses.
+        ExplorerViewModel viewModel{explorePosition};      ///< The view model under test.
 
         /** Answers the use case's request for the starting position with startPosition(). */
         void fillTable() { explorer.reply(startPosition()); }
@@ -44,8 +49,8 @@ namespace {
 namespace csrt::test {
     /**
      * Tests of presentation::ExplorerViewModel: the results it shows and the moves it plays. Each
-     * case uses a real application::Session and application::ExplorePosition over a
-     * FakeOpeningExplorer.
+     * case uses a real application::Session, application::ExplorerSession and
+     * application::ExplorePosition over a FakeOpeningExplorer.
      */
     class TestExplorerViewModel : public QObject {
         Q_OBJECT
@@ -72,13 +77,15 @@ namespace csrt::test {
     }
 
     /**
-     * A view model built after the use case has published a result shows that result, in the
-     * table and the summary, without waiting for another reply.
+     * A view model built after the current position's result was stored and published shows that
+     * result, read through ExplorePosition::currentResult(), in the table and the summary,
+     * without waiting for another reply.
      */
     void TestExplorerViewModel::showsResultPublishedBeforeConstruction() {
         Session session;
         FakeOpeningExplorer explorer;
-        ExplorePosition explorePosition(session, explorer);
+        ExplorerSession results(explorer);
+        ExplorePosition explorePosition(session, results);
         explorer.reply(startPosition());
 
         ExplorerViewModel viewModel(explorePosition);

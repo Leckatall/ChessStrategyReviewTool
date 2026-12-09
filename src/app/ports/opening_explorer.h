@@ -19,6 +19,9 @@ namespace csrt::application {
      * Requests are asynchronous: explore() asks, and the explored() or failed() signal answers.
      * Several requests may be in flight at once, and their answers may arrive in any order; each
      * answer names the position it is for.
+     *
+     * Every call asks anew: an implementation doesn't answer from results it kept, so a repeated
+     * call for a position is a refresh. Keeping results is the caller's job.
      */
     class OpeningExplorer : public QObject {
         Q_OBJECT

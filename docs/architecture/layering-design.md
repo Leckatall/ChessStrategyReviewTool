@@ -180,7 +180,7 @@ A rule that nothing checks drifts, so these rules are meant to be enforced by th
 
 The board and explorer view models reach app through `PlayOnBoard` and `ExplorePosition`. The Lichess adapter implements the app-owned `OpeningExplorer` port. The `csrt_presentation` target links `csrt_app`, and only `csrt_root` links `csrt_data` in the application. The domain uses plain C++ and links only `chess_library`, privately.
 
-The session owns the current board position and its arrows. Repertoire editing, repertoire storage and the settings port are part of the target design.
+The session owns the current board position and its arrows. `ExplorerSession`, beside it in the app layer, owns the opening-explorer results: it is the only caller of the `OpeningExplorer` port and keeps every successful reply, and the Lichess adapter keeps none. Repertoire editing, repertoire storage and the settings port are part of the target design.
 
 ## Related decisions
 

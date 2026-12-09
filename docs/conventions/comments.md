@@ -27,7 +27,7 @@ inline QMap<QString, QString> loadEnv(const QString &filePath) {
 - **Every public member** in a layer that has an API reference: classes, structs, functions, constructors, signals and public fields.
 - **Private members that aren't obvious**, where the name and signature don't tell a maintainer what the member is for. Private members don't appear in the API reference, but their comments show in the editor's hover and are checked by `-Wdocumentation`.
 
-```{literalinclude} ../../src/app/usecases/explore_position.h
+```{literalinclude} ../../src/app/session/explorer_session.h
 :language: cpp
 :start-after: "[docs: comment-private]"
 :end-before: "[/docs: comment-private]"

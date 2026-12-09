@@ -1,7 +1,7 @@
 /**
  * @file
- * Tests for ui::ExplorerComponent, on a real session, use case and view model over a fake
- * explorer.
+ * Tests for ui::ExplorerComponent, on a real session, explorer session, use case and view model
+ * over a fake explorer.
  */
 
 #include <QHeaderView>
@@ -12,12 +12,14 @@
 #include "explorer/explorer_component.h"
 #include "explorer/explorer_table_view.h"
 #include "explorer/explorer_vm.h"
+#include "session/explorer_session.h"
 #include "session/session.h"
 #include "support/fake_opening_explorer.h"
 #include "support/positions.h"
 #include "usecases/explore_position.h"
 
 using csrt::application::ExplorePosition;
+using csrt::application::ExplorerSession;
 using csrt::application::Session;
 using csrt::domain::UCIMove;
 using csrt::presentation::ExplorerTableModel;
@@ -28,13 +30,17 @@ using csrt::ui::ExplorerComponent;
 using csrt::ui::ExplorerTableView;
 
 namespace {
-    /** A shown component on a real session, view model and use case over a fake explorer. */
+    /**
+     * A shown component on a real session, view model and use case over an explorer session and
+     * a fake explorer.
+     */
     struct Fixture {
-        Session session;              ///< Owns the position the component explores.
-        FakeOpeningExplorer explorer; ///< Records requests; answers when told to.
-        ExplorePosition explorePosition{session, explorer}; ///< The use case the view model uses.
-        ExplorerViewModel viewModel{explorePosition};       ///< The view model shown.
-        ExplorerComponent component{&viewModel};            ///< The component under test.
+        Session session;                   ///< Owns the position the component explores.
+        FakeOpeningExplorer explorer;      ///< Records requests; answers when told to.
+        ExplorerSession results{explorer}; ///< Keeps the replies.
+        ExplorePosition explorePosition{session, results}; ///< The use case the view model uses.
+        ExplorerViewModel viewModel{explorePosition};      ///< The view model shown.
+        ExplorerComponent component{&viewModel};           ///< The component under test.
 
         /** Resizes the component to 400x300 and shows it. */
         Fixture() {
