@@ -97,7 +97,7 @@ conventions/composing-widgets
 
 ```{toctree}
 :caption: API reference
-:maxdepth: 1
+:maxdepth: 2
 :hidden:
 
 api/domain

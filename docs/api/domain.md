@@ -2,63 +2,45 @@
 
 The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the board, squares, FEN, UCI moves, position keys, opening explorer statistics and the position graph. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
 
-This page is generated from the doc comments in the layer's headers. The [comments convention](../conventions/comments.md) says how to write them.
+These pages are generated from the doc comments in the layer's headers, one page per header. The [comments convention](../conventions/comments.md) says how to write them.
 
 ## Chess
 
-```{doxygenclass} csrt::domain::Board
-```
-
-```{doxygenenum} csrt::domain::PieceType
-```
-
-```{doxygenstruct} csrt::domain::PieceData
-```
-
-```{doxygenfunction} csrt::domain::san
-```
-
-```{doxygenfunction} csrt::domain::positionAfter
-```
+- [Board](domain/board.md): a position, the moves played to reach it and its legal moves.
+- [PieceType and PieceData](domain/piece.md): the kinds of chess piece, and a piece standing on a square.
+- [Moves](domain/moves.md): where a move leads and how it is written.
 
 ## Notation
 
-```{doxygenstruct} csrt::domain::Arrow
-```
-
-```{doxygenclass} csrt::domain::Square
-```
-
-```{doxygenvariable} csrt::domain::FILE_COUNT
-```
-
-```{doxygenvariable} csrt::domain::RANK_COUNT
-```
-
-```{doxygenvariable} csrt::domain::SQUARE_COUNT
-```
-
-```{doxygenclass} csrt::domain::FEN
-```
-
-```{doxygenclass} csrt::domain::UCIMove
-```
-
-```{doxygenclass} csrt::domain::PositionKey
-```
+- [Arrow](domain/arrow.md): arrows drawn on the board, and what each is for.
+- [Square](domain/square.md): a square of the chess board, and the board's dimensions.
+- [FEN](domain/fen.md): a chess position written in Forsyth–Edwards Notation.
+- [UCIMove](domain/uci-move.md): a chess move written in UCI notation.
+- [PositionKey](domain/position-key.md): the identity of a position, whatever move number it is reached at.
 
 ## Explorer
 
-```{doxygenstruct} csrt::domain::PositionStats
-```
-
-```{doxygenstruct} csrt::domain::MoveData
-```
-
-```{doxygenstruct} csrt::domain::PositionMoves
-```
+- [PositionStats](domain/position-stats.md): the results of the games that reached a position.
+- [MoveData](domain/move-data.md): a move the opening explorer lists for a position.
+- [PositionMoves](domain/position-moves.md): what the opening explorer reports for one position.
 
 ## Repertoire
 
-```{doxygenclass} csrt::domain::PositionGraph
+- [PositionGraph](domain/position-graph.md): the positions and moves of a chess repertoire.
+
+```{toctree}
+:hidden:
+
+domain/board
+domain/piece
+domain/moves
+domain/arrow
+domain/square
+domain/fen
+domain/uci-move
+domain/position-key
+domain/position-stats
+domain/move-data
+domain/position-moves
+domain/position-graph
 ```

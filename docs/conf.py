@@ -59,6 +59,9 @@ ogp_social_cards = {"enable": False}
 # breathe_projects is filled in by run_doxygen(), because the XML goes beside the Sphinx output
 # folder, which is only known once Sphinx starts. "undoc-members" keeps a member whose doc comment
 # is missing visible in the preview; the docs build fails on it anyway (see run_doxygen()).
+# "On this page" lists a page's sections only, not every C++ object on it.
+toc_object_entries = False
+
 breathe_default_project = "csrt"
 breathe_default_members = ("members", "undoc-members")
 

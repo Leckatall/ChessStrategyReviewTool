@@ -93,3 +93,94 @@ article table.api-enum-values tr:has(:target) {
   outline: 1px solid var(--bz-sig-accent-color);
   outline-offset: -1px;
 }
+
+/* doc.qt.io-style signature tables, return type right-aligned beside the
+   signature. */
+article table.api-signatures {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--bz-sig-border-color);
+}
+
+article table.api-signatures td {
+  border: 1px solid var(--bz-sig-border-color);
+  padding: 0.2rem 0.5rem;
+  vertical-align: baseline;
+}
+
+article table.api-signatures td.api-sig-returns {
+  width: 1%;
+  white-space: nowrap;
+  text-align: end;
+}
+
+article table.api-signatures td.api-sig-name {
+  overflow-wrap: anywhere;
+}
+
+article table.api-signatures td > p {
+  margin: 0;
+}
+
+article table.api-signatures code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+article table.api-signatures a .sig-name {
+  font-weight: 600;
+}
+
+/* Syntax colours for C++ signatures, in the tables and in the member
+   documentation. The C++ domain marks each token with a Pygments-style class: k keyword,
+   kt built-in type, n name (sig-param for a parameter name), m number, p and o punctuation.
+   Breeze's palette runs from -1 (darker, for the light theme) to -5 (lighter, for the dark one).
+*/
+/* Two hues only: the theme's name colour for the function name, and a blue softened towards the
+   text colour for types. Keywords and parameter names are shades of the text colour. */
+:root {
+  --api-sig-hue: var(--bz-color-blue-1);
+}
+
+:root[data-theme=dark] {
+  --api-sig-hue: var(--bz-color-blue-5);
+}
+
+:root,
+:root[data-theme=dark] {
+  --api-sig-type-color: color-mix(in oklab, var(--api-sig-hue) 55%, var(--bz-color-text));
+  --api-sig-builtin-color: color-mix(in oklab, var(--api-sig-hue) 35%, var(--bz-color-text));
+  --api-sig-keyword-color: color-mix(in oklab, var(--bz-color-muted) 80%, var(--bz-color-text));
+  --api-sig-param-color: color-mix(in oklab, var(--bz-color-muted) 30%, var(--bz-color-text));
+  --api-sig-number-color: var(--api-sig-builtin-color);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .k {
+  color: var(--api-sig-keyword-color);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .kt {
+  color: var(--api-sig-builtin-color);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .n:not(.sig-param, .sig-name .n) {
+  color: var(--api-sig-type-color);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .n.sig-param {
+  color: var(--api-sig-param-color);
+  font-style: italic;
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .m {
+  color: var(--api-sig-number-color);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) :is(.p, .o, .sig-paren) {
+  color: var(--bz-color-muted);
+}
+
+article :is(table.api-signatures, dl.cpp > dt.sig) .sig-name .n {
+  color: var(--bz-sig-name-color);
+}
