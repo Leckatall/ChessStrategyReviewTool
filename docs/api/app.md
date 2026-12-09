@@ -11,6 +11,7 @@ These pages are generated from the doc comments in the layer's headers, one page
 ## Ports
 
 - [OpeningExplorer](app/opening-explorer.md): the port through which the app layer asks for move statistics of a position.
+- [RepertoireRepository](app/repertoire-repository.md): the port through which the app layer reads and writes repertoire files.
 
 ## Use cases
 
@@ -22,6 +23,7 @@ These pages are generated from the doc comments in the layer's headers, one page
 
 app/session
 app/opening-explorer
+app/repertoire-repository
 app/explore-position
 app/play-on-board
 ```

@@ -8,7 +8,6 @@
 #include <cstddef>
 #include <optional>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 #include "explorer/position_moves.h"
@@ -61,6 +60,14 @@ namespace csrt::domain {
         [[nodiscard]] std::size_t size() const noexcept;
 
         /**
+         * Returns every position, each once, starting with the root and visiting breadth-first,
+         * with each position's moves followed in the order they were added. The order depends only
+         * on the moves and the order they were added in, so equal graphs list their positions in
+         * the same order.
+         */
+        [[nodiscard]] std::vector<PositionKey> positions() const;
+
+        /**
          * Adds the edge for @p move from @p from and creates its target node if needed. An
          * existing edge is kept in its original order and its target is returned.
          *
@@ -88,8 +95,11 @@ namespace csrt::domain {
         bool operator==(const PositionGraph &other) const = default;
 
     private:
-        /** Finds the nodes the root can still reach without crossing @p removed. */
-        std::unordered_set<const Node *> reachableWithout(const Edge &removed) const;
+        /**
+         * Lists the positions the root can reach without crossing @p removed, in the order
+         * positions() describes. A null @p removed crosses every edge.
+         */
+        [[nodiscard]] std::vector<PositionKey> reachableWithout(const Edge *removed) const;
 
         PositionKey m_root;
         std::unordered_map<PositionKey, Node> m_nodes;

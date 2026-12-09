@@ -5,6 +5,7 @@ add_library(csrt_app STATIC
 
     # Ports
     ports/opening_explorer.h
+    ports/repertoire_repository.h
 
     # Use cases
     usecases/explore_position.cpp

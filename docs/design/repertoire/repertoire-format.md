@@ -1,28 +1,40 @@
 ---
 code-refs:
+  csrt::data::FileRepertoireRepository: 6b3837f0d910
   csrt::data::LichessExplorerParser::parseStats: 1d6d287437bf
+  csrt::data::RepertoireJson: '566951284124'
+  csrt::data::RepertoireJson::fromJson: f9d67ed163b8
+  csrt::data::RepertoireJson::toJson: fa4e099a28f1
   csrt::domain::Colour: 4d449f12b6b6
   csrt::domain::MoveData: f017445a4824
-  csrt::domain::PositionGraph: b7d9176a1c16
+  csrt::domain::PositionGraph: b089d69b1185
   csrt::domain::PositionGraph::Edge: 9a3acef6089c
   csrt::domain::PositionGraph::Node: 4dc601e8b49a
   csrt::domain::PositionGraph::addMove: 08446158f5c4
+  csrt::domain::PositionGraph::positions: 2eb47c02d3e6
   csrt::domain::PositionKey: 63b7677b306e
-  csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionKey::value: a1c2e1404c71
   csrt::domain::PositionMoves: f3ecbab08ee1
   csrt::domain::PositionStats: a8e107ad81b7
   csrt::domain::Repertoire: 95e19bf7c5d7
+  src/data/repertoire/repertoire_json.cpp#read-results: 0e8207472b6b
+  src/data/repertoire/repertoire_json.cpp#read-version: 75000bbb0671
+  src/data/repertoire/repertoire_json.cpp#replay-positions: f58103e9ba29
+  src/data/repertoire/repertoire_json.cpp#write-records: e39765623872
 ---
 
 # Repertoire file format
 
-:::{note}
-**Status: proposed**
+::::{note}
+**Status: partly built**
 
-No code reads or writes the format yet. This page is the outline the reader, the writer and the
-migration class will follow.
+:::{depends} RepertoireJson FileRepertoireRepository
+{cref}`RepertoireJson` reads and writes major version 1 of the format, and
+{cref}`FileRepertoireRepository` stores the document in a file. Nothing in the app opens or saves
+a repertoire yet, so the read-only handling of a newer minor version and **Save As** are
+proposed. There is no migration class, because no older major version exists.
 :::
+::::
 
 A repertoire is saved as a `.csrt` file holding one JSON document. The
 [Repertoire editor](repertoire-editor.md) describes when the file is opened, saved and
@@ -31,7 +43,7 @@ another version is read.
 
 ## The document
 
-:::{depends} Repertoire Colour PositionGraph PositionGraph::Node PositionGraph::Edge PositionKey PositionMoves PositionStats MoveData
+:::{depends} Repertoire Colour PositionGraph PositionGraph::Node PositionGraph::Edge PositionKey PositionMoves PositionStats MoveData RepertoireJson::toJson src/data/repertoire/repertoire_json.cpp#write-records
 A file for White whose only line is **1.e4** looks like this, with the snapshot's move list
 shortened:
 
@@ -66,7 +78,7 @@ shortened:
 | `"format"` | string | Always `"csrt-repertoire"`. Identifies the document as a repertoire. |
 | `"version"` | object | The format version: `"major"` and `"minor"`, both non-negative integers. See [Versions](#versions). |
 | `"colour"` | string | `"white"` or `"black"`: the side the repertoire is played from. |
-| `"positions"` | array | One record per position in the repertoire, the starting position included. |
+| `"positions"` | array | One record per position in the repertoire, the starting position included, in the order {cref}`PositionGraph::positions` lists them. |
 
 Each position record holds:
 
@@ -81,7 +93,7 @@ the moves played from it in the explorer's order, each with its `"uci"` and `"re
 `"results"` object holds `"whiteWins"`, `"draws"` and `"blackWins"` as non-negative integers.
 :::
 
-:::{depends} LichessExplorerParser::parseStats PositionStats
+:::{depends} LichessExplorerParser::parseStats PositionStats src/data/repertoire/repertoire_json.cpp#read-results
 The file stores no game total. The reader computes it as the sum of the three counts, as the
 explorer parser does for a Lichess reply, so a file cannot hold a total that disagrees with them.
 :::
@@ -105,9 +117,11 @@ records the choice of these two numbers.
 
 ## Reading a file of another version
 
+:::{depends} RepertoireJson::fromJson src/data/repertoire/repertoire_json.cpp#read-version
 The reader checks `"format"` first, so a JSON file that isn't a repertoire is reported as such
 rather than as an unsupported version. It then compares the file's version with the newest it
 knows.
+:::
 
 | File's version | What the app does |
 | --- | --- |
@@ -131,14 +145,18 @@ migration first arises.
 
 ## Validating a file
 
-:::{depends} PositionGraph::addMove PositionKey::PositionKey
-After the version, check the field types before constructing domain values. Reject duplicate
-positions or moves from one position, invalid counts and a snapshot that lists a move twice.
-Starting at the standard starting position, replay each reachable position's ordered moves
-through the domain once and compare the resulting keys with the declared targets. Reject
-illegal moves, missing targets and leftover unreachable records. Track visited keys so a cycle
-terminates. Only a complete, valid graph can replace the working copy.
+:::{depends} PositionGraph::addMove src/data/repertoire/repertoire_json.cpp#replay-positions src/data/repertoire/repertoire_json.cpp#read-results
+After the version and colour, the reader starts at the standard starting position and replays
+each reachable position's moves, in the file's order, through {cref}`PositionGraph::addMove`.
+It rejects move text that isn't UCI, an illegal move, a declared target that differs from the
+position the move reaches, a reached position with no record, and a count that isn't a
+non-negative whole number. It visits each position once, so a cycle ends the walk. Records that
+no move reaches are ignored, and the next save leaves them out. The reader returns a complete
+repertoire or an error, never part of one.
 :::
+
+The reader doesn't look for duplicate records or moves, or otherwise guard against a file edited
+by hand: the app's writer can't produce them, and its round-trip tests check what it writes.
 
 The `.csrt` extension helps the file picker find repertoires. The reader validates the contents
 whatever the file is called.

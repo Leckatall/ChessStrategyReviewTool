@@ -1,19 +1,22 @@
 ---
 code-refs:
+  csrt::application::RepertoireRepository: c33d52254ad8
   csrt::application::Session: 2973217b46b2
   csrt::application::Session::playMove: 6e130ec55ee5
   csrt::application::Session::undoMove: 17ee3b9c0b9d
+  csrt::data::FileRepertoireRepository: 6b3837f0d910
+  csrt::data::FileRepertoireRepository::save: 8a97529ab03d
   csrt::data::LichessExplorerService::LichessExplorerService: 151a272d4cf9
   csrt::data::LichessExplorerService::setAPIKey: f0cfdf7f9d20
   csrt::domain::Board::history: 3168e9e5385d
   csrt::domain::Colour: 4d449f12b6b6
   csrt::domain::MoveData: f017445a4824
-  csrt::domain::PositionGraph: b7d9176a1c16
+  csrt::domain::PositionGraph: b089d69b1185
   csrt::domain::PositionGraph::Edge: 9a3acef6089c
   csrt::domain::PositionGraph::Node: 4dc601e8b49a
   csrt::domain::PositionGraph::addMove: 08446158f5c4
-  csrt::domain::PositionGraph::reachableWithout: 3902fea53306
-  csrt::domain::PositionGraph::removeMove: e01fed86aadc
+  csrt::domain::PositionGraph::reachableWithout: 6b14455caa01
+  csrt::domain::PositionGraph::removeMove: 666426ac26d1
   csrt::domain::PositionGraph::setExplorerData: af030904796a
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionMoves: f3ecbab08ee1
@@ -33,9 +36,12 @@ code-refs:
 ::::{note}
 **Status: partly built**
 
-:::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData
+:::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData RepertoireRepository FileRepertoireRepository
 The domain repertoire already holds its colour and its graph, which records moves, shares
-positions, prunes unreachable lines and holds statistics. The editor commands, file storage and integration with the explorer are proposed.
+positions, prunes unreachable lines and holds statistics. {cref}`RepertoireRepository` and
+{cref}`FileRepertoireRepository` read and write repertoire files, but nothing in the app calls
+them yet. The editor commands, the session's working copy and integration with the explorer are
+proposed.
 :::
 ::::
 
@@ -64,7 +70,7 @@ notifying readers. A view model can keep rows for display but cannot edit a node
 | File use case | Takes a path and, for creation, a colour. Reports success, a file error or a need for discard confirmation. Also handles retry, close and the application exit guard. |
 | Editing use case | Reads the current path of moves, offers recorded continuations and saved evidence, and accepts add, remove and explicit snapshot commands. Sends each real change through the same autosave operation. |
 | Explorer use case | Supplies successful results by position for initial capture and identifies the current result eligible for explicit saving. |
-| Repository port in app | Loads a detached repertoire from a path or writes a complete value to a path. The data adapter handles JSON and filesystem failures. |
+| Repository port in app ({cref}`RepertoireRepository`) | Loads a detached repertoire from a path or writes a complete value to a path. The data adapter handles JSON and filesystem failures. |
 | Presentation and widgets | View models expose command availability, rows, file name and save state. Widgets choose paths, display errors and return confirmation decisions. |
 
 Presentation reads state and receives changes through use cases only
@@ -90,10 +96,10 @@ On success, install the repertoire and path together, clear the unsaved flag, st
 navigation session with empty history and arrows, and put the repertoire colour at the
 bottom. Refresh the views even when both files open at the same position.
 
-**Save As** writes the complete working copy, including unsaved edits, to a different file.
-Reject a destination that refers to the active file. Only a successful write switches the
-active path and clears the unsaved flag. Navigation continues where it was. Subsequent
-autosaves go to the copy. A failure leaves the old path and save state in place.
+**Save As** writes the complete working copy, including unsaved edits, to the chosen file,
+which may be the active file itself. Only a successful write switches the active path and
+clears the unsaved flag. Navigation continues where it was. Subsequent autosaves go to the copy.
+A failure leaves the old path and save state in place.
 
 A file written by a newer minor version of the format opens read-only: no edit or autosave
 writes to it. Save As remains available and warns first that the copy leaves out data this
@@ -257,6 +263,13 @@ replacement. Never fall back to truncating the destination. A failure to create,
 write or commit leaves the last successful file intact. Report the path and cause, keep
 **Unsaved** visible and offer **Retry**. Retry and subsequent edits write the latest complete
 copy, including earlier unsaved changes. Only a successful commit clears the warning.
+
+:::{depends} FileRepertoireRepository::save
+{cref}`FileRepertoireRepository::save` already writes this way, through Qt's `QSaveFile` with its
+direct-write fallback left off, and reports any failure as unwritable. Qt suggests turning the
+fallback on for user documents, but in a folder that refuses new files it overwrites the
+destination in place, so a failure partway would lose the last good copy.
+:::
 
 Serial writes keep completion order simple. Copying and rewriting a graph costs time and
 memory proportional to its contents, including snapshots. Large files or slow disks can

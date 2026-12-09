@@ -1,6 +1,9 @@
 #include "position_graph.h"
 
 #include <algorithm>
+#include <cstddef>
+#include <unordered_set>
+#include <vector>
 
 #include "chess/moves.h"
 #include "notation/fen.h"
@@ -26,6 +29,10 @@ namespace csrt::domain {
 
     std::size_t PositionGraph::size() const noexcept {
         return m_nodes.size();
+    }
+
+    std::vector<PositionKey> PositionGraph::positions() const {
+        return reachableWithout(nullptr);
     }
 
     std::optional<PositionKey> PositionGraph::addMove(
@@ -65,10 +72,11 @@ namespace csrt::domain {
         if (edge == edges.end())
             return false;
 
-        const auto reachable = reachableWithout(*edge);
+        const auto reachableKeys = reachableWithout(&*edge);
+        const std::unordered_set<PositionKey> reachable(reachableKeys.begin(), reachableKeys.end());
         edges.erase(edge);
         std::erase_if(m_nodes, [&reachable](const auto &entry) {
-            return !reachable.contains(&entry.second);
+            return !reachable.contains(entry.first);
         });
         return true;
     }
@@ -82,22 +90,18 @@ namespace csrt::domain {
         return true;
     }
 
-    std::unordered_set<const PositionGraph::Node *> PositionGraph::reachableWithout(
-        const Edge &removed) const {
-        const auto *rootNode = &m_nodes.at(m_root);
-        std::unordered_set<const Node *> visited{rootNode};
-        std::vector<const Node *> pending{rootNode};
-        while (!pending.empty()) {
-            const auto *current = pending.back();
-            pending.pop_back();
-            for (const auto &edge : current->edges) {
-                if (&edge == &removed)
+    std::vector<PositionKey> PositionGraph::reachableWithout(const Edge *removed) const {
+        // The result doubles as the breadth-first queue: everything after `next` is unvisited.
+        std::vector<PositionKey> order{m_root};
+        std::unordered_set<PositionKey> seen{m_root};
+        for (std::size_t next = 0; next < order.size(); ++next) {
+            for (const auto &edge : m_nodes.at(order[next]).edges) {
+                if (&edge == removed)
                     continue;
-                const auto *target = &m_nodes.at(edge.target);
-                if (visited.insert(target).second)
-                    pending.push_back(target);
+                if (seen.insert(edge.target).second)
+                    order.push_back(edge.target);
             }
         }
-        return visited;
+        return order;
     }
 } // namespace csrt::domain

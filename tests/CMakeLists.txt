@@ -65,6 +65,14 @@ create_test(test_lichess_explorer_parser
     SOURCES data/test_lichess_explorer_parser.cpp
     LIBS csrt_data
 )
+create_test(test_repertoire_json
+    SOURCES data/test_repertoire_json.cpp
+    LIBS csrt_data
+)
+create_test(test_file_repertoire_repository
+    SOURCES data/test_file_repertoire_repository.cpp
+    LIBS csrt_data
+)
 
 # presentation
 create_test(test_board_vm

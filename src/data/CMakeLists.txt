@@ -8,6 +8,12 @@ add_library(csrt_data STATIC
     explorer/lichess_request_builder.cpp
     explorer/lichess_request_builder.h
 
+    # Repertoire
+    repertoire/file_repertoire_repository.cpp
+    repertoire/file_repertoire_repository.h
+    repertoire/repertoire_json.cpp
+    repertoire/repertoire_json.h
+
     # Utils
     utils/env_loader.h
 )

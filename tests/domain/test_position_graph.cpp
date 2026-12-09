@@ -3,6 +3,7 @@
  * Tests the positions, moves and explorer snapshots stored by PositionGraph.
  */
 
+#include <algorithm>
 #include <cstddef>
 #include <initializer_list>
 #include <optional>
@@ -67,6 +68,11 @@ namespace csrt::test {
         void storesExplorerDataByKey();
         void equalityIncludesSnapshotsAndEdgeOrder();
         void copiesAreIndependent();
+        void positionsOfNewGraphIsRoot();
+        void positionsVisitBreadthFirstInEdgeOrder();
+        void positionsListTranspositionOnce();
+        void positionsTerminateOnCycle();
+        void positionsAfterRemovalMatchSurvivors();
     };
 
     /** A new graph contains only the starting position, with no moves or explorer snapshot. */
@@ -260,6 +266,72 @@ namespace csrt::test {
         QVERIFY(copy.addMove(copy.root(), UCIMove("e2e4")));
         QCOMPARE(original, PositionGraph());
         QCOMPARE(copy.size(), std::size_t{2});
+    }
+
+    /** A new graph lists only its root. */
+    void TestPositionGraph::positionsOfNewGraphIsRoot() {
+        const PositionGraph graph;
+        const std::vector<PositionKey> expected{startKey()};
+        QCOMPARE(graph.positions(), expected);
+    }
+
+    /**
+     * Positions are listed breadth-first from the root, each position's moves followed in the
+     * order they were added.
+     */
+    void TestPositionGraph::positionsVisitBreadthFirstInEdgeOrder() {
+        PositionGraph graph;
+        const auto afterE4E5 = addLine(graph, graph.root(), {"e2e4", "e7e5"});
+        const auto afterD4 = graph.addMove(graph.root(), UCIMove("d2d4"));
+        QVERIFY(afterE4E5);
+        QVERIFY(afterD4);
+        const auto afterNf3 = graph.addMove(*afterE4E5, UCIMove("g1f3"));
+        QVERIFY(afterNf3);
+
+        const std::vector<PositionKey>
+            expected{startKey(), PositionKey(afterE4()), *afterD4, *afterE4E5, *afterNf3};
+        QCOMPARE(graph.positions(), expected);
+    }
+
+    /** A position reached by two move orders is listed once. */
+    void TestPositionGraph::positionsListTranspositionOnce() {
+        PositionGraph graph;
+        const auto viaD4 = addLine(graph, graph.root(), {"d2d4", "g8f6", "c2c4", "e7e6"});
+        const auto viaC4 = addLine(graph, graph.root(), {"c2c4", "e7e6", "d2d4", "g8f6"});
+        QVERIFY(viaD4);
+        QCOMPARE(viaC4, viaD4);
+
+        const auto positions = graph.positions();
+        QCOMPARE(positions.size(), graph.size());
+        QCOMPARE(std::ranges::count(positions, *viaD4), std::ptrdiff_t{1});
+    }
+
+    /** A line that returns to the root lists every position once. */
+    void TestPositionGraph::positionsTerminateOnCycle() {
+        PositionGraph graph;
+        QCOMPARE(
+            addLine(graph, graph.root(), {"g1f3", "g8f6", "f3g1", "f6g8"}),
+            std::optional(startKey()));
+
+        const auto positions = graph.positions();
+        QCOMPARE(positions.size(), graph.size());
+        QCOMPARE(positions.front(), startKey());
+        for (const auto &position : positions)
+            QCOMPARE(std::ranges::count(positions, position), std::ptrdiff_t{1});
+    }
+
+    /** After a removal prunes a line, the positions listed are exactly those that remain. */
+    void TestPositionGraph::positionsAfterRemovalMatchSurvivors() {
+        PositionGraph graph;
+        QVERIFY(addLine(graph, graph.root(), {"e2e4", "e7e5"}));
+        QVERIFY(addLine(graph, graph.root(), {"d2d4", "d7d5"}));
+        QVERIFY(graph.removeMove(graph.root(), UCIMove("e2e4")));
+
+        const auto positions = graph.positions();
+        QCOMPARE(positions.size(), graph.size());
+        QCOMPARE(positions.size(), std::size_t{3});
+        for (const auto &position : positions)
+            QVERIFY(graph.contains(position));
     }
 } // namespace csrt::test
 
