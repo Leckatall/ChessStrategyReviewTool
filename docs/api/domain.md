@@ -1,6 +1,6 @@
 # Domain layer
 
-The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the board, squares, FEN, UCI moves, position keys, opening explorer statistics and the position graph. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
+The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the board, squares, FEN, UCI moves, position keys, opening explorer statistics, colours, and repertoires with their position graphs. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
 
 These pages are generated from the doc comments in the layer's headers, one page per header. The [comments convention](../conventions/comments.md) says how to write them.
 
@@ -14,6 +14,7 @@ These pages are generated from the doc comments in the layer's headers, one page
 
 - [Arrow](domain/arrow.md): arrows drawn on the board, and what each is for.
 - [Square](domain/square.md): a square of the chess board, and the board's dimensions.
+- [Colour](domain/colour.md): the two sides of a chess game.
 - [FEN](domain/fen.md): a chess position written in Forsyth–Edwards Notation.
 - [UCIMove](domain/uci-move.md): a chess move written in UCI notation.
 - [PositionKey](domain/position-key.md): the identity of a position, whatever move number it is reached at.
@@ -26,6 +27,7 @@ These pages are generated from the doc comments in the layer's headers, one page
 
 ## Repertoire
 
+- [Repertoire](domain/repertoire.md): a player's repertoire for one side.
 - [PositionGraph](domain/position-graph.md): the positions and moves of a chess repertoire.
 
 ```{toctree}
@@ -36,11 +38,13 @@ domain/piece
 domain/moves
 domain/arrow
 domain/square
+domain/colour
 domain/fen
 domain/uci-move
 domain/position-key
 domain/position-stats
 domain/move-data
 domain/position-moves
+domain/repertoire
 domain/position-graph
 ```

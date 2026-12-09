@@ -6,6 +6,7 @@ code-refs:
   csrt::data::LichessExplorerService::LichessExplorerService: 151a272d4cf9
   csrt::data::LichessExplorerService::setAPIKey: f0cfdf7f9d20
   csrt::domain::Board::history: 3168e9e5385d
+  csrt::domain::Colour: 4d449f12b6b6
   csrt::domain::MoveData: f017445a4824
   csrt::domain::PositionGraph: b7d9176a1c16
   csrt::domain::PositionGraph::Edge: 9a3acef6089c
@@ -17,6 +18,7 @@ code-refs:
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionMoves: f3ecbab08ee1
   csrt::domain::PositionStats: a8e107ad81b7
+  csrt::domain::Repertoire: 95e19bf7c5d7
   csrt::test::TestPositionGraph::addingExistingMoveLeavesGraphUnchanged: 453faa94e115
   csrt::test::TestPositionGraph::keepsReachableTransposition: 747327a5738b
   csrt::test::TestPositionGraph::removesDisconnectedCycle: 9a341ba2f550
@@ -31,9 +33,9 @@ code-refs:
 ::::{note}
 **Status: partly built**
 
-:::{depends} PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData
-The domain graph already records moves, shares positions, prunes unreachable lines and holds
-statistics. The editor commands, file storage and integration with the explorer are proposed.
+:::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData
+The domain repertoire already holds its colour and its graph, which records moves, shares
+positions, prunes unreachable lines and holds statistics. The editor commands, file storage and integration with the explorer are proposed.
 :::
 ::::
 
@@ -44,10 +46,11 @@ cover one position at a time. The editor needs no separate tree of all the ways 
 
 ## Who owns the open file
 
-:::{depends} Session
+:::{depends} Session Repertoire Colour
 Today {cref}`Session` owns the board and its arrows. The design extends that owner with one
 optional working repertoire, its local path and whether it has unsaved changes. A repertoire
-is a domain value containing the player's colour and a {cref}`PositionGraph`. The path supplies
+is a {cref}`Repertoire`: a domain value holding the player's {cref}`Colour` and a
+{cref}`PositionGraph`. The path supplies
 the display name. Two files for White have separate graphs even if their contents match.
 :::
 

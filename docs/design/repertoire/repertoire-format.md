@@ -1,6 +1,7 @@
 ---
 code-refs:
   csrt::data::LichessExplorerParser::parseStats: 1d6d287437bf
+  csrt::domain::Colour: 4d449f12b6b6
   csrt::domain::MoveData: f017445a4824
   csrt::domain::PositionGraph: b7d9176a1c16
   csrt::domain::PositionGraph::Edge: 9a3acef6089c
@@ -11,6 +12,7 @@ code-refs:
   csrt::domain::PositionKey::value: a1c2e1404c71
   csrt::domain::PositionMoves: f3ecbab08ee1
   csrt::domain::PositionStats: a8e107ad81b7
+  csrt::domain::Repertoire: 95e19bf7c5d7
 ---
 
 # Repertoire file format
@@ -29,7 +31,7 @@ another version is read.
 
 ## The document
 
-:::{depends} PositionGraph PositionGraph::Node PositionGraph::Edge PositionKey PositionMoves PositionStats MoveData
+:::{depends} Repertoire Colour PositionGraph PositionGraph::Node PositionGraph::Edge PositionKey PositionMoves PositionStats MoveData
 A file for White whose only line is **1.e4** looks like this, with the snapshot's move list
 shortened:
 

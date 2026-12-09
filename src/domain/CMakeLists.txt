@@ -1,6 +1,7 @@
 add_library(csrt_domain STATIC
     # Notation
     notation/arrow.h
+    notation/colour.h
     notation/fen.cpp
     notation/fen.h
     notation/square.h
@@ -26,6 +27,7 @@ add_library(csrt_domain STATIC
     # Repertoire
     repertoire/position_graph.cpp
     repertoire/position_graph.h
+    repertoire/repertoire.h
 )
 
 # PRIVATE: the chess library stays inside the domain (ADR-0007). No domain header may include
