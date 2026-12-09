@@ -9,7 +9,8 @@ from pathlib import Path
 from sphinx.util import logging
 
 # Local extensions live in docs/_ext. code_refs gives pages the {cref} role and {depends}
-# directive and checks their references to code: docs/conventions/code-references.md.
+# directive and checks their references to code: docs/conventions/code-references.md. adr_table
+# gives the {adr-table} directive, the table of ADRs on architecture/architecture-decisions.md.
 sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 project = "ChessStrategyReviewTool"
@@ -20,6 +21,7 @@ extensions = [
     "breathe",
     "api_reference",
     "code_refs.sphinx_ext",
+    "adr_table",
 ]
 
 # MyST: :::{note} admonitions, "Term / : definition" lists, GitHub-style anchors for headings

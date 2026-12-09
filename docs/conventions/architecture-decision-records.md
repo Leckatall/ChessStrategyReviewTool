@@ -4,7 +4,7 @@ This convention governs every Architecture Decision Record (ADR) in ChessStrateg
 An ADR preserves one architecturally significant decision, proposed or accepted:
 the context that required it, the choice made, credible alternatives actually considered, and the consequences accepted with that choice.
 
-The ADR files are the authoritative decision log. Do not maintain a duplicate index. The site's table of contents lists ADRs automatically (see [Site registration](#site-registration)). It is navigation, not an index: it carries no summaries, statuses or dates.
+The ADR files are the authoritative decision log. Do not maintain a duplicate index. The site's table of contents and the table of ADRs on the Architecture decisions page are generated from the ADR files (see [Site registration](#site-registration)). They are navigation, not an index: they carry each ADR's identifier and title only, with no summaries, statuses or dates.
 
 ## Scope
 
@@ -111,7 +111,7 @@ ADRs must read correctly both on GitHub and on the documentation site, so they u
 
 ## Site registration
 
-The `Architecture decisions` table of contents in `docs/index.md` lists every file in `docs/adr/` by a glob, in file-name order, which is identifier order. Writing an ADR therefore needs no registration step, and nothing changes when an ADR's status changes, including to `rejected`.
+The ADRs appear in the site's table of contents under Architecture › ADRs: the hidden table of contents in `docs/architecture/architecture-decisions.md` lists every file in `docs/adr/` by a glob, in file-name order, which is identifier order. The same page's table of ADRs comes from the `{adr-table}` directive (`docs/_ext/adr_table.py`), which reads each ADR's identifier and title from its `# ADR-NNNN: Decision title` heading; a file in `docs/adr/` named `NNNN-*.md` whose first line is not such a heading fails the docs build. Writing an ADR therefore needs no registration step, and nothing changes when an ADR's status changes, including to `rejected`.
 
 A written or changed ADR must build without warnings: run `cmake --build --preset debug --target docs`, which fails on any warning, such as a link or anchor that does not resolve.
 
