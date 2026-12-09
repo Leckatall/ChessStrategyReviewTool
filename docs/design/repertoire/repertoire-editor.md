@@ -69,7 +69,8 @@ notifying readers. A view model can keep rows for display but cannot edit a node
 | --- | --- |
 | File use case | Takes a path and, for creation, a colour. Reports success, a file error or a need for discard confirmation. Also handles retry, close and the application exit guard. |
 | Editing use case | Reads the current path of moves, offers recorded continuations and saved evidence, and accepts add, remove and explicit snapshot commands. Sends each real change through the same autosave operation. |
-| Explorer use case | Supplies successful results by position for initial capture and identifies the current result eligible for explicit saving. |
+| Explorer results owner in app | Keeps the latest successful explorer result for each position fetched while the application runs, including positions the player has left, and announces each new result. Every successful reply updates it. |
+| Explorer use case | Holds no state of its own. Passes the current position's result, new results and failures to presentation, asks for a refresh, and supplies the owner's results for initial capture and the current result eligible for explicit saving. |
 | Repository port in app ({cref}`RepertoireRepository`) | Loads a detached repertoire from a path or writes a complete value to a path. The data adapter handles JSON and filesystem failures. |
 | Presentation and widgets | View models expose command availability, rows, file name and save state. Widgets choose paths, display errors and return confirmation decisions. |
 
@@ -92,9 +93,10 @@ discard prompt. The current board, file and unsaved edits stay available.
 If the active file has unsaved changes, ask before replacing it. Cancellation abandons the
 candidate. For **New**, write the empty file after confirmation and before switching.
 Keep the old working copy until the write succeeds, even if discard was authorised.
-On success, install the repertoire and path together, clear the unsaved flag, start a new
-navigation session with empty history and arrows, and put the repertoire colour at the
-bottom. Refresh the views even when both files open at the same position.
+On success, install the repertoire and path together, clear the unsaved flag, return the board
+to the starting position with empty history and no arrows, and put the repertoire colour at the
+bottom. Explorer results already fetched stay available. Refresh the views even when both files
+open at the same position.
 
 **Save As** writes the complete working copy, including unsaved edits, to the chosen file,
 which may be the active file itself. Only a successful write switches the active path and
@@ -203,13 +205,14 @@ data on an existing node. The editing use case decides when replacement is permi
 :::
 
 :::{depends} PositionGraph::removeMove PositionGraph::setExplorerData
-**Initial capture.** Keep the latest successful explorer result per key during navigation,
-including positions the player has left. At **Add line**, visit every position on the route,
-from the root to the final position. Copy the available result into each node that has no
-snapshot yet, and leave every existing snapshot as it is. The result may come from the cache:
-playing the line before adding it is what puts its positions there. A missing result stays
-absent until a later line through that position, or an explicit save, supplies one. The root
-needs no special case, because removing moves never removes it or its snapshot.
+**Initial capture.** The explorer results owner keeps the latest successful result per key for
+as long as the application runs, including positions the player has left and positions visited
+before the repertoire was opened. At **Add line**, visit every position on the route, from the
+root to the final position. Copy the owner's result into each node that has no snapshot yet, and
+leave every existing snapshot as it is. Playing the line before adding it is what gives the
+owner results for its positions. A missing result stays absent until a later line through that
+position, or an explicit save, supplies one. The root needs no special case, because removing
+moves never removes it or its snapshot.
 :::
 
 **Revisit.** Show **Saved** whenever a snapshot exists. Keep **Live** results visibly
@@ -217,19 +220,22 @@ separate. Without a snapshot the player can still use the ordinary explorer. A l
 can supply a future capture but cannot change a recorded node on arrival.
 
 :::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/data/explorer/lichess_explorer_service.cpp#reply-from-cache
-Today the [Opening Explorer](../opening-explorer.md) matches replies by position and can
-answer immediately from cache. A key alone cannot distinguish two requests for the same
-position. **Refresh** needs a request that bypasses that cache.
+Today the [Opening Explorer](../opening-explorer.md) keeps fetched results in the Lichess
+adapter, out of the app layer's reach, and answers a cached position before the request
+returns. The use case remembers only its latest request and latest result, and matches replies
+by position. The design moves the results into the app-layer owner. The adapter then only
+fetches, keeps nothing and always answers after the request returns.
 :::
 
-**Refresh and save.** Pass a request identity and cache policy through the explorer port.
-Register the identity before calling the adapter, including for immediate replies. Discard
-replies from a previous navigation session and superseded requests for the same key.
-Other successful replies may populate the session's lookup by key. Only a matching current
-reply updates the live display. A failed refresh reports the error and cannot make an older
-result look like the requested one. **Save current results** requires a successful result
-for the displayed key and an existing node. Recheck both on submission, replace just that
-snapshot and autosave. This is the only way to replace a snapshot that already exists.
+**Refresh and save.** **Refresh** asks the explorer port again for the displayed position.
+With no cache in the adapter, the request always reaches the explorer service, so the port
+needs no request identity or cache policy. Every successful reply for a position updates the
+owner's result for it, in whatever order replies arrive, and the live display shows the result
+for the current position. A failed request reports the error, so the result still shown is not
+taken for a refreshed one, and changes neither the owner's result nor any saved snapshot. How
+the error is shown is left to presentation. **Save current results** requires a successful
+result for the displayed key and an existing node. Recheck both on submission, replace just
+that snapshot and autosave. This is the only way to replace a snapshot that already exists.
 
 [REP-STATS-001](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions),
 [REP-STATS-002](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions),
@@ -310,7 +316,7 @@ The following proposed checks exercise the
 | Separate files and portability (REP-AC-001, REP-AC-002) | Create two White files and a Black file. Check names, orientation, fresh history and independent choices. Edit a Save As copy, reopen it elsewhere and compare moves and counts. Close mid-line and undo on the board. |
 | Deliberate recording (REP-AC-003) | Run the bishop example with a fake explorer omitting a recorded move. Follow that move, add both alternatives and both Black replies, then repeat an addition and assert no extra write. |
 | Shared positions (REP-AC-004) | Use both move orders from the requirements. Compare snapshots through each, cancel removal and check no write, then confirm and reopen. Also remove a leaf and a route into a cycle. |
-| Statistics (REP-AC-005) | Deliver immediate, missing, late and out-of-order replies, including two refreshes for one key. Check cache bypass, failed refresh and explicit replacement. Add an overlapping line that fills one gap and passes a position whose cached result differs from its snapshot, and check that only the gap changed. Remove every line and check the root keeps its snapshot. |
+| Statistics (REP-AC-005) | Deliver immediate, missing, late and out-of-order replies, including two replies for one position, and check that each success updates the owner's result. Check that Refresh reaches the explorer for a position already fetched, that a failed refresh leaves the owner's result and the snapshot unchanged, and explicit replacement. Capture a line from results fetched before the repertoire was opened. Add an overlapping line that fills one gap and passes a position whose stored result differs from its snapshot, and check that only the gap changed. Remove every line and check the root keeps its snapshot. |
 | Offline (REP-AC-006) | Launch without credentials and separately with the network unavailable. Read saved figures, navigate, add, remove and reopen offline. |
 | Recovery (REP-AC-007) | Fail writes and commits against a known file and compare its bytes. With a fake repository, cancel each discard prompt, retry several accumulated edits, then verify confirmed discard separately. Fail Save As and check the active path. |
 | Invalid files (REP-AC-008) | With unsaved work open, try truncated JSON, an unsupported version, illegal edges and an orphan cycle. Expect an error before any discard prompt and unchanged board, path and edits. |

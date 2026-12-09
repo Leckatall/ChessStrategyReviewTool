@@ -77,7 +77,6 @@ Players can rename, move, back up or delete closed files using the operating sys
 
 The first release uses position-by-position navigation. It excludes a full move tree, study
 drills, coverage analysis, engine analysis and conversion to or from other formats such as PGN.
-Opening a repertoire always starts a fresh navigation session.
 
 ## Evidence of success
 
