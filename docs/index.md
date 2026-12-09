@@ -49,6 +49,7 @@ Win rate and engine evaluation
 
 - [Architecture overview](architecture/architecture-overview.md): the broad shape of CSRT as a hexagonal (ports and adapters) architecture.
 - [Layering design](architecture/layering-design.md): how the code is divided into layers and where each kind of code belongs.
+- [Repertoire editor](requirements/repertoire-editor.md) defines what the first release of the editor should let players do.
 - [Software design](design/software-design.md) explains how individual parts of CSRT work or are intended to work, with the code and tests behind them.
 - [Test index](tests.md) lists every test and what it checks, from the tests' doc comments.
 - Architecture decisions: the decisions behind that design, recorded as ADRs, starting with [ADR-0001](adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
@@ -58,6 +59,14 @@ Win rate and engine evaluation
 :hidden:
 
 Architecture <architecture/architecture-overview>
+```
+
+```{toctree}
+:caption: Product requirements
+:maxdepth: 1
+:hidden:
+
+requirements/repertoire-editor
 ```
 
 ```{toctree}
