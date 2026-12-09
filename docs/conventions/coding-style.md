@@ -46,7 +46,7 @@ clang-tidy cannot check these, so they rest on review:
 
 `.clang-format` starts from Qt Creator's file (4-space indent, 100-column limit, `&` and `*` next to the name) and changes it in these ways:
 
-- `Standard: Latest`, because the project is C++20.
+- `Standard: Latest`, because the project is C++23.
 - Namespace bodies are indented.
 - Opening braces of functions, classes and structs stay on the line of the declaration.
 - When an expression wraps, binary and ternary operators end the line rather than start the next one. Stream chains are the exception: clang-format always puts `<<` at the start of a wrapped line.
