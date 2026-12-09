@@ -147,9 +147,10 @@ fields identify a position, so move counters do not split it. A new edge can lea
 existing node, even back to the root. Continue along the finite history in either case.
 :::
 
-The domain operation identifies newly created nodes for [initial capture](#when-statistics-become-evidence).
-Accept the complete candidate once. An empty history or an already recorded route changes
-nothing and triggers no write. A player who reached a recorded position by an unrecorded
+The same candidate then receives the [initial capture](#when-statistics-become-evidence) for
+every position on the route. Accept the complete candidate once. An empty history changes
+nothing. A route whose moves are all recorded and whose positions have no snapshot left to fill
+changes nothing either. Neither triggers a write. A player who reached a recorded position by an unrecorded
 route can still see its continuations. **Add line** fills the gaps in that route.
 
 At each board change or edit, look up the current key in the working graph. Display its
@@ -192,12 +193,15 @@ and the ordered moves and their results. {cref}`PositionGraph::setExplorerData` 
 data on an existing node. The editing use case decides when replacement is permitted.
 :::
 
+:::{depends} PositionGraph::removeMove PositionGraph::setExplorerData
 **Initial capture.** Keep the latest successful explorer result per key during navigation,
-including positions the player has left. At **Add line**, copy what is already available
-for each new node, including the final position. Include the pre-existing root on the first
-real line addition only. Persist whether that opportunity has passed, even if the root had
-no result or the player later removes every move. Never overwrite an explicit root snapshot.
-A missing result stays absent. Adding an overlapping line cannot fill an old gap.
+including positions the player has left. At **Add line**, visit every position on the route,
+from the root to the final position. Copy the available result into each node that has no
+snapshot yet, and leave every existing snapshot as it is. The result may come from the cache:
+playing the line before adding it is what puts its positions there. A missing result stays
+absent until a later line through that position, or an explicit save, supplies one. The root
+needs no special case, because removing moves never removes it or its snapshot.
+:::
 
 **Revisit.** Show **Saved** whenever a snapshot exists. Keep **Live** results visibly
 separate. Without a snapshot the player can still use the ordinary explorer. A late reply
@@ -216,7 +220,7 @@ Other successful replies may populate the session's lookup by key. Only a matchi
 reply updates the live display. A failed refresh reports the error and cannot make an older
 result look like the requested one. **Save current results** requires a successful result
 for the displayed key and an existing node. Recheck both on submission, replace just that
-snapshot and autosave. This is the only way to fill a missing snapshot after initial capture.
+snapshot and autosave. This is the only way to replace a snapshot that already exists.
 
 [REP-STATS-001](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions),
 [REP-STATS-002](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions),
@@ -226,8 +230,8 @@ snapshot and autosave. This is the only way to fill a missing snapshot after ini
 ## What travels in a .csrt file
 
 :::{depends} PositionStats MoveData PositionGraph::Edge
-The native format is one versioned JSON document. It stores the format version, colour, root
-capture state and one record per position key. Each record carries ordered pairs of UCI
+The native format is one versioned JSON document. It stores the format version, colour and one
+record per position key. Each record carries ordered pairs of UCI
 move and target key, plus an optional snapshot. The file preserves the position and per-move
 results as exact integers and the explorer's move order. Absence differs from a successful
 result with zero games.
@@ -287,10 +291,10 @@ The following proposed checks exercise the
 
 | Scenario | Check |
 | --- | --- |
-| Separate files and portability (1–2) | Create two White files and a Black file. Check names, orientation, fresh history and independent choices. Edit a Save As copy, reopen it elsewhere and compare moves and counts. Close mid-line and undo on the board. |
-| Deliberate recording (3) | Run the bishop example with a fake explorer omitting a recorded move. Follow that move, add both alternatives and both Black replies, then repeat an addition and assert no extra write. |
-| Shared positions (4) | Use both move orders from the requirements. Compare snapshots through each, cancel removal and check no write, then confirm and reopen. Also remove a leaf and a route into a cycle. |
-| Statistics (5) | Deliver immediate, missing, late and out-of-order replies, including two refreshes for one key. Check cache bypass, failed refresh, explicit replacement and an empty root snapshot after removing and re-adding all lines. |
-| Offline (6) | Launch without credentials and separately with the network unavailable. Read saved figures, navigate, add, remove and reopen offline. |
-| Recovery (7) | Fail writes and commits against a known file and compare its bytes. With a fake repository, cancel each discard prompt, retry several accumulated edits, then verify confirmed discard separately. Fail Save As and check the active path. |
-| Invalid files (8) | With unsaved work open, try truncated JSON, an unsupported version, illegal edges and an orphan cycle. Expect an error before any discard prompt and unchanged board, path and edits. |
+| Separate files and portability (REP-AC-001, REP-AC-002) | Create two White files and a Black file. Check names, orientation, fresh history and independent choices. Edit a Save As copy, reopen it elsewhere and compare moves and counts. Close mid-line and undo on the board. |
+| Deliberate recording (REP-AC-003) | Run the bishop example with a fake explorer omitting a recorded move. Follow that move, add both alternatives and both Black replies, then repeat an addition and assert no extra write. |
+| Shared positions (REP-AC-004) | Use both move orders from the requirements. Compare snapshots through each, cancel removal and check no write, then confirm and reopen. Also remove a leaf and a route into a cycle. |
+| Statistics (REP-AC-005) | Deliver immediate, missing, late and out-of-order replies, including two refreshes for one key. Check cache bypass, failed refresh and explicit replacement. Add an overlapping line that fills one gap and passes a position whose cached result differs from its snapshot, and check that only the gap changed. Remove every line and check the root keeps its snapshot. |
+| Offline (REP-AC-006) | Launch without credentials and separately with the network unavailable. Read saved figures, navigate, add, remove and reopen offline. |
+| Recovery (REP-AC-007) | Fail writes and commits against a known file and compare its bytes. With a fake repository, cancel each discard prompt, retry several accumulated edits, then verify confirmed discard separately. Fail Save As and check the active path. |
+| Invalid files (REP-AC-008) | With unsaved work open, try truncated JSON, an unsupported version, illegal edges and an orphan cycle. Expect an error before any discard prompt and unchanged board, path and edits. |

@@ -38,7 +38,6 @@ shortened:
   "format": "csrt-repertoire",
   "version": { "major": 1, "minor": 0 },
   "colour": "white",
-  "rootCaptureDone": true,
   "positions": [
     {
       "key": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
@@ -65,7 +64,6 @@ shortened:
 | `"format"` | string | Always `"csrt-repertoire"`. Identifies the document as a repertoire. |
 | `"version"` | object | The format version: `"major"` and `"minor"`, both non-negative integers. See [Versions](#versions). |
 | `"colour"` | string | `"white"` or `"black"`: the side the repertoire is played from. |
-| `"rootCaptureDone"` | boolean | Whether the starting position's one chance at [initial capture](repertoire-editor.md#when-statistics-become-evidence) has passed, whether or not it saved a snapshot. |
 | `"positions"` | array | One record per position in the repertoire, the starting position included. |
 
 Each position record holds:
