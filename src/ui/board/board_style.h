@@ -6,6 +6,7 @@
 #ifndef CHESSREPO_BOARD_STYLE_H
 #define CHESSREPO_BOARD_STYLE_H
 #include <array>
+#include <utility>
 #include <QColor>
 #include <QLatin1String>
 #include <QString>
@@ -65,7 +66,7 @@ namespace csrt::ui {
         // PieceType lists the six white pieces, then the six black ones, in this order.
         static const std::array<const char *, 6> NAMES =
             {"pawn", "knight", "bishop", "rook", "queen", "king"};
-        const int index = static_cast<int>(type);
+        const int index = std::to_underlying(type);
         const char *colour = index < 6 ? "w" : "b";
         return QStringLiteral("%1/%2_%3.svg")
             .arg(pieceSetFolder, QLatin1String(colour), QLatin1String(NAMES.at(index % 6)));

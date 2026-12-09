@@ -23,7 +23,7 @@ namespace csrt::application {
     }
 
     bool Session::addArrow(const domain::Arrow &arrow) {
-        if (std::ranges::find(m_arrows, arrow) != m_arrows.end()) {
+        if (std::ranges::contains(m_arrows, arrow)) {
             return false;
         }
         m_arrows.push_back(arrow);

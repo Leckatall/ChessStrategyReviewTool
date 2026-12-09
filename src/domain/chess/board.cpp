@@ -103,7 +103,7 @@ namespace csrt::domain {
 
     bool Board::Impl::playMove(const chess::Move &move) {
         // The library plays whatever it is given, so check the move against the legal ones.
-        if (std::ranges::find(legalMoveList, move) == legalMoveList.end()) {
+        if (!std::ranges::contains(legalMoveList, move)) {
             return false;
         }
         const auto prevState = board.getFen();

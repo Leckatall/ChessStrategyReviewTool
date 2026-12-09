@@ -12,7 +12,7 @@ code-refs:
   csrt::application::PlayOnBoard::positionChanged: 39b6c0ef6365
   csrt::application::PlayOnBoard::undoMove: bed48b3c2fa9
   csrt::application::Session: 2973217b46b2
-  csrt::application::Session::addArrow: c22b57466017
+  csrt::application::Session::addArrow: 94716b5f5c3f
   csrt::application::Session::arrowsChanged: 068ae4d2e6ae
   csrt::application::Session::playMove: 6e130ec55ee5
   csrt::application::Session::positionChanged: 678d942fbde4
@@ -22,7 +22,7 @@ code-refs:
   csrt::domain::Arrow::Kind::Default: 46b0d08928f5
   csrt::domain::Board: fbd3d03e06a9
   csrt::domain::Board::Impl: 87db5700677a
-  csrt::domain::Board::Impl::playMove: d0ced0bbdab6
+  csrt::domain::Board::Impl::playMove: 1650df91b8c8
   csrt::domain::Board::Impl::undoMove: e7cdbf9bd2e5
   csrt::domain::Board::Impl::updateLegalMoves: d61a97367aae
   csrt::domain::Board::history: 3168e9e5385d
@@ -86,7 +86,7 @@ code-refs:
   csrt::ui::BoardGraphicsView::createSquares: d503e1d734e2
   csrt::ui::BoardGraphicsView::flip: db84fd5c81a3
   csrt::ui::BoardGraphicsView::layoutSquares: 369dcc4926c2
-  csrt::ui::BoardGraphicsView::loadPieceRenderers: 3f2bd95b007c
+  csrt::ui::BoardGraphicsView::loadPieceRenderers: 656bf9abf710
   csrt::ui::BoardGraphicsView::m_flipped: 801b2956a6ea
   csrt::ui::BoardGraphicsView::m_style: 17fac9c7efa2
   csrt::ui::BoardGraphicsView::mousePressEvent: 631faef44c15
@@ -98,7 +98,7 @@ code-refs:
   csrt::ui::BoardGraphicsView::squareOrigin: 7a5740614e73
   csrt::ui::BoardStyle: 1a98b081b63a
   csrt::ui::BoardStyle::arrowColour: fab7fc962902
-  csrt::ui::BoardStyle::pieceResource: 27195c3ebd85
+  csrt::ui::BoardStyle::pieceResource: 1459d677d061
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
@@ -106,11 +106,11 @@ code-refs:
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
   src/domain/chess/board.cpp#load-fen: cace7bd4bad0
   src/presentation/board/board_vm.cpp#handle-square-click: 337373dde077
-  src/ui/board/board_graphics_view.cpp#find-clicked-square: af6a81cb9fc1
+  src/ui/board/board_graphics_view.cpp#find-clicked-square: fff3f79481ee
   src/ui/board/board_graphics_view.cpp#no-context-menu: 02e390f15faa
   src/ui/board/board_graphics_view.cpp#no-scroll-bars-or-frame: 0bbd60613286
   src/ui/board/board_graphics_view.cpp#scale-to-viewport: c188dbd669dc
-  src/ui/board/board_graphics_view.cpp#stack-by-role: 32fa0f2e9cb9
+  src/ui/board/board_graphics_view.cpp#stack-by-role: 65e7618c547a
   tests/app/test_play_on_board.cpp#test-move-clears-arrows: 90cba6b81c85
 ---
 

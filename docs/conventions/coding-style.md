@@ -1,6 +1,6 @@
 # Coding style
 
-This convention governs the naming, formatting and function size of the C++ code in ChessStrategyReviewTool, in `src/` and `tests/`. It follows the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed below.
+This convention governs the naming, formatting, function size and failure reporting of the C++ code in ChessStrategyReviewTool, in `src/` and `tests/`. It follows the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed below.
 
 Two tools check it, each from a config file at the repo root. The config files are the source of truth; where this document and a config file disagree, the config file wins and this document is out of date.
 
@@ -85,6 +85,15 @@ Any other function that must exceed a limit carries a `NOLINT` for that check, w
 // NOLINTNEXTLINE(readability-function-size)
 void Foo::bar()
 ```
+
+## Reporting failures
+
+No tool checks these rules.
+
+- A constructor given invalid input throws `std::invalid_argument`, as `FEN`, `Square` and `UCIMove` do. A caller holding text that may be invalid checks it first where the type offers a check (`Square::isValid()`).
+- A function whose failure has a single meaning returns `std::optional<T>`. `positionAfter()` returns no position when the move can't be played from the given position.
+- A function whose callers must tell failures apart returns `std::expected<T, E>`, where `E` names each failure, usually as an `enum class`. Don't throw for these failures, and don't return `std::optional` and leave the caller to guess the reason.
+- A `switch` that handles every enumerator is still followed by a `throw` or a fallback `return`, never `std::unreachable()`. An out-of-range value then fails visibly instead of being undefined behaviour.
 
 ## Running the checks
 

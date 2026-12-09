@@ -7,6 +7,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <ranges>
+#include <utility>
 #include <QFont>
 #include <QGraphicsEllipseItem>
 #include <QGraphicsPathItem>
@@ -109,9 +111,9 @@ namespace csrt::ui {
 
     void BoardGraphicsView::loadPieceRenderers() {
         // Parented to the scene, so they outlive the items that share them.
-        for (int i = 0; i < static_cast<int>(m_pieceRenderers.size()); ++i) {
-            const auto type = static_cast<domain::PieceType>(i);
-            m_pieceRenderers.at(i) = new QSvgRenderer(m_style.pieceResource(type), m_scene);
+        for (auto [index, renderer] : std::views::enumerate(m_pieceRenderers)) {
+            const auto type = static_cast<domain::PieceType>(index);
+            renderer = new QSvgRenderer(m_style.pieceResource(type), m_scene);
         }
     }
 
@@ -233,8 +235,8 @@ namespace csrt::ui {
 
     // [docs: stack-by-role]
     void BoardGraphicsView::addItem(QGraphicsItem *item, const ItemRole role) {
-        item->setData(ITEM_ROLE_KEY, static_cast<int>(role));
-        item->setZValue(static_cast<int>(role));
+        item->setData(ITEM_ROLE_KEY, std::to_underlying(role));
+        item->setZValue(std::to_underlying(role));
         m_scene->addItem(item);
     }
     // [/docs: stack-by-role]
@@ -289,7 +291,7 @@ namespace csrt::ui {
         const QPointF scenePos = mapToScene(viewportPos);
         const QList<QGraphicsItem *> items = m_scene->items(scenePos);
         for (const QGraphicsItem *item : items) {
-            if (item->data(ITEM_ROLE_KEY).toInt() == static_cast<int>(ItemRole::Square)) {
+            if (item->data(ITEM_ROLE_KEY).toInt() == std::to_underlying(ItemRole::Square)) {
                 return domain::Square::fromIndex(item->data(SQUARE_ID_KEY).toInt());
             }
         }
