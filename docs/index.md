@@ -73,7 +73,7 @@ requirements/repertoire-editor
 ```
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 3
 :hidden:
 
 Software design <design/software-design>

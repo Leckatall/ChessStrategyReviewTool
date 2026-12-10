@@ -20,7 +20,7 @@ to decide whether to create a page, update one or split one.
 
 Place the page in `docs/design/features/`. Name the file after the feature in kebab case, such as
 `opening-explorer.md`, and use the feature's name as the title. Match the requirements page's file
-name when there is one. Add an entry to the [Software design](../../design/software-design.md)
+name when there is one. Add an entry to the [Features](../../design/features/features.md)
 toctree. Keep images and diagram sources in a sibling folder named after the file without `.md`.
 See [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for toctree entries.
 

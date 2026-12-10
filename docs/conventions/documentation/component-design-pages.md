@@ -22,7 +22,7 @@ boundary of a page needs to change.
 
 Place the page in `docs/design/components/`. Name the file after the component in kebab case and
 use the component's name as the title. Add an entry to the
-[Software design](../../design/software-design.md) toctree. Keep images and diagram sources in a
+[Components](../../design/components/components.md) toctree. Keep images and diagram sources in a
 sibling folder named after the file without `.md`. See
 [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for toctree entries.
 

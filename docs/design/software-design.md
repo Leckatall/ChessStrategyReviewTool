@@ -34,11 +34,7 @@ The [Architecture overview](../architecture/architecture-overview.md) and [Layer
 ```{toctree}
 :hidden:
 
-features/chessboard
-features/opening-explorer
-features/repertoire-editor
-components/board-and-notation
-components/session
-components/explorer-session
-specifications/repertoire-format
+features/features
+components/components
+specifications/specifications
 ```
