@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # Colour
 
 `#include "notation/colour.h"`

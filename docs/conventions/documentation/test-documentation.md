@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Test documentation
 
 This page is being written.

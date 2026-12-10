@@ -1,3 +1,7 @@
+---
+type: test-index
+---
+
 # Test index
 
 Every Qt Test suite in `tests/`, with what each test case checks, its setup and its helpers. The descriptions are the tests' own doc comments (see "Tests" in the [comments convention](../conventions/documentation/comments.md#tests)), so this page changes whenever they do. Suites are grouped by the layer they test, in the order of the [Layering design](../architecture/layering-design.md).

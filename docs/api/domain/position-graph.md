@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # PositionGraph
 
 `#include "repertoire/position_graph.h"`

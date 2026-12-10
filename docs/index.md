@@ -1,11 +1,12 @@
+---
+type: product-overview
+---
+
 # ChessStrategyReviewTool
 
 ChessStrategyReviewTool (CSRT) is a desktop tool for building, reviewing and studying your chess opening repertoire.
 
-:::{note}
-**Status: early development.** Today you can play and undo moves on the board and see win rates from the Lichess opening explorer for the current position. Repertoire editing, storage and practice are planned.
-
-:::
+CSRT is in early development. Today you can play and undo moves on the board and see win rates from the Lichess opening explorer for the current position. Repertoire editing, storage and practice are planned.
 
 ## What CSRT is for
 

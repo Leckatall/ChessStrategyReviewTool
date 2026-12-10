@@ -1,11 +1,12 @@
+---
+type: architecture
+---
+
 # Layering design
 
 This topic describes how ChessStrategyReviewTool (CSRT) is divided into layers, which way dependencies point, where interfaces and state live, and how the layers work together at runtime. It is written for anyone deciding where a piece of code belongs.
 
-:::{note}
-**Status: partly decided.** This topic describes the target design. See [Today's code compared with this design](#todays-code-compared-with-this-design) for the work that remains and [Related decisions](#related-decisions) for accepted decisions, planned decisions and open questions.
-
-:::
+This topic describes the target design. See [Today's code compared with this design](#todays-code-compared-with-this-design) for the work that remains and [Related decisions](#related-decisions) for accepted decisions, planned decisions and open questions.
 
 ## The layers
 

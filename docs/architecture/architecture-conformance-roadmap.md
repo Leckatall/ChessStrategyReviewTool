@@ -1,3 +1,7 @@
+---
+type: architecture
+---
+
 # Architecture conformance roadmap
 
 This checklist tracks CSRT’s migration to the [layered architecture](layering-design.md).

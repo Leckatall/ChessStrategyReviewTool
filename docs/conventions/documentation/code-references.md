@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Code references
 
 This convention governs how software design pages in `docs/design/` mark the code they describe, and how a change to that code makes the page wait for review. Each page names the code it relies on, and stores a stamp for each piece of code: a hash of that code as it was when the page was last checked against it. When the code changes, the stamp no longer matches, and a test fails until someone reviews the page and stamps the code again.

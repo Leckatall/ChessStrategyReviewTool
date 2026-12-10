@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Convention pages
 
 This page is being written.

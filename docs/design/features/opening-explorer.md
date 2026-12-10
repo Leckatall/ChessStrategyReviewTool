@@ -1,4 +1,6 @@
 ---
+type: feature-design
+status: built
 code-refs:
   csrt::application::ExplorePosition: 5f403a4bf940
   csrt::application::ExplorePosition::ExplorePosition: 1bf9c7e8d312

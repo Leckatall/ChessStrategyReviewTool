@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Comments
 
 This convention governs the comments in the C++ code of ChessStrategyReviewTool, in `src/` and `tests/`: which comments are doc comments, how they are written, and what they say. Doc comments are read by Doxygen, and the [API reference](../../api/app.md) is generated from them through Breathe.

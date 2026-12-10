@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Composing widgets
 
 These conventions describe the target design for the UI layer. The examples use current

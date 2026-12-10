@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Component design pages
 
 This page is being written.

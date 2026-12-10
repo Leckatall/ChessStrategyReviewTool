@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Architecture pages
 
 This page is being written.

@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Architecture Decision Records
 
 This convention governs every Architecture Decision Record (ADR) in ChessStrategyReviewTool. ADRs are pages of the documentation site, stored in `docs/adr/`.

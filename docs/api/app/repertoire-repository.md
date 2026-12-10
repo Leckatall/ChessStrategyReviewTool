@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # RepertoireRepository
 
 `#include "ports/repertoire_repository.h"`

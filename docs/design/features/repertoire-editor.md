@@ -1,4 +1,6 @@
 ---
+type: feature-design
+status: partly built
 code-refs:
   csrt::application::ExplorerSession: 7540e5819024
   csrt::application::RepertoireRepository: c33d52254ad8
@@ -36,9 +38,6 @@ code-refs:
 
 # Repertoire editor
 
-::::{note}
-**Status: partly built**
-
 :::{depends} Repertoire PositionGraph PositionGraph::addMove PositionGraph::removeMove PositionGraph::setExplorerData RepertoireRepository FileRepertoireRepository ExplorerSession
 The domain repertoire already holds its colour and its graph, which records moves, shares
 positions, prunes unreachable lines and holds statistics. {cref}`RepertoireRepository` and
@@ -46,7 +45,6 @@ positions, prunes unreachable lines and holds statistics. {cref}`RepertoireRepos
 them yet. {cref}`ExplorerSession` already keeps the explorer results in the app layer. The
 editor commands, the session's working copy and integration with the explorer are proposed.
 :::
-::::
 
 A player can try several continuations and choose **Add line** once to keep the one still on
 the board. When they reopen the file, they can follow their choices and consult the evidence

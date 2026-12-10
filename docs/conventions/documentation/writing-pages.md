@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Writing pages
 
 This page is being written.

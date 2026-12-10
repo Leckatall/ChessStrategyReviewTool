@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Specification pages
 
 This page is being written.

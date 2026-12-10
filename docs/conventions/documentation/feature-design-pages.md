@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Feature design pages
 
 This page is being written.

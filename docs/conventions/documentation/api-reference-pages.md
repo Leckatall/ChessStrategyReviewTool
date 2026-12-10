@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # API reference pages
 
 This page is being written.

@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Documentation conventions
 
 This page is being written.

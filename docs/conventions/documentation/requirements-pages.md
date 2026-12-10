@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Requirements pages
 
 This page is being written.

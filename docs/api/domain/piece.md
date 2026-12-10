@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # PieceType and PieceData
 
 `#include "chess/piece.h"`

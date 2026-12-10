@@ -1,3 +1,7 @@
+---
+type: convention
+---
+
 # Coding style
 
 This convention governs the naming, formatting, function size and failure reporting of the C++ code in ChessStrategyReviewTool, in `src/` and `tests/`. It follows the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed below.
