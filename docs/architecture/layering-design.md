@@ -4,9 +4,9 @@ type: architecture
 
 # Layering design
 
-This topic describes how ChessStrategyReviewTool (CSRT) is divided into layers, which way dependencies point, where interfaces and state live, and how the layers work together at runtime. It is written for anyone deciding where a piece of code belongs.
-
-This topic describes the target design. See [Today's code compared with this design](#todays-code-compared-with-this-design) for the work that remains and [Related decisions](#related-decisions) for accepted decisions, planned decisions and open questions.
+CSRT's source dependencies point inward toward the chess domain. The app layer coordinates
+work across the boundary through its use cases and ports. These boundaries determine where a
+new class belongs, what it can depend on and who may change shared state.
 
 ## The layers
 
@@ -14,18 +14,17 @@ CSRT has five layers and one entry component.
 
 | Layer | Folder | CMake target | Responsibility |
 |---|---|---|---|
-| Domain | `src/domain/` | `csrt_domain` | Chess concepts and rules, including boards, moves, FEN, position identity and opening explorer statistics. Plain C++ with no I/O. |
-| App | `src/app/` | `csrt_app` | The application layer: use cases, the ports the application needs, the data that crosses its boundary, and the session. It coordinates the other layers but contains no business rules and no I/O mechanics. |
-| Data | `src/data/` | `csrt_data` | Adapters that implement the app's ports: the Lichess explorer client, the repertoire repository on disk, settings. All network, file and format code lives here. |
-| Presentation | `src/presentation/` | `csrt_presentation` | Presenters or view models and the Qt item models. Turns application state into something a view can show, and turns user intent into application calls. |
-| UI | `src/ui/` | `csrt_ui` | Widgets, delegates, dialogs and the main window. Displays presentation state and emits user intent. |
-| Main | `src/main/` | `csrt_root` (static library), linked by the `csrt` executable | The composition root: construction of the object graph, plus the process setup that every executable built on it shares. `main.cpp` is compiled only into the `csrt` executable. |
-
-"App" means the application layer only. It is not the executable and does not contain the composition root.
+| Domain | `src/domain/` | `csrt_domain` | Chess rules and values, including boards, moves, position identity, statistics and repertoire graphs. Plain C++ with no I/O. |
+| App | `src/app/` | `csrt_app` | Use cases, shared working state and interfaces for crossing the app boundary. |
+| Data | `src/data/` | `csrt_data` | Network and file I/O, including adapters for Lichess Opening Explorer and repertoire files. |
+| Presentation | `src/presentation/` | `csrt_presentation` | View models and item models that translate between app state and the UI. |
+| UI | `src/ui/` | `csrt_ui` | The main window, widgets and delegates that display state and pass on player actions. |
+| Main | `src/main/` | `csrt_root`, linked by the `csrt` executable | The composition root constructs the object graph. The executable handles process entry. |
 
 ## Dependency rules
 
-The layers and dependency directions are decided in [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md). [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) defines how presentation accesses app.
+Each arrow in the diagram points to a direct layer dependency.
+[ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md)
 
 ```mermaid
 flowchart BT
@@ -37,159 +36,125 @@ flowchart BT
     main --> data
 ```
 
-An arrow means "depends on": the layer at the tail may include headers from, and link against, the layer at the head. A layer may also use anything its dependencies depend on, so every layer can use domain types. The domain's chess library is the exception: only the domain uses it, and no domain header exposes it ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)).
+A layer may use its dependencies transitively, so domain values can cross layer boundaries.
+The domain links `chess_library` privately and keeps its types out of public headers.
+[ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)
 
-1. **Dependencies point inward, towards the domain.** No layer depends on a layer further out.
-2. **Data and presentation are siblings.** Neither may depend on the other. Presentation never sees the Lichess client or the repository, and data never sees a presenter.
-3. **UI depends only on presentation.** It reaches application behaviour through its presenters, never directly.
-4. **Only main depends on data.** Main constructs the data-layer adapters and hands them to the app layer through its ports.
-5. **No layer depends on main.** Main is built as the `csrt_root` library, which only executables link: `csrt`, and tools in this repository such as a screenshot tool.
-6. **Presentation reaches app only through use cases.** This covers commands, reads of session state, and subscriptions to change notifications. Each presenter receives use-case interfaces that expose the app capabilities it needs.
+Data and presentation are siblings. UI reaches app behaviour through presentation. Only main
+depends on data in the application. No layer depends on main. Executables link the
+composition-root library.
 
-## What the app layer contains
-
-The app layer is the hub of the design, and the layer most often misunderstood, so its contents are listed in full.
-
-It contains:
-
-- **Use cases.** Each coordinates domain objects to carry out one user task, such as exploring the current position, editing the open repertoire, or managing the repertoire library. Business rules stay in the domain; use cases only orchestrate.
-- **Driving ports.** These are the use-case interfaces that presentation uses to issue commands, read state and subscribe to changes.
-- **Driven ports.** These are the interfaces the application needs from outside, such as an opening explorer, a repertoire repository and settings. The app layer declares them and the data layer implements them.
-- **Boundary data.** Each use case owns its own request and result types. They are plain and free of framework types. Domain value types can cross boundaries directly, because every layer depends on the domain.
-- **The session** (see [Where state lives](#where-state-lives)).
-
-It does not contain:
-
-- the composition root (that is main);
-- widgets or Qt item models (presentation and UI);
-- network, file or serialisation code (data);
-- chess rules (domain).
-
-## Where interfaces live
-
-**An interface lives with the more stable, inner layer, which is normally the layer that uses it.** This is Fowler's *Separated Interface* pattern, and it follows from dependency inversion and Martin's stable-dependencies principle.
-
-| Interface | Declared in | Implemented or used by |
-|---|---|---|
-| Use-case interfaces and their request and result types | App | Used by presentation for commands, state reads and change subscriptions |
-| Opening explorer, repertoire repository, settings (driven ports) | App | Implemented by data |
-| View interfaces, if presenters use Passive View | Presentation | Implemented by widgets in UI |
-| Domain value types | Domain | Used by every layer |
-
-Two placements to avoid:
-
-- **Ports declared in the data layer.** The app layer would then depend on data, and nothing would be inverted.
-- **A shared "contracts" package outside the layering**, holding interfaces from several layers. Packages like this tend to grow include cycles between themselves and the layers they serve.
-
-If the app layer's interfaces are ever split into their own target (for example `csrt_app_api`), that target still belongs to the app layer. It holds only ports and boundary types, depends on the domain, and may use Qt Core.
-
-## Where state lives
-
-Martin Fowler separates three kinds of state in a GUI application. Each has one owner in CSRT.
-
-That every entity and every piece of shared state has exactly one owner, which is its single source of truth, is decided in [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md). Other components may hold copies, but only the owner changes the state. Which layer each owner lives in, as set out in the table below, is not yet decided.
-
-| Kind of state | Meaning | Examples in CSRT | Owner |
-|---|---|---|---|
-| Record state | The lasting copy | Saved repertoires, saved settings | The repository and settings ports, implemented in data |
-| Session state | What the user is working on and can save or discard | The open repertoire (as a working copy), the current move line, undo history, whether there are unsaved changes | The session, in app |
-| Screen state | What the widgets currently show | The selected square, board orientation, scroll positions, panel layout | Presenters and widgets |
-
-The session belongs in the app layer:
-- It isn't domain. It holds domain values, but "which repertoire is open" and "has it been saved" are not chess rules.
-- It isn't presentation. The board, explorer and repertoire panels all share it. If one presenter owned it, the others would depend on that presenter.
-
-Qt item models adapt session state without storing a separate copy. The session announces changes to the state it owns. Presentation receives those notifications through use cases, and the models announce the resulting changes so the views repaint.
-
-## How app coordinates layers that depend on it
-
-Data and presentation both depend on app, yet app runs workflows that involve both. This works because **the direction of a call and the direction of a source-code dependency don't have to match**. App coordinates through interfaces it declares itself, so calls can flow outward while every dependency points inward.
-
-| Interaction | Direction of the call | Direction of the dependency | How |
-|---|---|---|---|
-| Presentation issues a command or reads state | presentation → app | presentation → app | Presentation calls a use-case interface that exposes the operation. |
-| App needs something from outside | app → data | **data → app** | App calls a port it declared. A data-layer adapter implements it. App never names the adapter. |
-| App tells presentation that something changed | app → presentation | **presentation → app** | The state owner announces the change, and presentation subscribes through a use-case interface. |
-
-### Example: the user plays a move on the board
-
-1. The board widget reports the user's move. The board presenter calls the play-move use case, which asks the session to play it (presentation → app).
-2. The session updates the board and announces the new position to the explore-position use case (within app).
-3. The use case reads the FEN and compares it with the FEN of the latest request (within app).
-4. If the FEN has changed, the use case requests statistics through the opening-explorer port (app → port). The Lichess adapter in data implements the port at runtime.
-5. The adapter makes the request and delivers the result back through the port. The use case checks that the request is still the current one and publishes the result (app → presentation, through observation).
-6. The explorer presenter updates its item model, and the table repaints.
-
-App drives the whole workflow through its own interfaces. A test can exercise it with a fake explorer and a listener that records notifications, without network access or widgets.
+Presentation reaches app only through use cases, for commands, state reads and subscriptions.
+For example, the board and explorer view models receive {cref}`PlayOnBoard` and
+{cref}`ExplorePosition` respectively.
+[ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md)
 
 ## The composition root
 
-Main is the **composition root**: the one place where concrete objects are created and connected. Mark Seemann places it "as close as possible to the application's entry point". Robert Martin calls the same role the *Main component*, the lowest-level detail of the system.
+{cref}`CompositionRoot` only constructs the object graph and supplies each object's collaborators.
+The member declarations start with the adapter, followed by the app sessions and use cases,
+view models and the main window. C++ destroys the members in reverse order, so a dependency
+outlives every member that uses it. Qt objects owned as members have no Qt parent.
+[ADR-0002](../adr/0002-keep-the-composition-root-free-of-application-behaviour.md)
 
-The composition root is a component, not a single function. `src/main/` may contain several files. Nothing in a layer includes them, and only executables link the library. It stays small because it has **one job: constructing objects and handing each one the collaborators it needs**.
+The executable creates the Qt application and the root, shows the main window and starts the
+event loop. Another executable can link `csrt_root` to construct the same graph. Tests assemble
+the objects they need for each scenario and can substitute fakes at the ports.
+[ADR-0004](../adr/0004-build-the-composition-root-as-a-library-that-executables-link.md)
 
-- **`main.cpp`** creates the Qt application object and the composition root, shows the main window and runs the event loop.
-- **A composition-root class** owns the object graph as data members, declared from the outside of the system inwards:
-  1. data-layer adapters;
-  2. the session and use cases;
-  3. presenters;
-  4. the main window.
+Keep layout and menu action bindings in UI. Route those actions through presenters to use
+cases. App owns the workflows and reacts to shared state changes.
 
-  Its constructor only passes each object its dependencies. It exposes the main window, so that an executable can show or capture it, and nothing else until a tool needs more.
-- **Per-feature groupings**, once the root grows: small structs or factory functions inside `src/main/`, one per feature.
+## Where interfaces live
 
-Object lifetime follows from C++ member ordering. Members are built in declaration order and destroyed in reverse, so if they are declared from outermost to innermost, every object outlives everything that refers to it. `QObject`s owned this way should not also be given a Qt parent, or they will be deleted twice.
+Declare an interface in the inner layer whose needs it expresses. App declares the use cases
+that presentation calls and the driven ports it uses to reach data adapters.
 
-What stays out of the root:
+| Interface | Declared in | Use |
+|---|---|---|
+| Use cases and their boundary types | App | Presentation sends commands, reads state and subscribes to changes. |
+| {cref}`OpeningExplorer` | App | The explorer session requests statistics. The Lichess adapter implements the port. |
+| {cref}`RepertoireRepository` | App | The file adapter implements loading and saving. The desktop editor integration is planned. |
+| Settings port (planned) | App | A data adapter reads and writes local settings. |
+| Chess engine port (planned) | App | A data adapter requests position analysis from an engine. |
+| View interfaces, when a presenter uses Passive View | Presentation | UI implements the view. |
 
-| Concern | Belongs in |
-|---|---|
-| Layout, docks, menus, toolbars, status bar | The main window (UI) |
-| Reactions between features, such as "the board moved, so the explorer refreshes" | The session announces changes it owns. Presenters subscribe through their use cases and handle the updates. |
-| Reading settings, paths and tokens | Data-layer adapters behind the settings port |
-| Commands such as New, Open, Save, Undo and Redo | `QAction`s in the main window invoke presenters, which call the corresponding use cases. |
+Keep ports with the layer that declares them, including when they are split into a separate
+build target. App can use domain values and Qt Core types in its interfaces. Network, file and
+serialisation code belongs in data.
+[Qt usage per layer](#qt-usage-per-layer)
 
-Tests don't reuse the production root. Each test builds the small object graph it needs, using fakes from `tests/support/`.
+## Where state lives
 
-Tools that need the whole application, such as a screenshot tool, link `csrt_root` and build a `CompositionRoot`.
+Every piece of shared state has one owner. That owner accepts changes and announces them.
+Other components can keep copies for display or propose changes through the owner's interface.
+[ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md)
+
+| Kind of state | Meaning | Owner and examples |
+|---|---|---|
+| Record state | The lasting copy kept between runs. | The repertoire repository handles saved repertoire files in data. Persistence of settings through a settings adapter is planned. |
+| Session state | What the player is working on during a run. A working copy holds edits the player can save or discard. | In app, {cref}`Session` owns the current position and arrows, and {cref}`ExplorerSession` owns fetched statistics. The open repertoire's working copy and save state are planned additions to the session. |
+| Screen state | What a view is currently showing and how it presents it. | Presentation and UI own the selected square, board orientation and scroll position. |
+
+The app session owns the player's current work. The domain supplies the rules for legal
+moves and repertoire lines. Which position the player is studying, which file is open and
+whether it has unsaved edits are questions about the app's workflow. The board and explorer
+can both follow the position through their own use cases, keeping their presenters independent
+of each other. The planned repertoire editor will share that session too.
 
 ## Qt usage per layer
 
-The app layer's Qt dependency limit is set by [ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md). The other rows describe the target design for their layers.
-
-| Layer | Qt allowed |
+| Layer | Qt usage |
 |---|---|
-| Domain | None. The domain is plain C++. |
-| App | Qt Core only, including in public port and use-case headers. |
-| Data | Qt Core and Qt Network as needed. |
-| Presentation | Qt Core and Qt GUI, including item models. No widgets. |
-| UI | Qt Widgets. |
+| Domain | Plain C++, independent of Qt. |
+| App | Qt Core only, including public port and use-case headers. |
+| Data | Qt Core and Qt Network. |
+| Presentation | Qt Core item models and view models. |
+| UI | Qt Widgets and SVG support. |
 
-Ports and use cases may use Qt signals for notifications. The project-wide mechanism for delivering change notifications through use cases is still open.
+Ports and use cases may use Qt signals for notifications. The project-wide mechanism for
+delivering change notifications through use cases is still open.
+[ADR-0006](../adr/0006-allow-qt-core-in-the-app-layer.md)
+
+## How app coordinates layers that depend on it
+
+Calls and notifications can cross the same boundary in either direction while source
+dependencies point inward. Presentation calls app use cases. App calls data through
+app-owned ports. Presentation subscribes to app changes through the use cases it already
+depends on.
+
+### The player moves a piece
+
+1. The board widget passes the player's action to its view model, which calls the play-on-board
+   use case.
+2. The app session changes the board and announces the new position. The explore-position use
+   case asks the explorer session for its statistics. Requests for new data go through the
+   opening-explorer port to the Lichess adapter.
+3. The explore-position use case publishes statistics for the current position. The explorer
+   view model updates the table.
+
+See [how statistics reach the table](../design/features/opening-explorer.md#how-statistics-reach-the-table)
+for the feature flow, including stored results and outstanding requests.
 
 ## How the rules are enforced
 
-A rule that nothing checks drifts, so these rules are meant to be enforced by the build:
+Each production target exposes its own layer directory as an include root. CMake's link
+dependencies follow the diagram. Link a dependency publicly when the target's public headers
+use it, and privately otherwise. Tests are grouped by the layer under test.
 
-- **One include root per target, and no global include path.** A header from a layer that isn't a dependency won't be found.
-- **Link dependencies match the diagram.** Targets link `PRIVATE` unless a dependency's types appear in their public headers.
-- **The domain stays Qt-free.** A planned build check will verify that public domain headers compile without Qt include directories, using a CMake header set with `VERIFY_INTERFACE_HEADER_SETS`.
-- **An include-check test** compares every `#include` against the list of folders each layer may use.
-- **Tests are organised by layer.** Each test links only its layer and that layer's dependencies.
-
-## Today's code compared with this design
-
-The board and explorer view models reach app through `PlayOnBoard` and `ExplorePosition`. The Lichess adapter implements the app-owned `OpeningExplorer` port. The `csrt_presentation` target links `csrt_app`, and only `csrt_root` links `csrt_data` in the application. The domain uses plain C++ and links only `chess_library`, privately.
-
-The session owns the current board position and its arrows. `ExplorerSession`, beside it in the app layer, owns the opening-explorer results: it is the only caller of the `OpeningExplorer` port and keeps every successful reply, and the Lichess adapter keeps none. Repertoire editing, repertoire storage and the settings port are part of the target design.
+Two further checks are planned. An include check compares source includes against each
+layer's allowed directories. A CMake interface-header check verifies that domain public
+headers compile without Qt include directories.
 
 ## Related decisions
 
-This design depends on the following decisions. Each is recorded as an `ADRs/NNNN-*.md` topic in this documentation once accepted, following `docs/conventions/documentation/architecture-decision-records.md`.
+Browse all records under [Architecture decisions](architecture-decisions.md#records). Planned
+and open entries below describe decisions without a record.
 
 | Decision | Covers | Record |
 |---|---|---|
 | Organise CSRT into layers whose dependencies point inward | [The layers](#the-layers), [Dependency rules](#dependency-rules) | [ADR-0001](../adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md) |
+| Limit the composition root to constructing objects and supplying their collaborators | [The composition root](#the-composition-root) | [ADR-0002](../adr/0002-keep-the-composition-root-free-of-application-behaviour.md) |
 | The composition root is built as a library that executables link | [The composition root](#the-composition-root) | [ADR-0004](../adr/0004-build-the-composition-root-as-a-library-that-executables-link.md) |
 | Interfaces are declared by the layer that uses them | [Where interfaces live](#where-interfaces-live) | Planned |
 | The build enforces layer dependencies | [How the rules are enforced](#how-the-rules-are-enforced) | Planned |
@@ -198,13 +163,11 @@ This design depends on the following decisions. Each is recorded as an `ADRs/NNN
 | One source of truth for every piece of shared state | [Where state lives](#where-state-lives) | [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
 | Session state lives in an app-layer session; screen state stays in presentation | [Where state lives](#where-state-lives) | Planned |
 | Presentation issues commands, reads app state and subscribes to app changes only through use cases | [Dependency rules](#dependency-rules), [How app coordinates layers that depend on it](#how-app-coordinates-layers-that-depend-on-it) | [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md) |
+| Keep the chess library inside the domain | [Dependency rules](#dependency-rules) | [ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md) |
 
 ## References
 
-- Robert C. Martin, *Clean Architecture*: the Dependency Rule, crossing boundaries, ch. 26 "The Main Component".
-- Alistair Cockburn, Hexagonal Architecture (ports and adapters): driving and driven ports.
-- Martin Fowler, *Patterns of Enterprise Application Architecture*: Separated Interface, Unit of Work.
-- Martin Fowler, "GUI Architectures": record, session and screen state.
-- Mark Seemann: "Composition Root", "Composition Root location" and "Composition Root reuse" (blog.ploeh.dk).
-- Robert C. Martin: the Stable Dependencies and Stable Abstractions principles.
-- Qt documentation: Model/View programming, Object Trees & Ownership, and Signals & Slots.
+- Robert C. Martin, *Clean Architecture*, on dependency direction and crossing boundaries.
+- Alistair Cockburn, *Hexagonal Architecture*, on driving and driven ports.
+- Martin Fowler, *Patterns of Enterprise Application Architecture*, on Separated Interface,
+  and *GUI Architectures*, on record, session and screen state.

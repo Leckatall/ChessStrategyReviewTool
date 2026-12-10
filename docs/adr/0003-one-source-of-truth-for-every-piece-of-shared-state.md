@@ -10,7 +10,7 @@ When this ADR was recorded, the same state was held in several classes, none of 
 - The current position was held by a `domain::Board` that `BoardTableViewModel` changed through a reference, and separately as FEN values in `RepertoireViewModel` and `ExplorerViewModel`. The composition root forwarded the board view model's `boardChanged` signal to each of them to keep them in step.
 - The open repertoire was held by `RepertoireService`, and `RepertoireViewModel` changed it directly through a reference, without going through the service.
 
-The [layering design](../architecture/layering-design.md#todays-code-compared-with-this-design) already lists board and repertoire state held in several places as a difference from the target design.
+The [layering design](../architecture/layering-design.md#where-state-lives) already lists board and repertoire state held in several places as a difference from the target design.
 
 When several classes each hold a copy of the same state and none is defined as the truth, the copies can disagree, and nothing decides which one is correct. When a class changes shared state without going through the class that holds it, that holder cannot tell anyone else that the state changed.
 
@@ -37,3 +37,9 @@ This decision governs who owns shared state and how it may be changed. It does n
 
 - [ADR-0001](0001-organise-csrt-into-layers-whose-dependencies-point-inward.md)
 - Layering design: [where state lives](../architecture/layering-design.md#where-state-lives).
+
+## Amendments
+
+- 2026-12-10: The layering design dropped the ownership gap described in Context because
+  `Session` in `src/app/session/session.h` now owns the current position used by the board and
+  explorer use cases. The legacy repertoire service and view model were removed in `5759d4c`.
