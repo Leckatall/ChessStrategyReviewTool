@@ -103,22 +103,16 @@ No tool checks these rules.
 
 ## Running the checks
 
-The checks are CMake targets. They need a configured build folder, not a fresh build, and work from any shell or from CLion's target list:
+Run the check targets from a configured build folder or from CLion's target list.
 
 ```powershell
-cmake --build --preset debug --target lint
+cmake --build --preset debug -j 8 --target lint format-check
 ```
 
-| Target | What it does |
-|---|---|
-| `lint` | Runs clang-tidy over every `src/` and `tests/` translation unit. Fails on any warning. |
-| `lint-fix` | Runs clang-tidy and applies its fixes, such as renames. Review the diff before committing it. |
-| `format-check` | Runs clang-format as a dry run over `src/` and `tests/`. Fails if any file would change. First lists every line over 100 columns, comments included, as a warning that doesn't fail the target (`scripts/check-line-length.py`). |
-| `format` | Runs clang-format in place over `src/` and `tests/`. |
+Build the `lint-fix` target to apply clang-tidy fixes such as renames, or the `format` target
+to apply clang-format in place. Review the resulting diff before committing.
 
 The targets use the standalone LLVM install (`C:\Program Files\LLVM\bin`) and Python. If a tool is missing, configuring reports it and skips the targets that need it.
-
-`lint` and `format-check` pass on the current code.
 
 The commit that first applied clang-format to the whole codebase is listed in `.git-blame-ignore-revs`. GitHub skips it in blame automatically. To skip it locally as well:
 
@@ -134,3 +128,12 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 ## Provenance
 
 The naming rules follow the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed under [Naming](#naming). `.clang-format` is Qt Creator's own file, taken from <https://github.com/qt-creator/qt-creator/blob/master/.clang-format> at commit `1badc9f4a8b367f0c090e508513b59af5c7c157a`, with the changes listed under [Formatting](#formatting).
+
+## How it is checked
+
+| Check | Fails on | Where |
+| --- | --- | --- |
+| clang-tidy | Any warning, including configured naming, function complexity and doc-comment diagnostics | `lint` target, over translation units in `src/` and `tests/` |
+| clang-format | Any file that clang-format would change | `format-check` target, over C++ sources and headers in `src/` and `tests/` |
+| `scripts/check-line-length.py` | Warns about lines over 100 columns, including comments. These warnings do not fail the target. | `format-check` target, before clang-format when Python is available |
+| Code review | Missing explanations beside `NOLINT` suppressions for [complexity limits](#function-complexity), or violations of [Rules no tool checks](#rules-no-tool-checks) or [Reporting failures](#reporting-failures) | Review of C++ changes |

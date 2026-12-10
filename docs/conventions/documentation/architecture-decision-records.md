@@ -122,7 +122,8 @@ ADRs must read correctly both on GitHub and on the documentation site, so they u
 
 The ADRs appear in the site's table of contents under Architecture › ADRs: the hidden table of contents in `docs/architecture/architecture-decisions.md` lists every file in `docs/adr/` by a glob, in file-name order, which is identifier order. The same page's table of ADRs comes from the `{adr-table}` directive (`docs/_ext/adr_table.py`), which reads each ADR's identifier and title from its `# ADR-NNNN: Decision title` heading; a file in `docs/adr/` named `NNNN-*.md` whose first line is not such a heading fails the docs build. Writing an ADR therefore needs no registration step, and nothing changes when an ADR's status changes, including to `rejected`.
 
-A written or changed ADR must build without warnings: run `cmake --build --preset debug --target docs`, which fails on any warning, such as a link or anchor that does not resolve.
+A written or changed ADR must build without warnings. Run
+`cmake --build --preset debug -j 8 --target docs` to check it.
 
 ## Body
 

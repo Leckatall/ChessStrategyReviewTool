@@ -9,7 +9,7 @@ Every Qt Test suite in `tests/`, with what each test case checks, its setup and 
 Build and run every suite, or one by its ctest name:
 
 ```powershell
-cmake --build --preset debug
+cmake --build --preset debug -j 8
 ctest --preset debug
 ctest --preset debug -R '^test_board$'
 ```
