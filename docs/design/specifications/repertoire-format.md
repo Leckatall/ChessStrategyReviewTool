@@ -37,7 +37,7 @@ proposed. There is no migration class, because no older major version exists.
 ::::
 
 A repertoire is saved as a `.csrt` file holding one JSON document. The
-[Repertoire editor](repertoire-editor.md) describes when the file is opened, saved and
+[Repertoire editor](../features/repertoire-editor.md) describes when the file is opened, saved and
 replaced. This page describes what the file contains, how its version changes and how a file of
 another version is read.
 

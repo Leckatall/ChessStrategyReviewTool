@@ -5,7 +5,7 @@
 
 ## Context
 
-The repertoire editor saves each repertoire as one JSON file that can be copied to another installation without companion files ([Repertoire editor](../design/repertoire/repertoire-editor.md#what-travels-in-a-csrt-file)). Installations can run different versions of the app, so a file can be opened by an app older or newer than the one that wrote it.
+The repertoire editor saves each repertoire as one JSON file that can be copied to another installation without companion files ([Repertoire editor](../design/features/repertoire-editor.md#what-travels-in-a-csrt-file)). Installations can run different versions of the app, so a file can be opened by an app older or newer than the one that wrote it.
 
 The editor rewrites the whole file after every accepted edit. An app that reads a file it only partly understands and then saves it can therefore destroy data it never displayed.
 
@@ -24,7 +24,7 @@ A reader ignores keys it does not know. An app can therefore read any file of it
 ## Consequences
 
 - An older app can open a file written by a newer app of the same major, so a repertoire copied between installations stays readable while the format grows by minor changes.
-- An app that reads a newer-minor file has ignored its unknown keys, and writing the file back would delete them. Every app must stop that from happening; the [Repertoire file format](../design/repertoire/repertoire-format.md#reading-a-file-of-another-version) opens such files read-only.
+- An app that reads a newer-minor file has ignored its unknown keys, and writing the file back would delete them. Every app must stop that from happening; the [Repertoire file format](../design/specifications/repertoire-format.md#reading-a-file-of-another-version) opens such files read-only.
 - Every addition must have a meaning when absent. A key that older readers cannot safely ignore costs a major change, even when it only adds information.
 - A misspelled optional key is ignored rather than reported, so a writer's mistake can drop data silently. Round-trip tests of the writer have to catch it.
 
@@ -36,5 +36,5 @@ A reader ignores keys it does not know. An app can therefore read any file of it
 
 ## Links
 
-- [Repertoire file format](../design/repertoire/repertoire-format.md): the keys and the rules for reading a file of another version.
+- [Repertoire file format](../design/specifications/repertoire-format.md): the keys and the rules for reading a file of another version.
 - [ADR-0009](0009-migrate-older-repertoire-files-outside-the-reader.md): how files of an older major are read.

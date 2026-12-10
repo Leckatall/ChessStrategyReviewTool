@@ -142,7 +142,7 @@ Right-drag between two squares to draw an arrow. Arrows share one style, and rep
 
 ## Who owns the board's state
 
-Under [ADR-0003](../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md), each piece of shared state has one owner. That owner changes the state and announces each change.
+Under [ADR-0003](../../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md), each piece of shared state has one owner. That owner changes the state and announces each change.
 
 :::{depends} Session BoardGraphicsView BoardViewModel PlayOnBoard Board
 ```{image} chessboard/BoardComponents.svg
@@ -172,7 +172,7 @@ The composition root builds one {cref}`Session` and passes it to {cref}`PlayOnBo
 :::
 
 :::{depends} PlayOnBoard
-Under [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md), the board view model reaches the app layer through {cref}`PlayOnBoard`, listed in the [app layer's API reference](../api/app.md#use-cases). The use case supplies the reads and commands for the board and forwards {cref}`PlayOnBoard::positionChanged` and {cref}`PlayOnBoard::arrowsChanged` from the session.
+Under [ADR-0005](../../adr/0005-reach-the-app-layer-only-through-use-cases.md), the board view model reaches the app layer through {cref}`PlayOnBoard`, listed in the [app layer's API reference](../../api/app.md#use-cases). The use case supplies the reads and commands for the board and forwards {cref}`PlayOnBoard::positionChanged` and {cref}`PlayOnBoard::arrowsChanged` from the session.
 :::
 
 :::{depends} ExplorerViewModel::initConnections
@@ -197,7 +197,7 @@ The view reports a left-button press on a square as {cref}`squareClicked(square)
 
 The third rule also moves the selection from one piece to another. A piece of the side not to move has no legal moves, so it can't be selected.
 
-```{literalinclude} ../../src/presentation/board/board_vm.cpp
+```{literalinclude} ../../../src/presentation/board/board_vm.cpp
 :language: cpp
 :start-after: "[docs: handle-square-click]"
 :end-before: "[/docs: handle-square-click]"
@@ -210,7 +210,7 @@ The view model displays the targets from {cref}`PlayOnBoard::legalTargetsFrom`. 
 
 The explorer passes UCI moves from its list to the session through {cref}`ExplorePosition::playMove`. {cref}`domain::Board::playMove` checks moves from both features against the current position's legal moves.
 
-```{literalinclude} ../../src/app/usecases/play_on_board.cpp
+```{literalinclude} ../../../src/app/usecases/play_on_board.cpp
 :language: cpp
 :start-after: "[docs: play-checked-move]"
 :end-before: "[/docs: play-checked-move]"
@@ -285,7 +285,7 @@ Each layer refuses what it can't use:
 :::{depends} src/app/session/session.cpp#clear-arrows-on-new-position
 The session clears the arrows whenever the position changes. It clears them before it emits {cref}`Session::positionChanged`, so a listener reading the arrows during that signal sees none. It emits {cref}`Session::arrowsChanged` afterwards, and only if there were arrows to clear.
 
-```{literalinclude} ../../src/app/session/session.cpp
+```{literalinclude} ../../../src/app/session/session.cpp
 :language: cpp
 :start-after: "[docs: clear-arrows-on-new-position]"
 :end-before: "[/docs: clear-arrows-on-new-position]"
@@ -315,7 +315,7 @@ An {cref}`domain::Arrow` holds a start square, an end square and an {cref}`Arrow
 :::{depends} src/ui/board/board_graphics_view.cpp#stack-by-role BoardGraphicsView::ItemRole BoardGraphicsView::addLabel BoardGraphicsView::addSelection
 Every item stores its role under {cref}`ITEM_ROLE_KEY`, and its role also sets how it stacks. {cref}`ItemRole` is listed bottom to top, and an item's Z value is its role's position in the list. Pieces draw over the selection and the target dots, arrows draw over the pieces, and a selection covers the label on its square. Reordering {cref}`ItemRole` changes the stacking.
 
-```{literalinclude} ../../src/ui/board/board_graphics_view.cpp
+```{literalinclude} ../../../src/ui/board/board_graphics_view.cpp
 :language: cpp
 :start-after: "[docs: stack-by-role]"
 :end-before: "[/docs: stack-by-role]"
@@ -340,7 +340,7 @@ A click needs no second mapping. The view maps the cursor into the scene and loo
 :class: only-dark
 ```
 
-```{literalinclude} ../../src/ui/board/board_graphics_view.cpp
+```{literalinclude} ../../../src/ui/board/board_graphics_view.cpp
 :language: cpp
 :start-after: "[docs: find-clicked-square]"
 :end-before: "[/docs: find-clicked-square]"
@@ -365,7 +365,7 @@ The board works with three sizes:
 - **The preferred size.** {cref}`BoardGraphicsView::sizeHint()` asks for {cref}`DEFAULT_SIZE`, 400 × 400 pixels. Without it, `QGraphicsView` would ask for the scene's whole size.
 - **The size on screen.** On every resize, the view scales the scene evenly so the board fills the shorter side of the viewport.
 
-```{literalinclude} ../../src/ui/board/board_graphics_view.cpp
+```{literalinclude} ../../../src/ui/board/board_graphics_view.cpp
 :language: cpp
 :start-after: "[docs: scale-to-viewport]"
 :end-before: "[/docs: scale-to-viewport]"
@@ -396,7 +396,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
 ## How the domain board handles moves and FEN
 
 :::{depends} Board
-{cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` in a private implementation object, {cref}`Board::Impl`, defined in {cref}`src/domain/chess/board.cpp`, instead of inheriting from it. Neither the library's names nor its header reach code that uses the board, as [ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md) requires. A board can be moved but not copied.
+{cref}`domain::Board`, in {cref}`src/domain/chess/board.h`, keeps a chess-library `chess::Board` in a private implementation object, {cref}`Board::Impl`, defined in {cref}`src/domain/chess/board.cpp`, instead of inheriting from it. Neither the library's names nor its header reach code that uses the board, as [ADR-0007](../../adr/0007-keep-the-chess-library-inside-the-domain.md) requires. A board can be moved but not copied.
 :::
 
 :::{depends} domain::FEN domain::UCIMove domain::Square
@@ -411,7 +411,7 @@ The view holds a default-constructed style, and nothing sets another one yet. To
   - as the library's move, because the library undoes a move only by being given it in its own encoding, which can't be rebuilt from UCI once the move is played.
 - **Loading a FEN.** On success, {cref}`setFen` replaces the position, clears the move history and rebuilds the legal targets. A rejected load can partially change the library board and clear its undo history. The domain board restores a saved copy on rejection, preserving the previous position, legal targets and ability to undo.
 
-```{literalinclude} ../../src/domain/chess/board.cpp
+```{literalinclude} ../../../src/domain/chess/board.cpp
 :language: cpp
 :start-after: "[docs: load-fen]"
 :end-before: "[/docs: load-fen]"
@@ -442,7 +442,7 @@ ctest --preset debug -R '^test_(board|play_on_board|board_vm|board_graphics_view
 :::{depends} tests/app/test_play_on_board.cpp#test-move-clears-arrows
 {cref}`moveClearsArrows` reads the arrows inside the {cref}`Session::positionChanged` handler and checks that the list is already empty. It also checks that the move emits {cref}`Session::arrowsChanged` once.
 
-```{literalinclude} ../../tests/app/test_play_on_board.cpp
+```{literalinclude} ../../../tests/app/test_play_on_board.cpp
 :language: cpp
 :start-after: "[docs: test-move-clears-arrows]"
 :end-before: "[/docs: test-move-clears-arrows]"
@@ -452,4 +452,4 @@ ctest --preset debug -R '^test_(board|play_on_board|board_vm|board_graphics_view
 
 ### Test cases
 
-The [Test index](../tests.md) lists every case of the board's suites, with what it checks, its setup and its helpers: {ref}`TestBoard <test-index-testboard>`, {ref}`TestPlayOnBoard <test-index-testplayonboard>`, {ref}`TestBoardViewModel <test-index-testboardviewmodel>`, {ref}`TestBoardGraphicsView <test-index-testboardgraphicsview>`, {ref}`TestBoardStyle <test-index-testboardstyle>` and {ref}`TestSquareLayout <test-index-testsquarelayout>`.
+The [Test index](../../testing/test-index.md) lists every case of the board's suites, with what it checks, its setup and its helpers: {ref}`TestBoard <test-index-testboard>`, {ref}`TestPlayOnBoard <test-index-testplayonboard>`, {ref}`TestBoardViewModel <test-index-testboardviewmodel>`, {ref}`TestBoardGraphicsView <test-index-testboardgraphicsview>`, {ref}`TestBoardStyle <test-index-testboardstyle>` and {ref}`TestSquareLayout <test-index-testsquarelayout>`.

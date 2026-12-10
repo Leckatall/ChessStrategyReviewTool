@@ -184,7 +184,7 @@ The session owns the current board position and its arrows. `ExplorerSession`, b
 
 ## Related decisions
 
-This design depends on the following decisions. Each is recorded as an `ADRs/NNNN-*.md` topic in this documentation once accepted, following `docs/conventions/architecture-decision-records.md`.
+This design depends on the following decisions. Each is recorded as an `ADRs/NNNN-*.md` topic in this documentation once accepted, following `docs/conventions/documentation/architecture-decision-records.md`.
 
 | Decision | Covers | Record |
 |---|---|---|

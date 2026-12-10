@@ -32,4 +32,4 @@ Migration is part of the application, but it is not on the reader's path: the re
 
 ## Links
 
-- [Repertoire file format](../design/repertoire/repertoire-format.md#reading-a-file-of-another-version): when migration runs and what happens to the migrated file.
+- [Repertoire file format](../design/specifications/repertoire-format.md#reading-a-file-of-another-version): when migration runs and what happens to the migrated file.

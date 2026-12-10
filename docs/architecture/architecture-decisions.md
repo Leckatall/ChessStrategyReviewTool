@@ -2,7 +2,7 @@
 
 The decisions behind CSRT's architecture are recorded as Architecture Decision Records (ADRs), one decision per record, in `docs/adr/`. Each ADR gives the context that required the decision, the choice made, the alternatives considered and the consequences accepted with it. The [Architecture overview](architecture-overview.md) and [Layering design](layering-design.md) describe the design those decisions produced, and link to the ADR behind each rule.
 
-How to write an ADR, and what each status means, is set out in the [Architecture Decision Records](../conventions/architecture-decision-records.md) convention.
+How to write an ADR, and what each status means, is set out in the [Architecture Decision Records](../conventions/documentation/architecture-decision-records.md) convention.
 
 ## Records
 

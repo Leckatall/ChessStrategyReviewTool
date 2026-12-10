@@ -40,7 +40,7 @@ def cref_role(name, rawtext, text, lineno, inliner, options=None, content=()):
 class DependsDirective(SphinxDirective):
     """Tags the Markdown in its body as relying on its targets; renders only the body.
 
-    With no body it tags its section (see docs/conventions/code-references.md) and renders
+    With no body it tags its section (see docs/conventions/documentation/code-references.md) and renders
     nothing. The targets are read by the check, not here.
     """
 

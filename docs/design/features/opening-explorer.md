@@ -120,7 +120,7 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 :::{depends} src/app/usecases/explore_position.cpp#request-position-statistics ExplorePosition::ExplorePosition ExplorePosition::explore ExplorerSession::explore
 {cref}`ExplorePosition`, the use case exposed to presentation, follows the session itself. When {cref}`Session` emits {cref}`Session::positionChanged`, the use case reads the current position's key and asks {cref}`ExplorerSession` for its result. Whether the result is already stored or must be fetched, it comes back the same way. The session announces no change for the position it starts in, so the use case asks for that position when it is constructed. {cref}`ExplorePosition::explore` asks the explorer session to refresh the current position, even one with a stored result or a pending request.
 
-```{literalinclude} ../../src/app/usecases/explore_position.cpp
+```{literalinclude} ../../../src/app/usecases/explore_position.cpp
 :language: cpp
 :start-after: "[docs: request-position-statistics]"
 :end-before: "[/docs: request-position-statistics]"
@@ -131,7 +131,7 @@ After a successful move, {cref}`Session::positionChanged` tells the use case tha
 :::{depends} src/app/session/explorer_session.cpp#answer-or-ask ExplorerSession ExplorerSession::ExplorerSession ExplorerSession::resultReady CompositionRoot::CompositionRoot
 {cref}`ExplorerSession` holds the {cref}`OpeningExplorer` port, and nothing else calls it. {cref}`ExplorerSession::explore` answers a position that has a stored result at once: it emits {cref}`ExplorerSession::resultReady` with that result before it returns, and asks the port nothing. For a position whose request is pending it does nothing, since the reply will come through the same signal, so following the session never asks twice for one position while its first request is in flight. Otherwise it asks the port. {cref}`ExplorerSession::refresh` always asks the port. Both mark the key pending before calling {cref}`OpeningExplorer::explore`, which may answer during the call.
 
-```{literalinclude} ../../src/app/session/explorer_session.cpp
+```{literalinclude} ../../../src/app/session/explorer_session.cpp
 :language: cpp
 :start-after: "[docs: answer-or-ask]"
 :end-before: "[/docs: answer-or-ask]"
@@ -160,7 +160,7 @@ Follow the numbered arrows for a successful lookup after a change to a position 
 :::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies ExplorerSession::resultReady ExplorerSession::failed
 {cref}`ExplorePosition` keeps no record of what it asked for. When {cref}`ExplorerSession` announces a result through {cref}`ExplorerSession::resultReady`, or a failure through {cref}`ExplorerSession::failed`, the use case reads the session's current position at that moment and passes the result or failure on only if its key matches. A reply for a position the user has left is not published, but it stays stored and is shown when the user returns to that position. The view model subscribes to results. The use case exposes {cref}`ExplorePosition::failed` for reporting errors.
 
-```{literalinclude} ../../src/app/usecases/explore_position.cpp
+```{literalinclude} ../../../src/app/usecases/explore_position.cpp
 :language: cpp
 :start-after: "[docs: match-explorer-replies]"
 :end-before: "[/docs: match-explorer-replies]"
@@ -171,7 +171,7 @@ Follow the numbered arrows for a successful lookup after a change to a position 
 :::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerComponent::updateSummaryLabel
 On success, {cref}`ExplorePosition` forwards {cref}`ExplorePosition::explored(position)` to the view model. It fills the table through {cref}`ExplorerTableModel::setPosition` and formats the position's total games and result counts from the same reply. The component reads {cref}`ExplorerViewModel::positionSummary` on construction and again whenever {cref}`ExplorerViewModel::positionSummaryChanged` fires.
 
-```{literalinclude} ../../src/presentation/explorer/explorer_vm.cpp
+```{literalinclude} ../../../src/presentation/explorer/explorer_vm.cpp
 :language: cpp
 :start-after: "[docs: update-explorer-table]"
 :end-before: "[/docs: update-explorer-table]"
@@ -203,7 +203,7 @@ signals:
 :::{depends} PositionMoves ExplorerSession ExplorerSession::result ExplorerSession::isPending src/app/session/explorer_session.cpp#store-explorer-replies
 A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's key, its game statistics, and a list of immediate moves with their own statistics. {cref}`ExplorerSession` stores the latest successful result under that position's {cref}`PositionKey` for as long as the application runs, including positions the user has left. Every successful reply, an {cref}`OpeningExplorer::explored` signal, replaces the stored result for its key, whether or not it was asked for and in whatever order replies arrive. The explorer session also keeps the keys of requests still pending. A failure clears its key from the pending set and stores nothing, so an earlier result for the position stays. See {cref}`src/domain/explorer/position_moves.h`.
 
-```{literalinclude} ../../src/app/session/explorer_session.cpp
+```{literalinclude} ../../../src/app/session/explorer_session.cpp
 :language: cpp
 :start-after: "[docs: store-explorer-replies]"
 :end-before: "[/docs: store-explorer-replies]"
@@ -221,9 +221,9 @@ The key stores piece placement, side to move, castling rights and the en passant
 {cref}`tests/app/test_explorer_session.cpp` runs {cref}`ExplorerSession` on an in-memory {cref}`FakeOpeningExplorer`: which positions it asks the port for, which it answers from stored results, and how it stores replies and failures, in any order and even during the request. {cref}`tests/app/test_explore_position.cpp` runs {cref}`ExplorePosition` on a real {cref}`Session` and {cref}`ExplorerSession` over the same fake. The tests move the session to the positions they need by playing and undoing moves on it. The fake records requests and lets each test deliver replies and errors at controlled times.
 :::
 
-The [Test index](../tests.md) lists each case and what it checks under {ref}`TestExplorerSession <test-index-testexplorersession>` and {ref}`TestExplorePosition <test-index-testexploreposition>`. The case for a reply that arrives during the request:
+The [Test index](../../testing/test-index.md) lists each case and what it checks under {ref}`TestExplorerSession <test-index-testexplorersession>` and {ref}`TestExplorePosition <test-index-testexploreposition>`. The case for a reply that arrives during the request:
 
-```{literalinclude} ../../tests/app/test_explore_position.cpp
+```{literalinclude} ../../../tests/app/test_explore_position.cpp
 :language: cpp
 :start-after: "[docs: test-reply-during-request]"
 :end-before: "[/docs: test-reply-during-request]"
@@ -234,7 +234,7 @@ The [Test index](../tests.md) lists each case and what it checks under {ref}`Tes
 The presentation tests check the model and view model, including a result stored before the view model was built, a row whose move has since become illegal, and a row whose move isn't legal in its own position, which shows its UCI text. The offscreen component tests deliver replies through the same fake explorer, then exercise the widget and inspect its label or header state.
 :::
 
-The [Test index](../tests.md) lists each of their cases and what it checks, under {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`, {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>` and {ref}`TestExplorerComponent <test-index-testexplorercomponent>`.
+The [Test index](../../testing/test-index.md) lists each of their cases and what it checks, under {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`, {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>` and {ref}`TestExplorerComponent <test-index-testexplorercomponent>`.
 
 From the repository root, build and run the focused suites.
 

@@ -1,7 +1,7 @@
 # Doxygen settings for the doc-comment check over tests/, run by the test-comments target and the
 # docs_test_comments test (cmake/test-comments.cmake). Neither the API reference (Doxyfile) nor the
 # symbol index (Doxyfile.index): this run only checks that everything in the tests is documented.
-# See docs/conventions/comments.md.
+# See docs/conventions/documentation/comments.md.
 
 # Paths are relative to docs/, where the check runs. All of tests/ is checked, so a new test file
 # is checked from the start.

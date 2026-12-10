@@ -51,7 +51,7 @@ Win rate and engine evaluation
 - [Layering design](architecture/layering-design.md): how the code is divided into layers and where each kind of code belongs.
 - [Repertoire editor](requirements/repertoire-editor.md) defines what the first release of the editor should let players do.
 - [Software design](design/software-design.md) explains how individual parts of CSRT work or are intended to work, with the code and tests behind them.
-- [Test index](tests.md) lists every test and what it checks, from the tests' doc comments.
+- [Test index](testing/test-index.md) lists every test and what it checks, from the tests' doc comments.
 - [Architecture decisions](architecture/architecture-decisions.md): the decisions behind that design, recorded as ADRs, starting with [ADR-0001](adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
 
 ```{toctree}
@@ -80,18 +80,16 @@ Software design <design/software-design>
 :maxdepth: 1
 :hidden:
 
-Test index <tests>
+Test index <testing/test-index>
 ```
 
 ```{toctree}
 :caption: Conventions
-:maxdepth: 1
+:maxdepth: 2
 :hidden:
 
-conventions/architecture-decision-records
-conventions/code-references
+Writing documentation <conventions/documentation/documentation-conventions>
 conventions/coding-style
-conventions/comments
 conventions/composing-widgets
 ```
 

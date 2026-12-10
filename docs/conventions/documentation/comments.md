@@ -1,6 +1,6 @@
 # Comments
 
-This convention governs the comments in the C++ code of ChessStrategyReviewTool, in `src/` and `tests/`: which comments are doc comments, how they are written, and what they say. Doc comments are read by Doxygen, and the [API reference](../api/app.md) is generated from them through Breathe.
+This convention governs the comments in the C++ code of ChessStrategyReviewTool, in `src/` and `tests/`: which comments are doc comments, how they are written, and what they say. Doc comments are read by Doxygen, and the [API reference](../../api/app.md) is generated from them through Breathe.
 
 The rules draw on the LLVM Coding Standards (comment the interface, don't restate the name), Pigweed and Zephyr (`@` commands), and Doxygen's own manual.
 
@@ -27,7 +27,7 @@ inline QMap<QString, QString> loadEnv(const QString &filePath) {
 - **Every public member** in a layer that has an API reference: classes, structs, functions, constructors, signals and public fields.
 - **Private members that aren't obvious**, where the name and signature don't tell a maintainer what the member is for. Private members don't appear in the API reference, but their comments show in the editor's hover and are checked by `-Wdocumentation`.
 
-```{literalinclude} ../../src/app/session/explorer_session.h
+```{literalinclude} ../../../src/app/session/explorer_session.h
 :language: cpp
 :start-after: "[docs: comment-private]"
 :end-before: "[/docs: comment-private]"
@@ -69,7 +69,7 @@ Say what the signature can't. Don't restate the name: "Plays the move" adds noth
 
 Once one parameter of a function needs `@param`, give every parameter one, so the reference shows a complete list:
 
-```{literalinclude} ../../src/app/ports/opening_explorer.h
+```{literalinclude} ../../../src/app/ports/opening_explorer.h
 :language: cpp
 :start-after: "[docs: comment-params]"
 :end-before: "[/docs: comment-params]"
@@ -78,7 +78,7 @@ Once one parameter of a function needs `@param`, give every parameter one, so th
 
 A return value that signals failure gets `@returns`, saying when it fails and what happens then:
 
-```{literalinclude} ../../src/app/session/session.h
+```{literalinclude} ../../../src/app/session/session.h
 :language: cpp
 :start-after: "[docs: comment-returns]"
 :end-before: "[/docs: comment-returns]"
@@ -89,7 +89,7 @@ A return value that signals failure gets `@returns`, saying when it fails and wh
 
 A test's doc comment is the record of what the test checks: it sits beside the test, so the two change together. Everything in `tests/` gets a doc comment, public or private: test classes, test cases, the Qt Test hook slots, fixture fields, helpers and constants. Where a design page also describes a test, the comment is the source of truth.
 
-The [Test index](../tests.md) is generated from these comments. Each suite gets a table of its test cases and what each one checks. Its hooks and fields go under "Setup", and everything else in the file under "Helpers". Support code goes under "Test support". Each comment is shown whole in a table cell, away from the code, so write it to read well on its own. The page shows a name as code when it looks like code: a qualified name, a call such as `explore()`, an `m_` field, or a camel-case class name that Doxygen recognises. A plain word such as "FEN" stays text, even when it names a class.
+The [Test index](../../testing/test-index.md) is generated from these comments. Each suite gets a table of its test cases and what each one checks. Its hooks and fields go under "Setup", and everything else in the file under "Helpers". Support code goes under "Test support". Each comment is shown whole in a table cell, away from the code, so write it to read well on its own. The page shows a name as code when it looks like code: a qualified name, a call such as `explore()`, an `m_` field, or a camel-case class name that Doxygen recognises. A plain word such as "FEN" stays text, even when it names a class.
 
 - **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition, directly above the body, and the declaration in the test class stays bare, so the class reads as a list of the cases.
 

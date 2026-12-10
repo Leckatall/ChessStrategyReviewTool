@@ -1,7 +1,7 @@
 # Doxygen settings for the API reference. docs/conf.py runs Doxygen with this file on every Sphinx
 # build and adds OUTPUT_DIRECTORY, a folder beside the Sphinx output. Only the settings that differ
 # from Doxygen's defaults are listed, plus the two deliberate EXTRACT_ settings.
-# See docs/conventions/comments.md.
+# See docs/conventions/documentation/comments.md.
 
 PROJECT_NAME      = CSRT
 

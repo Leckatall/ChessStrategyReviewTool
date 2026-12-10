@@ -108,7 +108,7 @@ A failure leaves the old path and save state in place.
 
 A file written by a newer minor version of the format opens read-only: no edit or autosave
 writes to it. Save As remains available and warns first that the copy leaves out data this
-version can't read. The [file format](repertoire-format.md#reading-a-file-of-another-version)
+version can't read. The [file format](../specifications/repertoire-format.md#reading-a-file-of-another-version)
 gives the rules.
 
 **Close** releases the repertoire and its saved evidence. The board stays where it is and
@@ -125,7 +125,7 @@ use the same discard guard as replacement. Cancelling a quit also cancels the wi
 ## How Add line chooses the moves
 
 :::{depends} Board::history Session::playMove Session::undoMove
-The [chessboard](../chessboard.md) already supplies the route. {cref}`Board::history` returns
+The [chessboard](chessboard.md) already supplies the route. {cref}`Board::history` returns
 the moves still played, oldest first. After **3.Bc4**, undo and **3.Bb5**, only the bishop
 move to b5 remains in that history. The editor reads it on demand. Playing and undoing
 continue to change navigation alone.
@@ -223,7 +223,7 @@ separate. Without a snapshot the player can still use the ordinary explorer. A l
 can supply a future capture but cannot change a recorded node on arrival.
 
 :::{depends} ExplorerSession src/app/session/explorer_session.cpp#store-explorer-replies src/app/session/explorer_session.cpp#answer-or-ask src/app/usecases/explore_position.cpp#match-explorer-replies LichessExplorerService::explore
-The [Opening Explorer](../opening-explorer.md) already keeps its results in this owner,
+The [Opening Explorer](opening-explorer.md) already keeps its results in this owner,
 {cref}`ExplorerSession` in the app layer. It stores every successful reply under its position
 for the application's lifetime and announces each one, and answers a request for a stored
 position at once. The Lichess adapter only fetches and keeps nothing, so every refresh reaches
@@ -258,7 +258,7 @@ result with zero games.
 
 The file contains no local path, credentials, navigation history or live cache. Copying
 it to another installation needs no companion files. The
-[Repertoire file format](repertoire-format.md) lists the keys, how the version changes, how a
+[Repertoire file format](../specifications/repertoire-format.md) lists the keys, how the version changes, how a
 file of another version is read and how the reader validates a file. A file that fails to
 open leaves the working copy as it was.
 

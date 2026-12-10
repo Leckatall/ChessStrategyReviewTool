@@ -6,7 +6,7 @@
 # Also registers ctest tests:
 #   docs_build          the same build as the docs target
 #   docs_refs           scripts/doc-refs.py check: also fails on a missing or expired stamp
-#                       (docs/conventions/code-references.md)
+#                       (docs/conventions/documentation/code-references.md)
 #   docs_refs_selftest  the unit tests of docs/_ext/code_refs
 # The Python tools come from the uv project at the repo root (pyproject.toml, uv.lock). Each command
 # goes through `uv run --locked`, which creates or updates .venv to match the lockfile first and

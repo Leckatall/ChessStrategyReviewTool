@@ -75,7 +75,7 @@ A stamp is the first 12 hex digits of a SHA-256 of the target's code, with comme
 A stamp records that the page was checked against the code it references, which is what keeps the docs and the code in sync. So a stamp is approved only after reviewing both the code change that expired it and the documentation that relies on the target: the `{depends}` passages, inline references and snippets that use it. Where they disagree, the prose is changed first. Whoever changes the code does that review and stamps, unless the page and the code can't be reconciled without the owner's decision; then the stamp stays expired, `docs_refs` keeps failing, and the change says why. Stamp only targets you have reviewed. To stamp one target on one page, run:
 
 ```powershell
-uv run scripts/doc-refs.py stamp docs/design/chessboard.md Session::addArrow
+uv run scripts/doc-refs.py stamp docs/design/features/chessboard.md Session::addArrow
 ```
 
 It writes the stamp and prints the target, the page lines that rely on it and its old and new stamp. Never edit a stamp by hand.

@@ -1,6 +1,6 @@
 """Doc-to-code references: pages name the code they rely on, and a check notices when it changes.
 
-The convention is docs/conventions/code-references.md. Modules:
+The convention is docs/conventions/documentation/code-references.md. Modules:
 
 - normalise: the hash of a piece of C++ code, ignoring comments and whitespace.
 - index: the symbol index, built by a Doxygen run over src/ and tests/.
