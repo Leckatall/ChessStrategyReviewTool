@@ -26,7 +26,7 @@ the repertoire unless they deliberately add it too.
 
 ### Keep separate repertoires
 
-| Id | Requirement |
+| ID | Requirement |
 | --- | --- |
 | REP-FILE-001 | A player can create an empty repertoire for White or Black at a local file location of their choice. The filename supplies its name. |
 | REP-FILE-002 | A player can keep multiple independent repertoires for the same colour. |
@@ -41,7 +41,7 @@ Players can rename, move, back up or delete closed files using the operating sys
 
 ### Explore and record decisions
 
-| Id | Requirement |
+| ID | Requirement |
 | --- | --- |
 | REP-LINE-001 | Playing and undoing moves leaves the repertoire unchanged, including when the player explores beyond the recorded lines. |
 | REP-LINE-002 | **Add line** records every missing move on the path from the starting position to the current position, including the opponent's moves. Adding the same line again creates no duplicates. |
@@ -51,14 +51,14 @@ Players can rename, move, back up or delete closed files using the operating sys
 
 ### Remove a move
 
-| Id | Requirement |
+| ID | Requirement |
 | --- | --- |
 | REP-REMOVE-001 | Removing a move also removes the positions and their statistics that can no longer be reached from the start. Positions reachable by another recorded route survive. |
 | REP-REMOVE-002 | If removal would also delete further continuations, the editor warns the player and asks for confirmation. Cancelling leaves the repertoire intact. |
 
 ### Preserve the evidence behind decisions
 
-| Id | Requirement |
+| ID | Requirement |
 | --- | --- |
 | REP-STATS-001 | When adding a line, the editor saves the available Lichess move statistics for each position on the line that has no saved statistics yet, including the starting and final positions. Missing statistics never prevent adding the line. |
 | REP-STATS-002 | Revisiting a position shows its saved statistics when present. Exploring or adding another line through that position leaves the saved values intact. |
@@ -67,7 +67,7 @@ Players can rename, move, back up or delete closed files using the operating sys
 
 ### Protect the player's work
 
-| Id | Requirement |
+| ID | Requirement |
 | --- | --- |
 | REP-SAVE-001 | The editor automatically saves each repertoire change to the active file. |
 | REP-SAVE-002 | A failed save leaves the last successfully saved file intact. |
@@ -87,7 +87,7 @@ consult the saved evidence without repeating the original research or relying on
 
 ## Acceptance criteria
 
-| Id | Title | Criteria |
+| ID | Title | Criteria |
 | --- | --- | --- |
 | REP-AC-001 | Separate files | Create two White files and one Black file. Check their names and empty starting positions. Record a different line in each, switch between them and check the starting position, orientation and distinct choices. Close the last file and continue exploring freely. Covers REP-FILE-001, REP-FILE-002, REP-FILE-004, REP-FILE-006. |
 | REP-AC-002 | Portability | Use **Save As** on a populated repertoire. Edit the copy, close without a manual save and transfer it to another installation. Check the colour, edited lines and saved statistics there. Reopen the original and verify it still contains the earlier choices. Covers REP-FILE-003, REP-FILE-005, REP-SAVE-001. |

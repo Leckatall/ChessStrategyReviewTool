@@ -47,10 +47,12 @@ This decision governs which layers exist and which way dependencies between them
 ## Links
 
 - Layering design: [its layer table](../architecture/layering-design.md#the-layers) and [its dependency rules](../architecture/layering-design.md#dependency-rules).
-- `docs/architecture/improvement-recommendations.md`, sections 1 and 2.
 
 ## Amendments
 
 - 2026-12-02: The composition root has moved from `src/app/` to `src/main/`, so that item of nonconforming debt now conforms.
 - 2026-12-02: The chess helpers have moved from `src/utils/` into the domain, at `src/domain/utils/`, so that item of nonconforming debt now conforms.
 - 2026-12-07: Amended by [ADR-0007](0007-keep-the-chess-library-inside-the-domain.md), which excludes the domain's chess library from what other layers may use.
+- 2026-12-10: Commit `5759d4c` removed `src/domain/utils/chess.h` with the legacy repertoire
+  implementation. In `src/domain/chess/`, `Board` provides legal-move queries and
+  `positionAfter()` computes the position reached by a move.
