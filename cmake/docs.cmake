@@ -6,8 +6,11 @@
 # Also registers ctest tests:
 #   docs_build          the same build as the docs target
 #   docs_refs           scripts/doc-refs.py check: also fails on a missing or expired stamp
-#                       (docs/conventions/code-references.md)
+#                       (docs/conventions/documentation/code-references.md)
 #   docs_refs_selftest  the unit tests of docs/_ext/code_refs
+#   docs_page_types_selftest
+#                       the unit tests of docs/_ext/page_types, which checks each page's type
+#                       and status (docs/conventions/documentation/documentation-conventions.md)
 # The Python tools come from the uv project at the repo root (pyproject.toml, uv.lock). Each command
 # goes through `uv run --locked`, which creates or updates .venv to match the lockfile first and
 # fails if the lockfile is out of date with pyproject.toml.
@@ -37,5 +40,10 @@ add_test(NAME docs_refs
 add_test(NAME docs_refs_selftest
     COMMAND ${_csrt_uv_run} python -m unittest discover
         -s "${PROJECT_SOURCE_DIR}/docs/_ext/code_refs/tests" -t "${PROJECT_SOURCE_DIR}/docs/_ext"
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+)
+add_test(NAME docs_page_types_selftest
+    COMMAND ${_csrt_uv_run} python -m unittest discover
+        -s "${PROJECT_SOURCE_DIR}/docs/_ext/page_types/tests" -t "${PROJECT_SOURCE_DIR}/docs/_ext"
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
 )

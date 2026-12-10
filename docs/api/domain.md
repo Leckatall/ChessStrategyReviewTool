@@ -1,8 +1,12 @@
+---
+type: api-reference
+---
+
 # Domain layer
 
 The domain layer, in `src/domain/` (namespace `csrt::domain`), holds the board, squares, FEN, UCI moves, position keys, opening explorer statistics, colours, and repertoires with their position graphs. It is plain C++ with no I/O, and it keeps the chess library to itself ([ADR-0007](../adr/0007-keep-the-chess-library-inside-the-domain.md)). The [Layering design](../architecture/layering-design.md) explains where it sits among the other layers.
 
-These pages are generated from the doc comments in the layer's headers, one page per header. The [comments convention](../conventions/comments.md) says how to write them.
+These pages are generated from the doc comments in the layer's headers, one page per header. The [comments convention](../conventions/documentation/comments.md) says how to write them.
 
 ## Chess
 

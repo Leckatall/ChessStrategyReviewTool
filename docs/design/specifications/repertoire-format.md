@@ -1,4 +1,6 @@
 ---
+type: specification
+status: partly built
 code-refs:
   csrt::data::FileRepertoireRepository: 6b3837f0d910
   csrt::data::LichessExplorerParser::parseStats: 1d6d287437bf
@@ -25,19 +27,15 @@ code-refs:
 
 # Repertoire file format
 
-::::{note}
-**Status: partly built**
-
 :::{depends} RepertoireJson FileRepertoireRepository
 {cref}`RepertoireJson` reads and writes major version 1 of the format, and
 {cref}`FileRepertoireRepository` stores the document in a file. Nothing in the app opens or saves
 a repertoire yet, so the read-only handling of a newer minor version and **Save As** are
 proposed. There is no migration class, because no older major version exists.
 :::
-::::
 
 A repertoire is saved as a `.csrt` file holding one JSON document. The
-[Repertoire editor](repertoire-editor.md) describes when the file is opened, saved and
+[Repertoire editor](../features/repertoire-editor.md) describes when the file is opened, saved and
 replaced. This page describes what the file contains, how its version changes and how a file of
 another version is read.
 

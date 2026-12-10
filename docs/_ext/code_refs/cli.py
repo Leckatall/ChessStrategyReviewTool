@@ -157,7 +157,9 @@ def run_stamp(root, page_arg, target):
 def write_stamp(path, key, value):
     """Sets `code-refs[key]` in the page's front matter, creating it if needed.
 
-    Keeps the page's line endings, and leaves everything after the front matter unchanged.
+    Keeps the page's line endings and the order of its top-level front-matter keys (a new
+    `code-refs` block goes last), sorts the stamps inside `code-refs`, and leaves everything after
+    the front matter unchanged.
     """
     raw = path.read_bytes().decode("utf-8")
     newline = "\r\n" if "\r\n" in raw else "\n"
@@ -165,8 +167,10 @@ def write_stamp(path, key, value):
     match = _FRONT_MATTER.match(text)
     data = (yaml.safe_load(match["body"] or "") or {}) if match else {}
     rest = text[match.end():] if match else text
-    data.setdefault(STAMPS_KEY, {})[key] = value
-    dumped = yaml.safe_dump(data, sort_keys=True, allow_unicode=True,
+    stamps = data.setdefault(STAMPS_KEY, {})
+    stamps[key] = value
+    data[STAMPS_KEY] = dict(sorted(stamps.items()))
+    dumped = yaml.safe_dump(data, sort_keys=False, allow_unicode=True,
                             default_flow_style=False, width=1000)
     text = f"---\n{dumped}---\n" + ("" if match else "\n") + rest
     path.write_bytes(text.replace("\n", newline).encode("utf-8"))

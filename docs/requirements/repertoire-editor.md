@@ -1,10 +1,11 @@
 ---
+type: requirements
 status: proposed
 ---
 
 # Repertoire editor
 
-**Proposed for the first release of the editor.** A player can record what they intend to play
+These requirements are for the first release of the editor. A player can record what they intend to play
 against particular replies, then return to those decisions and the statistics behind them in
 another session.
 

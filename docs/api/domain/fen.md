@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # FEN
 
 `#include "notation/fen.h"`

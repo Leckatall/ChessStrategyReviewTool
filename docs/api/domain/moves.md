@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # Moves
 
 `#include "chess/moves.h"`

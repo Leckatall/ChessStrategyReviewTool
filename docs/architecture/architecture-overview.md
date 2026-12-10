@@ -1,11 +1,10 @@
+---
+type: architecture
+---
+
 # Architecture overview
 
 This topic gives the broad shape of ChessStrategyReviewTool (CSRT): a hexagonal architecture, also known as ports and adapters. It is written for anyone who wants the big picture before reading the detail in [Layering design](layering-design.md).
-
-:::{note}
-**Status: future implementation.** This document outlines the intended architecture, not the code as it stands today. It will be updated once that architecture has been implemented.
-
-:::
 
 ## System overview
 

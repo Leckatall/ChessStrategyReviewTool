@@ -3,7 +3,7 @@
 Run it through uv, which supplies MyST's parser, Pygments and PyYAML from the repo's uv project:
 `uv run scripts/doc-refs.py --help`. `check` is the docs_refs test and the pre-commit hook;
 `stamp` records a reviewed target, after the page lines relying on it were checked against the
-code. The code is in docs/_ext/code_refs; the convention is docs/conventions/code-references.md.
+code. The code is in docs/_ext/code_refs; the convention is docs/conventions/documentation/code-references.md.
 """
 
 import sys

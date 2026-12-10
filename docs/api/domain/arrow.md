@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # Arrow
 
 `#include "notation/arrow.h"`

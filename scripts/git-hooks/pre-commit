@@ -1,6 +1,6 @@
 #!/bin/sh
 # Refuses a commit whose staged docs reference code they haven't been reviewed against: an
-# unresolved reference, or a missing or expired stamp (docs/conventions/code-references.md).
+# unresolved reference, or a missing or expired stamp (docs/conventions/documentation/code-references.md).
 # Enable it once per clone: git config core.hooksPath scripts/git-hooks
 
 root=$(git rev-parse --show-toplevel) || exit 1

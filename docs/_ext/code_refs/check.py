@@ -98,7 +98,7 @@ def _bare_code_problems(page, resolver):
             problems.append(
                 Problem(page.rel, code.line,
                         f"`{text}` names code: make it a {{cref}} reference "
-                        "(docs/conventions/code-references.md)")
+                        "(docs/conventions/documentation/code-references.md)")
             )
     return problems
 

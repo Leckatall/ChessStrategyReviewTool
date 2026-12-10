@@ -4,7 +4,7 @@
 #
 # Also registers the ctest test:
 #   docs_test_comments  the same check
-# The rules are in docs/conventions/comments.md. A missing Doxygen only skips the target and the
+# The rules are in docs/conventions/documentation/comments.md. A missing Doxygen only skips the target and the
 # test; configuring never fails because of it.
 
 find_program(CSRT_DOXYGEN doxygen)

@@ -1,3 +1,7 @@
+---
+type: api-reference
+---
+
 # PositionKey
 
 `#include "notation/position_key.h"`

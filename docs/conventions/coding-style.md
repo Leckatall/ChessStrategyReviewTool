@@ -1,13 +1,19 @@
+---
+type: convention
+---
+
 # Coding style
 
-This convention governs the naming, formatting, function size and failure reporting of the C++ code in ChessStrategyReviewTool, in `src/` and `tests/`. It follows the [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html) and Qt's API naming rules, with the departures listed below.
+The C++ style rules for ChessStrategyReviewTool cover naming, formatting, function size and failure
+reporting in `src/` and `tests/`. They follow Qt Creator's conventions and Qt's API naming rules,
+with the departures listed below. [Qt Creator Coding Style](https://doc.qt.io/qtcreator-extending/coding-style.html)
 
 Two tools check it, each from a config file at the repo root. The config files are the source of truth; where this document and a config file disagree, the config file wins and this document is out of date.
 
-- **clang-tidy** (`.clang-tidy`) checks identifier naming (`readability-identifier-naming`) and function complexity (`readability-function-cognitive-complexity`, `readability-function-size`). It also reports clang's `-Wdocumentation` warnings about doc comments (`clang-diagnostic-documentation`), which belong to the [comments convention](comments.md). It enables no other checks.
+- **clang-tidy** (`.clang-tidy`) checks identifier naming (`readability-identifier-naming`) and function complexity (`readability-function-cognitive-complexity`, `readability-function-size`). It also reports clang's `-Wdocumentation` warnings about doc comments (`clang-diagnostic-documentation`), which belong to the [comments convention](documentation/comments.md). It enables no other checks.
 - **clang-format** (`.clang-format`) checks formatting. The file starts from Qt Creator's own `.clang-format`, with the changes listed under [Formatting](#formatting).
 
-Qt-specific linting is a separate tool, clazy, and is not part of this convention. Comments, and doc comments in particular, have a convention of their own: [Comments](comments.md).
+Qt-specific linting is a separate tool, clazy, and is not part of this convention. Comments, and doc comments in particular, have a convention of their own: [Comments](documentation/comments.md).
 
 ## Naming
 
@@ -51,7 +57,7 @@ clang-tidy cannot check these, so they rest on review:
 - Opening braces of functions, classes and structs stay on the line of the declaration.
 - When an expression wraps, binary and ternary operators end the line rather than start the next one. Stream chains are the exception: clang-format always puts `<<` at the start of a wrapped line.
 - A constructor's initializer list starts with `:` on its own line, one initializer per line, with trailing commas.
-- Code never goes past the 100-column limit: `PenaltyExcessCharacter` is raised from Qt Creator's 50, at which clang-format would leave a line a few columns over rather than break it. Comments are not rewrapped (`ReflowComments: false`); `format-check` lists any line over the limit, as the [comments convention](comments.md) describes.
+- Code never goes past the 100-column limit: `PenaltyExcessCharacter` is raised from Qt Creator's 50, at which clang-format would leave a line a few columns over rather than break it. Comments are not rewrapped (`ReflowComments: false`); `format-check` lists any line over the limit, as the [comments convention](documentation/comments.md) describes.
 - When the arguments of a call or the parameters of a declaration don't fit on one line, each goes on its own line:
 
 ```cpp

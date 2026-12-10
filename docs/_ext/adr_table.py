@@ -1,6 +1,6 @@
 """The {adr-table} directive: a table of every ADR in docs/adr/, built from the ADR files.
 
-The ADR files are the decision log (docs/conventions/architecture-decision-records.md), so the
+The ADR files are the decision log (docs/conventions/documentation/architecture-decision-records.md), so the
 table is generated rather than written by hand: a new or retitled ADR shows up without a page edit.
 Each row holds the ADR's identifier, linked to the ADR, and the decision title from its heading.
 """
