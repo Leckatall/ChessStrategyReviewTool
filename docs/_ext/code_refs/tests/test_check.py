@@ -4,7 +4,7 @@ import subprocess
 from unittest import mock
 
 from code_refs.check import Resolver, resolve_problems, stale_problems
-from code_refs.cli import main, run_check, run_stamp, run_stamp_all
+from code_refs.cli import main, run_check, run_stamp, run_stamp_all, write_stamp
 from code_refs.pages import scan_page
 
 from .fixture import RepoTestCase, needs_doxygen
@@ -46,6 +46,24 @@ class ResolveProblemsTest(RepoTestCase):
                                  "# Page\n\nNothing referenced.\n")
         self.assertEqual(len(problems), 1)
         self.assertIn("no reference on this page uses it", problems[0])
+
+
+class WriteStampTest(RepoTestCase):
+    def test_stamp_keeps_the_page_key_order_and_sorts_the_stamps(self):
+        path = self.write(PAGE_PATH, "---\ntype: feature-design\nstatus: partly built\n"
+                                     "code-refs:\n  demo::gui::Widget::size: 0123456789ab\n---\n"
+                                     "# Widget\n")
+        write_stamp(path, REGION, "ba9876543210")
+        self.assertEqual(path.read_text(encoding="utf-8"),
+                         "---\ntype: feature-design\nstatus: partly built\ncode-refs:\n"
+                         f"  {SIZE}: 0123456789ab\n  {REGION}: ba9876543210\n---\n# Widget\n")
+
+    def test_new_stamps_block_goes_after_the_existing_keys(self):
+        path = self.write(PAGE_PATH, "---\ntype: feature-design\nstatus: built\n---\n# Widget\n")
+        write_stamp(path, SIZE, "0123456789ab")
+        self.assertEqual(path.read_text(encoding="utf-8"),
+                         "---\ntype: feature-design\nstatus: built\ncode-refs:\n"
+                         f"  {SIZE}: 0123456789ab\n---\n# Widget\n")
 
 
 @needs_doxygen
