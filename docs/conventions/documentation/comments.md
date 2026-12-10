@@ -4,9 +4,12 @@ type: convention
 
 # Comments
 
-This convention governs the comments in the C++ code of ChessStrategyReviewTool, in `src/` and `tests/`: which comments are doc comments, how they are written, and what they say. Doc comments are read by Doxygen, and the [API reference](../../api/app.md) is generated from them through Breathe.
+C++ doc comments explain what a declaration promises or what a test checks. Plain comments
+help readers understand the implementation. These rules cover both kinds in `src/` and `tests/`.
+Doxygen and Breathe turn doc comments in covered headers into the [API reference](../../api/app.md).
 
 The rules draw on the LLVM Coding Standards (comment the interface, don't restate the name), Pigweed and Zephyr (`@` commands), and Doxygen's own manual.
+For the rules that govern documentation pages, see [Documentation conventions](documentation-conventions.md).
 
 ## Doc comments and plain comments
 
@@ -93,7 +96,10 @@ A return value that signals failure gets `@returns`, saying when it fails and wh
 
 A test's doc comment is the record of what the test checks: it sits beside the test, so the two change together. Everything in `tests/` gets a doc comment, public or private: test classes, test cases, the Qt Test hook slots, fixture fields, helpers and constants. Where a design page also describes a test, the comment is the source of truth.
 
-The [Test index](../../testing/test-index.md) is generated from these comments. Each suite gets a table of its test cases and what each one checks. Its hooks and fields go under "Setup", and everything else in the file under "Helpers". Support code goes under "Test support". Each comment is shown whole in a table cell, away from the code, so write it to read well on its own. The page shows a name as code when it looks like code: a qualified name, a call such as `explore()`, an `m_` field, or a camel-case class name that Doxygen recognises. A plain word such as "FEN" stays text, even when it names a class.
+Write each test comment to read on its own. The index displays it in full in a table cell away
+from the code. It uses code formatting for qualified names, calls such as `explore()`, `m_`
+fields and camel-case class names recognised by Doxygen. A plain word such as "FEN" stays text,
+even when it names a class. For the layout, see [Test index](test-documentation.md#test-index).
 
 - **Test case:** one sentence stating the behaviour the test checks, as a fact rather than "Tests that…". Add a second sentence only for setup that matters and that the name doesn't show. The comment goes on the definition, directly above the body, and the declaration in the test class stays bare, so the class reads as a list of the cases.
 
@@ -122,4 +128,6 @@ The namespace `csrt::test` has its doc comment in `tests/support/positions.h`. W
 | The test index | A test class, test case, hook, field or helper without a doc comment, a test source with no `create_test()` in `tests/CMakeLists.txt`, or a test outside a layer folder of `tests/` | The `docs` target and the `docs_build` test fail. The live preview still builds and lists the warnings. |
 | Line length | A line over 100 columns, comments included | `format-check` lists it as a warning, without failing. |
 
-Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/domain` and `src/app`. To bring a new layer under the check, write its doc comments, add its folder to `INPUT`, and add its API reference: a layer page under `docs/api/`, listed in the API reference toctree in `docs/index.md`, and one page per header under `docs/api/<layer>/`, titled with the header's class and listed in the layer page's toctree, as for the existing layers. A new header in a covered layer needs its page too; nothing checks for a missing one yet. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.
+Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/domain` and `src/app`. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.
+
+For how to bring a layer under the Doxygen check and create its reference pages, see [API reference pages](api-reference-pages.md).

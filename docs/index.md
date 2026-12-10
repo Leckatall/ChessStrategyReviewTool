@@ -54,6 +54,7 @@ Win rate and engine evaluation
 - [Software design](design/software-design.md) explains how individual parts of CSRT work or are intended to work, with the code and tests behind them.
 - [Test index](testing/test-index.md) lists every test and what it checks, from the tests' doc comments.
 - [Architecture decisions](architecture/architecture-decisions.md): the decisions behind that design, recorded as ADRs, starting with [ADR-0001](adr/0001-organise-csrt-into-layers-whose-dependencies-point-inward.md).
+- Find the rules for writing and checking these pages in [Writing documentation](conventions/documentation/documentation-conventions.md).
 
 ```{toctree}
 :maxdepth: 3

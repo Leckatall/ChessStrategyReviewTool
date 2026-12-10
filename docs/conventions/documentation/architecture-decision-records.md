@@ -4,9 +4,14 @@ type: convention
 
 # Architecture Decision Records
 
-This convention governs every Architecture Decision Record (ADR) in ChessStrategyReviewTool. ADRs are pages of the documentation site, stored in `docs/adr/`.
-An ADR preserves one architecturally significant decision, proposed or accepted:
-the context that required it, the choice made, credible alternatives actually considered, and the consequences accepted with that choice.
+An Architecture Decision Record (ADR) preserves one architecturally significant decision for
+ChessStrategyReviewTool, whether proposed or accepted. Record the context that required the
+decision, the choice made, the credible alternatives considered and the consequences accepted
+with it. For the current structure of the system, see [Architecture pages](architecture-pages.md).
+
+ADRs are documentation pages stored in `docs/adr/`. They put their status in a Markdown metadata
+list below the title and omit front matter. The page-type checks skip files matching
+`adr/NNNN-*.md` based on their path. [Documentation conventions](documentation-conventions.md)
 
 The ADR files are the authoritative decision log. Do not maintain a duplicate index. The site's table of contents and the table of ADRs on the Architecture decisions page are generated from the ADR files (see [Site registration](#site-registration)). They are navigation, not an index: they carry each ADR's identifier and title only, with no summaries, statuses or dates.
 

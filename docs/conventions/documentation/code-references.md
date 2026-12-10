@@ -4,7 +4,15 @@ type: convention
 
 # Code references
 
-This convention governs how software design pages in `docs/design/` mark the code they describe, and how a change to that code makes the page wait for review. Each page names the code it relies on, and stores a stamp for each piece of code: a hash of that code as it was when the page was last checked against it. When the code changes, the stamp no longer matches, and a test fails until someone reviews the page and stamps the code again.
+Use `{cref}` to name code in prose. The docs build checks that references resolve across the
+site, so a rename fails the build wherever a `{cref}` still names the old target.
+[Documentation conventions](documentation-conventions.md)
+
+Stamps and the rule against bare inline code naming project code apply only to pages in
+`docs/design/`. Each design page names the code it relies on and stores a stamp for each piece
+of code. The stamp is a hash of the code as it was when the page was checked against it. When
+the code changes, `docs_refs` fails until someone reviews the page and stamps the code again.
+For where `{cref}` is used in architecture, see [Architecture pages](architecture-pages.md).
 
 The tools live in `docs/_ext/code_refs/`: a Sphinx extension that renders references and checks that they resolve, and `scripts/doc-refs.py`, which checks stamps and writes them.
 
@@ -25,7 +33,7 @@ Symbols are found in an index that a separate Doxygen run builds on every check,
 
 ## Writing references
 
-There are two forms, and a page uses both.
+There are two forms. Design pages use both to identify code and show which passages rely on it.
 
 **`{cref}`** names code in a sentence and renders as inline code:
 
@@ -58,7 +66,7 @@ Every `literalinclude` is a reference to the marker region it shows, so a snippe
 
 ## What must be a reference
 
-Every description of the codebase carries references to what it relies on, including explanations in prose with no code shown. Before writing a reference, read the code it names: the stamp records that the page was checked against that code.
+On a design page, every description of the codebase carries references to what it relies on, including explanations in prose with no code shown. Read the code before referencing it. The stamp records that the page was checked against that code.
 
 On a design page, inline code that names a symbol in the index, or a path starting with one of the folders above, must be a `{cref}`. The docs build fails on bare inline code such as `` `Session` `` there. Inline code that isn't the project's code stays as it is: Qt classes, button labels, resource paths such as `:/chess/w_pawn.svg`, and commands.
 
