@@ -4,23 +4,13 @@ status: built
 code-refs:
   csrt::application::ExplorePosition: 5f403a4bf940
   csrt::application::ExplorePosition::ExplorePosition: 1bf9c7e8d312
+  csrt::application::ExplorePosition::currentPosition: 77695afb9a51
   csrt::application::ExplorePosition::currentResult: 876a9c7cbfed
   csrt::application::ExplorePosition::explore: 4e97174d484b
   csrt::application::ExplorePosition::explored: 3091c6140e5e
   csrt::application::ExplorePosition::failed: 6b173b2f4cb8
   csrt::application::ExplorePosition::playMove: bfbf083b16e8
-  csrt::application::ExplorerSession: 7540e5819024
-  csrt::application::ExplorerSession::ExplorerSession: dba69532dcaa
-  csrt::application::ExplorerSession::explore: 4726a04cb6b8
-  csrt::application::ExplorerSession::failed: ed3359d86405
-  csrt::application::ExplorerSession::isPending: 9de1187ad3be
-  csrt::application::ExplorerSession::refresh: 9c374919d9a4
-  csrt::application::ExplorerSession::result: 256e6fb3037d
-  csrt::application::ExplorerSession::resultReady: 389c50fba6e2
   csrt::application::OpeningExplorer: a92b115c459a
-  csrt::application::OpeningExplorer::explore: fa1b960b053c
-  csrt::application::OpeningExplorer::explored: 365aff18964d
-  csrt::application::Session: 2973217b46b2
   csrt::application::Session::playMove: 6e130ec55ee5
   csrt::application::Session::positionChanged: 678d942fbde4
   csrt::data::LichessExplorerService: ea57f0686153
@@ -28,10 +18,6 @@ code-refs:
   csrt::data::LichessExplorerService::handleOpeningReply: ee6beb70f4d0
   csrt::data::LichessRequestBuilder::buildApiUrl: 44a50ffce52a
   csrt::domain::Board::playMove: dc541a6fc25c
-  csrt::domain::PositionKey: 63b7677b306e
-  csrt::domain::PositionKey::PositionKey: 98b8f882417f
-  csrt::domain::PositionKey::operator==: e0125927cad9
-  csrt::domain::PositionMoves: f3ecbab08ee1
   csrt::domain::PositionStats: a8e107ad81b7
   csrt::domain::san: '282060088266'
   csrt::presentation::ExplorerTableModel: 569360cad667
@@ -39,13 +25,13 @@ code-refs:
   csrt::presentation::ExplorerTableModel::handleClick: f845d8bffd56
   csrt::presentation::ExplorerTableModel::headerData: 914466d54454
   csrt::presentation::ExplorerTableModel::moveClicked: e6c290c508f3
+  csrt::presentation::ExplorerTableModel::rowCount: d9c77da71e24
   csrt::presentation::ExplorerTableModel::setPosition: c85ba1cc5f8f
   csrt::presentation::ExplorerViewModel: d57f7d6bcc4b
   csrt::presentation::ExplorerViewModel::ExplorerViewModel: dd13353aef61
   csrt::presentation::ExplorerViewModel::indexClicked: 74835a6f3877
   csrt::presentation::ExplorerViewModel::initConnections: 11421638fb74
   csrt::presentation::ExplorerViewModel::m_positionSummary: 36e0e6aee77c
-  csrt::presentation::ExplorerViewModel::positionSummary: ab4a0fc12027
   csrt::presentation::ExplorerViewModel::positionSummaryChanged: eaf6d8863533
   csrt::presentation::ExplorerViewModel::tableModel: 1c337ff579b0
   csrt::presentation::ExplorerViewModel::updatePositionSummary: 777a0f647032
@@ -53,9 +39,8 @@ code-refs:
   csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
   csrt::test::FakeOpeningExplorer: 7dc8b7baa174
   csrt::test::TestExplorePosition: 689c3ab121d0
+  csrt::test::TestExplorePosition::returningToStoredPositionPublishesWithoutRequest: f5c6c2b15306
   csrt::test::TestExplorerComponent: 2c7615cf4a20
-  csrt::test::TestExplorerSession: d90014780222
-  csrt::test::TestExplorerTableModel: e0e80594baa5
   csrt::test::TestExplorerViewModel: a955980c90d1
   csrt::ui::ExplorerComponent: b0715d0eea3a
   csrt::ui::ExplorerComponent::ExplorerComponent: 782c0456a1c8
@@ -65,182 +50,188 @@ code-refs:
   csrt::ui::ExplorerTableView: 4f91acabc23c
   csrt::ui::ExplorerTableView::ExplorerTableView: 7430f9773802
   csrt::ui::StatsPainter::paint: 04bc649c3438
-  csrt::ui::WinrateDelegate: 56263ba153ef
   csrt::ui::WinrateDelegate::paint: e0c9779bf6a7
-  src/app/session/explorer_session.cpp#answer-or-ask: 0b61c4343549
-  src/app/session/explorer_session.cpp#store-explorer-replies: 366774733d0d
   src/app/usecases/explore_position.cpp#match-explorer-replies: 04d5960b0508
   src/app/usecases/explore_position.cpp#request-position-statistics: 3cbafbb0d0ae
   src/presentation/explorer/explorer_vm.cpp#update-explorer-table: df1c444651df
-  tests/app/test_explore_position.cpp#test-reply-during-request: 38548a675028
 ---
 
 # Opening Explorer
 
-The Opening Explorer shows which moves were played from the current board position in the Lichess database and how those games scored.
+:::{depends} ExplorePosition::ExplorePosition ExplorePosition::playMove ExplorerTableModel::data src/presentation/explorer/explorer_vm.cpp#update-explorer-table
+Players studying an opening can see which moves Lichess games played from the current
+[chessboard position](chessboard.md) and how those games ended. The table follows play on
+the board, including moves chosen from the explorer.
+:::
+
+## Goals and non-goals
+
+:::{depends} ExplorePosition::playMove src/app/usecases/explore_position.cpp#request-position-statistics ExplorerTableModel::data ExplorerViewModel::updatePositionSummary
+The explorer supports comparing candidate moves by their popularity and results while playing
+through an opening. Its scope is the current position and the moves played directly from it.
+Recording lines and keeping statistics with a repertoire belong to the
+[Repertoire editor](repertoire-editor.md).
+:::
 
 ## Using the explorer
 
-:::{depends} ExplorePosition::ExplorePosition ExplorePosition::playMove Board::playMove ExplorerViewModel::ExplorerViewModel ExplorerViewModel::m_positionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition ExplorerTableModel::handleClick ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary WinrateDelegate::paint StatsPainter::paint src/presentation/explorer/explorer_vm.cpp#update-explorer-table src/app/usecases/explore_position.cpp#request-position-statistics
-The explorer loads the starting position when the app opens. Each row shows a **Move**, its **Popularity** among games from that position, and a **Win Rates** bar showing how those games ended. The bar reads **No games** when there are no recorded games for the move.
-
-Click a move's row to play it on the board and look up the resulting position. The label below the table shows the total games, White wins, draws and Black wins for the whole position. It starts with a placeholder until the first result arrives. The table and label keep showing the latest successful result while the next request is in progress. A position already looked up while the app runs, such as one returned to with **Undo**, shows its result at once, without a new request. A listed move must still be legal on the current board to be played.
+:::{depends} ExplorePosition::ExplorePosition ExplorerTableModel::headerData ExplorerTableModel::rowCount ExplorerViewModel::m_positionSummary ExplorerViewModel::updatePositionSummary WinrateDelegate::paint StatsPainter::paint
+The first lookup starts when the app opens. Each row shows the **Move**, its **Popularity**
+among games from that position, and a **Win Rates** bar. The bar shows **No games** if the
+move has no recorded games. The summary below the table shows total games, White wins, draws and
+Black wins for the position. It starts with a placeholder until the first result.
 :::
 
-## How a click becomes a move
-
-:::{depends} ExplorerComponent::initConnections ExplorerTableModel::handleClick ExplorerViewModel::initConnections ExplorePosition::playMove Session::playMove Board::playMove src/app/usecases/explore_position.cpp#request-position-statistics
-{cref}`ExplorerComponent` connects the table view's click signal directly to {cref}`ExplorerViewModel::indexClicked`. The view model passes the index to {cref}`ExplorerTableModel::handleClick`. For a valid row, the model emits {cref}`ExplorerTableModel::moveClicked` with the row's UCI move, and the view model calls {cref}`ExplorePosition::playMove`, which asks the session to play it. An invalid index produces no move.
-
-{cref}`domain::Board::playMove` checks the move against the current position's legal moves. The same check applies to a move from an earlier result that is still visible in the table.
-
-After a successful move, {cref}`Session::positionChanged` tells the use case that the [shared board position](chessboard.md#how-the-position-is-shared) has changed, which shows the new position's stored result or triggers its lookup.
+:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/presentation/explorer/explorer_vm.cpp#update-explorer-table
+Click a row to try the move. The table and summary keep the latest result they displayed while
+another position loads. Returning to a position with a stored result, for example with **Undo**,
+shows that result immediately through the [explorer session's lookup](../components/explorer-session.md#answer-or-ask).
 :::
 
-## How the table is built
+## Components and state
 
-:::{depends} ExplorerComponent::ExplorerComponent ExplorerComponent::initLayout ExplorerViewModel::tableModel ExplorerTableView::ExplorerTableView
-{cref}`ExplorerComponent` hosts the {cref}`ExplorerTableView` and the summary label below it. The view model owns the {cref}`ExplorerTableModel` and the component installs it on the view. The table is read-only and selects one row at a time. The view installs the {cref}`WinrateDelegate` for the last column. Move and Popularity fit their contents, and Win Rates takes the remaining width. The view sets the widths across model resets and window resizes.
-:::
+:::{depends} ExplorePosition ExplorerTableModel::setPosition ExplorerViewModel::updatePositionSummary
+{cref}`ExplorePosition` connects the shared board position and explorer statistics to the view
+model. The table and summary keep display copies of the data they receive.
 
-:::{depends} ExplorerTableModel::headerData ExplorerTableModel::data ExplorerTableModel::setPosition WinrateDelegate::paint domain::san
-{cref}`ExplorerTableModel::setPosition` replaces all the rows with one model reset. Each row represents a move from the explored position.
-
-| Column | Data from the model |
+| State | Owner |
 | --- | --- |
-| Move | The move in standard algebraic notation (SAN) for the explored position, from {cref}`domain::san`, under `Qt::DisplayRole` and `Qt::EditRole`. A move that isn't legal there shows its UCI text. |
-| Popularity | The percentage of the position's games that were played with this move, under `Qt::DisplayRole` and `Qt::EditRole`. |
-| Win Rates | The move's {cref}`PositionStats` under `Qt::UserRole`, which the delegate reads to draw the bar. |
+| Current board position | [Session](../components/session.md#state-and-invariants) |
+| Stored results and pending lookup keys | [ExplorerSession](../components/explorer-session.md#state-and-invariants) |
+| Position key, counts and move rows used by the table | {cref}`ExplorerTableModel` |
+| Formatted position summary | {cref}`ExplorerViewModel` |
 :::
 
-:::{depends} WinrateDelegate::paint StatsPainter::paint
-{cref}`WinrateDelegate::paint` calls {cref}`StatsPainter::paint` to draw opaque white, grey and black segments for White wins, draws and Black wins.
-:::
-
-## How statistics reach the table
-
-:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics ExplorePosition::ExplorePosition ExplorePosition::explore ExplorerSession::explore
-{cref}`ExplorePosition`, the use case exposed to presentation, follows the session itself. When {cref}`Session` emits {cref}`Session::positionChanged`, the use case reads the current position's key and asks {cref}`ExplorerSession` for its result. Whether the result is already stored or must be fetched, it comes back the same way. The session announces no change for the position it starts in, so the use case asks for that position when it is constructed. {cref}`ExplorePosition::explore` asks the explorer session to refresh the current position, even one with a stored result or a pending request.
-
-```{literalinclude} ../../../src/app/usecases/explore_position.cpp
-:language: cpp
-:start-after: "[docs: request-position-statistics]"
-:end-before: "[/docs: request-position-statistics]"
-:dedent:
-```
-:::
-
-:::{depends} src/app/session/explorer_session.cpp#answer-or-ask ExplorerSession ExplorerSession::ExplorerSession ExplorerSession::resultReady CompositionRoot::CompositionRoot
-{cref}`ExplorerSession` holds the {cref}`OpeningExplorer` port, and nothing else calls it. {cref}`ExplorerSession::explore` answers a position that has a stored result at once: it emits {cref}`ExplorerSession::resultReady` with that result before it returns, and asks the port nothing. For a position whose request is pending it does nothing, since the reply will come through the same signal, so following the session never asks twice for one position while its first request is in flight. Otherwise it asks the port. {cref}`ExplorerSession::refresh` always asks the port. Both mark the key pending before calling {cref}`OpeningExplorer::explore`, which may answer during the call.
-
-```{literalinclude} ../../../src/app/session/explorer_session.cpp
-:language: cpp
-:start-after: "[docs: answer-or-ask]"
-:end-before: "[/docs: answer-or-ask]"
-:dedent:
-```
-:::
-
-:::{depends} CompositionRoot::CompositionRoot ExplorePosition::ExplorePosition ExplorerViewModel::ExplorerViewModel ExplorerViewModel::initConnections ExplorePosition::currentResult src/app/usecases/explore_position.cpp#match-explorer-replies
-{cref}`ExplorerViewModel` displays results from the use case. The use case asks for the starting position while it is constructed, before the view model exists, and the port may answer before the request returns. The view model therefore subscribes to {cref}`ExplorePosition::explored` and then reads {cref}`ExplorePosition::currentResult`, the stored result for the session's current position, during construction. Both paths update the same table and summary. Otherwise the view model keeps showing its own last result while a new position loads.
-:::
-
-:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies src/app/session/explorer_session.cpp#answer-or-ask src/app/session/explorer_session.cpp#store-explorer-replies OpeningExplorer LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerTableModel::setPosition
-Follow the numbered arrows for a successful lookup after a change to a position not yet fetched. Solid arrows are calls and dashed arrows are notifications. Steps 3 and 4 cross the App–Data boundary through the same {cref}`OpeningExplorer` port. For a position already fetched, the explorer session answers step 2 with step 5 at once, and steps 3 and 4 don't happen.
+:::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/presentation/explorer/explorer_vm.cpp#update-explorer-table
+The diagram follows a successful lookup after the board changes to a position that has yet to be
+fetched. Solid arrows show calls and dashed arrows show notifications. Steps 3 and 4 cross the
+App–Data boundary through the same {cref}`OpeningExplorer` port.
 
 ```{image} opening-explorer/opening-explorer-request-flow.svg
-:alt: The app session notifies the app use case, which asks the app explorer session for the position. The explorer session requests stats across the OpeningExplorer port between App and Data, and the result comes back across the port. The explorer session stores it and announces it to the use case, which publishes the result for the current position to the presentation view model, and the view model updates the table.
+:alt: The board session announces a position change. The use case asks the explorer session to look up the position. The request and reply cross the opening explorer port. The explorer session announces the result, then the use case publishes it and the view model updates the table.
 :class: only-light
 ```
 
 ```{image} opening-explorer/opening-explorer-request-flow-dark.svg
-:alt: The app session notifies the app use case, which asks the app explorer session for the position. The explorer session requests stats across the OpeningExplorer port between App and Data, and the result comes back across the port. The explorer session stores it and announces it to the use case, which publishes the result for the current position to the presentation view model, and the view model updates the table.
+:alt: The board session announces a position change. The use case asks the explorer session to look up the position. The request and reply cross the opening explorer port. The explorer session announces the result, then the use case publishes it and the view model updates the table.
 :class: only-dark
 ```
 :::
 
-:::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies ExplorerSession::resultReady ExplorerSession::failed
-{cref}`ExplorePosition` keeps no record of what it asked for. When {cref}`ExplorerSession` announces a result through {cref}`ExplorerSession::resultReady`, or a failure through {cref}`ExplorerSession::failed`, the use case reads the session's current position at that moment and passes the result or failure on only if its key matches. A reply for a position the user has left is not published, but it stays stored and is shown when the user returns to that position. The view model subscribes to results. The use case exposes {cref}`ExplorePosition::failed` for reporting errors.
+## Flows
 
-```{literalinclude} ../../../src/app/usecases/explore_position.cpp
-:language: cpp
-:start-after: "[docs: match-explorer-replies]"
-:end-before: "[/docs: match-explorer-replies]"
-:dedent:
-```
+### How statistics reach the table
+
+:::{depends} ExplorePosition::ExplorePosition ExplorePosition::currentPosition src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerViewModel::initConnections ExplorerComponent::initConnections
+1. On construction and on each {cref}`Session::positionChanged`, {cref}`ExplorePosition` derives
+   a key from the board and asks the [explorer session](../components/explorer-session.md#answer-or-ask)
+   for that position's result. An explicit call to {cref}`ExplorePosition::explore` requests a
+   refresh of the current position.
+2. When a result arrives, the use case compares its
+   [position key](../components/explorer-session.md#state-and-invariants) with the board's key at
+   that moment. It emits {cref}`ExplorePosition::explored` for a match. A result for a position
+   the player has left is available through the explorer session on returning to it.
+3. The view model replaces the table rows and updates the summary from the same result.
+   {cref}`ExplorerComponent` updates the label when
+   {cref}`ExplorerViewModel::positionSummaryChanged` fires.
 :::
 
-:::{depends} src/app/usecases/explore_position.cpp#match-explorer-replies src/presentation/explorer/explorer_vm.cpp#update-explorer-table ExplorerViewModel::initConnections ExplorerViewModel::updatePositionSummary ExplorerComponent::ExplorerComponent ExplorerComponent::initConnections ExplorerComponent::updateSummaryLabel
-On success, {cref}`ExplorePosition` forwards {cref}`ExplorePosition::explored(position)` to the view model. It fills the table through {cref}`ExplorerTableModel::setPosition` and formats the position's total games and result counts from the same reply. The component reads {cref}`ExplorerViewModel::positionSummary` on construction and again whenever {cref}`ExplorerViewModel::positionSummaryChanged` fires.
+### How a click becomes a move
 
-```{literalinclude} ../../../src/presentation/explorer/explorer_vm.cpp
-:language: cpp
-:start-after: "[docs: update-explorer-table]"
-:end-before: "[/docs: update-explorer-table]"
-:dedent:
-```
+:::{depends} ExplorerComponent::initConnections ExplorerViewModel::indexClicked ExplorerTableModel::handleClick ExplorerViewModel::initConnections ExplorePosition::playMove Session::playMove
+1. The component sends the clicked index to {cref}`ExplorerViewModel::indexClicked`. The view
+   model passes it to {cref}`ExplorerTableModel::handleClick`, which emits
+   {cref}`ExplorerTableModel::moveClicked` with the row's UCI move for a valid row.
+2. The view model calls {cref}`ExplorePosition::playMove`, which asks the session to play the
+   move. A successful move [announces the new position](../components/session.md#position-change-notifications)
+   and triggers the next lookup.
 :::
 
-:::{depends} OpeningExplorer CompositionRoot CompositionRoot::CompositionRoot LichessExplorerService LichessExplorerService::explore LichessExplorerService::handleOpeningReply LichessRequestBuilder::buildApiUrl
-{cref}`OpeningExplorer` is the driven port owned by the app layer. The composition root supplies {cref}`LichessExplorerService` as its runtime implementation and hands it to {cref}`ExplorerSession`. The adapter only fetches: every call sends a request to Lichess and parses the reply, and the adapter keeps no results, so a repeated call is a refresh. It sends the four fields of the position key as the **fen** query parameter. Each request carries Qt's default transfer timeout, 30 seconds without data, so a stalled request fails instead of leaving its position pending for ever. See {cref}`src/main/composition_root.cpp` and {cref}`src/app/ports/opening_explorer.h`.
+## Details
 
-The simplified port declaration shows the lookup method and both reply signals.
+### How the table is built
 
-```cpp
-class OpeningExplorer : public QObject {
-    Q_OBJECT
-
-public:
-    virtual void explore(const domain::PositionKey &position) = 0;
-
-signals:
-    void explored(const csrt::domain::PositionMoves &position);
-    void failed(const csrt::domain::PositionKey &position, const QString &message);
-};
-```
+:::{depends} ExplorerComponent::ExplorerComponent ExplorerComponent::initLayout ExplorerViewModel::tableModel ExplorerTableView::ExplorerTableView
+{cref}`ExplorerComponent` installs the view model's table model on {cref}`ExplorerTableView`
+and places the summary label below it. The table is read-only and selects one row at a time.
+Move and Popularity fit their contents, and the Win Rates column takes the remaining width.
+The view applies these settings across model resets and window resizes.
 :::
 
-## What the explorer session stores
+:::{depends} ExplorerTableModel::setPosition ExplorerTableModel::data domain::san WinrateDelegate::paint StatsPainter::paint
+{cref}`ExplorerTableModel::setPosition` replaces the rows with one model reset.
 
-:::{depends} PositionMoves ExplorerSession ExplorerSession::result ExplorerSession::isPending src/app/session/explorer_session.cpp#store-explorer-replies
-A lookup asks for one position. Its {cref}`PositionMoves` result holds the position's key, its game statistics, and a list of immediate moves with their own statistics. {cref}`ExplorerSession` stores the latest successful result under that position's {cref}`PositionKey` for as long as the application runs, including positions the user has left. Every successful reply, an {cref}`OpeningExplorer::explored` signal, replaces the stored result for its key, whether or not it was asked for and in whatever order replies arrive. The explorer session also keeps the keys of requests still pending. A failure clears its key from the pending set and stores nothing, so an earlier result for the position stays. See {cref}`src/domain/explorer/position_moves.h`.
-
-```{literalinclude} ../../../src/app/session/explorer_session.cpp
-:language: cpp
-:start-after: "[docs: store-explorer-replies]"
-:end-before: "[/docs: store-explorer-replies]"
-:dedent:
-```
+| Column | Data from the model |
+| --- | --- |
+| Move | Standard algebraic notation (SAN) in the explored position, with UCI text as a fallback if the move is illegal there. Both `Qt::DisplayRole` and `Qt::EditRole` return this text. |
+| Popularity | The move's share of the position's games as a percentage under `Qt::DisplayRole` and `Qt::EditRole`. |
+| Win Rates | The move's {cref}`PositionStats` under `Qt::UserRole`. {cref}`WinrateDelegate::paint` uses {cref}`StatsPainter::paint` to draw white, grey and black segments for White wins, draws and Black wins. |
 :::
 
-:::{depends} PositionKey::operator== PositionKey::PositionKey src/app/session/explorer_session.cpp#answer-or-ask src/app/usecases/explore_position.cpp#match-explorer-replies
-The key stores piece placement, side to move, castling rights and the en passant square together as one string. These are the first four fields of the FEN. Keys compare equal when that string matches, so positions with different halfmove and fullmove counters share a result. A position reached again at another move number is shown from its stored result, or waits for the request already pending for it, and {cref}`ExplorePosition` matches replies by key. See {cref}`src/domain/notation/position_key.h`.
+### How Lichess is queried
+
+:::{depends} CompositionRoot CompositionRoot::CompositionRoot LichessExplorerService::explore LichessExplorerService::handleOpeningReply LichessRequestBuilder::buildApiUrl
+The composition root supplies {cref}`LichessExplorerService` to the explorer session as the
+implementation of {cref}`OpeningExplorer`. The adapter sends the position key in the **fen**
+query parameter and parses successful responses into position and move statistics. Each call
+makes a new request to Lichess.
 :::
 
-## What the tests verify
+## Failure behaviour
 
-:::{depends} TestExplorerSession TestExplorePosition FakeOpeningExplorer
-{cref}`tests/app/test_explorer_session.cpp` runs {cref}`ExplorerSession` on an in-memory {cref}`FakeOpeningExplorer`: which positions it asks the port for, which it answers from stored results, and how it stores replies and failures, in any order and even during the request. {cref}`tests/app/test_explore_position.cpp` runs {cref}`ExplorePosition` on a real {cref}`Session` and {cref}`ExplorerSession` over the same fake. The tests move the session to the positions they need by playing and undoing moves on it. The fake records requests and lets each test deliver replies and errors at controlled times.
+:::{depends} LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/app/usecases/explore_position.cpp#match-explorer-replies ExplorePosition::failed ExplorerViewModel::initConnections ExplorerComponent::initConnections src/presentation/explorer/explorer_vm.cpp#update-explorer-table
+The adapter aborts a stalled transfer after 30 seconds without data, using Qt's default transfer
+timeout. It logs network errors and reports them through the port. The use case emits
+{cref}`ExplorePosition::failed` only when the failure matches the current board position.
+Nothing in presentation or the UI subscribes to that signal. The player sees the last successful
+table and summary, or the empty table and placeholder if there has been no success.
 :::
 
-The [Test index](../../testing/test-index.md) lists each case and what it checks under {ref}`TestExplorerSession <test-index-testexplorersession>` and {ref}`TestExplorePosition <test-index-testexploreposition>`. The case for a reply that arrives during the request:
-
-```{literalinclude} ../../../tests/app/test_explore_position.cpp
-:language: cpp
-:start-after: "[docs: test-reply-during-request]"
-:end-before: "[/docs: test-reply-during-request]"
-:dedent:
-```
-
-:::{depends} TestExplorerTableModel TestExplorerViewModel TestExplorerComponent FakeOpeningExplorer
-The presentation tests check the model and view model, including a result stored before the view model was built, a row whose move has since become illegal, and a row whose move isn't legal in its own position, which shows its UCI text. The offscreen component tests deliver replies through the same fake explorer, then exercise the widget and inspect its label or header state.
+:::{depends} ExplorerTableModel::handleClick Session::playMove domain::Board::playMove
+A click outside the rows plays nothing. A move from a table still showing an earlier position
+must be legal on the current board. An illegal move leaves the board and lookup unchanged.
 :::
 
-The [Test index](../../testing/test-index.md) lists each of their cases and what it checks, under {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`, {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>` and {ref}`TestExplorerComponent <test-index-testexplorercomponent>`.
+## Design decisions
 
-From the repository root, build and run the focused suites.
+:::{depends} ExplorePosition::ExplorePosition ExplorePosition::currentResult src/app/usecases/explore_position.cpp#match-explorer-replies ExplorerViewModel::ExplorerViewModel ExplorerComponent::ExplorerComponent ExplorerComponent::updateSummaryLabel
+- Publish stored and fetched results through the same use-case signal so the view model has one
+  update path.
+- Match each reply against the board position at the time the reply arrives.
+- Read {cref}`ExplorePosition::currentResult` when constructing the view model. The first request
+  starts in the use-case constructor, and a reply may already have arrived by the time the view
+  model subscribes. The component reads the resulting summary when it creates the label.
+:::
 
-```powershell
-cmake --build --preset debug -j 8 --target test_explorer_session test_explore_position test_explorer_table_model test_explorer_vm test_explorer_component
-ctest --preset debug -R '^(test_explore_position|test_explorer_(session|table_model|vm|component))$'
-```
+## Tests
+
+:::{depends} TestExplorePosition TestExplorePosition::returningToStoredPositionPublishesWithoutRequest TestExplorerViewModel TestExplorerComponent FakeOpeningExplorer
+The use-case tests drive a real board session by playing and undoing moves. They run a real
+explorer session over {cref}`FakeOpeningExplorer`, which lets the tests control when replies
+arrive. The view-model and offscreen widget suites use the same fake port.
+:::
+
+- {ref}`TestExplorePosition <test-index-testexploreposition>`
+- {ref}`TestExplorerViewModel <test-index-testexplorerviewmodel>`
+- {ref}`TestExplorerTableModel <test-index-testexplorertablemodel>`
+- {ref}`TestExplorerComponent <test-index-testexplorercomponent>`
+
+## Design changes
+
+**2026-12-09.** Explorer results moved from the Lichess adapter into the app layer so the
+repertoire editor could reuse results throughout the application's lifetime. Discarding the
+results when opening a repertoire served no requirement. The adapter became a fetcher and a
+refresh still calls the existing port (b5e198d, 8c81428).
+
+## Related
+
+- The explorer session owns shared results under
+  [ADR-0003](../../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md).
+- The view model goes through the use case under
+  [ADR-0005](../../adr/0005-reach-the-app-layer-only-through-use-cases.md).
+- The port and use case publish through Qt Core signals under
+  [ADR-0006](../../adr/0006-allow-qt-core-in-the-app-layer.md).
+- The [Layering design](../../architecture/layering-design.md) describes the boundaries these
+  calls cross.
+- The [ExplorePosition API](../../api/app/explore-position.md) lists the operations and signals
+  available to presentation.

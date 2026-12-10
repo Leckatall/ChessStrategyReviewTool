@@ -15,15 +15,17 @@ Every page references the code it describes, down to the function or marked line
 
 The [Architecture overview](../architecture/architecture-overview.md) and [Layering design](../architecture/layering-design.md) set out the rules for layers, dependencies and ownership of shared state. Software design pages link to those rules where they apply.
 
-## Status of a page
-
-A page's status comes from its front matter and shows at the top of the page, as [Front matter and statuses](../conventions/documentation/documentation-conventions.md#front-matter-and-statuses) sets out.
-
 ## Features
 
 - [Chessboard](features/chessboard.md) describes how users play moves and draw arrows, how the board shares the current position, and how the graphics view displays it.
-- [Opening Explorer](features/opening-explorer.md) explains how the table and summary display statistics from Lichess, how clicking a row plays a move, and how the lookup, cache and widgets are tested.
+- [Opening Explorer](features/opening-explorer.md) follows Lichess statistics to the table and summary and shows how a row click plays a move.
 - [Repertoire editor](features/repertoire-editor.md) explains how a player records a line, keeps statistics and recovers from a failed save.
+
+## Components
+
+- [Board and notation](components/board-and-notation.md) explains legal moves, undo, FEN loading and checked notation values.
+- [Session](components/session.md) owns the current position and its arrows and announces changes to both.
+- [ExplorerSession](components/explorer-session.md) owns opening statistics and tracks pending lookups by position.
 
 ## Specifications
 
@@ -35,5 +37,8 @@ A page's status comes from its front matter and shows at the top of the page, as
 features/chessboard
 features/opening-explorer
 features/repertoire-editor
+components/board-and-notation
+components/session
+components/explorer-session
 specifications/repertoire-format
 ```
