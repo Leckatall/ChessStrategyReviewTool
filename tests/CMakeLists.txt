@@ -117,6 +117,18 @@ create_test(test_explorer_vm
     SOURCES presentation/test_explorer_vm.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_presentation csrt_app
 )
+create_test(test_repertoire_file_vm
+    SOURCES presentation/test_repertoire_file_vm.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${REPERTOIRES} ${WORKING_COPIES} ${OWNER_SNAPSHOT}
+        ${POSITIONS}
+    LIBS csrt_presentation csrt_app
+)
+create_test(test_file_commands_on_views
+    SOURCES presentation/test_file_commands_on_views.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${FAKE_OPENING_EXPLORER} ${REPERTOIRES} ${WORKING_COPIES}
+        ${OWNER_SNAPSHOT} ${POSITIONS} ${SQUARES}
+    LIBS csrt_presentation csrt_app
+)
 # ui
 create_test(test_board_graphics_view
     SOURCES ui/test_board_graphics_view.cpp ${SQUARES}
