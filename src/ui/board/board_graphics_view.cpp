@@ -69,6 +69,12 @@ namespace csrt::ui {
         rebuild();
     }
 
+    void BoardGraphicsView::setFlipped(const bool flipped) {
+        if (flipped != m_flipped) {
+            flip();
+        }
+    }
+
     QSize BoardGraphicsView::sizeHint() const {
         return DEFAULT_SIZE;
     }

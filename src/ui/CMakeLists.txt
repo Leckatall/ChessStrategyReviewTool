@@ -19,9 +19,10 @@ set(COMMON
         common/stats/stats_painter.cpp
         common/stats/stats_painter.h)
 set(MAIN_WINDOW
+        mainwindow/file_dialogs.cpp
+        mainwindow/file_dialogs.h
         mainwindow/main_window.cpp
-        mainwindow/main_window.h
-        mainwindow/menu_bar.h)
+        mainwindow/main_window.h)
 
 add_library(csrt_ui STATIC
         ${BOARD}

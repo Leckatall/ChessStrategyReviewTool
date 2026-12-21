@@ -11,6 +11,7 @@
 
 #include "board/board_vm.h"
 #include "board_graphics_view.h"
+#include "notation/colour.h"
 
 namespace csrt::ui {
     /**
@@ -32,6 +33,9 @@ namespace csrt::ui {
     public slots:
         /** Shows @p pgnStr as the move history. */
         void setHistoryLabel(const QString &pgnStr) const;
+
+        /** Turns the board so that @p colour's side is at the bottom, whatever it showed before. */
+        void showFromSide(csrt::domain::Colour colour);
 
     private:
         void initLayout();

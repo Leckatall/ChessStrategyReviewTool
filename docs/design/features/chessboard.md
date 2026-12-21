@@ -15,14 +15,14 @@ code-refs:
   csrt::presentation::BoardViewModel::onPositionChanged: da6a170e00b5
   csrt::presentation::BoardViewModel::trySelect: 43b7ab88e994
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
-  csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
+  csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
   csrt::test::TestBoardViewModel::clickOwnPieceSelects: 2b81943f2fed
   csrt::test::TestPlayOnBoard::playLegalMove: 68fb63e722de
-  csrt::ui::BoardComponent: 8eff6ccce09c
+  csrt::ui::BoardComponent: 81a0144bd51d
   csrt::ui::BoardComponent::BoardComponent: d758da099af1
   csrt::ui::BoardComponent::initConnections: deef767edd1c
   csrt::ui::BoardComponent::initLayout: 444d2d6e2f84
-  csrt::ui::BoardGraphicsView: 9483458e5b71
+  csrt::ui::BoardGraphicsView: 94c5646be698
   csrt::ui::BoardGraphicsView::BOARD_SCENE_SIZE: 21c5c1dfb575
   csrt::ui::BoardGraphicsView::BoardGraphicsView: 4d41b58698c8
   csrt::ui::BoardGraphicsView::DEFAULT_SIZE: 2f32b94f4c66

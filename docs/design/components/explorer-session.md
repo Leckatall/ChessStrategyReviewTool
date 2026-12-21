@@ -17,7 +17,7 @@ code-refs:
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::PositionKey::operator==: e0125927cad9
   csrt::domain::PositionMoves: f3ecbab08ee1
-  csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
+  csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
   src/app/session/explorer_session.cpp#answer-or-ask: 0b61c4343549
   src/app/session/explorer_session.cpp#store-explorer-replies: 366774733d0d
   src/app/usecases/explore_position.cpp#request-position-statistics: 3cbafbb0d0ae

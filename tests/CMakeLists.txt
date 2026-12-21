@@ -142,6 +142,16 @@ create_test(test_explorer_component
     SOURCES ui/test_explorer_component.cpp ${FAKE_OPENING_EXPLORER} ${POSITIONS}
     LIBS csrt_ui
 )
+create_test(test_main_window
+    SOURCES ui/test_main_window.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${FAKE_OPENING_EXPLORER} ${REPERTOIRES} ${WORKING_COPIES}
+        ${OWNER_SNAPSHOT} ${POSITIONS} ${SQUARES}
+    LIBS csrt_ui
+)
+create_test(test_qt_file_dialogs
+    SOURCES ui/test_qt_file_dialogs.cpp
+    LIBS csrt_ui
+)
 create_test(test_resources
     SOURCES ui/test_resources.cpp
     LIBS csrt_ui

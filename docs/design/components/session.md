@@ -18,7 +18,7 @@ code-refs:
   csrt::application::Session::positionChanged: 678d942fbde4
   csrt::application::Session::undoMove: 17ee3b9c0b9d
   csrt::domain::Arrow: 22bdc426ec08
-  csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
+  csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
   csrt::test::TestPlayOnBoard::moveClearsArrows: 90cba6b81c85
   src/app/session/session.cpp#clear-arrows-on-new-position: 07b73e93d79e
   tests/app/test_play_on_board.cpp#test-move-clears-arrows: 90cba6b81c85

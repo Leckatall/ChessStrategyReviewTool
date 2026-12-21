@@ -87,6 +87,12 @@ namespace csrt::ui {
         /** Turns the board over. */
         void flip();
 
+        /**
+         * Shows the board from black's side if @p flipped is `true`, and from white's side
+         * otherwise. Does nothing if the board is already shown that way.
+         */
+        void setFlipped(bool flipped);
+
     signals:
         /** The user left-clicked @p square. */
         void squareClicked(const csrt::domain::Square &square);
