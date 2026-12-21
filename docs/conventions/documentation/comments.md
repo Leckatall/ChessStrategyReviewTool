@@ -128,6 +128,6 @@ The namespace `csrt::test` has its doc comment in `tests/support/positions.h`. W
 | The test index | A test class, test case, hook, field or helper without a doc comment, a test source with no `create_test()` in `tests/CMakeLists.txt`, or a test outside a layer folder of `tests/` | The `docs` target and the `docs_build` test fail. The live preview still builds and lists the warnings. |
 | Line length | A line over 100 columns, comments included | `format-check` lists it as a warning, without failing. |
 
-Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/domain` and `src/app`. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.
+Doxygen checks only the layers listed in `INPUT` in `docs/Doxyfile`, today `src/domain`, `src/app` and `src/presentation`. In `src/`, private members and `.cpp` files are never checked by Doxygen: their comments are a matter for review. In `tests/`, `docs/Doxyfile.tests` checks every header and source, private members and anonymous namespaces included, so a new test file is checked from the start.
 
 For how to bring a layer under the Doxygen check and create its reference pages, see [API reference pages](api-reference-pages.md).

@@ -19,13 +19,14 @@ The [Architecture overview](../architecture/architecture-overview.md) and [Layer
 
 - [Chessboard](features/chessboard.md) describes how users play moves and draw arrows, how the board shares the current position, and how the graphics view displays it.
 - [Opening Explorer](features/opening-explorer.md) follows Lichess statistics to the table and summary and shows how a row click plays a move.
-- [Repertoire editor](features/repertoire-editor.md) explains how a player records a line, keeps statistics and recovers from a failed save.
+- [Repertoire editor](features/repertoire-editor.md) covers file commands and the planned editing workflow.
 
 ## Components
 
 - [Board and notation](components/board-and-notation.md) explains legal moves, undo, FEN loading and checked notation values.
 - [Session](components/session.md) owns the current position and its arrows and announces changes to both.
 - [ExplorerSession](components/explorer-session.md) owns opening statistics and tracks pending lookups by position.
+- [SessionRepertoire](components/session-repertoire.md) owns the open repertoire and tracks its save state.
 
 ## Specifications
 

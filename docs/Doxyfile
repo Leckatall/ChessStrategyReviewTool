@@ -8,7 +8,7 @@ PROJECT_NAME      = CSRT
 # Paths are relative to docs/, where conf.py runs Doxygen. A layer's doc comments are checked once
 # its folder is listed here: every undocumented public member is then a warning that fails the
 # docs build.
-INPUT             = ../src/domain ../src/app
+INPUT             = ../src/domain ../src/app ../src/presentation
 FILE_PATTERNS     = *.h
 RECURSIVE         = YES
 
@@ -27,3 +27,10 @@ JAVADOC_AUTOBRIEF = YES
 
 # Only warnings on the output, which conf.py passes on as Sphinx warnings.
 QUIET             = YES
+
+# Qt's Q_ENUM registers an enum with the meta-object system and declares nothing a reader calls.
+# Doxygen doesn't know the macro and would report it as an undocumented member, so it expands to
+# nothing. Only macros listed in PREDEFINED are expanded.
+MACRO_EXPANSION    = YES
+EXPAND_ONLY_PREDEF = YES
+PREDEFINED         = "Q_ENUM(x)="

@@ -15,6 +15,7 @@ code-refs:
   csrt::presentation::BoardViewModel::onPositionChanged: da6a170e00b5
   csrt::presentation::BoardViewModel::trySelect: 43b7ab88e994
   csrt::presentation::BoardViewModel::undoMove: a39f63fe56f6
+  csrt::presentation::RepertoireFileViewModel::repertoireOpened: 26e8be080e57
   csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
   csrt::test::TestBoardViewModel::clickOwnPieceSelects: 2b81943f2fed
   csrt::test::TestPlayOnBoard::playLegalMove: 68fb63e722de
@@ -22,6 +23,7 @@ code-refs:
   csrt::ui::BoardComponent::BoardComponent: d758da099af1
   csrt::ui::BoardComponent::initConnections: deef767edd1c
   csrt::ui::BoardComponent::initLayout: 444d2d6e2f84
+  csrt::ui::BoardComponent::showFromSide: 13492a37cc04
   csrt::ui::BoardGraphicsView: 94c5646be698
   csrt::ui::BoardGraphicsView::BOARD_SCENE_SIZE: 21c5c1dfb575
   csrt::ui::BoardGraphicsView::BoardGraphicsView: 4d41b58698c8
@@ -40,11 +42,13 @@ code-refs:
   csrt::ui::BoardGraphicsView::mousePressEvent: 631faef44c15
   csrt::ui::BoardGraphicsView::mouseReleaseEvent: 743ae52604b8
   csrt::ui::BoardGraphicsView::rebuild: d7ab08247139
+  csrt::ui::BoardGraphicsView::setFlipped: 52368b041d80
   csrt::ui::BoardGraphicsView::sizeHint: a0cdd612d437
   csrt::ui::BoardGraphicsView::squareOrigin: 7a5740614e73
   csrt::ui::BoardStyle: 1a98b081b63a
   csrt::ui::BoardStyle::arrowColour: fab7fc962902
   csrt::ui::BoardStyle::pieceResource: 1459d677d061
+  csrt::ui::MainWindow::MainWindow: 757f4e90c235
   csrt::ui::SquareLayout: d8ab181c5090
   csrt::ui::SquareLayout::setGeometry: 822e368212be
   src/app/usecases/play_on_board.cpp#play-checked-move: b502873a4783
@@ -149,6 +153,13 @@ square clicks, finished arrow drags and Undo to the view model. Under
 through it. See the [PlayOnBoard API reference](../../api/app/play-on-board.md).
 :::
 
+:::{depends} MainWindow::MainWindow BoardComponent::showFromSide BoardGraphicsView::setFlipped
+After [New or Open](repertoire-editor.md#how-a-file-becomes-active), the main window routes
+{cref}`RepertoireFileViewModel::repertoireOpened` to {cref}`BoardComponent::showFromSide`.
+It asks {cref}`BoardGraphicsView::setFlipped` to put the repertoire's colour at the bottom.
+The view flips only if it was showing the other side.
+:::
+
 ## Flows
 
 ### How a click becomes a move
@@ -197,6 +208,8 @@ Undo follows the same route from the board view model through the use case to th
 Because both features [play on the same session board](../components/session.md#collaborators),
 Undo can take back a move played from the explorer. A successful move or undo clears the
 board selection and updates the [Opening Explorer](opening-explorer.md) to the new position.
+The same listeners run when the [session starts fresh navigation](../components/session.md#operations-and-notifications),
+even if the position was already on screen.
 
 ```{diagram}
 :alt: The explorer plays through ExplorePosition and the board undoes through PlayOnBoard. Session notifies both use cases, and PlayOnBoard relays the change to BoardViewModel.
@@ -350,6 +363,10 @@ tests cover hit testing, drawing, styling and layout. See
 {ref}`TestBoardGraphicsView <test-index-testboardgraphicsview>`,
 {ref}`TestBoardStyle <test-index-testboardstyle>` and
 {ref}`TestSquareLayout <test-index-testsquarelayout>`.
+
+For selection and orientation across file commands, see
+{ref}`TestFileCommandsOnViews <test-index-testfilecommandsonviews>` and
+{ref}`TestMainWindow <test-index-testmainwindow>`.
 
 ## Design changes
 

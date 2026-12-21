@@ -12,8 +12,8 @@ guarantees and collaborators.
 ## When to write one
 
 Write a reference page for each new header in a covered layer. `INPUT` in `docs/Doxyfile` names
-the covered layers, currently `src/domain` and `src/app`. Add a layer index when bringing another
-layer under the API reference and Doxygen check.
+the covered layers, currently `src/domain`, `src/app` and `src/presentation`. Add a layer index
+when bringing another layer under the API reference and Doxygen check.
 
 ## Where it lives
 
