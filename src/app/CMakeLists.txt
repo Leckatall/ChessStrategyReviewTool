@@ -4,6 +4,8 @@ add_library(csrt_app STATIC
     session/explorer_session.h
     session/session.cpp
     session/session.h
+    session/session_repertoire.cpp
+    session/session_repertoire.h
 
     # Ports
     ports/opening_explorer.h

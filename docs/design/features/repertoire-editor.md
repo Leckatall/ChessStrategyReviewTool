@@ -6,7 +6,8 @@ code-refs:
   csrt::application::ExplorerSession::result: 256e6fb3037d
   csrt::application::OpeningExplorer: a92b115c459a
   csrt::application::RepertoireRepository: c33d52254ad8
-  csrt::application::Session: 2973217b46b2
+  csrt::application::Session: 7c6f59c714bb
+  csrt::application::SessionRepertoire: ffa6ed55e75d
   csrt::data::FileRepertoireRepository::load: f4c6902e3ff9
   csrt::data::FileRepertoireRepository::save: 8a97529ab03d
   csrt::data::LichessExplorerService::LichessExplorerService: 151a272d4cf9
@@ -91,7 +92,7 @@ the application. The file adapter loads a detached value and saves a complete va
 | Owner | State or responsibility |
 | --- | --- |
 | {cref}`Session` | Owns the board and arrows. One operation starts a fresh navigation and announces it. |
-| `SessionRepertoire` | Owns the {term}`working copy` in the app layer. It holds an optional repertoire, the path, unsaved and read-only flags and a revision. It announces every change with the resulting save state, including installing a repertoire, adopting a path on **Save As**, closing the repertoire and accepting edits. Any required write to a writable file goes through the repository port before the announcement. |
+| {cref}`SessionRepertoire` | Owns the {term}`working copy` in the app layer. It holds an optional repertoire, the path, unsaved and read-only flags and a revision. It announces every change with the resulting save state, including installing a repertoire, adopting a path on **Save As**, closing the repertoire and accepting edits. Any required write to a writable file goes through the repository port before the announcement. |
 | `ManageRepertoireFile` | Handles **New**, **Open**, **Save As**, **Close**, **Retry** and the quit guard. It reports success, a file error or a need for discard confirmation. View models read the filename and save state through it. |
 | View models and widgets | View models expose command availability, the filename and save state. Widgets choose paths, display failures and collect confirmation decisions. |
 
@@ -117,9 +118,9 @@ collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-appli
 :::
 
 `EditRepertoire` reads the route from the board session and the working copy from
-`SessionRepertoire`. It supplies recorded continuations to the editor's view model. For
+{cref}`SessionRepertoire`. It supplies recorded continuations to the editor's view model. For
 **Add line**, **Remove** and **Save current results**, it submits a complete candidate to
-`SessionRepertoire`. The same view model reads save state and issues **Retry** through
+{cref}`SessionRepertoire`. The same view model reads save state and issues **Retry** through
 `ManageRepertoireFile`. See
 [why file and editing commands are separate](#separate-file-commands-from-editing).
 
@@ -142,17 +143,17 @@ collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-appli
    that revision. A changed revision makes the use case check again. Declining keeps the
    working copy open and, on quit, cancels the window close.
 3. Once the guard allows **New** or **Open**, `ManageRepertoireFile` asks
-   `SessionRepertoire` to install the candidate and path together with the unsaved flag clear.
+   {cref}`SessionRepertoire` to install the candidate and path together with the unsaved flag clear.
    For **New**, the owner first writes the empty file and proceeds only on success. The file
    use case then asks the [board session](../components/session.md) to start a fresh navigation.
    The board session announces the starting position with empty history and no arrows.
    The views refresh even if the board was already at the start. The explorer keeps its
    [existing results](../components/explorer-session.md#state-and-invariants).
    See [why the two owners can change in turn](#give-the-working-copy-its-own-owner).
-4. For **Save As**, `SessionRepertoire` writes the complete working copy, including unsaved
+4. For **Save As**, {cref}`SessionRepertoire` writes the complete working copy, including unsaved
    edits, to the chosen path, which can be the active path. Only on success does the owner
    adopt the path and clear the unsaved flag. Navigation stays where it is.
-5. For **Close**, `SessionRepertoire` releases the working copy and its snapshots. The board
+5. For **Close**, {cref}`SessionRepertoire` releases the working copy and its snapshots. The board
    stays where it is and the player can keep exploring and undoing moves.
 
 ### What travels in a .csrt file
@@ -176,7 +177,7 @@ The file and editing commands follow the format's
 :::
 
 `EditRepertoire` reads the [board history](../components/board-and-notation.md#state-and-invariants)
-on demand and submits a complete candidate to `SessionRepertoire`. Playing and undoing moves changes
+on demand and submits a complete candidate to {cref}`SessionRepertoire`. Playing and undoing moves changes
 navigation alone. For example, after **3.Bc4**, undo and **3.Bb5**, the history contains the
 bishop move to b5.
 
@@ -249,7 +250,7 @@ in the route used to reach it.
    use case reads copies through {cref}`ExplorerSession::result`, which does no fetching.
    Playing through the line gives the explorer a chance to fetch those results. Results from
    before the repertoire opened are also eligible. The editing use case fills missing
-   snapshots on the candidate before handing it to `SessionRepertoire`. A position without
+   snapshots on the candidate before handing it to {cref}`SessionRepertoire`. A position without
    a stored result can gain a snapshot on a later addition or explicit save. Existing
    snapshots stay intact.
 2. On revisit, the explorer shows **Saved** when a {term}`snapshot` exists and labels
@@ -260,7 +261,7 @@ in the route used to reach it.
    For **Save current results**, the editing use case reads {cref}`ExplorePosition::currentResult`
    from the explorer use case and rechecks that the displayed key has both a recorded node
    and a successful result. It replaces just that snapshot on the candidate and submits it
-   to `SessionRepertoire` for [autosave](#how-saves-fail-safely). Only that explicit
+   to {cref}`SessionRepertoire` for [autosave](#how-saves-fail-safely). Only that explicit
    command replaces an existing snapshot. Both capture and explicit save store the snapshot
    on the candidate through {cref}`PositionGraph::setExplorerData`.
 :::
@@ -283,14 +284,14 @@ edits stay available.
 :::
 
 An illegal step aborts **Add line** before `EditRepertoire` submits the candidate.
-`SessionRepertoire` ignores an unchanged candidate. It accepts a changed candidate even when
+{cref}`SessionRepertoire` ignores an unchanged candidate. It accepts a changed candidate even when
 the file is read-only. For a writable file, [the owner writes](#let-the-working-copy-owner-save-changes)
 the whole repertoire to the active path once, synchronously. For a read-only file it skips
 the write. In both cases it announces the change and the resulting save state together.
 
-If the write fails, `SessionRepertoire` keeps the edit in memory as **Unsaved**. The last
+If the write fails, {cref}`SessionRepertoire` keeps the edit in memory as **Unsaved**. The last
 successfully saved file stays intact. The editor reports the path and cause and offers
-**Retry** through `ManageRepertoireFile`. On **Retry** or the next edit, `SessionRepertoire`
+**Retry** through `ManageRepertoireFile`. On **Retry** or the next edit, {cref}`SessionRepertoire`
 writes the latest complete working copy, including earlier unsaved changes. A successful
 write clears the unsaved flag.
 
@@ -325,7 +326,7 @@ would send them notifications about repertoire changes they don't use. Separate 
 also keep test fakes small. When a use case needs only navigation or only the repertoire,
 its tests can supply a fake for just that owner.
 
-`SessionRepertoire` needs no reference to the board session. The file use case coordinates
+{cref}`SessionRepertoire` needs no reference to the board session. The file use case coordinates
 the two owners. A reader can briefly see the new repertoire with the old board, but the
 second notification lets it read the final state. **Add line** and **Remove** each read both
 owners in one synchronous call.
@@ -335,7 +336,7 @@ owners in one synchronous call.
 :::{planned} Open and manage files
 :::
 
-`SessionRepertoire` writes through {cref}`RepertoireRepository` for the first save of a new
+{cref}`SessionRepertoire` writes through {cref}`RepertoireRepository` for the first save of a new
 file, **Save As**, **Retry** and every accepted edit to a writable file. Under
 [ADR-0003](../../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md), only the
 owner can change the unsaved flag. A separate autosave class would need a way to tell the

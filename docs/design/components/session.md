@@ -8,7 +8,7 @@ code-refs:
   csrt::application::PlayOnBoard::PlayOnBoard: 2fa2bd511962
   csrt::application::PlayOnBoard::arrowsChanged: 99fa0a96ba08
   csrt::application::PlayOnBoard::positionChanged: 39b6c0ef6365
-  csrt::application::Session: 2973217b46b2
+  csrt::application::Session: 7c6f59c714bb
   csrt::application::Session::Session: dfa09f432135
   csrt::application::Session::addArrow: 94716b5f5c3f
   csrt::application::Session::arrows: e7911751b4e5

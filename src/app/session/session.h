@@ -17,10 +17,11 @@ namespace csrt::application {
      * The current board position and the arrows drawn on it, which only the session changes and
      * every change of which it announces.
      *
-     * Others read the position through board() and call playMove() or undoMove() to change it,
-     * then react to positionChanged(), instead of keeping a board of their own. Arrows belong to
-     * the position they were drawn on: they are read through arrows(), added with addArrow(), and
-     * cleared whenever the position changes.
+     * Others read the position through board() and call playMove(), undoMove() or
+     * startFreshNavigation() to change it, then react to positionChanged(), instead of keeping a
+     * board of their own. A fresh navigation is announced even when the position stays the same.
+     * Arrows belong to the position they were drawn on: they are read through arrows(), added
+     * with addArrow(), and cleared whenever the position is announced.
      */
     class Session : public QObject {
         Q_OBJECT
@@ -55,6 +56,15 @@ namespace csrt::application {
          */
         bool undoMove();
 
+        /**
+         * Starts a fresh navigation: the board goes to the starting position with no move
+         * history, and positionChanged() is emitted.
+         *
+         * It always emits positionChanged(), even when the board is already at the starting
+         * position with no history. Arrows are cleared as they are by playMove().
+         */
+        void startFreshNavigation();
+
         /** The arrows drawn on the current position, in the order they were added. */
         [[nodiscard]] const std::vector<domain::Arrow> &arrows() const { return m_arrows; }
 
@@ -66,7 +76,11 @@ namespace csrt::application {
         bool addArrow(const domain::Arrow &arrow);
 
     signals:
-        /** The position has changed: a move was played or taken back. Read it from board(). */
+        /**
+         * A new position is announced: a move was played or taken back, or a fresh navigation
+         * started. After a fresh navigation the position may be the one already shown, with no
+         * move played. Read it from board().
+         */
         void positionChanged();
 
         /** The arrows have changed: one was added or they were cleared. Read them from arrows(). */

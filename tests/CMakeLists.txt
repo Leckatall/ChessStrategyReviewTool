@@ -15,6 +15,10 @@ endfunction()
 set(POSITIONS support/positions.cpp support/positions.h)
 set(FAKE_OPENING_EXPLORER support/fake_opening_explorer.h)
 set(SQUARES support/squares.h)
+set(FAKE_REPERTOIRE_REPOSITORY support/fake_repertoire_repository.h)
+set(REPERTOIRES support/repertoires.cpp support/repertoires.h)
+set(OWNER_SNAPSHOT support/owner_snapshot.h)
+set(WORKING_COPIES support/working_copies.h)
 
 # domain
 create_test(test_board
@@ -61,6 +65,16 @@ create_test(test_explorer_session
 )
 create_test(test_play_on_board
     SOURCES app/test_play_on_board.cpp ${SQUARES}
+    LIBS csrt_app
+)
+create_test(test_session
+    SOURCES app/test_session.cpp ${POSITIONS}
+    LIBS csrt_app
+)
+create_test(test_session_repertoire
+    SOURCES app/test_session_repertoire.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${REPERTOIRES} ${OWNER_SNAPSHOT} ${WORKING_COPIES}
+        ${POSITIONS}
     LIBS csrt_app
 )
 

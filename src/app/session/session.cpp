@@ -2,6 +2,8 @@
 
 #include <algorithm>
 
+#include "notation/fen.h"
+
 namespace csrt::application {
     Session::Session(QObject *parent)
         : QObject(parent) {}
@@ -20,6 +22,12 @@ namespace csrt::application {
         }
         announceNewPosition();
         return true;
+    }
+
+    void Session::startFreshNavigation() {
+        // The chess library always accepts the starting position, and setFen() forgets history.
+        m_board.setFen(domain::FEN::startingPosition());
+        announceNewPosition();
     }
 
     bool Session::addArrow(const domain::Arrow &arrow) {
