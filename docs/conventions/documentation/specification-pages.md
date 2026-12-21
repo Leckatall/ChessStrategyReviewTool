@@ -19,8 +19,9 @@ contract or a change to an existing one.
 
 Place the page in `docs/design/specifications/`. Name the file after the contract in kebab case,
 such as `repertoire-format.md`, and name the contract in the title. Add an entry to the
-[Specifications](../../design/specifications/specifications.md) toctree. Keep images and diagram
-sources in a sibling folder named after the file without `.md`. See [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for toctree entries.
+[Specifications](../../design/specifications/specifications.md) toctree. See Writing pages for
+[toctree entries](writing-pages.md#adding-moving-and-removing-pages) and
+[images and diagrams](writing-pages.md#images-and-diagrams).
 
 ## Front matter and status
 

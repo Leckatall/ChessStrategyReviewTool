@@ -22,8 +22,7 @@ boundary of a page needs to change.
 
 Place the page in `docs/design/components/`. Name the file after the component in kebab case and
 use the component's name as the title. Add an entry to the
-[Components](../../design/components/components.md) toctree. Keep images and diagram sources in a
-sibling folder named after the file without `.md`. See
+[Components](../../design/components/components.md) toctree. See
 [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for toctree entries.
 
 ## Front matter and status
@@ -49,7 +48,8 @@ sections in order.
 | Design changes (optional) | Dated entries recording changes of design and their reasons. |
 
 When timing matters, describe what callers can observe before an operation returns and what they
-learn later. Use a table or a diagram when it clarifies the order of state changes and notifications.
+learn later. Use a table or an [inline diagram](writing-pages.md#images-and-diagrams) when
+it clarifies the order of state changes and notifications.
 
 ## What it links to instead of restating
 

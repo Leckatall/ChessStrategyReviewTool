@@ -1,0 +1,257 @@
+# The site theme for {diagram} blocks, read by the dsl-diagram Sphinx extension (docs/conf.py).
+# Paths are relative to this file. A layer style such as @app colours a frame and the boxes
+# inside it. A box outside a layer frame takes the matching node style, such as @app_box.
+# @external colours systems and people outside CSRT.
+
+font = "Lato"
+regular = "fonts/Lato-Regular.ttf"
+bold = "fonts/Lato-Bold.ttf"
+font_license = "fonts/OFL.txt"
+width = 693
+numbered = true
+title_px = 16
+label_px = 15
+wrap_px = 112
+
+[kinds]
+layer = "frame"
+group = "frame"
+component = "box"
+port = "elbow.transit"
+call = "solid"
+notification = "dashed"
+
+[light]
+paper = "#ffffff"
+fill = "#e5f4ef"
+ink = "#143e32"
+line = "#294e6d"
+
+[dark]
+paper = "#111923"
+fill = "#193c37"
+ink = "#e1fff2"
+line = "#a4d6ff"
+
+[role_styles.node]
+description_size = 14
+type_size = 14
+
+[kind_styles.notification.light]
+stroke = "#596879"
+
+[kind_styles.notification.dark]
+stroke = "#b2c3d9"
+
+# App: use cases, sessions and ports.
+
+[styles.app.light]
+stroke = "#488472"
+heading_colour = "#143e32"
+
+[styles.app.descendants.node.light]
+fill = "#e5f4ef"
+stroke = "#488472"
+title_colour = "#143e32"
+description_colour = "#143e32"
+type_colour = "#143e32"
+
+[styles.app.dark]
+stroke = "#68a695"
+heading_colour = "#e0f2ed"
+
+[styles.app.descendants.node.dark]
+fill = "#193b36"
+stroke = "#68a695"
+title_colour = "#e0f2ed"
+description_colour = "#e0f2ed"
+type_colour = "#e0f2ed"
+
+# Presentation: view models and Qt item models.
+
+[styles.presentation.light]
+stroke = "#527db3"
+heading_colour = "#143355"
+
+[styles.presentation.descendants.node.light]
+fill = "#e7f0fc"
+stroke = "#527db3"
+title_colour = "#143355"
+description_colour = "#143355"
+type_colour = "#143355"
+
+[styles.presentation.dark]
+stroke = "#719ed0"
+heading_colour = "#dfedff"
+
+[styles.presentation.descendants.node.dark]
+fill = "#203650"
+stroke = "#719ed0"
+title_colour = "#dfedff"
+description_colour = "#dfedff"
+type_colour = "#dfedff"
+
+# Data: adapters.
+
+[styles.data.light]
+stroke = "#a97941"
+heading_colour = "#51341b"
+
+[styles.data.descendants.node.light]
+fill = "#fbefdc"
+stroke = "#a97941"
+title_colour = "#51341b"
+description_colour = "#51341b"
+type_colour = "#51341b"
+
+[styles.data.dark]
+stroke = "#c59b61"
+heading_colour = "#f6e7cc"
+
+[styles.data.descendants.node.dark]
+fill = "#3c3022"
+stroke = "#c59b61"
+title_colour = "#f6e7cc"
+description_colour = "#f6e7cc"
+type_colour = "#f6e7cc"
+
+# UI: widgets and the board view.
+
+[styles.ui.light]
+stroke = "#667893"
+heading_colour = "#26364b"
+
+[styles.ui.descendants.node.light]
+fill = "#edf1f7"
+stroke = "#667893"
+title_colour = "#26364b"
+description_colour = "#26364b"
+type_colour = "#26364b"
+
+[styles.ui.dark]
+stroke = "#7c9dc1"
+heading_colour = "#e3edf9"
+
+[styles.ui.descendants.node.dark]
+fill = "#233245"
+stroke = "#7c9dc1"
+title_colour = "#e3edf9"
+description_colour = "#e3edf9"
+type_colour = "#e3edf9"
+
+# Domain: chess rules and values.
+
+[styles.domain.light]
+stroke = "#7a63b3"
+heading_colour = "#2e1f55"
+
+[styles.domain.descendants.node.light]
+fill = "#efeafa"
+stroke = "#7a63b3"
+title_colour = "#2e1f55"
+description_colour = "#2e1f55"
+type_colour = "#2e1f55"
+
+[styles.domain.dark]
+stroke = "#a28cd8"
+heading_colour = "#ece6fc"
+
+[styles.domain.descendants.node.dark]
+fill = "#2d2644"
+stroke = "#a28cd8"
+title_colour = "#ece6fc"
+description_colour = "#ece6fc"
+type_colour = "#ece6fc"
+
+# Node styles, for boxes outside a layer frame.
+
+[styles.ui_box.light]
+fill = "#edf1f7"
+stroke = "#667893"
+title_colour = "#26364b"
+description_colour = "#26364b"
+type_colour = "#26364b"
+
+[styles.ui_box.dark]
+fill = "#233245"
+stroke = "#7c9dc1"
+title_colour = "#e3edf9"
+description_colour = "#e3edf9"
+type_colour = "#e3edf9"
+
+[styles.presentation_box.light]
+fill = "#e7f0fc"
+stroke = "#527db3"
+title_colour = "#143355"
+description_colour = "#143355"
+type_colour = "#143355"
+
+[styles.presentation_box.dark]
+fill = "#203650"
+stroke = "#719ed0"
+title_colour = "#dfedff"
+description_colour = "#dfedff"
+type_colour = "#dfedff"
+
+[styles.app_box.light]
+fill = "#e5f4ef"
+stroke = "#488472"
+title_colour = "#143e32"
+description_colour = "#143e32"
+type_colour = "#143e32"
+
+[styles.app_box.dark]
+fill = "#193b36"
+stroke = "#68a695"
+title_colour = "#e0f2ed"
+description_colour = "#e0f2ed"
+type_colour = "#e0f2ed"
+
+[styles.domain_box.light]
+fill = "#efeafa"
+stroke = "#7a63b3"
+title_colour = "#2e1f55"
+description_colour = "#2e1f55"
+type_colour = "#2e1f55"
+
+[styles.domain_box.dark]
+fill = "#2d2644"
+stroke = "#a28cd8"
+title_colour = "#ece6fc"
+description_colour = "#ece6fc"
+type_colour = "#ece6fc"
+
+[styles.data_box.light]
+fill = "#fbefdc"
+stroke = "#a97941"
+title_colour = "#51341b"
+description_colour = "#51341b"
+type_colour = "#51341b"
+
+[styles.data_box.dark]
+fill = "#3c3022"
+stroke = "#c59b61"
+title_colour = "#f6e7cc"
+description_colour = "#f6e7cc"
+type_colour = "#f6e7cc"
+
+[styles.external.light]
+fill = "#f0f2f6"
+stroke = "#7c8797"
+title_colour = "#253244"
+description_colour = "#253244"
+type_colour = "#253244"
+
+[styles.external.dark]
+fill = "#29323f"
+stroke = "#8795a9"
+title_colour = "#edf1f8"
+description_colour = "#edf1f8"
+type_colour = "#edf1f8"
+
+# Layout: a frame that only arranges its contents and draws nothing.
+
+[styles.layout]
+fill = "none"
+stroke = "none"
+heading_colour = "none"

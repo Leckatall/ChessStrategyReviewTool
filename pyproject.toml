@@ -21,7 +21,13 @@ dependencies = [
     # Used directly by docs/_ext/code_refs, not only through Sphinx and MyST.
     "pygments>=2.21",
     "pyyaml>=6",
+    # The {diagram} directive. Pinned to a tested commit in [tool.uv.sources]: move the pin
+    # deliberately and recheck the rendered figures.
+    "dsl-diagram[sphinx]",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+dsl-diagram = { git = "https://github.com/Leckatall/DslDiagramGenerator", rev = "52b3e04c5934edba00b52269476f536bb9c7dc95" }

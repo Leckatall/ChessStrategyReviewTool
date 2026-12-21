@@ -81,41 +81,57 @@ reader must see and `warning` for actions that can break something or lose work.
 
 ```markdown
 :::{note}
-Keep the exported SVG beside the diagram source.
+The live preview continues after a warning.
 :::
 ```
 
 Use definition lists for terms and their definitions. With `deflist`, put the term on one line
 and its definition on the next, starting with `: `.
 
-Use a plain `mermaid` fence for Mermaid diagrams. It renders as a diagram on the site and on
-GitHub. If a feature needs another extension, add it to `docs/conf.py` and use
+If a feature needs another extension, add it to `docs/conf.py` and use
 `uv add <package>` for any new package dependency.
 
 ## Images and diagrams
 
-Keep a page's images and diagram sources in a folder named after the page, beside it. For
-example, the assets for `architecture-overview.md` live in `architecture-overview/`. Write alt
-text that says what the image shows. For a single image, use `![alt text](page-folder/image.svg)`
-with a path relative to the page.
+Write diagrams inline where you explain the relationships. Use a plain `mermaid` fence for
+flowcharts and sequence diagrams that should render on both GitHub and the site. Use
+`{diagram}` for the site's layer colours, component roles and labelled arrows. Sphinx renders
+both themes from one block using the styles in `docs/diagram.toml`.
+
+Give the figure an accessible name with `:alt:`. Say who does what. This example simplifies
+the move in [Chessboard](../../design/features/chessboard.md).
+
+````markdown
+```{diagram}
+:alt: PlayOnBoard asks Session to play a move. Session announces the new position.
+:numbered:
+
+layer "App" down @app {
+    play = component "PlayOnBoard"
+    session = component "Session"
+}
+play -> session "Play move"
+session -> play "Position changed" notification
+```
+````
+
+Use `:numbered:` for an ordered flow and write the arrows in step order. Calls use solid
+arrows. Add `notification` for a dashed arrow. Use `:unnumbered:` for relationships without
+a step order, such as source dependencies.
+
+Explain the key relationships in the surrounding text so readers can follow them on a narrow
+screen. In the [live preview](#building-and-previewing), switch the site between light and
+dark themes and check that labels and arrowheads are clear in both.
+
+### External images
+
+Keep a page's image files in a folder named after the page, beside it. For example, a page
+called `board-setup.md` would link to a screenshot with
+`![Board with White at the bottom](board-setup/board.png)`. Use a path relative to the page
+and write alt text that says what the image shows.
 
 For separate light and dark variants, use two image directives with `:class: only-light`
 and `:class: only-dark`. Give both variants alt text.
-
-### Structurizr diagrams
-
-Keep the Structurizr model (`workspace.dsl`) and saved layout (`workspace.json`) beside the
-exported SVG.
-
-1. Run Structurizr's `local` command with the diagram's asset folder as the data directory.
-   Structurizr loads `workspace.dsl` from that directory.
-   [Structurizr local quickstart](https://docs.structurizr.com/local/quickstart)
-2. Open the view in your browser and choose SVG in its export dialog.
-   [Structurizr export guide](https://docs.structurizr.com/ui/diagrams/export)
-3. If the asset folder has a post-processing script, run it as described in its docstring.
-   The Opening Explorer script, `annotate-svg.py`, adds the layer frames and port to the request
-   flow and writes both colour variants.
-4. Include the exported SVGs and changed source files in the same change.
 
 ## Adding, moving and removing pages
 
@@ -145,5 +161,6 @@ target to verify the result, since the live preview continues on warnings.
 | Check | Fails on | Where |
 | --- | --- | --- |
 | Sphinx | Broken page links or heading anchors, pages missing from a toctree, and missing snippet markers | `docs` target and `docs_build` test |
+| Inline diagrams | A `{diagram}` block that Sphinx cannot render | `docs` target and `docs_build` test |
 | Page types | Missing required front matter, invalid type or status, and pages outside their type's folder | `docs` target and `docs_build` test |
 | Code references | Missing or ambiguous reference targets | `docs` target and `docs_build` test |

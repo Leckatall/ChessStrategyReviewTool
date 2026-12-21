@@ -103,19 +103,48 @@ model. The table and summary keep display copies of the data they receive.
 :::
 
 :::{depends} src/app/usecases/explore_position.cpp#request-position-statistics src/app/usecases/explore_position.cpp#match-explorer-replies LichessExplorerService::explore LichessExplorerService::handleOpeningReply src/presentation/explorer/explorer_vm.cpp#update-explorer-table
-The diagram follows a successful lookup after the board changes to a position that has yet to be
-fetched. Solid arrows show calls and dashed arrows show notifications. Steps 3 and 4 cross the
-App–Data boundary through the same {cref}`OpeningExplorer` port.
+The diagram follows a successful lookup for a new position. Solid arrows show calls and
+dashed arrows show notifications.
 
-```{image} opening-explorer/opening-explorer-request-flow.svg
-:alt: The board session announces a position change. The use case asks the explorer session to look up the position. The request and reply cross the opening explorer port. The explorer session announces the result, then the use case publishes it and the view model updates the table.
-:class: only-light
+- **Steps 1–2.** The board session announces the change. {cref}`ExplorePosition` asks the
+  explorer session for statistics.
+- **Steps 3–4.** The explorer session sends the request to the Lichess adapter through the
+  {cref}`OpeningExplorer` port. The reply comes back through the same port.
+- **Steps 5–7.** The explorer session announces the result. If the position still matches the
+  board, the use case publishes the result and the view model updates the move table.
+
+```{diagram}
+:alt: A board change triggers a Lichess lookup. The view model updates the move table only if the reply matches the current position.
+:numbered:
+:wrap-px: 103
+
+layer "App" across @app {
+    explore = component "ExplorePosition" "Follows the position and passes on its results." "Use case"
+    group "Sessions" down {
+        session = component "Session" "Tracks the board position." "Session state"
+        results = component "ExplorerSession" "Stores every result and tracks pending requests." "Explorer results owner"
+    }
+    port = port "OpeningExplorer" "App-owned port"
+}
+layer "Presentation" @presentation {
+    vm = component "ExplorerViewModel" "Shows the published stats." "View model"
+    table = component "ExplorerTableModel" "Provides rows for the move table." "Qt item model"
+}
+layer "Data" @data {
+    adapter = component "LichessExplorerService" "Implements OpeningExplorer by fetching from Lichess." "Data adapter"
+}
+vm under explore
+adapter under port
+
+session -> explore "Announces position change" notification
+explore -> results "explore(position)"
+results -> adapter "explore(position)" via port
+adapter -> results "explored(position)" notification via port
+results -> explore "resultReady(position)" notification
+explore -> vm "Publishes current result" notification
+vm -> table "Updates move table"
 ```
 
-```{image} opening-explorer/opening-explorer-request-flow-dark.svg
-:alt: The board session announces a position change. The use case asks the explorer session to look up the position. The request and reply cross the opening explorer port. The explorer session announces the result, then the use case publishes it and the view model updates the table.
-:class: only-dark
-```
 :::
 
 ## Flows

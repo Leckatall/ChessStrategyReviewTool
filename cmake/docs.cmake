@@ -1,7 +1,7 @@
 # Documentation: the Sphinx site in docs/, built into <build>/docs-html.
 #
 #   docs        sphinx-build -W; fails on any warning (broken snippet marker, link, anchor or toctree
-#               entry, or a reference to code that doesn't resolve)
+#               entry, a reference to code that doesn't resolve, or an error in a {diagram} block)
 #
 # Also registers ctest tests:
 #   docs_build          the same build as the docs target
@@ -11,6 +11,10 @@
 #   docs_page_types_selftest
 #                       the unit tests of docs/_ext/page_types, which checks each page's type
 #                       and status (docs/conventions/documentation/documentation-conventions.md)
+#   docs_diagrams_selftest
+#                       docs/_ext/diagram_tests: a small Sphinx build with the site's diagram
+#                       settings that checks the Lato faces in docs/fonts reach the built site
+#                       and the figures follow the theme's light and dark attribute
 # The Python tools come from the uv project at the repo root (pyproject.toml, uv.lock). Each command
 # goes through `uv run --locked`, which creates or updates .venv to match the lockfile first and
 # fails if the lockfile is out of date with pyproject.toml.
@@ -45,5 +49,10 @@ add_test(NAME docs_refs_selftest
 add_test(NAME docs_page_types_selftest
     COMMAND ${_csrt_uv_run} python -m unittest discover
         -s "${PROJECT_SOURCE_DIR}/docs/_ext/page_types/tests" -t "${PROJECT_SOURCE_DIR}/docs/_ext"
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+)
+add_test(NAME docs_diagrams_selftest
+    COMMAND ${_csrt_uv_run} python -m unittest discover
+        -s "${PROJECT_SOURCE_DIR}/docs/_ext/diagram_tests" -t "${PROJECT_SOURCE_DIR}/docs/_ext"
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
 )

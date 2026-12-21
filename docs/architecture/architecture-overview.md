@@ -11,18 +11,37 @@ external services through ports it owns.
 ## System overview
 
 Players use the desktop interface to play through positions and see move statistics from
-Lichess Opening Explorer. The diagram's arrows show runtime interactions. It also shows the
-planned repertoire editor and local storage for repertoires and settings. The file adapter
+Lichess Opening Explorer. The arrows show runtime interactions. The desktop app includes
+the interface, application core and data adapters. The adapters connect it to Lichess and
+the local filesystem.
+
+The diagram includes the planned repertoire editor and settings storage. The file adapter
 already reads and writes repertoire files. Connecting it to the desktop app is planned.
 
-```{image} architecture-overview/ArchitectureOverview.svg
-:alt: The player uses the desktop interface. Use cases apply chess rules and call the Lichess adapter through an app-owned port. The diagram also shows planned repertoire editing and local storage.
-:class: only-light
-```
+```{diagram}
+:alt: The desktop interface invokes use cases that apply chess rules and reach adapters through app ports. Adapters fetch Lichess statistics and handle files. Repertoire editing and settings storage are planned.
+:unnumbered:
 
-```{image} architecture-overview/ArchitectureOverview-dark.svg
-:alt: The player uses the desktop interface. Use cases apply chess rules and call the Lichess adapter through an app-owned port. The diagram also shows planned repertoire editing and local storage.
-:class: only-dark
+group "Runtime" across @layout {
+    group "Player interaction" down @layout {
+        player = component "Chess player" "Studies openings and builds a repertoire." "Person" @external
+        interface = component "Desktop interface" "Board, opening statistics and repertoire editor." "Desktop app · Qt Widgets and presentation models" @presentation_box
+        usecases = component "Use cases and session" "Run workflows and own the working state." "Application core · C++ and Qt Core" @app_box
+        domain = component "Chess domain" "Rules for positions, moves and repertoire lines." "Application core · C++" @domain_box
+    }
+    group "Data access" down @layout {
+        lichess = component "Lichess" "Opening Explorer API" "External system" @external
+        adapters = component "Data adapters" "Handle network and file operations." "Desktop app · C++ and Qt" @data_box
+        files = component "Local filesystem" "Saved repertoires and user settings." "Local storage" @external
+    }
+}
+
+player -> interface "Explores and edits lines"
+interface -> usecases "Invokes use cases"
+usecases -> domain "Uses rules"
+usecases -> adapters "Uses app ports"
+adapters -> lichess "Fetch stats over HTTPS"
+adapters -> files "Read and write"
 ```
 
 ## The hexagon
@@ -36,17 +55,27 @@ app can be tested with fakes in place of the data adapters.
 
 The arrows below show source dependencies. The settings port in the diagram is planned.
 
-```{image} architecture-overview/ArchitectureLayers.svg
-:alt: The UI depends on presentation, which reaches app through use cases. Data adapters depend on app-owned ports. The domain supplies chess and repertoire rules.
-:class: only-light
-```
+```{diagram}
+:alt: The UI depends on presentation, which calls the use cases. Use cases read and change session state. Both the use cases and the session depend on the domain. Data adapters implement app-owned ports.
+:unnumbered:
 
-```{image} architecture-overview/ArchitectureLayers-dark.svg
-:alt: The UI depends on presentation, which reaches app through use cases. Data adapters depend on app-owned ports. The domain supplies chess and repertoire rules.
-:class: only-dark
-```
+widgets = component "UI" "Qt widgets" "Driving adapter" @ui_box
+presentation = component "Presentation" "View and item models" "Driving adapter" @presentation_box
+layer "Application core" @app {
+    usecases = component "Use cases" "Commands, reads and notifications" "Driving ports"
+    session = component "Session" "Owns working state" "App layer"
+    domain = component "Domain" "Chess and repertoire rules" @domain_box
+    ports = component "Driven ports" "Explorer, storage, settings" "App layer"
+}
+data = component "Data adapters" "Network and file I/O" "Driven adapters" @data_box
 
-[Structurizr DSL for both views](architecture-overview/workspace.dsl)
+widgets -> presentation "Uses view models"
+presentation -> usecases "Calls use cases"
+usecases -> session "Reads and changes state"
+usecases -> domain "Applies rules"
+session -> domain "Holds the board"
+data -> ports "Implements"
+```
 
 ## Ports and state
 

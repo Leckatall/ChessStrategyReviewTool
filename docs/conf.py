@@ -26,6 +26,7 @@ extensions = [
     "code_refs.sphinx_ext",
     "adr_table",
     "page_types.sphinx_ext",
+    "dsl_diagram.sphinx",
 ]
 
 # MyST: :::{note} admonitions, "Term / : definition" lists, GitHub-style anchors for headings
@@ -33,6 +34,14 @@ extensions = [
 myst_enable_extensions = ["colon_fence", "deflist"]
 myst_heading_anchors = 3
 myst_fence_as_directive = ["mermaid"]
+
+# dsl_diagram (the dsl-diagram package) gives the {diagram} directive, which draws a diagram
+# written in the page as an inline SVG. diagram.toml holds the site theme and names the Lato faces
+# in fonts/, which the build copies into _static. The elbow provider draws ports as elbow transits.
+# The figures follow Breeze's data-theme attribute when the reader switches between light and dark.
+diagram_config = "diagram.toml"
+diagram_providers = ["elbow"]
+diagram_scheme_attribute = "data-theme"
 
 exclude_patterns = ["_build"]
 

@@ -24,8 +24,7 @@ adding a focused page.
 Keep architecture pages in `docs/architecture/`. Name the file in kebab case after the subject and
 give it a title that names the structure or boundary it covers. Add the page to the hidden toctree
 in [Architecture overview](../../architecture/architecture-overview.md) and link to it from the
-overview's text. Keep images and diagram source files in a folder beside the page with the same
-name as the file stem. See [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for
+overview's text. See [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for
 site registration.
 
 ## Front matter and status
@@ -59,10 +58,9 @@ limits stamps and the bare-code check to design pages in `docs/design/`.
 
 Draw at the level of layers, ports and component roles so routine implementation changes rarely
 affect the diagram. Make clear whether arrows show source dependencies or runtime interactions.
-Use a sequence diagram when the order of calls and notifications across layers matters. Keep
-text-based diagram sources beside the page with its assets. Provide light and dark variants of
-exported images. Follow
-[Writing pages](writing-pages.md#images-and-diagrams) for adding and exporting diagrams.
+When the order of calls and notifications across layers matters, use a numbered flow or a
+sequence diagram. See [Images and diagrams](writing-pages.md#images-and-diagrams) for inline
+examples and image placement.
 
 ## What it links to instead of restating
 

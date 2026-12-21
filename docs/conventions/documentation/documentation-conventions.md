@@ -202,6 +202,7 @@ Find the scope of each type in its convention via the [page types table](#page-t
 | `docs_refs` test | Code-reference errors and missing or expired stamps. | [Code references checks](code-references.md#how-it-is-checked) |
 | `test-comments` target and `docs_test_comments` test | Missing doc comments in `tests/`. | [Comments checks](comments.md#how-it-is-checked) |
 | `docs_refs_selftest` test | A failing unit test of the code-reference checker. | [Code references checks](code-references.md#how-it-is-checked) |
+| `docs_diagrams_selftest` test | A failing test of the Sphinx diagram extension with the project's theme and fonts. | [Images and diagrams](writing-pages.md#images-and-diagrams) |
 | `docs_page_types_selftest` test | A failing test of the page-type extension, including its validation and rendering. | [Page types](#page-types), [Front matter and statuses](#front-matter-and-statuses) |
 | Pre-commit hook, when enabled | The same code-reference and stamp errors as `docs_refs`, checked against the staged versions. | [Code references checks](code-references.md#how-it-is-checked) |
 | Live preview | Preview only. Use the `docs` target for validation. | [Building and previewing](writing-pages.md#building-and-previewing) |

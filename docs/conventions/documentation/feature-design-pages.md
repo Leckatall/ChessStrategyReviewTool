@@ -21,7 +21,7 @@ to decide whether to create a page, update one or split one.
 Place the page in `docs/design/features/`. Name the file after the feature in kebab case, such as
 `opening-explorer.md`, and use the feature's name as the title. Match the requirements page's file
 name when there is one. Add an entry to the [Features](../../design/features/features.md)
-toctree. Keep images and diagram sources in a sibling folder named after the file without `.md`.
+toctree.
 See [Writing pages](writing-pages.md#adding-moving-and-removing-pages) for toctree entries.
 
 ## Front matter and status
@@ -53,7 +53,7 @@ sections in order. Give each interaction its own descriptive heading where that 
 
 Draw diagrams at the level of components and their interactions. Show the participants, calls and
 notifications that the reader needs to follow the flow. See
-[Images and diagrams](writing-pages.md#images-and-diagrams) for source and export rules.
+[Images and diagrams](writing-pages.md#images-and-diagrams) for inline markup and image placement.
 
 ## Building in stages
 

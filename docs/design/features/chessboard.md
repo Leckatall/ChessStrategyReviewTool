@@ -100,14 +100,33 @@ clears the arrows under the [session's position change rule](../components/sessi
 ## Components and state
 
 :::{depends} BoardComponent::initLayout BoardGraphicsView BoardViewModel PlayOnBoard::PlayOnBoard
-```{image} chessboard/BoardComponents.svg
+```{diagram}
 :alt: BoardComponent hosts BoardGraphicsView, which reads BoardViewModel. The view model uses PlayOnBoard to reach Session and its domain Board.
-:class: only-light
-```
+:unnumbered:
 
-```{image} chessboard/BoardComponents-dark.svg
-:alt: BoardComponent hosts BoardGraphicsView, which reads BoardViewModel. The view model uses PlayOnBoard to reach Session and its domain Board.
-:class: only-dark
+layer "UI" across @ui {
+    component = component "BoardComponent" "Hosts the board and its controls."
+    view = component "BoardGraphicsView" "Owns the scene, orientation and active drag."
+}
+layer "Presentation" @presentation {
+    vm = component "BoardViewModel" "Owns selection and target dots."
+}
+layer "App" @app {
+    play = component "PlayOnBoard" "Board commands, reads and signals."
+    session = component "Session" "Owns the shared position and arrows."
+}
+layer "Domain" @domain {
+    board = component "domain::Board" "Owns move history and legal targets."
+}
+vm under view
+play under vm
+board under session
+
+component -> view "Hosts"
+view -> vm "Reads state"
+vm -> play "Uses"
+play -> session "Uses"
+session -> board "Holds"
 ```
 
 | State | Owner |
@@ -153,14 +172,21 @@ selection when the position notification arrives and tells the view to rebuild. 
 so the rebuild already shows the position without the old arrows. If the session follows up
 with an arrow notification, the view rebuilds again.
 
-```{image} chessboard/BoardMove.svg
-:alt: Clicking e4 with e2 selected sends e2e4 through the view model and use case to Session. The position change is relayed back and the view rebuilds.
-:class: only-light
-```
+```{diagram}
+:alt: With e2 selected, clicking e4 prompts PlayOnBoard to send e2e4 to Session. The position change returns through the use case and view model so the view rebuilds.
+:numbered:
 
-```{image} chessboard/BoardMove-dark.svg
-:alt: Clicking e4 with e2 selected sends e2e4 through the view model and use case to Session. The position change is relayed back and the view rebuilds.
-:class: only-dark
+view = component "BoardGraphicsView" "Owns the scene, orientation and active drag." "UI" @ui_box
+vm = component "BoardViewModel" "Owns selection and target dots." "Presentation" @presentation_box
+play = component "PlayOnBoard" "Board commands, reads and signals." "App" @app_box
+session = component "Session" "Owns the shared position and arrows." "App" @app_box
+
+view -> vm "squareClicked(e4)" notification
+vm -> play "playMove(e2, e4)"
+play -> session "playMove(e2e4)"
+session -> play "positionChanged" notification
+play -> vm "positionChanged" notification
+vm -> view "changed → rebuild" notification
 ```
 :::
 
@@ -172,14 +198,23 @@ Because both features [play on the same session board](../components/session.md#
 Undo can take back a move played from the explorer. A successful move or undo clears the
 board selection and updates the [Opening Explorer](opening-explorer.md) to the new position.
 
-```{image} chessboard/BoardSharedPosition.svg
+```{diagram}
 :alt: The explorer plays through ExplorePosition and the board undoes through PlayOnBoard. Session notifies both use cases, and PlayOnBoard relays the change to BoardViewModel.
-:class: only-light
-```
+:unnumbered:
 
-```{image} chessboard/BoardSharedPosition-dark.svg
-:alt: The explorer plays through ExplorePosition and the board undoes through PlayOnBoard. Session notifies both use cases, and PlayOnBoard relays the change to BoardViewModel.
-:class: only-dark
+explorer = component "ExplorerViewModel" "Shows position statistics." "Presentation" @presentation_box
+explore = component "ExplorePosition" "Explorer commands and lookups." "App" @app_box
+vm = component "BoardViewModel" "Owns selection and target dots." "Presentation" @presentation_box
+play = component "PlayOnBoard" "Board commands, reads and signals." "App" @app_box
+session = component "Session" "Owns the shared position and arrows." "App" @app_box
+
+explorer -> explore "Play a listed move"
+explore -> session "Play the move"
+vm -> play "Undo"
+play -> session "Undo the last move"
+session -> play "positionChanged" notification
+play -> vm "positionChanged" notification
+session -> explore "positionChanged" notification
 ```
 :::
 
@@ -192,14 +227,21 @@ The view disables its context menu so it cannot interrupt the drag. The use case
 that the endpoints differ. When the [session accepts an arrow](../components/session.md#operations-and-notifications),
 the notification returns through the use case and redraws the board.
 
-```{image} chessboard/BoardArrows.svg
-:alt: A finished drag goes through BoardViewModel and PlayOnBoard to Session. The arrows changed notification returns through the same components and the view rebuilds.
-:class: only-light
-```
+```{diagram}
+:alt: A right-drag from e2 to e4 sends an arrow through BoardViewModel and PlayOnBoard to Session. The change notification follows the same path back to the view.
+:numbered:
 
-```{image} chessboard/BoardArrows-dark.svg
-:alt: A finished drag goes through BoardViewModel and PlayOnBoard to Session. The arrows changed notification returns through the same components and the view rebuilds.
-:class: only-dark
+view = component "BoardGraphicsView" "Owns the scene, orientation and active drag." "UI" @ui_box
+vm = component "BoardViewModel" "Owns selection and target dots." "Presentation" @presentation_box
+play = component "PlayOnBoard" "Board commands, reads and signals." "App" @app_box
+session = component "Session" "Owns the shared position and arrows." "App" @app_box
+
+view -> vm "arrowDrawn(e2, e4)" notification
+vm -> play "drawArrow"
+play -> session "addArrow"
+session -> play "arrowsChanged" notification
+play -> vm "arrowsChanged" notification
+vm -> view "changed → rebuild" notification
 ```
 :::
 
@@ -220,14 +262,22 @@ For drawing, {cref}`BoardGraphicsView::squareOrigin` maps a square to its top-le
 the scene. The top-left square is a8 with White at the bottom and h1 after a flip. For hit
 testing, the view maps the pointer into the scene, finds the square item and reads its stored ID.
 
-```{image} chessboard/BoardCoordinates.svg
+```{diagram}
 :alt: Drawing maps chess squares into the scene and then into viewport pixels. Hit testing maps viewport pixels into the scene and reads the hit square's ID. Resizing changes the view transform and flipping moves the square items.
-:class: only-light
-```
+:unnumbered:
 
-```{image} chessboard/BoardCoordinates-dark.svg
-:alt: Drawing maps chess squares into the scene and then into viewport pixels. Hit testing maps viewport pixels into the scene and reads the hit square's ID. Resizing changes the view transform and flipping moves the square items.
-:class: only-dark
+resize = component "Resize" "Scales the scene to fit the viewport." @ui_box
+viewport = component "Viewport pixels" "Mouse events arrive here." @presentation_box
+scene = component "Scene coordinates" "64 square items store square IDs." @presentation_box
+squares = component "Chess squares" "Selection, pieces and arrows use square IDs." @presentation_box
+flip = component "Flip" "Switches the board's orientation." @ui_box
+
+viewport -> scene "mapToScene()"
+scene -> squares "Read the hit square's ID"
+squares -> scene "squareOrigin() places items"
+scene -> viewport "Apply the view transform"
+resize -> viewport "Set the transform"
+flip -> scene "Reposition square items"
 ```
 :::
 
