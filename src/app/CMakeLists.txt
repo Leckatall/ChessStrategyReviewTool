@@ -12,8 +12,11 @@ add_library(csrt_app STATIC
     ports/repertoire_repository.h
 
     # Use cases
+    usecases/confirmation.h
     usecases/explore_position.cpp
     usecases/explore_position.h
+    usecases/manage_repertoire_file.cpp
+    usecases/manage_repertoire_file.h
     usecases/play_on_board.cpp
     usecases/play_on_board.h
 )

@@ -71,8 +71,8 @@ namespace csrt::test {
      */
     void TestSession::freshNavigationAnnouncesAtStart() {
         Session session;
-        const QSignalSpy positionSpy(&session, &Session::positionChanged);
-        const QSignalSpy arrowsSpy(&session, &Session::arrowsChanged);
+        QSignalSpy positionSpy(&session, &Session::positionChanged);
+        QSignalSpy arrowsSpy(&session, &Session::arrowsChanged);
 
         session.startFreshNavigation();
 

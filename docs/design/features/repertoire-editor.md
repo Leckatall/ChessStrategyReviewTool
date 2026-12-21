@@ -4,6 +4,7 @@ status: partly built
 code-refs:
   csrt::application::ExplorePosition::currentResult: 876a9c7cbfed
   csrt::application::ExplorerSession::result: 256e6fb3037d
+  csrt::application::ManageRepertoireFile: f6672f762ee5
   csrt::application::OpeningExplorer: a92b115c459a
   csrt::application::RepertoireRepository: c33d52254ad8
   csrt::application::Session: 7c6f59c714bb
@@ -93,7 +94,7 @@ the application. The file adapter loads a detached value and saves a complete va
 | --- | --- |
 | {cref}`Session` | Owns the board and arrows. One operation starts a fresh navigation and announces it. |
 | {cref}`SessionRepertoire` | Owns the {term}`working copy` in the app layer. It holds an optional repertoire, the path, unsaved and read-only flags and a revision. It announces every change with the resulting save state, including installing a repertoire, adopting a path on **Save As**, closing the repertoire and accepting edits. Any required write to a writable file goes through the repository port before the announcement. |
-| `ManageRepertoireFile` | Handles **New**, **Open**, **Save As**, **Close**, **Retry** and the quit guard. It reports success, a file error or a need for discard confirmation. View models read the filename and save state through it. |
+| {cref}`ManageRepertoireFile` | Handles **New**, **Open**, **Save As**, **Close**, **Retry** and the quit guard. It reports success, a file error or a need for discard confirmation. View models read the filename and save state through it. |
 | View models and widgets | View models expose command availability, the filename and save state. Widgets choose paths, display failures and collect confirmation decisions. |
 
 ```mermaid
@@ -121,7 +122,7 @@ collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-appli
 {cref}`SessionRepertoire`. It supplies recorded continuations to the editor's view model. For
 **Add line**, **Remove** and **Save current results**, it submits a complete candidate to
 {cref}`SessionRepertoire`. The same view model reads save state and issues **Retry** through
-`ManageRepertoireFile`. See
+{cref}`ManageRepertoireFile`. See
 [why file and editing commands are separate](#separate-file-commands-from-editing).
 
 ## Flows
@@ -131,18 +132,18 @@ collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-appli
 :::{planned} Open and manage files
 :::
 
-1. For **New**, `ManageRepertoireFile` prepares an empty repertoire for the chosen colour.
+1. For **New**, {cref}`ManageRepertoireFile` prepares an empty repertoire for the chosen colour.
    For **Open**, it asks the repository to load and validate a separate candidate before
    asking about discarding any unsaved work. Until the
    [newer-minor read-only stage](#stages) lands, it refuses a candidate whose minor version is
    newer than the reader supports, leaving the current working copy untouched.
-2. Before replacement, **Close** or application exit, `ManageRepertoireFile` checks for
+2. Before replacement, **Close** or application exit, {cref}`ManageRepertoireFile` checks for
    unsaved work. If there is any, it returns
    [a request for confirmation](#tie-confirmation-to-the-working-copy-revision) with the
    working copy's revision. If the player agrees, presentation repeats the call with
    that revision. A changed revision makes the use case check again. Declining keeps the
    working copy open and, on quit, cancels the window close.
-3. Once the guard allows **New** or **Open**, `ManageRepertoireFile` asks
+3. Once the guard allows **New** or **Open**, {cref}`ManageRepertoireFile` asks
    {cref}`SessionRepertoire` to install the candidate and path together with the unsaved flag clear.
    For **New**, the owner first writes the empty file and proceeds only on success. The file
    use case then asks the [board session](../components/session.md) to start a fresh navigation.
@@ -291,7 +292,7 @@ the write. In both cases it announces the change and the resulting save state to
 
 If the write fails, {cref}`SessionRepertoire` keeps the edit in memory as **Unsaved**. The last
 successfully saved file stays intact. The editor reports the path and cause and offers
-**Retry** through `ManageRepertoireFile`. On **Retry** or the next edit, {cref}`SessionRepertoire`
+**Retry** through {cref}`ManageRepertoireFile`. On **Retry** or the next edit, {cref}`SessionRepertoire`
 writes the latest complete working copy, including earlier unsaved changes. A successful
 write clears the unsaved flag.
 
@@ -361,10 +362,10 @@ confirmation port would require the app layer to call back into presentation for
 :::{planned} Open and manage files
 :::
 
-`ManageRepertoireFile` needs to load files and restart navigation. `EditRepertoire` needs the
+{cref}`ManageRepertoireFile` needs to load files and restart navigation. `EditRepertoire` needs the
 board history, the repertoire graph and explorer results for capture. A single use case would
 bring those editing dependencies into file management. **Open and manage files** therefore
-builds only `ManageRepertoireFile`. The editor's view model can use it for save
+builds only {cref}`ManageRepertoireFile`. The editor's view model can use it for save
 state and **Retry** without duplicating either in `EditRepertoire`.
 
 ### Protect the last saved file

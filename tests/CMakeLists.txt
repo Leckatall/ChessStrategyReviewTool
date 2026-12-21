@@ -77,6 +77,18 @@ create_test(test_session_repertoire
         ${POSITIONS}
     LIBS csrt_app
 )
+create_test(test_manage_repertoire_file
+    SOURCES app/test_manage_repertoire_file.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${REPERTOIRES} ${WORKING_COPIES} ${OWNER_SNAPSHOT}
+        ${POSITIONS}
+    LIBS csrt_app
+)
+create_test(test_navigation_with_repertoire
+    SOURCES app/test_navigation_with_repertoire.cpp
+        ${FAKE_REPERTOIRE_REPOSITORY} ${REPERTOIRES} ${WORKING_COPIES} ${OWNER_SNAPSHOT}
+        ${POSITIONS} ${SQUARES}
+    LIBS csrt_app
+)
 
 # data
 create_test(test_lichess_explorer_parser
