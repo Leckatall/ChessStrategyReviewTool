@@ -25,6 +25,10 @@ namespace csrt::ui {
         m_moveHistoryLbl->setText(pgnStr);
     }
 
+    void BoardComponent::showFromSide(const domain::Colour colour) {
+        m_boardGraphicsView->setFlipped(colour == domain::Colour::Black);
+    }
+
     void BoardComponent::initLayout() {
         // ReSharper disable once CppDFAMemoryLeak
         const auto layout = new QGridLayout(this);

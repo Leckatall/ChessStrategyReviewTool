@@ -11,7 +11,7 @@ through the built feature. Behaviour that several features share is on the
 
 - [Chessboard](chessboard.md) describes how users play moves and draw arrows, how the board shares the current position, and how the graphics view displays it.
 - [Opening Explorer](opening-explorer.md) follows Lichess statistics to the table and summary and shows how a row click plays a move.
-- [Repertoire editor](repertoire-editor.md) explains how a player records a line, keeps statistics and recovers from a failed save.
+- [Repertoire editor](repertoire-editor.md) covers file commands and the planned editing workflow.
 
 ```{toctree}
 :hidden:

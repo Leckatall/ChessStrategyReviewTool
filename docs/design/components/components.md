@@ -11,6 +11,7 @@ outline, see [Component design pages](../../conventions/documentation/component-
 - [Board and notation](board-and-notation.md) explains legal moves, undo, FEN loading and checked notation values.
 - [Session](session.md) owns the current position and its arrows and announces changes to both.
 - [ExplorerSession](explorer-session.md) owns opening statistics and tracks pending lookups by position.
+- [SessionRepertoire](session-repertoire.md) owns the open repertoire and tracks its save state.
 
 ```{toctree}
 :hidden:
@@ -18,4 +19,5 @@ outline, see [Component design pages](../../conventions/documentation/component-
 board-and-notation
 session
 explorer-session
+session-repertoire
 ```

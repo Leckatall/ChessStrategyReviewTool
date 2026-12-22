@@ -15,17 +15,17 @@ Lichess Opening Explorer. The arrows show runtime interactions. The desktop app 
 the interface, application core and data adapters. The adapters connect it to Lichess and
 the local filesystem.
 
-The diagram includes the planned repertoire editor and settings storage. The file adapter
-already reads and writes repertoire files. Connecting it to the desktop app is planned.
+Players can create, open, copy and close local repertoire files from the File menu.
+Settings storage is the only planned part shown in the diagram.
 
 ```{diagram}
-:alt: The desktop interface invokes use cases that apply chess rules and reach adapters through app ports. Adapters fetch Lichess statistics and handle files. Repertoire editing and settings storage are planned.
+:alt: The desktop interface invokes use cases that apply chess rules and reach adapters through app ports. Adapters fetch Lichess statistics and handle repertoire files. Settings storage is planned.
 :unnumbered:
 
 group "Runtime" across @layout {
     group "Player interaction" down @layout {
-        player = component "Chess player" "Studies openings and builds a repertoire." "Person" @external
-        interface = component "Desktop interface" "Board, opening statistics and repertoire editor." "Desktop app · Qt Widgets and presentation models" @presentation_box
+        player = component "Chess player" "Studies openings and manages repertoire files." "Person" @external
+        interface = component "Desktop interface" "Board, opening statistics and file commands." "Desktop app · Qt Widgets and presentation models" @presentation_box
         usecases = component "Use cases and session" "Run workflows and own the working state." "Application core · C++ and Qt Core" @app_box
         domain = component "Chess domain" "Rules for positions, moves and repertoire lines." "Application core · C++" @domain_box
     }
@@ -36,7 +36,7 @@ group "Runtime" across @layout {
     }
 }
 
-player -> interface "Explores and edits lines"
+player -> interface "Explores and manages files"
 interface -> usecases "Invokes use cases"
 usecases -> domain "Uses rules"
 usecases -> adapters "Uses app ports"
@@ -80,14 +80,15 @@ data -> ports "Implements"
 ## Ports and state
 
 Presentation uses app-owned use cases to send commands, read state and subscribe to changes.
-The app owns the current board position and the explorer results.
+The app owns the current board position, explorer results and
+[repertoire working copy](../design/components/session-repertoire.md).
 [Where state lives](layering-design.md#where-state-lives) ·
 [ADR-0005](../adr/0005-reach-the-app-layer-only-through-use-cases.md)
 
 | Driven port | Purpose and adapter |
 |---|---|
 | Opening explorer | Fetches move statistics for a position through the Lichess adapter. |
-| Repertoire repository | Loads and saves a repertoire through a local file adapter. The editor workflow that uses it is planned. |
+| Repertoire repository | The file use case loads repertoires and the working copy's owner writes them through the same local file adapter. |
 | Settings (planned) | Reads and writes user preferences and credentials through a local settings adapter. |
 | Chess engine (planned) | Evaluates positions and finds candidate moves through a UCI engine adapter. |
 
@@ -103,7 +104,7 @@ update, and statistics return to presentation through a use case.
 ## Further reading
 
 - [Opening Explorer](../design/features/opening-explorer.md) follows statistics from the current position to the table.
-- [Repertoire editor](../design/features/repertoire-editor.md) covers the planned editing workflow and the repository it uses.
+- [Repertoire editor](../design/features/repertoire-editor.md) covers file commands and the planned editing workflow.
 - [Architecture decisions](architecture-decisions.md) records the choices behind the layer boundaries.
 - [Composing widgets](../conventions/composing-widgets.md) gives the conventions for assembling the desktop interface.
 

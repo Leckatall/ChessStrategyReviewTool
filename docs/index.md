@@ -9,8 +9,9 @@ opening {term}`repertoire`.
 
 Today you can play and undo moves, flip the board, and draw arrows on it. The Lichess opening
 explorer shows game results for the current position, including each listed move's popularity
-and win rates. Click a row in the explorer table to play that move. Repertoire editing, storage,
-practice and engine integration are planned.
+and win rates. Click a row in the explorer table to play that move. The
+[File menu](design/features/repertoire-editor.md#open-a-repertoire) lets you create, open,
+copy and close repertoire files. Recording lines, practice and engine integration are planned.
 
 ## What CSRT is for
 
@@ -110,4 +111,5 @@ Glossary <glossary>
 
 api/domain
 api/app
+api/presentation
 ```

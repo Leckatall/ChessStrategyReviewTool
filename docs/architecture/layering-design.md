@@ -74,7 +74,7 @@ that presentation calls and the driven ports it uses to reach data adapters.
 |---|---|---|
 | Use cases and their boundary types | App | Presentation sends commands, reads state and subscribes to changes. |
 | {cref}`OpeningExplorer` | App | The explorer session requests statistics. The Lichess adapter implements the port. |
-| {cref}`RepertoireRepository` | App | The file adapter implements loading and saving. The desktop editor integration is planned. |
+| {cref}`RepertoireRepository` | App | The file adapter loads and saves repertoires for the [File menu](../design/features/repertoire-editor.md#working-copy-and-file-commands). |
 | Settings port (planned) | App | A data adapter reads and writes local settings. |
 | Chess engine port (planned) | App | A data adapter requests position analysis from an engine. |
 | View interfaces, when a presenter uses Passive View | Presentation | UI implements the view. |
@@ -93,14 +93,15 @@ Other components can keep copies for display or propose changes through the owne
 | Kind of state | Meaning | Owner and examples |
 |---|---|---|
 | Record state | The lasting copy kept between runs. | The repertoire repository handles saved repertoire files in data. Persistence of settings through a settings adapter is planned. |
-| Session state | What the player is working on during a run. A working copy holds edits the player can save or discard. | In app, {cref}`Session` owns the current position and arrows, and {cref}`ExplorerSession` owns fetched statistics. The open repertoire's working copy and save state are planned additions to the session. |
+| Session state | What the player is working on during a run. A working copy holds edits the player can save or discard. | In app, {cref}`Session` owns the board and arrows, {cref}`ExplorerSession` owns fetched statistics and {cref}`SessionRepertoire` owns the [repertoire working copy and its save state](../design/components/session-repertoire.md). |
 | Screen state | What a view is currently showing and how it presents it. | Presentation and UI own the selected square, board orientation and scroll position. |
 
-The app session owns the player's current work. The domain supplies the rules for legal
+The app layer owns the player's current work. The domain supplies the rules for legal
 moves and repertoire lines. Which position the player is studying, which file is open and
 whether it has unsaved edits are questions about the app's workflow. The board and explorer
 can both follow the position through their own use cases, keeping their presenters independent
-of each other. The planned repertoire editor will share that session too.
+of each other. The planned repertoire editor follows the same board position through its
+editing use case.
 
 ## Qt usage per layer
 

@@ -4,8 +4,24 @@ status: partly built
 code-refs:
   csrt::application::ExplorePosition::currentResult: 876a9c7cbfed
   csrt::application::ExplorerSession::result: 256e6fb3037d
+  csrt::application::ManageRepertoireFile: f6672f762ee5
+  csrt::application::ManageRepertoireFile::ManageRepertoireFile: 76fd0b951349
+  csrt::application::ManageRepertoireFile::close: 7e164df6a408
+  csrt::application::ManageRepertoireFile::discardGuard: 435052f0e195
+  csrt::application::ManageRepertoireFile::newRepertoire: e9add55c3008
+  csrt::application::ManageRepertoireFile::open: c8ceafce7ab1
+  csrt::application::ManageRepertoireFile::quit: e0025411ed6b
+  csrt::application::ManageRepertoireFile::repertoireOpened: 5a52295fffff
+  csrt::application::ManageRepertoireFile::saveAs: 4b44b738f6d4
+  csrt::application::ManageRepertoireFile::stateChanged: c885a98840fd
+  csrt::application::NeedsConfirmation: d7c47f0afedb
   csrt::application::OpeningExplorer: a92b115c459a
   csrt::application::RepertoireRepository: c33d52254ad8
+  csrt::application::Session: 7c6f59c714bb
+  csrt::application::SessionRepertoire: ffa6ed55e75d
+  csrt::application::SessionRepertoire::create: 9d085bd35760
+  csrt::application::SessionRepertoire::saveAs: 3f1f6870de63
+  csrt::application::SessionRepertoire::submit: df3663350b1b
   csrt::data::FileRepertoireRepository::load: f4c6902e3ff9
   csrt::data::FileRepertoireRepository::save: 8a97529ab03d
   csrt::data::LichessExplorerService::LichessExplorerService: 151a272d4cf9
@@ -17,18 +33,43 @@ code-refs:
   csrt::domain::PositionGraph::setExplorerData: af030904796a
   csrt::domain::PositionKey::PositionKey: 98b8f882417f
   csrt::domain::Repertoire: 95e19bf7c5d7
+  csrt::presentation::RepertoireFileViewModel: 2223176f0c79
+  csrt::presentation::RepertoireFileViewModel::RepertoireFileViewModel: 76c0797d25a1
+  csrt::presentation::RepertoireFileViewModel::canClose: 4666a1ea9be3
+  csrt::presentation::RepertoireFileViewModel::canSaveAs: 6a15eefea66e
+  csrt::presentation::RepertoireFileViewModel::cancelPending: 8629b8c83991
+  csrt::presentation::RepertoireFileViewModel::confirmPending: e1e1f9bd5c40
+  csrt::presentation::RepertoireFileViewModel::isModified: 410a73614bca
+  csrt::presentation::RepertoireFileViewModel::outcomeOf: 6de36dfa956a
+  csrt::presentation::RepertoireFileViewModel::run: 817521d44509
+  csrt::presentation::RepertoireFileViewModel::windowTitle: a2d1efee1781
+  csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
+  csrt::test::TestManageRepertoireFile::openNewerFormatRefused: 734eefb94445
   csrt::test::TestPositionGraph::addingExistingMoveLeavesGraphUnchanged: 453faa94e115
   csrt::test::TestPositionGraph::keepsReachableTransposition: 747327a5738b
   csrt::test::TestPositionGraph::removesDisconnectedCycle: 9a341ba2f550
   csrt::test::TestPositionGraph::storesExplorerDataByKey: ee1f8319140a
   csrt::test::TestPositionGraph::transpositionsShareNode: aa75171d5b82
+  csrt::test::openUnsaved: 75b68c577f10
+  csrt::ui::FileDialogs: a91bea5d34d5
+  csrt::ui::MainWindow: 58430a0d0556
+  csrt::ui::MainWindow::MainWindow: 757f4e90c235
+  csrt::ui::MainWindow::closeEvent: 19c04720aa36
+  csrt::ui::MainWindow::initMenu: 9679f2ed7bcc
+  csrt::ui::MainWindow::newRepertoire: 2e832b5e44b8
+  csrt::ui::MainWindow::openRepertoire: e825890a84b3
+  csrt::ui::MainWindow::saveRepertoireAs: 17c8defa7397
+  csrt::ui::MainWindow::settle: 995f512b344d
+  csrt::ui::MainWindow::showFileState: 2302f40ca61e
+  csrt::ui::QtFileDialogs: d7d413f08d06
+  csrt::ui::QtFileDialogs::showError: 0b6e69bc5381
 ---
 
 # Repertoire editor
 
-Players preparing openings for White or Black can keep the {term}`lines <line>` they choose
-and return to the {term}`saved statistics` behind those choices in later sessions. The design
-follows that work from the board to a local file, covering
+Players preparing openings for White or Black can create, open, copy and close local
+{term}`repertoire` files. Recording {term}`lines <line>` and reviewing {term}`saved statistics`
+are planned. This design follows the work from the board to a local file, covering
 [REP-FILE-001–008](../../requirements/repertoire-editor.md#keep-separate-repertoires),
 [REP-LINE-001–005](../../requirements/repertoire-editor.md#explore-and-record-decisions),
 [REP-REMOVE-001–002](../../requirements/repertoire-editor.md#remove-a-move),
@@ -53,13 +94,18 @@ The current app requires a Lichess token at startup. The default Lichess adapter
 
 ### Open a repertoire
 
-:::{planned} Open and manage files
-:::
+:::{depends} MainWindow::initMenu MainWindow::showFileState RepertoireFileViewModel::windowTitle RepertoireFileViewModel::isModified RepertoireFileViewModel::canSaveAs RepertoireFileViewModel::canClose QtFileDialogs
+Under **File → New**, choose **White** or **Black**, then choose a filename to create an
+empty repertoire. The save dialog defaults to the `.csrt` extension.
+**Open** restores a repertoire from disk. Both start at the initial position with the
+repertoire's colour at the bottom. The title shows the filename, including its extension,
+beside **Chess Strategy Review Tool**.
 
-**New** starts a repertoire for either colour and **Open** restores one from disk. The filename
-identifies the active repertoire. The board starts with the repertoire's colour at the bottom.
-The player can copy the repertoire with **Save As** or return to ordinary exploration with
-**Close**.
+While a repertoire is open, **Save As** writes a copy and makes the chosen file active.
+**Close** releases the repertoire and leaves the player free to continue exploring the
+current position. With no file open the title shows just the application name, and
+**Save As** and **Close** are disabled.
+:::
 
 ### Record a choice
 
@@ -84,62 +130,101 @@ the application. The file adapter loads a detached value and saves a complete va
 
 ### Working copy and file commands
 
-:::{planned} Open and manage files
+:::{depends} CompositionRoot::CompositionRoot MainWindow::MainWindow ManageRepertoireFile::ManageRepertoireFile RepertoireFileViewModel::RepertoireFileViewModel ManageRepertoireFile::newRepertoire ManageRepertoireFile::open ManageRepertoireFile::saveAs ManageRepertoireFile::close ManageRepertoireFile::quit
 :::
 
 | Owner | State or responsibility |
 | --- | --- |
-| Session | Holds one optional {term}`working copy`, its path and its unsaved flag. It accepts changes and publishes the updated state before notifying readers. [ADR-0003](../../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md) |
-| File use case | Coordinates the working copy and the repository. It reports success, a file error or a need for discard confirmation, and handles the application exit guard. |
-| View models and widgets | View models expose command availability, the filename and save state. Widgets choose paths, display failures and collect confirmation decisions. |
+| {cref}`Session` | Owns the board and arrows and [starts fresh navigation](../components/session.md#operations-and-notifications). |
+| {cref}`SessionRepertoire` | Owns the [working copy, active path, unsaved flag and revision](../components/session-repertoire.md) and performs all writes. |
+| {cref}`ManageRepertoireFile` | Handles **New**, **Open**, **Save As**, **Close** and the quit guard. Relays state changes and announces the colour after opening. |
+| {cref}`RepertoireFileViewModel` | Supplies the title, modified flag and command availability. Holds a command awaiting confirmation and prepares error messages. |
+| {cref}`MainWindow` | Runs the File menu and uses {cref}`FileDialogs` for paths, discard decisions and errors. |
 
-```mermaid
-flowchart LR
-    UI[Widgets and view models] --> Files[File use case]
-    Files --> Session[Session working copy]
-    Files --> Port[Repertoire repository port]
-    Adapter[File adapter] -. implements .-> Port
-    Adapter --> Disk[Repertoire file]
+```{diagram}
+:alt: MainWindow passes file commands through RepertoireFileViewModel to ManageRepertoireFile, which resets navigation and loads repertoires. SessionRepertoire saves through the same repository port.
+:unnumbered:
+
+group "File commands" across @layout {
+    group "Commands" down @layout {
+        window = component "MainWindow" @ui_box
+        vm = component "RepertoireFileViewModel" @presentation_box
+        files = component "ManageRepertoireFile" "Coordinates navigation and the working copy." @app_box
+        copy = component "SessionRepertoire" @app_box
+        disk = component "Repertoire file" @external
+    }
+    group "Collaborators" down @layout {
+        dialogs = component "FileDialogs" @ui_box
+        board = component "Session" "Owns the board position and arrows." @app_box
+        repository = component "RepertoireRepository" "Loads and saves whole repertoires." "App-owned port" @app_box
+        adapter = component "File adapter" @data_box
+    }
+}
+
+window -> dialogs "Asks for paths and decisions"
+window -> vm "File commands"
+vm -> files "Calls use case"
+files -> board "Starts fresh navigation"
+files -> copy "Create, install, save as or close"
+files -> repository "Loads"
+copy -> repository "Saves"
+adapter -> repository "Implements"
+adapter -> disk "Reads and writes"
 ```
 
-Presentation uses the file use case to read state and receive notifications
-([ADR-0005](../../adr/0005-reach-the-app-layer-only-through-use-cases.md),
-[ADR-0006](../../adr/0006-allow-qt-core-in-the-app-layer.md)). The composition root supplies the
-collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-application-behaviour.md)).
+Presentation uses the [file use case](../../api/app/manage-repertoire-file.md) to read state
+and receive notifications ([ADR-0005](../../adr/0005-reach-the-app-layer-only-through-use-cases.md),
+[ADR-0006](../../adr/0006-allow-qt-core-in-the-app-layer.md)). The composition root supplies
+the collaborators ([ADR-0002](../../adr/0002-keep-the-composition-root-free-of-application-behaviour.md)).
 
 ### Editing commands
 
 :::{planned} Record and autosave lines
 :::
 
-The editing use case reads the route and working copy, prepares graph changes and submits each
-accepted change to the session. The view models present the resulting continuations and save
-state.
+`EditRepertoire` reads the route from the board session and the working copy from
+{cref}`SessionRepertoire`. **Add line** and **Remove** each read both owners in one
+synchronous call. The use case supplies recorded continuations to the editor's view model. For
+**Add line**, **Remove** and **Save current results**, it submits a complete candidate to
+{cref}`SessionRepertoire`. The same view model reads save state and issues **Retry** through
+{cref}`ManageRepertoireFile`. See
+[why file and editing commands are separate](#separate-file-commands-from-editing).
 
 ## Flows
 
 ### How a file becomes active
 
-:::{planned} Open and manage files
+:::{depends} MainWindow::newRepertoire MainWindow::openRepertoire MainWindow::saveRepertoireAs ManageRepertoireFile::newRepertoire ManageRepertoireFile::open ManageRepertoireFile::saveAs ManageRepertoireFile::close ManageRepertoireFile::quit ManageRepertoireFile::discardGuard MainWindow::settle MainWindow::closeEvent RepertoireFileViewModel::run RepertoireFileViewModel::confirmPending RepertoireFileViewModel::cancelPending
 :::
 
-1. **New** prepares an empty repertoire for the chosen colour. **Open** reads and validates a
-   candidate separately before it asks about discarding any unsaved work. Until the
-   [newer-minor read-only stage](#stages) lands, it refuses a candidate whose minor version is
-   newer than the reader supports, leaving the current working copy untouched.
-2. The discard guard treats replacement, **Close** and application exit alike. If the player
-   declines, the operation ends and the working copy stays open. A cancelled quit also
-   cancels the window close.
-3. After confirmation, **New** writes the empty file. The session switches only after any
-   required write succeeds. It installs the candidate and path together, clears the unsaved
-   flag and resets the board to the starting position with empty history and no arrows. The
-   views refresh even if the board was already at the starting position. The explorer
-   continues using its [existing results](../components/explorer-session.md#state-and-invariants).
-4. **Save As** writes the complete working copy, including any unsaved edits, to the chosen
-   path, which can be the active path. After success, the chosen path becomes active and the
-   unsaved flag clears. Navigation stays where it is.
-5. **Close** releases the working copy and its snapshots. The board stays where it is and the
-   player can keep exploring and undoing moves.
+1. **New**, **Open** and **Save As** ask for a path. Cancelling the dialog ends the command
+   before any read, write or discard question. **Open** loads and validates a separate
+   repertoire first. It refuses a newer minor version before asking about unsaved work.
+2. **New**, **Open**, **Close** and quitting check for unsaved work. If the player needs to
+   [confirm discard](#tie-confirmation-to-the-working-copy-revision), the
+   [file view model](../../api/presentation/repertoire-file-vm.md) holds the command and
+   revision. Declining drops the command. Confirming repeats it with that revision, so
+   **Open** reads and checks the file again.
+3. Once the guard allows replacement, **New** asks the
+   [working copy owner](../components/session-repertoire.md#operations-and-notifications)
+   to write an empty repertoire of the chosen colour and install it on success. **Open**
+   installs the loaded value, including its moves and saved statistics. The owner announces
+   the new copy with its path and a clear unsaved flag.
+4. The file use case asks the [board session](../components/session.md#position-change-notifications)
+   to start fresh navigation. The [board](chessboard.md#how-the-position-is-shared) clears
+   selection and targets even if it was already at the start. The explorer follows the
+   starting position and [reuses stored results](../components/explorer-session.md#answer-or-ask).
+   Finally {cref}`ManageRepertoireFile::repertoireOpened` tells the view model which colour
+   the [board should show at the bottom](chessboard.md#components-and-state).
+
+**Save As** skips the discard guard. It writes the whole copy, including unsaved changes.
+Choosing the active path replaces that file. Choosing another leaves the previous file intact.
+**Close** releases the copy once the guard allows it. Both commands leave the board, history,
+arrows, selection and orientation alone.
+
+**Exit** closes the main window. Like closing the window directly, it runs the quit guard.
+The guard only decides whether quitting is allowed. If the player declines to discard,
+the window stays open.
 
 ### What travels in a .csrt file
 
@@ -152,7 +237,8 @@ A `.csrt` file travels between installations on its own. The
 :::
 
 The file use case uses the reader's [newer-minor flag](../specifications/repertoire-format.md#reading-a-file-of-another-version)
-to activate a read-only working copy. The player can navigate and consult saved statistics.
+to set a read-only flag on the working copy in {cref}`SessionRepertoire`. The player can
+navigate and consult saved statistics. The owner skips writes to the read-only source.
 The file and editing commands follow the format's
 [read-only and Save As rules](../specifications/repertoire-format.md#newer-minor-files).
 
@@ -161,29 +247,36 @@ The file and editing commands follow the format's
 :::{planned} Record and autosave lines
 :::
 
-The editing use case reads the [board history](../components/board-and-notation.md#state-and-invariants)
-on demand and submits a complete candidate to the session. Playing and undoing moves changes
+`EditRepertoire` reads the [board history](../components/board-and-notation.md#state-and-invariants)
+on demand and submits a complete candidate to {cref}`SessionRepertoire`. Playing and undoing moves changes
 navigation alone. For example, after **3.Bc4**, undo and **3.Bb5**, the history contains the
 bishop move to b5.
 
-```mermaid
-sequenceDiagram
-    actor Player
-    participant Editor as Editing use case
-    participant Session
-    participant Files as Repository port
-    Player->>Editor: Add line
-    Editor->>Session: Read board history and working copy
-    Editor->>Editor: Replay route on a candidate graph
-    opt Candidate changed
-        Editor->>Session: Accept working copy as unsaved
-        Editor->>Files: Save the active file
-        alt Write succeeds
-            Editor->>Session: Mark saved
-        else Write fails
-            Editor-->>Player: Show unsaved changes and Retry
-        end
-    end
+```{diagram}
+:alt: EditRepertoire replays the board history on a copy. SessionRepertoire accepts changes, saves if writable and announces the save state. If the write fails, the editor shows Unsaved and offers Retry.
+:numbered:
+
+group "Add line" across @layout {
+    group "Editor" down @layout {
+        view = component "Editor view model" "Shows Unsaved and offers Retry if the write fails." @presentation_box
+        files = component "ManageRepertoireFile" "Reports the save state." @app_box
+    }
+    group "Editing" down @layout {
+        board = component "Session" @app_box
+        edit = component "EditRepertoire" "Replays the route on a candidate graph." @app_box
+        copy = component "SessionRepertoire" "Stops if unchanged. Otherwise accepts the candidate." @app_box
+        repository = component "RepertoireRepository" "App-owned port" @app_box
+    }
+}
+
+view -> edit "Add line"
+edit -> board "Read board history"
+edit -> copy "Read working copy"
+edit -> copy "Submit complete candidate"
+copy -> repository "Save to active path if writable"
+repository -> copy "Success or failure" notification
+copy -> files "Copy changed with save state" notification
+view -> files "Read save state"
 ```
 
 :::{depends} PositionGraph::addMove PositionKey::PositionKey
@@ -205,13 +298,16 @@ in the route used to reach it.
 :::{planned} Remove recorded moves
 :::
 
-1. The editing use case previews the selected removal on a copy using
+1. `EditRepertoire` previews the selected removal on a copy using
    [root reachability](#prune-by-reachability) and compares the edge sets.
-   It presents a confirmation listing the additional continuations if further edges would
-   disappear. Removing only the selected move needs no confirmation. For example, removing
+   If other continuations would disappear, it returns the same
+   [confirmation result](#tie-confirmation-to-the-working-copy-revision) as the discard guard,
+   with the revision and a list of those continuations for the player. Removing only the
+   selected move needs no confirmation. For example, removing
    **1.d4** can lose **1...Nf6** while leaving **3.Nc3** reachable through **1.c4**.
-2. Cancellation drops the preview. Confirmation applies to the same working copy and revision.
-   If either changed, the use case recomputes the consequences before proceeding.
+2. Cancellation drops the preview. On confirmation, presentation calls **Remove** again with
+   the revision the player confirmed. If the working copy or its revision changed, the use
+   case recomputes the consequences and asks again if necessary.
 3. Accepted removal uses the same [autosave](#how-saves-fail-safely) as **Add line**.
 
 ### When statistics become evidence
@@ -225,9 +321,9 @@ in the route used to reach it.
    use case reads copies through {cref}`ExplorerSession::result`, which does no fetching.
    Playing through the line gives the explorer a chance to fetch those results. Results from
    before the repertoire opened are also eligible. The editing use case fills missing
-   snapshots on the candidate before the session accepts it. A position without a stored
-   result can gain a snapshot on a later addition or explicit save. Existing snapshots stay
-   intact.
+   snapshots on the candidate before handing it to {cref}`SessionRepertoire`. A position without
+   a stored result can gain a snapshot on a later addition or explicit save. Existing
+   snapshots stay intact.
 2. On revisit, the explorer shows **Saved** when a {term}`snapshot` exists and labels
    {term}`live results` separately. The ordinary explorer is available when there is no snapshot.
    Replies can supply a later capture. The working copy changes only through an editing command.
@@ -235,7 +331,8 @@ in the route used to reach it.
    [opening explorer](opening-explorer.md#how-statistics-reach-the-table).
    For **Save current results**, the editing use case reads {cref}`ExplorePosition::currentResult`
    from the explorer use case and rechecks that the displayed key has both a recorded node
-   and a successful result. It replaces just that snapshot and autosaves. Only that explicit
+   and a successful result. It replaces just that snapshot on the candidate and submits it
+   to {cref}`SessionRepertoire` for [autosave](#how-saves-fail-safely). Only that explicit
    command replaces an existing snapshot. Both capture and explicit save store the snapshot
    on the candidate through {cref}`PositionGraph::setExplorerData`.
 :::
@@ -244,25 +341,30 @@ in the route used to reach it.
 
 ### Files that fail to open or replace the working copy
 
-:::{planned} Open and manage files
+:::{depends} ManageRepertoireFile::open ManageRepertoireFile::newRepertoire ManageRepertoireFile::saveAs RepertoireFileViewModel::outcomeOf MainWindow::settle QtFileDialogs::showError
+The window shows the path and cause as plain text. A read or validation failure ends
+**Open** before the discard prompt. For a newer minor version the message explains that
+a newer version of the app wrote the file. A failed **New** write preserves the previous
+working copy even after discard was authorised. A failed **Save As** preserves the active
+path and save state. In each case, the board and any unsaved edits stay available.
 :::
-
-A read or validation failure reports the path and cause before any discard prompt. A failed
-**New** write preserves the old working copy even after discard was authorised. A failed
-**Save As** preserves the previous path and save state. In each case, the board and any unsaved
-edits stay available.
 
 ### How saves fail safely
 
 :::{planned} Record and autosave lines
 :::
 
-An illegal step aborts **Add line** before the session accepts the candidate. Each accepted
-edit marks the working copy **Unsaved** and starts one synchronous whole-file write. If the
-write fails, the editor reports the path and cause, keeps the edit in memory, and offers
-**Retry**. The last successfully saved file stays intact. Retry and subsequent edits write the
-latest complete working copy, including earlier unsaved changes. A successful write clears
-the unsaved flag.
+An illegal step aborts **Add line** before `EditRepertoire` submits the candidate.
+{cref}`SessionRepertoire` ignores an unchanged candidate. It accepts a changed candidate even
+when the file is read-only. For a writable file it writes the whole repertoire to the active
+path once, synchronously. For a [read-only file](#opening-a-newer-minor-read-only) it skips
+the write. In both cases it announces the change and the resulting save state together.
+
+The [working copy owner](../components/session-repertoire.md#failure-behaviour) keeps a
+changed candidate in memory if the write fails. The editor reports **Unsaved**, explains
+the path and cause and offers **Retry** through {cref}`ManageRepertoireFile`. **Retry** writes
+the latest complete copy, including earlier unsaved changes. See
+[why the owner saves changes](#let-the-working-copy-owner-save-changes).
 
 ### Failed refresh
 
@@ -284,6 +386,60 @@ Opening, navigating, editing and saving a repertoire and consulting its saved st
 available locally.
 
 ## Design decisions
+
+### Give the working copy its own owner
+
+:::{depends} ManageRepertoireFile::newRepertoire ManageRepertoireFile::open ManageRepertoireFile::ManageRepertoireFile
+The board and explorer use cases follow {cref}`Session`. Putting the working copy there would
+send them notifications about repertoire changes they don't use. Separate owners also keep
+test fakes small. A use case that needs only navigation or only the repertoire can be tested
+with a fake for just that owner.
+
+{cref}`SessionRepertoire` needs no reference to the board session. {cref}`ManageRepertoireFile`
+coordinates the two owners.
+
+On **New** and **Open**, observers of {cref}`ManageRepertoireFile::stateChanged` can see
+the new file while the board still shows the previous position. Observers that need both
+can wait for {cref}`ManageRepertoireFile::repertoireOpened`, emitted after the board reset.
+:::
+
+### Let the working copy owner save changes
+
+:::{depends} SessionRepertoire::create SessionRepertoire::saveAs SessionRepertoire::submit
+{cref}`SessionRepertoire` writes through {cref}`RepertoireRepository` for **New**, **Save As**
+and changed candidates. Under
+[ADR-0003](../../adr/0003-one-source-of-truth-for-every-piece-of-shared-state.md), only the
+owner can change the unsaved flag. A separate writer would need a way to tell the owner
+to clear it. Doing the write itself lets the owner announce the change and its save state
+together.
+:::
+
+### Tie confirmation to the working copy revision
+
+:::{depends} ManageRepertoireFile::discardGuard RepertoireFileViewModel::run RepertoireFileViewModel::confirmPending MainWindow::settle
+The discard guard returns {cref}`application::NeedsConfirmation` with the revision the
+player is being asked to discard. If the revision changes before the answer arrives,
+the use case checks the current state. It asks again if that copy is unsaved and proceeds
+without prompting if it is clean. An earlier answer cannot authorise losing later edits.
+
+Returning [the question](../../api/app/confirmation.md) keeps the prompt in the UI and uses
+the existing [use-case boundary](../../adr/0005-reach-the-app-layer-only-through-use-cases.md).
+A confirmation port would require the app layer to call back for an answer.
+
+The discard guard and the [planned **Remove** command](#which-continuations-removal-would-lose)
+share one app-layer confirmation result type. Both decisions apply only to the revision
+the player reviewed.
+:::
+
+### Separate file commands from editing
+
+:::{depends} ManageRepertoireFile
+{cref}`ManageRepertoireFile` needs to load files and restart navigation. Combining it with
+[editing commands](#editing-commands) would also bring in the board history, graph changes
+and explorer results needed to record lines. In the [planned editing workflow](#editing-commands),
+the editor's view model reads save state and issues **Retry** through
+{cref}`ManageRepertoireFile` so `EditRepertoire` need not duplicate either responsibility.
+:::
 
 ### Protect the last saved file
 
@@ -350,7 +506,7 @@ flow is in place.
 | Repertoire value and colour | Built 2026-12-09 (`72b0f0a`) | Domain tests verify colour, equality and independent copies. | [REP-FILE-001–003, REP-FILE-005](../../requirements/repertoire-editor.md#keep-separate-repertoires) |
 | File repository | Built 2026-12-09 (`c1888e8`) | Codec and adapter tests round-trip files, check version handling and preserve an existing file on a failed write. | [REP-FILE-003, REP-FILE-005, REP-FILE-007–008](../../requirements/repertoire-editor.md#keep-separate-repertoires), [REP-SAVE-002](../../requirements/repertoire-editor.md#protect-the-players-work) |
 | Explorer results owner | Built 2026-12-09 (`8c81428`) | [ExplorerSession tests](../components/explorer-session.md#tests) verify that results can be retrieved and refreshed by key. | [REP-STATS-001, REP-STATS-003–004](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions) |
-| Open and manage files | Planned | Create, open, copy and close files. Exercise discard against a dirty working copy in a use-case test. | [REP-FILE-001–007](../../requirements/repertoire-editor.md#keep-separate-repertoires), [REP-SAVE-004](../../requirements/repertoire-editor.md#protect-the-players-work) |
+| Open and manage files | Built 2026-12-21 (`fb1295d`) | Players can create, open, copy and close files. Tests exercise discard confirmation with unsaved changes. | [REP-FILE-001–007](../../requirements/repertoire-editor.md#keep-separate-repertoires), [REP-SAVE-004](../../requirements/repertoire-editor.md#protect-the-players-work) |
 | Record and autosave lines | Planned | Record and follow continuations, reopen an autosaved line and recover from a failed write. | [REP-LINE-001–005](../../requirements/repertoire-editor.md#explore-and-record-decisions), [REP-SAVE-001–004](../../requirements/repertoire-editor.md#protect-the-players-work) |
 | Remove recorded moves | Planned | Preview a removal, cancel it or confirm and reopen the pruned repertoire. | [REP-REMOVE-001–002](../../requirements/repertoire-editor.md#remove-a-move) |
 | Capture and review statistics | Planned | Reopen saved statistics, refresh live results and explicitly replace a snapshot. | [REP-STATS-001–004](../../requirements/repertoire-editor.md#preserve-the-evidence-behind-decisions) |
@@ -358,11 +514,12 @@ flow is in place.
 | Open newer minor files read-only | Planned | Open a newer minor file, then use Save As to create an editable copy at a separate path. [Compatibility rules](../specifications/repertoire-format.md#newer-minor-files) | [REP-FILE-003, REP-FILE-005, REP-FILE-007](../../requirements/repertoire-editor.md#keep-separate-repertoires) |
 | Migrate the first older major | Planned with the first major-version change | Open a file of the previous major and verify its next save uses the current version. [Migration rules](../specifications/repertoire-format.md#older-major-files) | [REP-FILE-003, REP-FILE-007](../../requirements/repertoire-editor.md#keep-separate-repertoires) |
 
-From **Open and manage files** until **Open newer minor files read-only**, **Open** refuses a
-candidate flagged as newer minor before any discard prompt. A use-case test checks that the
-current working copy and the candidate's bytes are preserved. This enforces
-[ADR-0008's write-back constraint](../../adr/0008-version-the-repertoire-format-with-major-and-minor-numbers.md#consequences)
-before the editor can activate a read-only working copy.
+:::{depends} ManageRepertoireFile::open TestManageRepertoireFile::openNewerFormatRefused
+Until **Open newer minor files read-only**, **Open** refuses a newer minor version before
+any discard prompt. The use-case test checks that the working copy is unchanged and the
+repository receives no write. This enforces
+[ADR-0008's write-back constraint](../../adr/0008-version-the-repertoire-format-with-major-and-minor-numbers.md#consequences).
+:::
 
 ## Tests
 
@@ -374,8 +531,23 @@ storing a snapshot by key.
 
 See also {ref}`TestRepertoire <test-index-testrepertoire>`,
 {ref}`TestRepertoireJson <test-index-testrepertoirejson>` and
-{ref}`TestFileRepertoireRepository <test-index-testfilerepertoirerepository>`. The planned
-editor checks follow the [acceptance criteria](../../requirements/repertoire-editor.md#acceptance-criteria).
+{ref}`TestFileRepertoireRepository <test-index-testfilerepertoirerepository>`.
+
+The file commands have tests at each boundary.
+
+| Layer | Suites |
+| --- | --- |
+| App | {ref}`TestSession <test-index-testsession>`, {ref}`TestSessionRepertoire <test-index-testsessionrepertoire>`, {ref}`TestManageRepertoireFile <test-index-testmanagerepertoirefile>` and {ref}`TestNavigationWithRepertoire <test-index-testnavigationwithrepertoire>` |
+| Presentation | {ref}`TestRepertoireFileViewModel <test-index-testrepertoirefileviewmodel>` and {ref}`TestFileCommandsOnViews <test-index-testfilecommandsonviews>` |
+| UI | {ref}`TestMainWindow <test-index-testmainwindow>` and {ref}`TestQtFileDialogs <test-index-testqtfiledialogs>` |
+
+:::{depends} openUnsaved RepertoireFileViewModel::isModified MainWindow::showFileState
+The File menu has no editing command yet. To exercise the modified title marker and discard
+prompt, tests use {cref}`openUnsaved` to submit a changed candidate to a repository that
+fails the write.
+:::
+
+The full editor checks follow the [acceptance criteria](../../requirements/repertoire-editor.md#acceptance-criteria).
 
 | Criterion | Check |
 | --- | --- |

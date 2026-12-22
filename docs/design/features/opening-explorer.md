@@ -35,8 +35,8 @@ code-refs:
   csrt::presentation::ExplorerViewModel::positionSummaryChanged: eaf6d8863533
   csrt::presentation::ExplorerViewModel::tableModel: 1c337ff579b0
   csrt::presentation::ExplorerViewModel::updatePositionSummary: 777a0f647032
-  csrt::root::CompositionRoot: c141189bae22
-  csrt::root::CompositionRoot::CompositionRoot: 28bcb14aa2cb
+  csrt::root::CompositionRoot: 898348015c13
+  csrt::root::CompositionRoot::CompositionRoot: 69f6ff39b953
   csrt::test::FakeOpeningExplorer: 7dc8b7baa174
   csrt::test::TestExplorePosition: 689c3ab121d0
   csrt::test::TestExplorePosition::returningToStoredPositionPublishesWithoutRequest: f5c6c2b15306
