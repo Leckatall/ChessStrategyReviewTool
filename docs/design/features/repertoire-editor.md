@@ -141,17 +141,35 @@ the application. The file adapter loads a detached value and saves a complete va
 | {cref}`RepertoireFileViewModel` | Supplies the title, modified flag and command availability. Holds a command awaiting confirmation and prepares error messages. |
 | {cref}`MainWindow` | Runs the File menu and uses {cref}`FileDialogs` for paths, discard decisions and errors. |
 
-```mermaid
-flowchart TD
-    Window[MainWindow] --> Dialogs[FileDialogs]
-    Window --> VM[RepertoireFileViewModel]
-    VM --> Files[ManageRepertoireFile]
-    Files -->|Start fresh navigation| Board[Session]
-    Files -->|Create, install, save as or close| Copy[SessionRepertoire]
-    Files -->|Load| Port[RepertoireRepository]
-    Copy -->|Save| Port
-    Adapter[File adapter] -. implements .-> Port
-    Adapter --> Disk[Repertoire file]
+```{diagram}
+:alt: MainWindow passes file commands through RepertoireFileViewModel to ManageRepertoireFile, which resets navigation and loads repertoires. SessionRepertoire saves through the same repository port.
+:unnumbered:
+
+group "File commands" across @layout {
+    group "Commands" down @layout {
+        window = component "MainWindow" @ui_box
+        vm = component "RepertoireFileViewModel" @presentation_box
+        files = component "ManageRepertoireFile" "Coordinates navigation and the working copy." @app_box
+        copy = component "SessionRepertoire" @app_box
+        disk = component "Repertoire file" @external
+    }
+    group "Collaborators" down @layout {
+        dialogs = component "FileDialogs" @ui_box
+        board = component "Session" "Owns the board position and arrows." @app_box
+        repository = component "RepertoireRepository" "Loads and saves whole repertoires." "App-owned port" @app_box
+        adapter = component "File adapter" @data_box
+    }
+}
+
+window -> dialogs "Asks for paths and decisions"
+window -> vm "File commands"
+vm -> files "Calls use case"
+files -> board "Starts fresh navigation"
+files -> copy "Create, install, save as or close"
+files -> repository "Loads"
+copy -> repository "Saves"
+adapter -> repository "Implements"
+adapter -> disk "Reads and writes"
 ```
 
 Presentation uses the [file use case](../../api/app/manage-repertoire-file.md) to read state
@@ -234,31 +252,31 @@ on demand and submits a complete candidate to {cref}`SessionRepertoire`. Playing
 navigation alone. For example, after **3.Bc4**, undo and **3.Bb5**, the history contains the
 bishop move to b5.
 
-```mermaid
-sequenceDiagram
-    participant View as Editor view model
-    participant Editor as EditRepertoire
-    participant Session
-    participant Copy as SessionRepertoire
-    participant Files as Repository port
-    participant Manage as ManageRepertoireFile
-    View->>Editor: Add line
-    Editor->>Session: Read board history
-    Editor->>Copy: Read working copy
-    Editor->>Editor: Replay route on a candidate graph
-    Editor->>Copy: Submit complete candidate
-    opt Candidate changed
-        Copy->>Copy: Accept candidate
-        opt File writable
-            Copy->>Files: Save to active path
-            Files-->>Copy: Success or failure
-        end
-        Copy-->>Manage: Working copy changed with save state
-        View->>Manage: Read save state
-        opt Write failed
-            View->>View: Show Unsaved and offer Retry
-        end
-    end
+```{diagram}
+:alt: EditRepertoire replays the board history on a copy. SessionRepertoire accepts changes, saves if writable and announces the save state. If the write fails, the editor shows Unsaved and offers Retry.
+:numbered:
+
+group "Add line" across @layout {
+    group "Editor" down @layout {
+        view = component "Editor view model" "Shows Unsaved and offers Retry if the write fails." @presentation_box
+        files = component "ManageRepertoireFile" "Reports the save state." @app_box
+    }
+    group "Editing" down @layout {
+        board = component "Session" @app_box
+        edit = component "EditRepertoire" "Replays the route on a candidate graph." @app_box
+        copy = component "SessionRepertoire" "Stops if unchanged. Otherwise accepts the candidate." @app_box
+        repository = component "RepertoireRepository" "App-owned port" @app_box
+    }
+}
+
+view -> edit "Add line"
+edit -> board "Read board history"
+edit -> copy "Read working copy"
+edit -> copy "Submit complete candidate"
+copy -> repository "Save to active path if writable"
+repository -> copy "Success or failure" notification
+copy -> files "Copy changed with save state" notification
+view -> files "Read save state"
 ```
 
 :::{depends} PositionGraph::addMove PositionKey::PositionKey
